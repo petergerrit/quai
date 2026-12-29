@@ -665,6 +665,13 @@ def sample_norms_optimized(sample_size, n_of_generators, d=2, v='0.0.0',
                         for Pi_g in Pi_g_list:
                             repr_of_gates.append(Pi_g @ Pi_rg @ Pi_g.conjugate().T)
                 else:
+                    # Weights above base_rep_cache_max_dim land here even when
+                    # the conjugation cache is on, in which case `gates` was
+                    # never materialized. Build it now: an empty list used to
+                    # divide by zero below and silently truncate the sample.
+                    if not gates:
+                        gates = [g @ rg @ g.conjugate().T
+                                 for rg in random_gates for g in f_gates]
                     repr_of_gates = [Pi(gate) for gate in gates]
                 rep_time = time.time() - flag
                 times[REP] += rep_time
@@ -786,6 +793,12 @@ def sample_norms_optimized(sample_size, n_of_generators, d=2, v='0.0.0',
     if rank == 0 and not exception_raised:
         print('\nComputation completed.')
         print_raport()
+
+    if exception_raised:
+        # A partial row was checkpointed above; never let it pass as success.
+        raise RuntimeError(
+            f"QCO sampling aborted, output is incomplete: {exception_raised!r}"
+        ) from exception_raised
 
 
 # Keep original function name for compatibility

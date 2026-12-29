@@ -39,6 +39,7 @@ from swiftbot.state import QTRecord
 from swiftbot.supervisor import ExtensionSpec
 from swiftbot.tools import groups as gmod
 from swiftbot.tools import qco as qcomod
+from swiftbot.tools.generators import phase_order
 
 
 def extension_fingerprint(ext_spec: ExtensionSpec) -> str:
@@ -500,12 +501,12 @@ def evaluate_extension(
     )
 
     _, rows = qcomod.read_norm_rows(result.output_path)
-    q_opt = qcomod.q_opt(group_spec.expected_size)
+    q_opt = qcomod.q_opt(phase_order(base_group_name))
     fingerprint = extension_fingerprint(ext_spec)
     records: list[QTRecord] = []
     for i, row in enumerate(rows):
         delta = max(row)
-        qt = qcomod.compute_qt(delta, group_spec.expected_size)
+        qt = qcomod.compute_qt(delta, phase_order(base_group_name))
         qt_store: float | None = qt if math.isfinite(qt) else None
         rec = QTRecord(
             target_key=base_key,
@@ -556,7 +557,7 @@ def _evaluate_sharded(
     assert sum(shard_sizes) == sample_size
 
     fingerprint = extension_fingerprint(ext_spec)
-    q_opt = qcomod.q_opt(group_spec.expected_size)
+    q_opt = qcomod.q_opt(phase_order(base_group_name))
 
     def _run_one_shard(shard_idx: int) -> tuple[int, list[list[float]], Path]:
         ss_shard = shard_sizes[shard_idx]
@@ -591,7 +592,7 @@ def _evaluate_sharded(
     for idx, rows in enumerate(shard_rows):
         for row in rows:
             delta = max(row)
-            qt = qcomod.compute_qt(delta, group_spec.expected_size)
+            qt = qcomod.compute_qt(delta, phase_order(base_group_name))
             qt_store: float | None = qt if math.isfinite(qt) else None
             rec = QTRecord(
                 target_key=base_key, t=t, sample_id=sample_id,

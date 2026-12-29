@@ -423,7 +423,7 @@ def _run_q_panel_summary(args) -> int:
     rows = []
     for (grp_name, fp), deltas in buckets.items():
         name, kind = fp_to_ext[fp]
-        g_size = all_groups[grp_name].size
+        g_size = phase_order(grp_name)
         q_opt = qcomod.q_opt(g_size)
         n = len(deltas)
         best = min(deltas)
@@ -588,7 +588,7 @@ def _run_q_panel(args) -> int:
     rows = []
     for grp, name, kind, recs, dt in results:
         group_spec = gmod.REGISTRY[grp]
-        q_opt = qcomod.q_opt(group_spec.expected_size)
+        q_opt = qcomod.q_opt(phase_order(grp))
         deltas = [r.delta for r in recs]
         n = len(deltas)
         if n:
@@ -597,8 +597,8 @@ def _run_q_panel(args) -> int:
             std = sqrt(sum((d - mean) ** 2 for d in deltas) / n) if n > 1 else 0.0
         else:
             best = mean = std = float("nan")
-        qt_best = qcomod.compute_qt(best, group_spec.expected_size)
-        qt_mean = qcomod.compute_qt(mean, group_spec.expected_size)
+        qt_best = qcomod.compute_qt(best, phase_order(grp))
+        qt_mean = qcomod.compute_qt(mean, phase_order(grp))
         rows.append({
             "group": grp, "name": name, "kind": kind, "n_samples": n,
             "best_delta": best, "mean_delta": mean, "std_delta": std,
