@@ -137,6 +137,114 @@ def fig_d3():
     save(fig, "fig_d3_convergence")
 
 
+def fig_d3_size():
+    """Q_T against |C/Z| at d=3 (replaces the old t=10 version)."""
+    res = collect(PROD / "d3")
+    Ds = [Data(res, g, "d3_main") for g in ("S108", "S216", "S648", "S1080")]
+    x = np.array([D.n for D in Ds])
+    fig, ax = plt.subplots(figsize=(3.4, 3.3))
+    at = lambda f: [qt(f(D), D.n) for D in Ds]
+    hv = [f"HV({z},{g},{e})" for z in range(3) for g in (1, 2) for e in range(3)]
+    n = np.arange(30, 420)
+    lines = [
+        (at(lambda D: D.curve("P(2pi/9)")[-1]), AQUA, "s", "-", r"$P(2\pi/9)$"),
+        (at(lambda D: D.curve("P(2pi/5)")[-1]), AQUA, "o", "--", r"$P(2\pi/5)$"),
+        (at(lambda D: min(D.curve(k)[-1] for k in hv)), ORANGE, "D", "-", "Best Howard-Vala"),
+        (at(lambda D: D.curve("U_S")[-1]), MUTED, "^", "-", "$U_S$"),
+        (at(lambda D: np.median(D.d[-1, D.haar])), BLUE, "o", "--", "Random, median of 100"),
+        (at(lambda D: D.d[-1, D.haar].min()), BLUE, "o", "-", "Random, best of 100")]
+    for y, c, m, ls, lab in lines:
+        ax.plot(x, y, color=c, marker=m, ls=ls, ms=4.5, mec="white", mew=0.5, label=lab)
+    ax.plot(n, [q_opt(k) for k in n], color=INK, ls="--", lw=0.9, label="Floor")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(30, 420)
+    ax.set_ylim(2.3, 70)
+    ax.set_xticks(x, [f"{SIGMA3[g]}\n{k}" for g, k in zip(("S108", "S216", "S648", "S1080"), x)], fontsize=5.6)
+    ax.set_yticks([3, 5, 10, 20, 50], ["3", "5", "10", "20", "50"])
+    ax.minorticks_off()
+    ax.set_xlabel(r"Base group and size $|\mathcal{C}/Z|$")
+    ax.set_ylabel(rf"Quantum circuit overhead $Q_T$ at $t={Ds[0].t[-1]}$")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=2, columnspacing=1)
+    save(fig, "fig_d3_qt_vs_size")
+
+
+def fig_d3_haar():
+    """The same 100 random matrices on every group: histogram and strip."""
+    res = collect(PROD / "d3")
+    gs = ("S216", "S648", "S1080")
+    Ds = [Data(res, g, "d3_main") for g in gs]
+    H = np.array([D.d[-1, D.haar] for D in Ds])
+    bins = np.arange(0.12, 0.62, 0.02)
+    fig, axs = plt.subplots(3, 1, figsize=(3.4, 3.8), sharex=True, sharey=True)
+    for ax, g, D, h in zip(axs, gs, Ds, H):
+        assert bins[0] < h.min() and h.max() < bins[-1], (g, h.min(), h.max())
+        ax.hist(h, bins=bins, color=BLUE, alpha=0.55, edgecolor="white", lw=0.8)
+        ax.plot(h, np.full(len(h), -2.2), "|", color=BLUE, ms=5, mew=0.6)
+        ax.axvline(np.median(h), color=ORANGE, lw=1.3, label=f"median {np.median(h):.3f}")
+        ax.axvline(floor(D.n), color=INK, ls="--", lw=0.9, label=f"floor {floor(D.n):.3f}")
+        ax.set_title(f"{SIGMA3[g]}, {D.n} elements", loc="left", pad=3)
+        ax.legend(loc="upper right")
+        ax.grid(axis="x", visible=False)
+        ax.set_yticks([0, 10, 20, 30])
+    axs[0].set_ylim(-4, None)
+    axs[0].set_xlim(0.09, bins[-1])
+    axs[1].set_ylabel("Random gates (of 100)")
+    axs[2].set_xlabel(rf"$\delta(t)$ at $t={Ds[0].t[-1]}$")
+    fig.subplots_adjust(hspace=0.38)
+    save(fig, "fig_d3_random100")
+    for a, b in ((0, 1), (1, 2), (0, 2)):
+        diff = H[a] - H[b]
+        print(f"  {gs[a]}-{gs[b]}: mean difference {diff.mean():.4f} +- {diff.std(ddof=1) / 10:.4f}, "
+              f"smaller on {gs[b]} for {(diff > 0).sum()} of 100; means {H[a].mean():.4f} {H[b].mean():.4f}")
+
+
+def eigen_gaps(U):
+    """Gaps between the sorted eigenphases, as fractions of a turn. They fix a
+    diagonal gate up to phase and permutations, both of which leave delta alone
+    (checked numerically to 1e-14 on S216 and S1080, as is complex conjugation,
+    which reverses the order of the gaps)."""
+    a = np.sort(np.angle(np.linalg.eigvals(U)) % (2 * np.pi))
+    return np.diff(np.append(a, a[0] + 2 * np.pi)) / (2 * np.pi)
+
+
+def fig_d3_torus():
+    """delta over all diagonal SU(3) gates, in barycentric eigenphase gaps."""
+    from swiftbot.lq.panels import d3_main
+    res, gates = collect(PROD / "d3"), dict(d3_main())
+    corner = np.array([[0, 0], [1, 0], [0.5, 3 ** 0.5 / 2]])
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("b", ["#0b2f5e", BLUE, "#d9e8fa"])
+    fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.6))
+    kinds = (("diag", "o", 16, "Random diagonal"), ("P(", "s", 26, r"$P(\theta)$"),
+             ("HV", "D", 26, "Howard-Vala"))
+    for ax, g in zip(axs, ("S216", "S648", "S1080")):
+        D = Data(res, g, "d3_main")
+        ax.fill(*corner.T, facecolor="none", edgecolor=MUTED, lw=0.8)
+        for pre, m, size, lab in kinds:
+            idx = [i for i, k in enumerate(D.names) if k.startswith(pre)]
+            idx.sort(key=lambda i: -D.d[-1, i])
+            xy, c = [], []
+            for i in idx:
+                b = eigen_gaps(gates[D.names[i]])
+                for r in range(6):
+                    xy.append(np.roll(b if r < 3 else b[::-1], r) @ corner)
+                    c.append(D.d[-1, i])
+            sc = ax.scatter(*np.array(xy).T, c=c, cmap=cmap, vmin=0.25, vmax=1, s=size, marker=m,
+                            edgecolor=MUTED if pre == "diag" else ORANGE,
+                            lw=0.3 if pre == "diag" else 0.9, label=lab, zorder=3, clip_on=False)
+        ax.set_title(f"{SIGMA3[g]}, {D.n} elements", loc="left", pad=10)
+        ax.set_aspect("equal")
+        ax.axis("off")
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=3, bbox_to_anchor=(0.45, -0.04))
+    cb = fig.colorbar(sc, ax=axs, fraction=0.02, pad=0.03)
+    cb.set_label(rf"$\delta(t)$ at $t={D.t[-1]}$")
+    cb.outline.set_visible(False)
+    save(fig, "fig_d3_diagonal")
+    A, B = (Data(res, g, "d3_main") for g in ("S216", "S648"))
+    k = [i for i, x in enumerate(A.names) if x.startswith(("diag", "P(", "HV"))]
+    print("  diagonal gates, S216 against S648: largest difference %.1e" % abs(A.d[-1, k] - B.d[-1, k]).max())
+
+
 def fig_d4():
     res = collect(PROD / "d4")
     gs = sorted(LABEL4, key=lambda g: (CATALOGUE[g].order, g))
@@ -278,4 +386,4 @@ def tables():
 
 
 if __name__ == "__main__":
-    fig_d2(); fig_d3(); fig_d4(); fig_counts(); tables()
+    fig_d2(); fig_d3(); fig_d3_size(); fig_d3_haar(); fig_d3_torus(); fig_d4(); fig_counts(); tables()

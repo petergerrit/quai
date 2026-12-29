@@ -51,7 +51,7 @@ shown to beat T for general rotations.
 
 ## Sources
 
-Read as full text unless marked.
+Relevant passages were extracted from the full PDFs, not read end to end; check numbers before citing.
 
 1. Gidney, Shutty, Jones, arXiv:2409.17595
 2. Chen, da Silva Fonseca, Sornborger, arXiv:2606.10430 (the "about a factor 10x" is their
