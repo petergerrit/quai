@@ -1,0 +1,63 @@
+# What one extension gate costs, in T states
+
+Working note for the rewrite (2026-12-29). The gate counts say how many extension gates a
+circuit needs. This note asks what each one may cost before Clifford+T is cheaper.
+
+**Break-even** = mean T count / mean count of the other gate, at eps = 1e-3, over 250 general
+Z rotations (exact minima, `paper/tables/tab_gate_counts.tex`). One use of the gate must cost
+less than this many T states to win.
+
+| Gate | Break-even | Published cost of one gate | Verdict today |
+|---|---|---|---|
+| T | 1 | 1 (cultivation [1]) | baseline |
+| P(pi/8) = sqrt(T) | 2.1 | cultivated sqrt(T) state ~10x a T state, plus 0.5 T for the correction [2]; or by catalysis, 5 T per 2 gates plus one reusable sqrt(T) state [2] | loses, narrowly by catalysis (2.5 vs 2.1) |
+| P(2pi/9), general angles | 2.2 | none found | open; see below |
+| P(2pi/9), 9th/18th-root phases | 11 | none found | the most promising case |
+| T24 | 4.0 | none found | open; no protocol known |
+| tau60 (icosahedral base) | 5.6 | none; its authors say the comparison with T cannot be settled until a protocol exists [3] | open |
+| T12 (Hurwitz base) | 3.1 | none found | open |
+| Random gate | 4.8 | none; benchmark only | not a proposal |
+| CS (two qubits) | 2.8 (*) | direct cultivation: 0.61-0.79 of a three-T route in qubit-ticks, i.e. ~1.8-2.4 T; 0.98-1.28 of it in active locations, 1.08-1.46 with idle noise, i.e. up to ~4.4 T [4] | close to break-even, depends on noise model |
+
+(*) From Q_T at t=6 on two-qubit Clifford, 55.1 for T(x)1 against 19.9 for CS. This is a ratio of
+overhead coefficients, not of exact counts, so it is weaker evidence than the rest.
+
+## Points that matter for the claims
+
+- **P(2pi/9) lies in no finite level of the Clifford hierarchy.** Injecting its state fails half
+  the time and then needs P(4pi/9), then P(8pi/9), and so on, never ending in a Clifford. That is
+  2 resource states per gate on average, of different angles, so each state must cost under
+  1.1 T for general angles, or 5.5 T for the root phases. (Our argument, not from a paper.)
+- **The root-phase advantage grows with precision**, because P(2pi/9) makes those phases exactly
+  while the T count keeps rising. That break-even is at eps = 1e-3 and only goes up.
+- **Falling back on Clifford+T to build the new gate defeats the purpose**: one P(2pi/9) or T24
+  would itself take about 28 T gates or more at eps = 1e-3.
+- **Direct preparation of arbitrary rotations** [5] reports 1e2-1e4 lower overhead than synthesis
+  for small, high-level dyadic angles. Its cost grows exponentially for large angles, so those
+  factors must not be quoted for 2pi/9.
+- The sqrt(T) comparison counts sqrt(T) only. A set with both T and sqrt(T), costed separately,
+  would do better and has not been computed. Ref. [6] says sqrt(T) nearly halves the count.
+- **d=3:** distillation of the qutrit T gate has yield exponent 1.51 with the [[20,7,2]]_3 code [7],
+  against 2.46 for 15-to-1 on qubits. That is an asymptotic yield, not a spacetime cost. No
+  qutrit spacetime cost was found.
+- **Prior art to cite:** ref. [3] already compares gate counts for tau60 and T (at most 40 against
+  233 at 1e-10, worst case). Our counts are exact, per target, and cover more gates.
+
+## Safe wording for the paper
+
+Alternative extensions reduce the number of non-Clifford gates by 2-6x for general rotations and
+by 11x or more for ninth-root phases. With published state-preparation costs, none has yet been
+shown to beat T for general rotations.
+
+## Sources
+
+Read as full text unless marked.
+
+1. Gidney, Shutty, Jones, arXiv:2409.17595
+2. Chen, da Silva Fonseca, Sornborger, arXiv:2606.10430 (the "about a factor 10x" is their
+   summary of their Table II; volume and error rate are both ~10x worse)
+3. Kubischta, Teixeira, arXiv:2305.07023 (read through a page summary; check quotes)
+4. Min, Heo, arXiv:2609.09993v4
+5. Choi, Chong, Englund, Ding, arXiv:2303.17380
+6. Yoshioka et al., arXiv:2510.08290
+7. Prakash, Saha, arXiv:2403.06228, Quantum 9, 1768 (search excerpt only)

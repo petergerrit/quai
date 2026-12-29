@@ -16,6 +16,7 @@ import numpy as np
 from swiftbot.experiments.lamm_target_family import lamm_target_family
 from swiftbot.lq.panels import d2_structured, haar
 from swiftbot.tools.gate_count import GateSet, min_gate_counts
+from swiftbot.tools.generators import _su
 
 EPS = (1e-2, 1e-3, 1e-4)
 SETS = {  # name: (base group, gate, any power costs one)
@@ -26,10 +27,20 @@ SETS = {  # name: (base group, gate, any power costs one)
     "P(2pi/5)": ("clifford", "P(2pi/5)", False),
     "T24": ("clifford", "T24", False), "T12": ("hurwitz", "T12", False),
     "haar01538": ("clifford", "haar01538", False),
+    "T60": ("BI", "T60", False), "BI+T12": ("BI", "T12", False),
 }
 
 
+def t60() -> np.ndarray:
+    """Super-golden gate of the icosahedral group: rotation by pi about
+    (1, 1, 2 + golden ratio), as in arXiv:2305.07023."""
+    a = 2 + (1 + 5**0.5) / 2
+    return _su(np.array([[a, 1 - 1j], [1 + 1j, -a]]))
+
+
 def gate(name: str) -> np.ndarray:
+    if name == "T60":
+        return t60()
     return haar(2, 1539, 42)[1538] if name == "haar01538" else dict(d2_structured())[name]
 
 

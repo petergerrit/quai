@@ -1,0 +1,281 @@
+"""Figures and tables for the rewritten paper, from sweep_runs/lq_prod and
+sweep_runs/gate_counts. Rerun after new results land: the highest complete
+design order t is found automatically.
+
+    cd hank && PYTHONPATH=. swiftbot/.venv/bin/python paper/figures/make_figures.py
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+from swiftbot.lq.results import collect
+from swiftbot.tools.generators import CATALOGUE
+from swiftbot.tools.qco import compute_qt, q_opt
+from swiftbot.tools.qco_reduced import delta_of_t
+
+HANK = Path(__file__).resolve().parents[2]
+PROD, OUT = HANK / "sweep_runs/lq_prod", HANK / "paper/figures"
+TAB = HANK / "paper/tables"
+BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
+plt.rcParams.update({
+    "font.size": 8, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False,
+    "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5,
+    "axes.axisbelow": True, "lines.linewidth": 1.4, "legend.frameon": False,
+    "legend.fontsize": 7, "pdf.fonttype": 42, "axes.titlesize": 8, "axes.linewidth": 0.6})
+
+SIGMA3 = {"S60": r"$\Sigma(60)$", "S108": r"$\Sigma(36{\times}3)$", "S216": r"$\Sigma(72{\times}3)$",
+          "S648": r"$\Sigma(216{\times}3)$", "S1080": r"$\Sigma(360{\times}3)$"}
+LABEL4 = {"s60": r"$A_5$", "s60x4": r"$\Sigma(60{\times}4)$", "p16x5": r"$2^4{:}C_5$",
+          "s120x41": r"$\Sigma(120{\times}4)_1$", "s120x42": r"$\Sigma(120{\times}4)_2$",
+          "p16x10": r"$2^4{:}D_5$", "s168x4": r"$\Sigma(168{\times}4)$", "p16x20": r"$2^4{:}F_{20}$",
+          "s360x4": r"$\Sigma(360{\times}4)$", "s720x4": r"$\Sigma(720{\times}4)$",
+          "p16x60a": r"$2^4{:}A_5$ (tr.)", "p16x60b": r"$2^4{:}A_5$ (intr.)",
+          "p16x120a": r"$2^4{:}S_5$ (tr.)", "p16x120b": r"$2^4{:}S_5$ (intr.)",
+          "s7f": r"$2{\cdot}A_7$", "p16x360": r"$2^4{:}A_6$",
+          "clifford2": "Two-qubit Clifford", "sp43": r"$\mathrm{Sp}(4,3)$"}
+
+
+def qt(delta, n):
+    return compute_qt(float(delta), n) if delta < 1 - 1e-9 else np.inf
+
+
+def floor(n):
+    return 2 * np.sqrt(n - 1) / n
+
+
+class Data:
+    """delta(t) for one (group, panel), up to the largest complete t."""
+
+    def __init__(self, res, group, panel):
+        self.names, self.w, self.v = res[group, panel]
+        self.names = [str(x) for x in self.names]
+        self.n = CATALOGUE[group].order
+        self.t, self.d = [], []
+        for t in range(1, 1000):
+            try:
+                self.d.append(delta_of_t(self.w, self.v, t))
+            except ValueError:
+                break
+            self.t.append(t)
+        self.t, self.d = np.array(self.t), np.array(self.d)
+        self.haar = [i for i, x in enumerate(self.names) if x.startswith("haar")]
+        self.diag = [i for i, x in enumerate(self.names) if x.startswith("diag")]
+
+    def curve(self, name):
+        return self.d[:, self.names.index(name)]
+
+    def best(self, idx):
+        return idx[int(self.d[-1, idx].argmin())]
+
+
+def save(fig, name):
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    print(name)
+
+
+def fig_d2():
+    rnd = collect(PROD / "d2")
+    fin = collect(PROD / "d2_best")
+    fig, axs = plt.subplots(3, 1, figsize=(3.4, 4.3), sharex=True)
+    for ax, (g, lab, gold) in zip(axs, (("hurwitz", "Hurwitz, 12 elements", "T12"),
+                                        ("clifford", "Clifford, 24 elements", "T24"),
+                                        ("BI", "Icosahedral, 60 elements", "T12"))):
+        n = CATALOGUE[g].order
+        names, w, v = rnd[g, "d2_random"]
+        q = np.array([qt(x, n) for x in delta_of_t(w, v, 50)])
+        ax.hist(q, bins=np.arange(2.8, 9, 0.1), color=BLUE, alpha=0.45, lw=0)
+        (_, wb, vb), = [x for k, x in fin.items() if k[0] == g]
+        names, w, v = rnd[g, "d2_structured"]
+        k = [str(x) for x in names].index(gold)
+        top = ax.get_ylim()[1]
+        ax.set_ylim(0, 1.55 * top)
+        for x, c, ls, txt in ((q_opt(n), INK, "--", "floor"),
+                              (qt(delta_of_t(wb, vb, 500).min(), n), BLUE, "-", "best random, $t=500$"),
+                              (qt(delta_of_t(w, v, 500)[k], n), ORANGE, "-",
+                               rf"super-golden $T_{{{gold[1:]}}}$, $t=500$")):
+            ax.plot([x, x], [0, top], color=c, ls=ls, lw=1.3, label=txt)
+        ax.set_title(lab, loc="left", pad=3)
+        ax.set_yticks([])
+        ax.grid(False)
+        ax.legend(loc="upper right", handlelength=1.4, borderaxespad=0)
+        ax.set_xlim(2.8, 9)
+    axs[1].set_ylabel("Random gates per bin ($t=50$)")
+    axs[2].set_xlabel(r"Quantum circuit overhead $Q_T$")
+    fig.subplots_adjust(hspace=0.32)
+    save(fig, "fig_d2_overhead")
+
+
+def fig_d3():
+    res = collect(PROD / "d3")
+    fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.6), sharey=True)
+    for ax, g in zip(axs, ("S216", "S648", "S1080")):
+        D = Data(res, g, "d3_main")
+        ax.plot(D.t, D.curve("HV(1,1,0)"), color=ORANGE, label="Howard-Vala (1,1,0)")
+        ax.plot(D.t, D.curve("HV(1,1,1)"), color=ORANGE, ls=(0, (4, 1.5)), label="Howard-Vala (1,1,1)")
+        ax.plot(D.t, D.curve("U_S"), color=AQUA, label="$U_S$")
+        ax.plot(D.t, np.median(D.d[:, D.haar], 1), color=BLUE, ls=(0, (4, 1.5)), label="Random, median of 100")
+        ax.plot(D.t, D.d[:, D.best(D.haar)], color=BLUE, label="Random, best of 100")
+        ax.axhline(floor(D.n), color=INK, ls="--", lw=0.9, label="Floor")
+        ax.set_title(f"{SIGMA3[g]}, {D.n} elements", loc="left", pad=3)
+        ax.set_xlabel("Design order $t$")
+        ax.set_xlim(1, D.t[-1])
+        ax.set_xticks([t for t in (1, 5, 10, 15, 20) if t <= D.t[-1]])
+        ax.set_ylim(0, 0.85)
+    axs[0].set_ylabel(r"$\delta(t)$")
+    fig.legend(*axs[0].get_legend_handles_labels(), loc="lower center", ncol=6,
+               bbox_to_anchor=(0.5, -0.1), columnspacing=1.2, handlelength=1.8)
+    fig.subplots_adjust(wspace=0.12, bottom=0.2)
+    save(fig, "fig_d3_convergence")
+
+
+def fig_d4():
+    res = collect(PROD / "d4")
+    gs = sorted(LABEL4, key=lambda g: (CATALOGUE[g].order, g))
+    Ds = [Data(res, g, "d4_main") for g in gs]
+    y = np.arange(len(gs))[::-1]
+    fig, ax = plt.subplots(figsize=(3.4, 4.3))
+    best = [qt(D.d[-1, D.haar].min(), D.n) for D in Ds]
+    med = [qt(np.median(D.d[-1, D.haar]), D.n) for D in Ds]
+    ax.plot([q_opt(D.n) for D in Ds], y, "|", color=INK, ms=8, mew=1.2, label="Floor")
+    ax.hlines(y, best, med, color=BLUE, lw=3, alpha=0.6, label="Random, best to median")
+    ax.plot([qt(D.curve("sqrtSWAP")[-1], D.n) for D in Ds], y, "o", color=ORANGE, ms=4.5,
+            mec="white", mew=0.5, label=r"$\sqrt{\mathrm{SWAP}}$")
+    x = np.array([qt(D.curve("Tx1")[-1], D.n) for D in Ds])
+    ok = np.isfinite(x)
+    ax.plot(x[ok], y[ok], "s", color=AQUA, ms=4.5, mec="white", mew=0.5, label=r"$T\otimes 1$")
+    ax.plot(np.full((~ok).sum(), 110), y[~ok], "s", color="white", ms=4.5, mec=AQUA, mew=1,
+            clip_on=False, zorder=5, label=r"$T\otimes 1$, not universal")
+    ax.set_xscale("log")
+    ax.set_xlim(2, 110)
+    ax.set_xticks([2, 5, 10, 20, 50, 100], ["2", "5", "10", "20", "50", "100"])
+    ax.minorticks_off()
+    ax.set_yticks(y, [LABEL4[g] for g in gs])
+    ax.set_ylim(-0.7, len(gs) - 0.3)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel(rf"Quantum circuit overhead $Q_T$ at $t={Ds[0].t[-1]}$")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.33, 1.0), ncol=2, columnspacing=1)
+    save(fig, "fig_d4_overhead")
+
+
+COUNT_LABEL = {"T": "$T$", "P(pi_8)": r"$P(\pi/8)$", "P(2pi_5)": r"$P(2\pi/5)$",
+               "P(2pi_9)": r"$P(2\pi/9)$", "P(pi_18)": r"$P(\pi/18)$",
+               "P(2pi_9)^k": r"$P(2\pi/9)$, any power", "T12": "$T_{12}$ (Hurwitz)",
+               "T24": "$T_{24}$", "T60": r"$\tau_{60}$ (icosahedral)", "haar01538": "Random"}
+
+
+def counts(name):
+    """The finest-eps run available: production first, then the local one."""
+    for d in (PROD / "gate_counts", HANK / "sweep_runs/gate_counts"):
+        if (d / f"{name}.npz").exists():
+            return np.load(d / f"{name}.npz")
+    return None
+
+
+def mean_curve(z, sel, eps):
+    """Mean minimal count over targets, only where every target is solved."""
+    best = z["best"][sel]
+    out = []
+    for e in eps:
+        hit = best <= e + 1e-10
+        out.append(hit.argmax(1).mean() if hit.any(1).all() else np.nan)
+    return np.array(out)
+
+
+def fig_counts():
+    eps = np.logspace(-1, -4, 121)
+    fig, axs = plt.subplots(1, 2, figsize=(7.0, 2.6), sharey=True)
+    style = (("T", INK, "-"), ("P(2pi_9)", ORANGE, "-"), ("T24", AQUA, "-"),
+             ("haar01538", BLUE, "-"))
+    for ax, cont, title in ((axs[0], True, "General angles (250 targets)"),
+                            (axs[1], False, "9th- and 18th-root phases (21 targets)")):
+        for name, c, ls in style:
+            z = counts(name)
+            sel = np.array([str(x).startswith("cont") for x in z["labels"]]) == cont
+            m = mean_curve(z, sel, eps)
+            # curves stop where that run's search stopped being exhaustive for all targets
+            ok = np.isfinite(m) & (eps >= min(z["eps"]) * 0.999)
+            ax.plot(eps[ok], m[ok], color=c, ls=ls, label=COUNT_LABEL[name])
+        ax.set_xscale("log")
+        ax.set_xlim(1e-1, min(counts("T")["eps"]))
+        ax.set_title(title, loc="left", pad=3)
+        ax.set_xlabel(r"Target distance $\varepsilon$")
+    axs[0].set_ylabel("Mean extension gates")
+    axs[0].set_ylim(0, None)
+    axs[0].legend(loc="upper left")
+    fig.subplots_adjust(wspace=0.12)
+    save(fig, "fig_gate_counts")
+
+
+def fmt(d, n):
+    return "--" if d > 1 - 1e-9 else f"{d:.3f} & {qt(d, n):.2f}"
+
+
+def tables():
+    TAB.mkdir(exist_ok=True)
+    res = collect(PROD / "d3")
+    gs = ("S108", "S216", "S648", "S1080")
+    Ds = [Data(res, g, "d3_main") for g in gs]
+    rows = [("Floor", [floor(D.n) for D in Ds]),
+            ("Random, best of 100", [D.d[-1, D.haar].min() for D in Ds]),
+            ("Random, median", [np.median(D.d[-1, D.haar]) for D in Ds]),
+            ("Diagonal, best of 50", [D.d[-1, D.diag].min() for D in Ds]),
+            ("Diagonal, median", [np.median(D.d[-1, D.diag]) for D in Ds])]
+    for k, lab in (("U_S", "$U_S$"), ("HV(1,1,0)", "Howard--Vala $(1,1,0)$"),
+                   ("HV(1,1,2)", "Howard--Vala $(1,1,2)$"), ("HV(1,1,1)", "Howard--Vala $(1,1,1)$"),
+                   ("P(2pi/5)", r"$P(2\pi/5)$"), ("P(pi/4)", r"$P(\pi/4)$"),
+                   ("P(2pi/9)", r"$P(2\pi/9)$"), ("P(pi/9)", r"$P(\pi/9)$"),
+                   ("P(pi/18)", r"$P(\pi/18)$")):
+        rows.append((lab, [D.curve(k)[-1] for D in Ds]))
+    s = [f"% generated by make_figures.py, t={Ds[0].t[-1]}", r"\begin{tabular}{l" + "cc" * len(gs) + "}",
+         r"\toprule", " & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{SIGMA3[g]} ({D.n})}}" for g, D in zip(gs, Ds)) + r" \\",
+         "Extension" + r" & $\delta$ & $Q_T$" * len(gs) + r" \\", r"\midrule"]
+    s += [lab + " & " + " & ".join(fmt(d, D.n) for d, D in zip(r, Ds)) + r" \\" for lab, r in rows]
+    (TAB / "tab_d3.tex").write_text("\n".join(s + [r"\bottomrule", r"\end{tabular}", ""]))
+
+    res = collect(PROD / "d4")
+    cols = (("CS", r"$CS$"), ("sqrtSWAP", r"$\sqrt{\mathrm{SWAP}}$"), ("Tx1", r"$T{\otimes}1$"),
+            ("TxT", r"$T{\otimes}T$"), ("P(2pi/5)", r"$P(2\pi/5)$"), ("P(pi/4)", r"$P(\pi/4)$"))
+    s = []
+    for g in sorted(LABEL4, key=lambda g: (CATALOGUE[g].order, g)):
+        D = Data(res, g, "d4_main")
+        q = [q_opt(D.n), qt(D.d[-1, D.haar].min(), D.n), qt(np.median(D.d[-1, D.haar]), D.n)]
+        q += [qt(D.curve(k)[-1], D.n) for k, _ in cols]
+        s.append(f"{LABEL4[g]} & {D.n} & " + " & ".join("$\\infty$" if np.isinf(x) else f"{x:.2f}" if x < 10 else f"{x:.1f}" for x in q) + r" \\")
+    head = [f"% generated by make_figures.py, t={D.t[-1]}", r"\begin{tabular}{lr" + "c" * (3 + len(cols)) + "}", r"\toprule",
+            r"Group & $|\mathcal{C}/Z|$ & Floor & Best & Median & " + " & ".join(l for _, l in cols) + r" \\", r"\midrule"]
+    (TAB / "tab_d4.tex").write_text("\n".join(head + s + [r"\bottomrule", r"\end{tabular}", ""]))
+
+    zT = counts("T")
+    es = sorted(zT["eps"], reverse=True)
+    s = [r"% generated by make_figures.py; break-even = mean T count / mean count at the finest eps",
+         r"\begin{tabular}{l" + "c" * (2 * len(es) + 1) + "}", r"\toprule",
+         "Extension & " + " & ".join(rf"\multicolumn{{{len(es)}}}{{c}}{{{h}}}" for h in ("General angles", "Root phases")) + r" & Break-even \\",
+         r"$\varepsilon$" + "".join(rf" & $10^{{{int(round(np.log10(e)))}}}$" for e in es * 2) + r" & ($T$ gates) \\", r"\midrule"]
+    base = None
+    for name, lab in COUNT_LABEL.items():
+        z = counts(name)
+        if z is None:
+            continue
+        c = np.array([str(x).startswith("cont") for x in z["labels"]])
+        m = [mean_curve(z, sel, es) for sel in (c, ~c)]
+        lim = np.array(es) < min(z["eps"]) * 0.999        # finer than this run went
+        for x in m:
+            x[lim] = np.nan
+        base = m[0] if base is None else base
+        be = [a / b for a, b in zip(base, m[0]) if np.isfinite(a * b)]
+        s.append(lab + " & " + " & ".join("--" if np.isnan(x) else f"{x:.1f}" for x in np.concatenate(m)) + (f" & {be[-1]:.1f}" if be else " & --") + r" \\")
+    (TAB / "tab_gate_counts.tex").write_text("\n".join(s + [r"\bottomrule", r"\end{tabular}", ""]))
+    print("tables")
+
+
+if __name__ == "__main__":
+    fig_d2(); fig_d3(); fig_d4(); fig_counts(); tables()

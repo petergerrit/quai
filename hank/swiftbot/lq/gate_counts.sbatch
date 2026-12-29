@@ -14,6 +14,6 @@ date; hostname
 one() { [ -e "$O/${1//\//_}.npz" ] || /project/quai/hlamm/env/bin/python -m swiftbot.experiments.gate_counts \
         "$1" "$O" --workers 10 --max-level 26000000 --max-tree 7000000 || echo "FAILED $1"; }
 export -f one
-printf '%s\n' T T24 haar01538 'P(2pi/9)' T12 'P(2pi/9)^k' 'P(pi/8)' 'P(pi/18)' 'P(pi/9)' 'P(2pi/5)' 'P(pi/8)^k' |
+printf '%s\n' T T60 T24 haar01538 'P(2pi/9)' T12 'P(2pi/9)^k' 'P(pi/8)' 'P(pi/18)' 'P(pi/9)' 'P(2pi/5)' 'BI+T12' 'P(pi/8)^k' |
   xargs -d '\n' -P 4 -I{} bash -c 'one "$1"' _ {}
 date
