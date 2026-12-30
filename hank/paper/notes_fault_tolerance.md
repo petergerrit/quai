@@ -156,5 +156,20 @@ a three-qutrit code), logical entanglement infidelity. Not a circuit-level study
 | Sigma(168) ((7,3,3))_3, mixes 1+6 / 2+5 / 4+3 | 9.7 / 9.7 / 9.8e-6 | 9.6 / 9.6 / 9.7e-4 |
 | Sigma(360x3) ((8,3,3))_3 | 5.7e-6 | 6.0e-4 |
 
-No standard eight-qutrit code was compared, so the lower rate of the last code is not evidence for the group itself.
+**The gain of the last code is the extra qutrit, not the group.** Random stabiliser codes with distance 3 (`stabiliser_errors.py`, same Petz
+measure; it reproduces the [[5,1,3]]_3 value): n=8, 277 codes, best 5.65e-6, median 6.8e-6 at p=1e-3 and best 5.85e-4 at p=1e-2; n=7,
+535 codes, best 8.9e-6, median 9.3e-6 and 8.9e-4. So the new codes are as good as good stabiliser codes, not better.
 A distance-3 code with the full qutrit Clifford group also exists on the 4+3 mix, the mix of one Sigma(168) code.
+
+## Switching between a Sigma(168) code and a CSS code (2026-12-30, in progress)
+
+Aim: an entangling gate for Sigma(168) by switching to a CSS [[7,1,3]]_3 code with transversal Clifford and SUM (constructed for the same 4+3
+mix, `switch_path.py`; g covariance checked for X, Z, F, S).
+- If one unitary carries a code and all its single-site errors to another code, their two-site marginals agree. The CSS code is pure
+  (all maximally mixed), so a **pure** Sigma(168) code is needed. One exists on the 4+3 mix (`S168_4_3_d3_pure.npz`, residual 1e-14; about one
+  start in 170). None on 1+6 or 2+5 (80 and 46 starts). In the solution examined all three-site marginals are maximally mixed too.
+- Pure codes that keep the common transversal S3: 86 flat directions near the Sigma(168) code, 9 of them trivial (site or logical
+  unitaries). So the code can be deformed; whether the family reaches the CSS code is being computed (LQ, eight alignments).
+- Even if a path exists, it only shows that an error-transparent switching unitary exists. It would act on all seven qutrits at once; no
+  circuit is known.
+

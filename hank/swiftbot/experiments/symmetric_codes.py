@@ -1,6 +1,8 @@
 """Distance-3 codes with extra symmetry under permuting sites, as candidates for closed forms.
 
-    python -m swiftbot.experiments.symmetric_codes GROUP A B [STARTS]
+    python -m swiftbot.experiments.symmetric_codes GROUP A B [STARTS] [pure]
+
+"pure" adds the condition that all two-site marginals are maximally mixed (pure_codes.py).
 
 For every subgroup K of S_A x S_B (up to conjugacy, from GAP) and every linear character of
 K, the encoders on which K acts by that character form a small space; the distance-3
@@ -55,10 +57,15 @@ def joint_eigenspaces(Ms):
 
 
 def main() -> None:
-    group, (a, b, *rest) = sys.argv[1], map(int, sys.argv[2:])
+    pure = sys.argv[-1] == "pure"
+    group, (a, b, *rest) = sys.argv[1], map(int, sys.argv[2:len(sys.argv) - pure])
     starts, t0 = rest[0] if rest else 30, time.time()
     C = CovariantCodes(group, a, b)
     F, n, d, m = C.conditions(3), a + b, C.d, C.size
+    if pure:
+        from swiftbot.experiments.pure_codes import swap_forms
+        F = np.concatenate([F, swap_forms(C)])
+        group += "_pure"
     print(f"{group} {a}+{b}: {m} encoders, {len(F)} equations [{time.time() - t0:.0f} s]", flush=True)
     V = C.V.reshape((m, d) + (d,) * n)
     cache = {}
