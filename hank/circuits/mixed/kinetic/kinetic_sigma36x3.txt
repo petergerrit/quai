@@ -1,0 +1,146 @@
+# Sigma(36x3) kinetic: exp(-i tau H_E), H_E = sum over gamma in Gamma of (1 - R(gamma)), up to a global phase
+# 20 T_(3), 70 T (Toffoli = 7 T), 3 rotations, 12 mixed entanglers
+parameter tau
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 2 data
+wire t 2 data
+wire pl 2 ancilla
+wire m1 3 ancilla
+wire q0 2 ancilla
+wire r0 2 ancilla
+wire QR 2 ancilla
+wire D 2 ancilla
+wire A 2 ancilla
+wire E 2 ancilla
+wire B 2 ancilla
+f3 p 1
+f3 q 1
+f3 r 1
+sum p r 1
+sum q r 1
+t3 r -1
+sum q r 1
+t3 r 1
+sum p r 1
+t3 r -1
+sum q r 2
+t3 r 1
+sum p r 1
+sum q r 2
+f3 r -1
+e32 p 0 pl
+x pl
+h pl
+cx s pl
+h pl
+e23 s r 1 2
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+sum m1 r 1
+t3 r 1
+sum m1 r 1
+t3 r -1
+sum m1 r 1
+f3 r 1
+sum m1 r 1
+t3 r 1
+sum m1 r 1
+t3 r -1
+sum m1 r 1
+f3 r -1
+sum m1 r 1
+t3 r 1
+sum m1 r 1
+t3 r -1
+sum m1 r 1
+z3 m1 1
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+f3 r 1
+e32 q 0 q0
+e32 r 0 r0
+ccx q0 r0 QR
+x pl
+ccx pl QR D
+x pl
+h s
+h t
+x s
+ccx s pl A
+ccx s D E
+x s
+cx E A
+ccx A t B
+cx E A
+cx A B
+phase B 0 6
+cx A B
+phase B 0 -24
+cx E B
+phase B 0 18
+cx E B
+cx E A
+ccx A t B
+cx E A
+x s
+ccx s D E
+ccx s pl A
+x s
+h t
+h s
+x pl
+ccx pl QR D
+x pl
+ccx q0 r0 QR
+e32 r 0 r0
+e32 q 0 q0
+f3 r -1
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+z3 m1 2
+sum m1 r 2
+t3 r 1
+sum m1 r 2
+t3 r -1
+sum m1 r 2
+f3 r 1
+sum m1 r 2
+t3 r 1
+sum m1 r 2
+t3 r -1
+sum m1 r 2
+f3 r -1
+sum m1 r 2
+t3 r 1
+sum m1 r 2
+t3 r -1
+sum m1 r 2
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+e23 s r 1 2
+h pl
+cx s pl
+h pl
+x pl
+e32 p 0 pl
+f3 r 1
+sum q r 1
+sum p r 2
+t3 r -1
+sum q r 1
+t3 r 1
+sum p r 2
+t3 r -1
+sum q r 2
+t3 r 1
+sum q r 2
+sum p r 2
+f3 r -1
+f3 q -1
+f3 p -1

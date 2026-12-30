@@ -21,34 +21,48 @@ Total non-Clifford gates, published T-only over T plus one new gate (above 1 is 
   Hadamards. (The other 24 were not classified.) Trace, kinetic and hopping rotations have generic angles.
 - **The old claim that P(2pi/9) is the better gate for lattice gauge theory does not survive at this level.**
 
-## Qutrits: the ninth-root gate is the natural one
+## Qutrits: new circuits (`experiments/mixed.py`, files in `circuits/mixed`)
 
-Sigma(216x3), mixed version, pure gauge. The published 1.3e12 metaplectic R gates mostly synthesise one gate, T_(3) = R_Z^(1,2)(-4pi/9), which is
-in the Howard-Vala class. With T_(3) native:
-- 3.6e9 T_(3), used exactly; 4.3e9 qubit T;
-- 6.4e7 two-level rotations left (212 per Fourier transform). By the counting law about 165 T_(3) each (1.1e10) or 72 U_S each (4.6e9).
-- All non-Clifford gates: about 1.8e10 with T_(3) alone, 1.2e10 with T_(3) and U_S, against 2.1e10 T for the all-qubit version. The mixed entanglers
-  (4.0e8) are extra. R needs 7.0e11 for the same circuit.
-- So a set with two gates is best here: one that is exact on the arithmetic, one that is efficient on generic rotations. Q_T sees only the second.
-- Estimate only: the counting law is measured at coarse accuracy and carried to 1e-16.
+Registers with p, q, r, y on qutrits and s, t, u on qubits; all four gates for the five SU(3) groups. Cost model of arXiv:2611.08161: Clifford gates and the qutrit SUM are free,
+T_(3) = diag(1, zeta, zeta^-1), zeta = e^(2 pi i/9). Each file is read back, simulated and compared with the exact operator (error at most 3e-14); the multiplication on all pairs.
 
-## Qutrits: Sigma(72x3)
+| Per gate: T_(3) / T (Toffoli = 7) / rotations / mixed entanglers | multiply | kinetic step | trace | hopping |
+|---|---|---|---|---|
+| Delta(27) | 4 / 0 / 0 / 0 | 8 / 28 / 2 / 6 | 0 / 28 / 2 / 6 | 0 / 84 / 6 / 20 |
+| Delta(54) | 4 / 0 / 0 / 2 | 8 / 42 / 3 / 8 | 8 / 56 / 4 / 6 | 0 / 112 / 6 / 20 |
+| Sigma(36x3) | 8 / 7 / 0 / 3 | 20 / 70 / 3 / 12 | 8 / 98 / 4 / 18 | 0 / 104 / 14 / 20 |
+| Sigma(72x3) | 8 / 14 / 0 / 5 | 26 / 112 / 4 / 20 | 8 / 140 / 4 / 18 | 0 / 124 / 22 / 28 |
+| Sigma(216x3) | 24 / 49 / 0 / 9 | 44 / 562 / 10 / 42 | 8 / 336 / 10 / 30 | 6 / 124 / 22 / 40 |
 
-Counts from the mixed circuits in arXiv:2611.08161 and its cost notes: multiplication 2974 T_(3) (gated, so an upper bound), inversion 441, Fourier
-transform 294 T_(3) and only 36 two-level rotations. Kinetic phase: the new circuit below. Stand-in: the all-qubit trace circuit.
+Published for Sigma(216x3): multiplication 3169 T_(3), 200 entanglers, plus an inversion (636, 90); one Fourier transform 471 T_(3), 212 two-level rotations, 399 entanglers.
 
-| Pure gauge, all non-Clifford gates | Sigma(72x3) | Sigma(216x3) |
-|---|---|---|
-| all-qubit, published | 1.0e10 | 2.1e10 |
-| all-qubit, grouped kinetic phase | 4.6e9 | 2.1e10 (already so) |
-| qutrit-qubit, T_(3) alone | 5.4e9 | 1.8e10 |
-| qutrit-qubit, T_(3) and U_S | 4.4e9 | 1.2e10 |
-| qutrit-qubit, R only (R gates) | 6.1e11 | 7.0e11 |
+Why so short:
+- k += a b (qutrits) takes 4 T_(3), not 30, from 24abc = (a+b+c)^3 - (a+b-c)^3 - (a-b+c)^3 - (-a+b+c)^3. For qudits of prime dimension above 3 a CCZ from 4 gates is known (arXiv:1902.05634). For
+  qutrits we have not found it stated (arXiv:2204.00552 and 2204.13681 read; no systematic search). This alone would lower the published counts.
+- Bit times qutrit takes one entangler and no T_(3): (-1)^c b - b = c b mod 3. A controlled swap of two qutrits is one entangler, because the swap is a sign of a - b.
+- p + q r is invariant under the SL(2,3) part, so its phases cost two sums in total.
+- On the column index V, X0 and X0 V are products of three quadratic phases S(a) H S(b) H^dag S(c) without extra phase, so the controlled matrices are exact. **The kinetic step has no rotation
+  except those with the time step in the angle** (10 instead of 40 for Sigma(216x3)).
 
-- Half of the published Sigma(72x3) cost is the kinetic phase, charged 2^9 = 512 rotations. The circuit below replaces it.
-- With that change the qutrit version no longer beats qubits clearly for Sigma(72x3) (4.4e9 against 4.6e9, within the uncertainty). For Sigma(216x3) the
-  advantage is 1.7. T_(3) and T are counted as equal, which is an assumption: their preparation costs differ and are not known well.
-- Entanglers not included: 2.6e8 and 4.0e8.
+Total non-Clifford gates, all new circuits on both sides, T_(3) and T counted the same, entanglers separate:
+
+| | pure: qutrit / qubit | staggered | Wilson | improved pure | entanglers, pure | break-even, pure |
+|---|---|---|---|---|---|---|
+| Delta(27) | 5.0e7 / 2.0e8 (4.0x) | 1.3e8 / 3.8e8 (2.9x) | 3.8e8 / 9.1e8 (2.4x) | 1.4e8 / 6.7e8 (4.9x) | 1.8e6 | 84 T |
+| Delta(54) | 8.7e7 / 2.9e8 (3.3x) | 1.7e8 / 4.6e8 (2.7x) | 4.4e8 / 1.0e9 (2.3x) | 2.3e8 / 8.9e8 (3.8x) | 3.9e6 | 51 T |
+| Sigma(36x3) | 1.1e8 / 4.0e8 (3.7x) | 2.7e8 / 6.6e8 (2.4x) | 7.8e8 / 1.5e9 (1.9x) | 3.1e8 / 1.3e9 (4.2x) | 7.2e6 | 41 T |
+| Sigma(72x3) | 1.4e8 / 6.2e8 (4.5x) | 3.9e8 / 1.0e9 (2.6x) | 1.2e9 / 2.2e9 (1.9x) | 3.9e8 / 2.1e9 (5.4x) | 1.0e7 | 47 T |
+| Sigma(216x3) | 4.0e8 / 1.1e9 (2.8x) | 6.5e8 / 1.7e9 (2.5x) | 1.4e9 / 3.3e9 (2.3x) | 1.1e9 / 3.6e9 (3.1x) | 1.9e7 | 38 T |
+
+Break-even: the cost of one mixed entangler, in T, at which the qubit version is as cheap. Over all cases it is between 35 T and 119 T.
+
+**What this means for the gate-set paper.**
+- The best Sigma(216x3) option is again qutrit-qubit, 4.0e8. The old statement (T_(3) and U_S, 1.2e10, against 2.1e10 for qubits) described the published circuits and is replaced.
+- **U_S no longer has a use here:** no two-level qutrit rotation is left. T_(3) is used exactly, for arithmetic. All remaining rotations are single-qubit ones with free angles, and a better qubit
+  gate for them (T24) gains 1.3 to 1.8 on top.
+- The application asks for exact arithmetic gates (T_(3), Toffoli) and one good gate for generic angles. Q_T describes only the second.
+- Open assumptions: T_(3) and T cost the same; the entanglers have an exact fault-tolerant implementation. Neither is settled in the literature we know.
+- T24 numbers continue counts measured at 1e-2..1e-4 to 1e-16, as before.
 
 ## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)
 
@@ -256,5 +270,4 @@ So grouping gives nearly all of the gain at any g and tau. Only pure-gauge Q8 ke
 
 ## Not done
 
-Qutrit versions of the new circuits (the qutrit-qubit tables above use the published multiplication and transforms and are no longer a fair comparison with the new qubit totals); fewer ancillas for the
-Sigma(216x3) trace; circuit optimiser runs.
+Fewer ancillas for the Sigma(216x3) trace and kinetic step (qubit and qutrit versions; the qutrit files do not reuse ancillas); circuit optimiser runs.

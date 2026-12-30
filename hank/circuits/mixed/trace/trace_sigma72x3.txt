@@ -1,0 +1,167 @@
+# Sigma(72x3) trace: exp(-i theta Re tr U(g))
+# 8 T_(3), 140 T (Toffoli = 7 T), 4 rotations, 18 mixed entanglers
+parameter theta
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 2 data
+wire t 2 data
+wire u 2 data
+wire ql 2 ancilla
+wire qh 2 ancilla
+wire rl 2 ancilla
+wire rh 2 ancilla
+wire B 2 ancilla
+wire xt 2 ancilla
+wire tu 2 ancilla
+wire a1 2 ancilla
+wire a2 2 ancilla
+wire nz 2 ancilla
+wire neg 2 ancilla
+wire v 2 ancilla
+wire m1 2 ancilla
+wire e 2 ancilla
+wire one 2 ancilla
+wire T4 2 ancilla
+wire T2 2 ancilla
+wire plus 2 ancilla
+wire T1 2 ancilla
+wire b4 2 ancilla
+wire b1 2 ancilla
+wire b2 2 ancilla
+wire both 2 ancilla
+wire b3 2 ancilla
+f3 p 1
+sum q p 1
+sum r p 1
+t3 p -1
+sum r p 1
+t3 p 1
+sum q p 1
+t3 p -1
+sum r p 2
+t3 p 1
+sum q p 1
+sum r p 2
+f3 p -1
+e32 q 0 ql
+x ql
+e32 q 2 qh
+e32 r 0 rl
+x rl
+e32 r 2 rh
+ccx ql rl B
+cx rh qh
+cx ql rl
+cx B rl
+ccx B qh xt
+cx ql xt
+cx B xt
+x xt
+ccx t u tu
+ccx t B a1
+ccx u xt a2
+cx t nz
+cx u nz
+cx tu nz
+x neg
+cx s neg
+cx tu neg
+cx a1 neg
+cx a2 neg
+cx nz v
+ccx nz rl m1
+e23 neg p 1 2
+e23 m1 p 1 2
+e23 m1 p 0 1
+e23 neg p 1 2
+e32 p 0 e
+cx v one
+x one
+cx v T4
+ccx one s T2
+cx one plus
+cx T2 plus
+x rl
+ccx plus rl T1
+x rl
+ccx T1 e b4
+cx T4 b1
+cx T1 b1
+cx b4 b1
+cx T2 b2
+cx T1 b2
+cx b4 b2
+cx T4 both
+cx T2 both
+ccx both e b3
+cx T2 b3
+phase b1 0 0.5
+phase b2 0 1
+phase b3 0 -1.5
+phase b4 0 -3
+cx T2 b3
+ccx both e b3
+cx T2 both
+cx T4 both
+cx b4 b2
+cx T1 b2
+cx T2 b2
+cx b4 b1
+cx T1 b1
+cx T4 b1
+ccx T1 e b4
+x rl
+ccx plus rl T1
+x rl
+cx T2 plus
+cx one plus
+ccx one s T2
+cx v T4
+x one
+cx v one
+e32 p 0 e
+e23 neg p 1 2
+e23 m1 p 0 1
+e23 m1 p 1 2
+e23 neg p 1 2
+ccx nz rl m1
+cx nz v
+cx a2 neg
+cx a1 neg
+cx tu neg
+cx s neg
+x neg
+cx tu nz
+cx u nz
+cx t nz
+ccx u xt a2
+ccx t B a1
+ccx t u tu
+x xt
+cx B xt
+cx ql xt
+ccx B qh xt
+cx B rl
+cx ql rl
+cx rh qh
+ccx ql rl B
+e32 r 2 rh
+x rl
+e32 r 0 rl
+e32 q 2 qh
+x ql
+e32 q 0 ql
+f3 p 1
+sum r p 1
+sum q p 2
+t3 p -1
+sum r p 1
+t3 p 1
+sum q p 2
+t3 p -1
+sum r p 2
+t3 p 1
+sum r p 2
+sum q p 2
+f3 p -1

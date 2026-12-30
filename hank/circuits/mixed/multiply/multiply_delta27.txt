@@ -1,0 +1,25 @@
+# Delta(27) multiply: |g>|h> -> |g>|g h>; reversed: |g>|h> -> |g>|g^-1 h>
+# 4 T_(3), 0 T (Toffoli = 7 T), 0 rotations, 0 mixed entanglers
+parameter -
+wire 1p 3 data
+wire 1q 3 data
+wire 1r 3 data
+wire p 3 data
+wire q 3 data
+wire r 3 data
+f3 p 1
+sum 1r p 1
+sum q p 1
+t3 p -1
+sum q p 1
+t3 p 1
+sum 1r p 1
+t3 p -1
+sum q p 2
+t3 p 1
+sum 1r p 1
+sum q p 2
+f3 p -1
+sum 1r r 1
+sum 1q q 1
+sum 1p p 1

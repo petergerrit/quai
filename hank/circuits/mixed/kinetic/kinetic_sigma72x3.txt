@@ -1,0 +1,232 @@
+# Sigma(72x3) kinetic: exp(-i tau H_E), H_E = sum over gamma in Gamma of (1 - R(gamma)), up to a global phase
+# 26 T_(3), 112 T (Toffoli = 7 T), 4 rotations, 20 mixed entanglers
+parameter tau
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 2 data
+wire t 2 data
+wire u 2 data
+wire pl 2 ancilla
+wire m1 3 ancilla
+wire m2 3 ancilla
+wire m3 3 ancilla
+wire c1 3 ancilla
+wire c2 3 ancilla
+wire c3 3 ancilla
+wire q0 2 ancilla
+wire r0 2 ancilla
+wire QR 2 ancilla
+wire D 2 ancilla
+wire A 2 ancilla
+wire E 2 ancilla
+wire T 2 ancilla
+wire B 2 ancilla
+f3 p 1
+f3 q 1
+f3 r 1
+sum p r 1
+sum q r 1
+t3 r -1
+sum q r 1
+t3 r 1
+sum p r 1
+t3 r -1
+sum q r 2
+t3 r 1
+sum p r 1
+sum q r 2
+f3 r -1
+e32 p 0 pl
+x pl
+ccx t u s
+h pl
+cx s pl
+h pl
+e23 s r 1 2
+ccx t u s
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+sum p m2 1
+e23 u m2 1 2
+sum p m2 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum m1 c1 1
+sum m2 c1 2
+sum m1 c2 1
+sum m2 c2 1
+sum m3 c2 2
+sum m1 c3 1
+sum m3 c3 1
+sum c1 r 1
+t3 r 1
+sum c1 r 1
+t3 r -1
+sum c1 r 1
+f3 r 1
+sum c2 r 1
+t3 r 1
+sum c2 r 1
+t3 r -1
+sum c2 r 1
+f3 r -1
+sum c3 r 1
+t3 r 1
+sum c3 r 1
+t3 r -1
+sum c3 r 1
+t3 c1 1
+z3 c1 2
+t3 c2 1
+z3 c2 2
+t3 c3 1
+z3 c3 2
+sum m3 c3 2
+sum m1 c3 2
+sum m3 c2 1
+sum m2 c2 2
+sum m1 c2 2
+sum m2 c1 1
+sum m1 c1 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum p m2 1
+e23 u m2 1 2
+sum p m2 2
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+f3 r 1
+e32 q 0 q0
+e32 r 0 r0
+ccx q0 r0 QR
+x pl
+ccx pl QR D
+x pl
+h s
+h t
+h u
+x s
+ccx s pl A
+ccx s D E
+x s
+x t
+x u
+ccx t u T
+x t
+x u
+cx E A
+ccx A T B
+cx E A
+phase A 0 -12
+cx A B
+phase B 0 6
+cx A B
+phase B 0 48
+cx E B
+phase B 0 -18
+cx E B
+cx E A
+ccx A T B
+cx E A
+x u
+x t
+ccx t u T
+x u
+x t
+x s
+ccx s D E
+ccx s pl A
+x s
+h u
+h t
+h s
+x pl
+ccx pl QR D
+x pl
+ccx q0 r0 QR
+e32 r 0 r0
+e32 q 0 q0
+f3 r -1
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+sum p m2 1
+e23 u m2 1 2
+sum p m2 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum m1 c1 1
+sum m2 c1 2
+sum m1 c2 1
+sum m2 c2 1
+sum m3 c2 2
+sum m1 c3 1
+sum m3 c3 1
+z3 c3 1
+t3 c3 -1
+z3 c2 1
+t3 c2 -1
+z3 c1 1
+t3 c1 -1
+sum c3 r 2
+t3 r 1
+sum c3 r 2
+t3 r -1
+sum c3 r 2
+f3 r 1
+sum c2 r 2
+t3 r 1
+sum c2 r 2
+t3 r -1
+sum c2 r 2
+f3 r -1
+sum c1 r 2
+t3 r 1
+sum c1 r 2
+t3 r -1
+sum c1 r 2
+sum m3 c3 2
+sum m1 c3 2
+sum m3 c2 1
+sum m2 c2 2
+sum m1 c2 2
+sum m2 c1 1
+sum m1 c1 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum p m2 1
+e23 u m2 1 2
+sum p m2 2
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+ccx t u s
+e23 s r 1 2
+h pl
+cx s pl
+h pl
+ccx t u s
+x pl
+e32 p 0 pl
+f3 r 1
+sum q r 1
+sum p r 2
+t3 r -1
+sum q r 1
+t3 r 1
+sum p r 2
+t3 r -1
+sum q r 2
+t3 r 1
+sum q r 2
+sum p r 2
+f3 r -1
+f3 q -1
+f3 p -1

@@ -1,0 +1,151 @@
+# Sigma(216x3) multiply: |g>|h> -> |g>|g h>; reversed: |g>|h> -> |g>|g^-1 h>
+# 24 T_(3), 49 T (Toffoli = 7 T), 0 rotations, 9 mixed entanglers
+parameter -
+wire 1p 3 data
+wire 1q 3 data
+wire 1r 3 data
+wire 1s 2 data
+wire 1t 2 data
+wire 1u 2 data
+wire 1y 3 data
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 2 data
+wire t 2 data
+wire u 2 data
+wire y 3 data
+wire Yh 2 ancilla
+wire Yl 2 ancilla
+wire a 3 ancilla
+f3 p 1
+sum q p 1
+sum r p 1
+t3 p -1
+sum r p 1
+t3 p 1
+sum q p 1
+t3 p -1
+sum r p 2
+t3 p 1
+sum q p 1
+sum r p 2
+f3 p -1
+f3 q 1
+sum 1y q 1
+sum r q 1
+t3 q 1
+sum r q 1
+t3 q -1
+sum 1y q 1
+t3 q 1
+sum r q 2
+t3 q -1
+sum 1y q 1
+sum r q 2
+f3 q -1
+e32 1y 2 Yh
+e32 1y 0 Yl
+x Yl
+x Yh
+cx u t
+ccx Yh t u
+cx u t
+ccx Yl t s
+ccx Yl u t
+ccx Yl t u
+cx u t
+ccx Yh t u
+cx u t
+x Yh
+x Yl
+e32 1y 0 Yl
+e32 1y 2 Yh
+f3 a 1
+sum 1y a 1
+sum y a 1
+t3 a -1
+sum y a 1
+t3 a 1
+sum 1y a 1
+t3 a -1
+sum y a 2
+t3 a 1
+sum 1y a 1
+sum y a 2
+f3 a -1
+sum 1y y 1
+f3 p 1
+sum a p 1
+sum y p 1
+t3 p -1
+sum y p 1
+t3 p 1
+sum a p 1
+t3 p -1
+sum y p 2
+t3 p 1
+sum a p 1
+sum y p 2
+f3 p -1
+sum 1y y 2
+f3 a 1
+sum y a 1
+sum 1y a 2
+t3 a -1
+sum y a 1
+t3 a 1
+sum 1y a 2
+t3 a -1
+sum y a 2
+t3 a 1
+sum y a 2
+sum 1y a 2
+f3 a -1
+sum 1y y 1
+sum r q 1
+e23 1u r 1 2
+sum r q 2
+neg r
+sum q r 1
+e23 1u q 1 2
+sum q r 2
+neg r
+sum r q 1
+sum r q 2
+cx t u
+ccx 1u u s
+cx t u
+cx 1u u
+e23 1s q 1 2
+cx 1s 1t
+e23 1t r 1 2
+cx 1s 1t
+sum r q 2
+neg r
+sum q r 1
+e23 1t q 1 2
+sum q r 2
+neg r
+sum r q 1
+cx 1s s
+ccx 1t t s
+cx 1t t
+sum r 1r 2
+f3 p 1
+sum 1r p 1
+sum q p 1
+t3 p -1
+sum q p 1
+t3 p 1
+sum 1r p 1
+t3 p -1
+sum q p 2
+t3 p 1
+sum 1r p 1
+sum q p 2
+f3 p -1
+sum r 1r 1
+sum 1r r 1
+sum 1q q 1
+sum 1p p 1

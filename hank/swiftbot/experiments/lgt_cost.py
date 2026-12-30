@@ -120,23 +120,55 @@ MIXED = {
 }
 
 
-def qutrit(name):
+def published_qutrit(name):
+    """the published mixed circuits for the pure gauge theory, two-level rotations by the counting law (T_(3) and U_S)"""
     n = dict(inv=3 * (D - 1), mul=3 * (D - 1), ft=2, tr=(D - 1) / 2, ph=1)
     t3, rot, tq, rz, ent = (sum(n[k] * MIXED[name][k][i] for k in n) for i in range(5))
-    print(f"\n{name}, qutrit-qubit, pure gauge, per link and step: {t3:.0f} T_(3), {rot:.0f} two-level rotations, {tq:.0f} T, {rz:.0f} qubit R_Z, "
-          f"{ent:.0f} entanglers")
-    nat, syn = EPS / (LINKS * (rot + rz)), EPS / (LINKS * (t3 + rot + rz))
-    r = lambda e: 3.2 + 5.139 * math.log(1 / e, 3)
-    qt = lambda e: tq + rz * (SLOPE * math.log2(1 / e) + CONST)
-    print(f"  R only:      {LINKS * (t3 + rot) * r(syn):.1e} R + {LINKS * qt(syn):.1e} T")
-    for g, fall in (("T_(3) alone", 0.223), ("T_(3) and U_S", math.log(62) / 8)):
-        c = math.log(1 / nat) / fall                              # counting law, extrapolated
-        print(f"  {g:13s}: {LINKS * t3:.1e} exact T_(3) + {LINKS * rot * c:.1e} for two-level rotations ({c:.0f} each) + {LINKS * qt(nat):.1e} T "
-              f"= {LINKS * (t3 + rot * c + qt(nat)):.1e}")
-    for label, new in (("published kinetic phase", False), ("new circuits", True))[:2 if name in GROUPED else 1]:
-        a, b = per_link(name, None, new)
-        e = EPS / (LINKS * b / SLOPE)
-        print(f"  all-qubit, {label}: {LINKS * (a + b * math.log2(1 / e)):.1e} T")
+    eps = EPS / (LINKS * (rot + rz))
+    c = math.log(1 / eps) / (math.log(62) / 8)
+    return LINKS * (t3 + rot * c + tq + rz * (SLOPE * math.log2(1 / eps) + CONST)), LINKS * ent
+
+
+@functools.lru_cache(None)
+def mixed_gates(name):
+    """counts (T_(3), T with Toffolis, rotations, mixed entanglers) of the circuits of mixed.py"""
+    from swiftbot.experiments import mixed
+    out = {}
+    for kind, (build, _, _) in mixed.STEPS.items():
+        x = build(name, 0.7).tally()
+        out[kind] = (x["T3"], x["T"], x["rot"], x["E"])
+    return out
+
+
+def per_link_mixed(name, matter):
+    """the same four counts per link and step; matter None, 'S', 'W' or 'I' (pure gauge, improved Hamiltonian)"""
+    g, n = mixed_gates(name), 3
+    c = [g["kinetic"][i] + (D - 1) / 2 * g["trace"][i] + 3 * (D - 1) * g["multiply"][i] for i in range(4)]
+    comp = 2 * math.ceil(D / 2)
+    if matter == "I": c = [x + (D - 1) * (g["trace"][i] + 10 * g["multiply"][i]) + g["kinetic"][i] + 2 * g["multiply"][i] for i, x in enumerate(c)]
+    if matter == "S": c = [x + g["hopping"][i] + (n / D if i == 2 else 0) for i, x in enumerate(c)]
+    if matter == "W": c = [x + comp * (g["hopping"][i] + (4 * n if i == 1 else n / D if i == 2 else 0)) for i, x in enumerate(c)]
+    return c
+
+
+def compare_mixed():
+    from swiftbot.experiments.mixed import NAMES
+    print("\nQutrit-qubit circuits of mixed.py against the qubit circuits, both new. T_(3) and T count the same; 'even' = cost of one mixed entangler, in T, at "
+          "which\nboth are equal; T24 = both with that gate added for the rotations")
+    for matter, title in ((None, "pure"), ("S", "staggered"), ("W", "Wilson"), ("I", "improved")):
+        for name in NAMES:
+            a, b = improved(name) if matter == "I" else per_link(name, matter, True)
+            qubit, rq = total(a, b), b / SLOPE
+            t3, t, rot, ent = per_link_mixed(name, matter)
+            eps, eq = EPS / (LINKS * rot), EPS / (LINKS * rq)
+            one = SLOPE * math.log2(1 / eps) + CONST
+            tot = LINKS * (t3 + t + rot * one)
+            q24, m24 = LINKS * (a - CONST * rq + rq * rotation("T24", eq)), LINKS * (t3 + t + rot * rotation("T24", eps))
+            print(f"  {title:9s} {name:13s} per link {t3:.0f} T_(3), {t:.0f} T, {rot:.0f} rotations, {ent:.0f} E: {tot:.2e} + {LINKS * ent:.1e} E | qubits {qubit:.2e} "
+                  f"({qubit / tot:.2f}x), even at {(qubit - tot) / LINKS / ent:.1f} T | T24: {m24:.2e}, qubits {q24:.2e} ({q24 / m24:.2f}x)")
+    for name in MIXED:
+        x, e = published_qutrit(name)
+        print(f"  published qutrit-qubit circuits, {name}, pure gauge, T_(3), U_S and T: {x:.1e} + {e:.1e} E")
 
 
 def main() -> None:
@@ -174,8 +206,7 @@ def main() -> None:
     for name in G:
         x, y = total(*per_link(name, None, True)), total(*improved(name))
         print(f"  {name:13s} {x:.1e} {y:.1e} ({y / x:.1f}x)")
-    for name in MIXED:
-        qutrit(name)
+    compare_mixed()
 
 
 if __name__ == "__main__":
