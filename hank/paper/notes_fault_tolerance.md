@@ -115,8 +115,10 @@ Qa the 20 in Sym^5 lam, Qb the 20 in its complement, X the real isometry between
   (up to the one square root); (Re a, Re b) runs over a conic. So there is a one-parameter family; none of its members is real.
 - Checked: the equations vanish identically modulo the cubic and the conic (sympy); the code built from the formula passes all 36 site pairs to 3e-14
   and is covariant to 2e-15; 50 points of the family pass to 1e-13; flipping the sign of X fails, as it should.
-- Caveat: the rational coefficients of the nine equations were recognised from double precision (denominators dividing 2^10 9 29, agreement better than 1e-9), not
-  derived by hand. x = y (equal coefficients of X and X^T) was seen in all 84 numerical solutions, not proved to be necessary.
+- **Proved exactly** (`experiments/sp43_exact_proof.py`, integer arithmetic): the building blocks have rational entries with denominator 45 (after taking out
+  sqrt6), commute exactly with the generators of Sp(4,3), and give 52 integer equations over the five kinds of site pair, of rank 9, all of which vanish on
+  the family. The only numbers left in decimals are two signs (tau = 0.39 > 0, conic discriminant 106 > 0 at Re a = -2). So existence of a ((9,4,3))_4 code with transversal
+  Sp(4,3) no longer rests on numerics. That x = y holds for every S4 x S4 symmetric solution was only observed.
 - The same code serves Sigma(720x4) and Sigma(120x4)_1.
 - Less symmetric versions of the qutrit codes were found too (40 starts per space): Sigma(360x3) 3+5 with order 6 (14 encoders), Sigma(168) 1+6 order 3 (14),
   4+3 order 6 (12), pure 4+3 order 6 (12). No exact form for these yet.
@@ -190,7 +192,9 @@ mix, `switch_path.py`; g covariance checked for X, Z, F, S).
   unitaries). So the code can be deformed; whether the family reaches the CSS code is being computed (LQ, eight alignments).
 - The walk (`switch_path.py`) comes within 0.03 of the CSS code and then slows down, because the CSS code is a singular point: 962 flat directions there against 86
   along the way. `switch_blowup.py` treats this: with x = goal + s d the equations for d stay regular at s = 0. Test: branches with
-  86 flat directions do leave the CSS code. Whether the walks from Sigma(168) end on such a branch is still to be checked with their end points.
+  86 flat directions do leave the CSS code. Of the eight walks from Sigma(168), seven have been carried to s = 0 this way (errors below 3e-14, 86 flat directions throughout;
+  the eighth is running). The start is singular too (107 flat directions) and passes the same test (one alignment). Still running: four walks again with steps of
+  0.05 instead of 0.3 (LQ 1454428), to exclude a jump between branches.
 - Even if a path exists, it only shows that an error-transparent switching unitary exists. It would act on all seven qutrits at once; no
   circuit is known.
 

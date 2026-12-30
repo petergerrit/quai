@@ -76,3 +76,10 @@ def test_exact_sp43_code():
     V = S.encoder(S.coefficients(-2.0), parts)
     assert S.violation(V, itertools.combinations(range(9), 2)) < 1e-12
     assert S.covariance_error(V, parts[-1][777]) < 1e-12
+
+
+def test_exact_sp43_proof():
+    from swiftbot.experiments import sp43_exact_proof as E
+    M = E.integer_blocks()
+    assert E.check_covariance(M)
+    assert E.vanish(E.forms(M)) == (9, 0)

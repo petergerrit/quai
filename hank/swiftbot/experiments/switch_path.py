@@ -1,6 +1,9 @@
 """Continuous path of pure distance-3 codes from a Sigma(168) code to a CSS code.
 
-    python -m swiftbot.experiments.switch_path CODE [SEED] [SECONDS]
+    python -m swiftbot.experiments.switch_path CODE [SEED] [SECONDS] [MAXSTEP]
+
+With MAXSTEP given (e.g. 0.05) it records, over all steps, the largest correction relative to the step and
+the smallest cosine between successive tangent spaces: evidence that no step jumps to another branch.
 
 A code is W[i, sites]. It is pure with distance 3 exactly when the reduced state of (logical
 index, any two sites) is maximally mixed, for all 21 pairs. Along a path of such codes the
@@ -205,7 +208,9 @@ def main() -> None:
     print(f"{2 * S.m} real unknowns; at the Sigma(168) code {show(ev)}, {trivial(S, S.full(x))} of them trivial [{time.time() - t0:.0f} s]", flush=True)
     evT = correct(S, goal)[3]
     print(f"at the CSS code {show(evT)}, {trivial(S, T)} trivial; start distance {np.linalg.norm(goal - x):.3f}", flush=True)
-    h, k = 0.1, 0
+    top = float(sys.argv[4]) if len(sys.argv) > 4 else 0.3
+    h, k, bend, turn, stem = min(0.1, top), 0, 0.0, 1.0, f"{code}_{seed}" + ("_fine" if top < 0.3 else "")
+    (RUNS / "switching").mkdir(exist_ok=True)
     while time.time() - t0 < sec:
         d = goal - x
         tan = Q @ (Q.T @ d)
@@ -219,14 +224,20 @@ def main() -> None:
             h /= 2
         else:
             break
-        x, Q, k, h = new, Qn, k + 1, min(h * 1.3, 0.3)
+        off = (new - x) - tan * min(h / move, 1)
+        bend = max(bend, np.linalg.norm(off) / min(h, move))
+        if Qn.shape[1] == Q.shape[1]:                       # the start, a singular point too, has more flat directions
+            turn = min(turn, np.linalg.svd(Q.T @ Qn, compute_uv=False)[-1])
+        else:
+            print(f"  step {k + 1}: flat directions {Q.shape[1]} -> {Qn.shape[1]}", flush=True)
+        x, Q, k, h = new, Qn, k + 1, min(h * 1.3, top)
         if k % 5 == 0 or k < 3:
+            np.savez_compressed(RUNS / f"switching/{stem}.npz", start=W, end=S.full(x), goal=T, distance=np.linalg.norm(goal - x))
             print(f"  step {k}: distance {np.linalg.norm(goal - x):.4f}, tangent part {move / dist:.3f}, step {h:.3f}, residual {e:.0e}, "
-                  f"{Q.shape[1]} flat [{time.time() - t0:.0f} s]", flush=True)
+                  f"{Q.shape[1]} flat, correction/step <= {bend:.3f}, tangent cosine >= {turn:.3f} [{time.time() - t0:.0f} s]", flush=True)
     d = np.linalg.norm(goal - x)
     print(f"{'REACHED the CSS code' if d < 1e-5 else 'ended'}: distance {d:.2e} after {k} steps, tangent part {move / max(dist, 1e-99):.1e}, step {h:.1e} [{time.time() - t0:.0f} s]")
-    (RUNS / "switching").mkdir(exist_ok=True)
-    np.savez_compressed(RUNS / f"switching/{code}_{seed}.npz", start=W, end=S.full(x), goal=T, distance=d)
+    np.savez_compressed(RUNS / f"switching/{stem}.npz", start=W, end=S.full(x), goal=T, distance=d)
 
 
 if __name__ == "__main__":

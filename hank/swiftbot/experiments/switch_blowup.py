@@ -1,6 +1,7 @@
 """Last stretch of switch_path.py: into the CSS code, a singular point of the pure codes.
 
     python -m swiftbot.experiments.switch_blowup FILE.npz      (end and goal of switch_path)
+    python -m swiftbot.experiments.switch_blowup FILE.npz start (the Sigma(168) end, also singular: 107 flat directions)
     python -m swiftbot.experiments.switch_blowup test [SEED]   (random direction, outward)
 
 Write x = goal + s d. The residual is exactly quadratic, r = s J0 d + s^2 Q(d), so pure codes at
@@ -13,7 +14,7 @@ import time
 
 import numpy as np
 
-from swiftbot.experiments.switch_path import D, Symmetric, blocks, css, residual
+from swiftbot.experiments.switch_path import D, Symmetric, blocks, correct, css, residual
 
 IU = np.triu_indices(27)
 WT = np.where(IU[0] == IU[1], 1, 2**0.5)
@@ -69,8 +70,14 @@ def main() -> None:
         # the logical phase must make T covariant exactly, as in switch_path after alignment
         goal = S.coords(T)
     else:
-        z = np.load(sys.argv[1])
-        T, goal = z["goal"], S.coords(z["goal"])
+        z, start = np.load(sys.argv[1]), sys.argv[-1] == "start"
+        T = z["start" if start else "goal"]
+        goal = S.coords(T)
+        if start:                                             # first step of the walk, made short
+            goal, _, Q0, _ = correct(S, goal)
+            far = Q0 @ (Q0.T @ (S.coords(z["goal"]) - goal))
+            near, e, Q1, _ = correct(S, goal + 0.03 * far / np.linalg.norm(far), 30)
+            print(f"start: {Q0.shape[1]} flat; point at {np.linalg.norm(near - goal):.4f}: {Q1.shape[1]} flat, error {e:.0e}")
     print(f"goal lies in the symmetric space to {np.abs(S.full(goal) - T).max():.0e}, purity {np.abs(residual(S.full(goal))).max():.0e}")
     B = Blowup(S, goal)
     print(f"rank of J0 {B.rank}, kernel {B.K.shape[1]}, eigenvalue gap {B.gap[0]:.0e} / {B.gap[1]:.1e} [{time.time() - t0:.0f} s]", flush=True)
@@ -79,7 +86,7 @@ def main() -> None:
         d /= np.linalg.norm(d)
         grid = np.linspace(0, 0.05, 6)
     else:
-        d = S.coords(z["end"]) - goal
+        d = (near if start else S.coords(z["end"])) - goal
         s0 = np.linalg.norm(d)
         d /= s0
         grid = s0 * np.array([1, .9, .8, .7, .6, .5, .4, .3, .2, .1, .05, .02, 0])
