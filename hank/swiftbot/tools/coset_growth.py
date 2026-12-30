@@ -39,13 +39,17 @@ def _distinct(K):
     return i[keep]
 
 
+def first_step(G, g) -> int:
+    """|C| / |C n g C g^-1|: cosets reached with one gate."""
+    members = set(_keys(_su_all(G)))
+    return len(G) // sum(k in members for k in _keys(_su_all(g.conj().T @ G @ g)))
+
+
 class CosetGrowth:
     def __init__(self, gens, g, seed: int = 5):
         self.G, g = projective_closure(gens), np.asarray(g, complex)
         d, rng = len(g), np.random.default_rng(seed)
-        members = set(_keys(_su_all(self.G)))
-        same = [k in members for k in _keys(_su_all(g.conj().T @ self.G @ g))]
-        self.m = len(self.G) // sum(same)               # |C| / |C n g C g^-1|
+        self.m = first_step(self.G, g)
         q = rng.normal(size=(6, d)) + 1j * rng.normal(size=(6, d))
         self.q = q / np.linalg.norm(q, axis=1)[:, None]
         rays = []
@@ -77,14 +81,30 @@ class CosetGrowth:
         return [len(x) for x in self.levels]
 
     def extend(self):
-        """Add the next level exactly."""
+        """Add the next level exactly. An empty level means the group is finite."""
+        if not self.counts[-1]:
+            return
         d = self.step.shape[1]
         U = np.einsum("nij,mjk->nmik", self.levels[-1], self.step).reshape(-1, d, d)
         K = self.key(U)
         i = _distinct(K)
         i = i[cKDTree(np.concatenate(self.keys)).query(K[i])[0] > TOL]
+        if not len(i):
+            i = np.empty(0, int)
         self.levels.append(U[i])
         self.keys.append(K[i])
+
+    @classmethod
+    def of_set(cls, gens, gs, seed: int = 5) -> "CosetGrowth":
+        """Growth when each circuit step may use any gate of the list `gs`."""
+        parts = [cls(gens, g, seed) for g in gs]
+        c = max(parts, key=lambda p: len(p.rays))
+        step = np.concatenate([p.step for p in parts])
+        i = _distinct(c.key(step))
+        back = np.concatenate([p.back for p in parts])
+        c.step, c.back = step[i], back[_distinct(c.key(back))]
+        c.m, c.levels[1], c.keys[1] = len(i), c.step, c.key(c.step)
+        return c
 
     def next_growth(self, samples: int = 400, seed: int = 9) -> tuple[float, float]:
         """Sampled growth to the next level: each product counts 1/(its parents)."""

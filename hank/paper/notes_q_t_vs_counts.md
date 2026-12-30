@@ -79,5 +79,48 @@ script `swiftbot/experiments/growth_d3.py`. Usual gates in the aligned basis on 
 All gates here act on one four-level system, which is the same thing mathematically as two qubits. T(x)1, T(x)T, CS and
 sqrt(SWAP) are qubit-style; P(theta) is a one-level ququart phase. Four-qubit gates would be SU(16): not covered.
 The single-ququart (Z_4) Clifford group has 768 elements modulo phase, is not contained in the two-qubit Clifford group in
-the standard basis (128 elements in common), and its adjoint splits in two, so it is not among our 18 groups. Its own
-T-type gates have not been tested.
+the standard basis (128 elements in common), and its adjoint splits in two, so it is not among our 18 groups. See section 8.
+
+## 7. The literature's qutrit R and D gates
+
+R = diag(1, 1, -1). D(a, b, c) = diag of signed ninth roots: 324 gates modulo phase, 315 not Clifford, in 9 classes up to
+Clifford gates on both sides. Script `growth_d3_DR.py`. Savings are relative to Howard-Vala on Sigma(216x3), as in section 5.
+
+| Gate | Sigma(216x3) growth | fewer gates | Sigma(360x3) growth | fewer gates |
+|---|---|---|---|---|
+| Howard-Vala (one of the 9 classes) | 6.0 | 1 | 114 | 2.6 |
+| R | 8.9 | 1.2 | 57 | 2.3 |
+| D, one-angle classes (4) | 9.8-11.1 | 1.3 | 59 | 2.3 |
+| D, two-angle classes (3) | 19-20 | 1.7 | 117 | 2.7 |
+| any D gate at each step | 102 | 2.6 | not run | |
+
+- "Any D" counts every D gate as one unit, although they need different resource states.
+- Only the Howard-Vala class has its injection corrections inside the Clifford group.
+- Sigma(72x3) again matches Sigma(216x3).
+
+## 8. Native ququart T gates, all 18 groups
+
+All diagonal gates D with D X D^-1 in the ququart (Z_4) Clifford group were listed (`ququart_t.py`): 48 non-Clifford, in two
+classes. Non-diagonal third-level gates were not searched for.
+
+- Class A, (0, 1, 0, 1)/8 of a turn, is 1(x)T. With the ququart Clifford group it generates only a finite group.
+- Class B, "T4" = (0, 3, 12, 15)/16 of a turn. It equals S^-1 (x) P(3 pi/8), so read as two qubits it is **sqrt(T) on one qubit**
+  up to Clifford gates (checked). It is universal with the ququart Clifford group as far as tested (delta(3) = .50).
+
+Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.5 after five gates).
+
+| Base group | T4 growth | fewer gates |
+|---|---|---|
+| Ququart Clifford (768) | 8.8 | 1.0 |
+| Two-qubit Clifford | 19.6 | 1.3 |
+| Sigma(60x4) | 59 | 1.8 |
+| Sigma(120x4)_1 | 118 | 2.1 |
+| Sigma(168x4) | 152 | 2.2 |
+| Sigma(720x4) | 704 | 2.9 |
+| 2.A7 | 789 | 3.0 |
+| Sp(4,3), best copy | 1593 | 3.3 |
+
+- The other ten groups lie inside the two-qubit Clifford group, so they cannot beat 1.3 in the long run. Their first steps
+  can look better and then fall (A5 goes from 60 to 41, Sigma(360x4) from 120 to 29 by the third gate).
+- Values outside the Clifford group are the best of up to 40 sampled copies (12 and 64 for Sp(4,3) and 2.A7), at two or
+  three gates deep, so they are optimistic. Data `sweep_runs/growth/d4_*.json`.
