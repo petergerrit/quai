@@ -54,3 +54,30 @@ The growth differs a lot (last column: gates needed relative to the same gate on
 
 The CS break-even of 2.8 T there came from Q_T. By growth (8.1 against 9.8), CS needs slightly *more* gates than T,
 about 1.09 times, so its break-even is about 0.9 T, and the published CS costs (1.8-4.4 T) do not reach it.
+
+## 5. d=3
+
+Same measure, relative to Howard-Vala (the qutrit T) on the qutrit Clifford group. Data `sweep_runs/growth/d3_*.json`,
+script `swiftbot/experiments/growth_d3.py`. Usual gates in the aligned basis on Sigma(360x3).
+
+| Gate | Sigma(216x3) growth | fewer gates | Sigma(360x3) growth | fewer gates |
+|---|---|---|---|---|
+| Howard-Vala (all tested) | 6.0 | 1 | 114 | 2.6 |
+| P(2pi/9) | 9.8 | 1.3 | 59 | 2.3 |
+| other P(theta) | 10.8 | 1.3 | 59 | 2.3 |
+| U_S | 62 | 2.3 | 352-357 | 3.3 |
+| random (the maximum, r = size of the group) | 216 | 3.0 | 360 | 3.3 |
+
+- U_S on Sigma(360x3) is within 1% of the best any gate could do with that base group, on all six copies.
+- Sigma(72x3) gives the same growth as Sigma(216x3) for every named gate, though its first step can be larger.
+- Exact for the first 2-5 gates and sampled for one more. On Sigma(360x3) U_S is exact only at the first gate.
+- Inverses are not counted as extra gates. Allowing g^-1 at the same cost can only raise these numbers.
+- Howard-Vala injection on Sigma(360x3) still needs Clifford gates outside the base group.
+
+## 6. What "d=4" covers
+
+All gates here act on one four-level system, which is the same thing mathematically as two qubits. T(x)1, T(x)T, CS and
+sqrt(SWAP) are qubit-style; P(theta) is a one-level ququart phase. Four-qubit gates would be SU(16): not covered.
+The single-ququart (Z_4) Clifford group has 768 elements modulo phase, is not contained in the two-qubit Clifford group in
+the standard basis (128 elements in common), and its adjoint splits in two, so it is not among our 18 groups. Its own
+T-type gates have not been tested.
