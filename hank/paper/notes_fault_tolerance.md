@@ -96,6 +96,23 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
   Sigma(168x4): the search found only 8; Sigma(60x4): 4.
 - Still missing for all of them: decoding. Existence is numerical. Entangling gates: next section.
 
+### Are the two distance-3 codes new? (literature search 2026-12-30)
+
+No earlier ((8,3,3))_3 with transversal Sigma(360x3), and no distance-3 code with transversal Sp(4,3), was found. Nor was any code
+that puts g on some sites and conj(g) on the others. Suggested wording: "to our knowledge".
+
+Full text downloaded and searched by keyword, relevant passages read:
+- 2402.01638, 2403.08999: Sigma(360x3) at distance 2 only; Sp(4,3) only as ((4,5,2))_4 with a five-dimensional logical space.
+- 2511.14840, 2604.16023 (intrinsic codes): five-dimensional 3.A6 code, distance 2.
+- 2610.00865: ((7,4,3))_4 for 2.A7; Sp(4,3) not mentioned.
+- 2509.20545: repeats ((5,3,2))_3. 2312.00162: qutrit codes in one SU(3) irrep, only Pauli-type logical gates.
+- 2604.05871: single-qutrit-error-correcting codes from Sigma(168), Sigma(72x3). The group fixes the code states up to a phase, so it
+  gives no logical gates. Closest in spirit; cite.
+- 2504.20847, 2410.02407, 2512.07908, 2603.10981, 2605.22439, 2610.05189, 2612.16341: no overlap.
+
+Also checked: titles of the papers citing 2305.07023, 2403.08999, 2511.14840. Not checked: the papers citing 2402.01638 (the
+citation service refused the request), and anything not on arXiv.
+
 ## Entangling gates (2026-12-30)
 
 **No transversal entangling gate** between two blocks (one unitary per pair of matching sites) for any code of distance >= 2
