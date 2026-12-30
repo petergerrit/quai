@@ -181,4 +181,5 @@ Reference gates matched per gate, from the mean log distance, at the largest n i
   .396/.395, T(x)1 on 2.A7 .355/.353.
 - **Exception: T4 (sqrt(T) type) on the two-qubit Clifford group**, .129 against .201. The fall is still speeding up
   (.107, .119, .136, .154), but up to n=5 it is worse than T(x)1. The estimated 1.3x gain is not seen at these
-  accuracies; do not quote it as established. T4 on Sp(4,3) and 2.A7 has only n=1,2, too few to test.
+  accuracies; do not quote it as established. On 2.A7 the longer run (20 targets, n=3) gives .433(12) against .443, so
+  T4 follows the law there. On Sp(4,3) it has only n=1,2, too few to test.

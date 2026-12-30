@@ -29,14 +29,14 @@ that none exists. Papers were searched and read in the relevant parts, not end t
 
 - **Howard-Vala on Sigma(72x3) and Sigma(360x3) needs Clifford gates outside the base group.** Only
   Sigma(216x3) contains them. A code whose transversal group is just Sigma(360x3) therefore cannot
-  complete the standard injection with its own transversal gates.
+  complete the standard injection with its own transversal gates (but see "Entangling gates" below: by measurement it can).
 - All 18 Howard-Vala gates are a Clifford gate times HV(1,1,0) or its inverse, so they need the same magic
   state.
 - The qubit T gate has the same problem on the Hurwitz and icosahedral bases (it needs S).
 - P(2pi/9), P(pi/9), P(pi/18) and P(2pi/5) are in no level of the Clifford hierarchy: the correction is
   P(2 theta), which never becomes Clifford.
 - sqrt(SWAP) is CS up to Clifford gates (checked by enumerating the 11520 elements), so it uses the same state.
-- Injection also needs an entangling gate on the code. For the nonadditive codes we did not find one.
+- Injection also needs an entangling gate on the code. For the nonadditive codes see "Entangling gates" below.
 
 ## Orientation of the base group (affects every named gate)
 
@@ -84,7 +84,7 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
 - **((7,4,2))_4 with transversal Sp(4,3)**: g on 4 sites, conj(g) on 3.
 - **((9,4,3))_4 with transversal Sp(4,3)**: g on 5 sites, conj(g) on 4; all 144 encoders, 81 equations, full rank;
   largest violation 1.4e-13. Found on LQ (job 1453422). An earlier try with only 60 encoders failed. The 7+2 and 3+6 mixes
-  had not converged when this was written. The file `sp43_5_4_d3.npz` is 16 MB, so it is not in git: copies in
+  gave no code (residuals 6e-2 and 8e-2). The file `sp43_5_4_d3.npz` is 16 MB, so it is not in git: copies in
   `sweep_runs/codes/` here and on LQ under /project; rebuild with `find_code sp43 5 4 3`.
 - **Sigma(720x4) and Sigma(120x4)_1 are subgroups of Sp(4,3)** (`experiments/subgroups_of_sp43.py`: explicit unitary, every
   element matched to 1e-15), so the same code serves them. Every group in the d=2,3,4 catalogue now has a distance-3 code.
@@ -94,4 +94,33 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
   single error. So n >= 7 for a ququart logical in the defining representation.
 - 2.A7, Sp(4,3) and Sigma(720x4) contain 16 trace-orthogonal elements, enough for teleportation without the Paulis.
   Sigma(168x4): the search found only 8; Sigma(60x4): 4.
-- Still missing for all of them: a fault-tolerant entangling gate, and decoding. Existence is numerical.
+- Still missing for all of them: decoding. Existence is numerical. Entangling gates: next section.
+
+## Entangling gates (2026-12-30)
+
+**No transversal entangling gate** between two blocks (one unitary per pair of matching sites) for any code of distance >= 2
+whose transversal group G is the icosahedral group, Sigma(360x3), Sigma(60) at d=3, 2.A7, Sigma(168x4), Sigma(720x4) or Sp(4,3).
+Argument, not yet checked by anyone else, and resting on the classification of finite linear groups of degree 4, 9, 16:
+
+1. The transversal gates of two blocks act on the logical pair as a finite group H in PU(d^2) (Eastin-Knill), containing G x G.
+2. G x G has no subgroup of the small index an imprimitive H would need, and H of tensor type is local. So an entangling H is
+   primitive: either quasisimple type or the normaliser of an extraspecial (Pauli-type) group.
+3. |G|^2 must divide |H|. d=2: 25 divides no such order in PU(4). d=3: only A10 has 5^2, and it has no subgroup of index 14
+   (Sigma(360x3)); A5 x A5 is reducible in its degree-9 representation. d=4: 7^2 (2.A7, PSL(2,7)) allows only A17, whose
+   centre is trivial while SL(2,7) and 2.A7 need -1; 3^8 (Sp(4,3)) divides nothing. Sigma(720x4): order leaves only the
+   four-qubit Clifford group, but |tr|^2 = 3 occurs in G and Clifford traces have |tr|^2 = 0 or a power of 2.
+
+Not settled: Sigma(60x4) and Sigma(120x4)_1. Groups inside the Clifford group are not affected (Steane blocks have transversal CNOT).
+
+**By measurement it works when G contains the Paulis.** `experiments/pauli_subgroups.py`: true for the icosahedral group,
+Sigma(360x3) and Sp(4,3) (besides the groups containing the Paulis by construction); false for Sigma(60) at d=3, 2.A7,
+Sigma(168x4), Sigma(60x4), Sigma(120x4)_1, Sigma(720x4).
+- Logical Paulis on several blocks are then transversal, so they can be measured with cat states. The resource (Choi) state of any
+  Clifford gate, including SUM or CZ between blocks, is fixed by such measurements, as is the logical Bell measurement;
+  corrections are Paulis. This is standard gate teleportation (Gottesman-Chuang), not simulated here.
+- So Sigma(360x3) and Sp(4,3) codes get every logical Clifford gate this way, and Howard-Vala injection on Sigma(360x3) can be
+  completed, at the price of non-transversal Clifford corrections.
+- Sigma(720x4), Sigma(120x4)_1 and Sigma(60x4) can use the ((9,4,3))_4 code, which has the full Sp(4,3).
+- 2.A7 and Sigma(168x4): no transversal entangling gate on any code, and no Paulis for the measurement route. Open.
+- Not done: a circuit-level fault analysis. Repeating the measurements needs error recovery between rounds, and no efficient recovery
+  circuit is known for these nonadditive codes.
