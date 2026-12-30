@@ -1,0 +1,14 @@
+S648/HV(1,1,0)
+S1080/HV(1,1,0)
+S1080/U_S@1
+S216/U_S
+S648/haar000
+clifford2/CS
+clifford2/Tx1
+clifford2/T4
+sp43/CS
+sp43/Tx1
+sp43/T4
+s7f/CS
+s7f/Tx1
+s7f/T4

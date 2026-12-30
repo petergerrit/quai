@@ -1,0 +1,56 @@
+from functools import reduce
+from itertools import combinations
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from swiftbot.lq.panels import haar
+from swiftbot.tools.covariant_codes import CovariantCodes, finite_multiplicity, su_multiplicity, traces
+from swiftbot.tools.generators import generators
+
+CODES = Path(__file__).resolve().parents[2] / "sweep_runs/codes"
+
+
+def test_multiplicities():
+    # SU(2): lam^3 has two spin-1/2; SU(3): lam in lam^4 is the shape (2,1,1), dimension 3
+    assert su_multiplicity(2, 3, 0) == 2 and su_multiplicity(3, 4, 0) == 3
+    # Sp(4,3) adds nothing beyond SU(4) unless both kinds of site are used
+    tr = traces("sp43")
+    assert [finite_multiplicity(tr, 4, *x) - su_multiplicity(4, *x) for x in ((0, 7), (9, 0), (4, 3))] == [0, 0, 1]
+
+
+def test_known_qutrit_code():
+    C = CovariantCodes("S1080", 0, 5)             # ((5,3,2))_3, arXiv:2402.01638
+    c, res, _ = C.solve(C.conditions(2))
+    assert res < 1e-12 and C.check(c)[1] < 1e-11
+    assert C.solve(C.conditions(3), starts=5)[1] > 1e-3
+
+
+@pytest.mark.parametrize("path", sorted(CODES.glob("*.npz")), ids=lambda p: p.stem)
+def test_saved_code(path):
+    """Detection and transversality from the stored states alone."""
+    z = np.load(path)
+    L, a, n = z["logical"], int(z["a"]), int(z["a"] + z["b"])
+    d = len(L)
+    T = L.reshape((d,) + (d,) * n)
+
+    def act(ops):
+        X = T
+        for k, M in ops.items():
+            X = np.moveaxis(np.tensordot(M, X, axes=(1, k + 1)), 0, k + 1)
+        return X.reshape(d, -1)
+
+    np.testing.assert_allclose(L.conj() @ L.T, np.eye(d), atol=1e-10)
+    r = np.random.default_rng(0)
+    err = lambda: r.normal(size=(d, d)) + 1j * r.normal(size=(d, d))
+    for w in range(1, int(z["distance"])):
+        for s in combinations(range(n), w):
+            M = L.conj() @ act({k: err() for k in s}).T
+            np.testing.assert_allclose(M, M[0, 0] * np.eye(d), atol=1e-9)
+    for g in generators(str(z["group"])):
+        g = g / np.linalg.det(g) ** (1 / d)
+        M = L.conj() @ act({k: g if k < a else g.conj() for k in range(n)}).T
+        ph = np.trace(M @ g.conj().T) / d
+        assert abs(abs(ph) - 1) < 1e-9
+        np.testing.assert_allclose(M, ph * g, atol=1e-9)
