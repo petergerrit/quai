@@ -61,30 +61,37 @@ def constant_missing():
                 print(f"  check {name} {what}: {a} + {b} log2: {r:.2f} rotations, {rest:.1f} T left after 9.2 T each")
 
 
-def qutrit():
-    """Sigma(216x3), mixed qutrit-qubit version, pure gauge: metaplectic R against a native qutrit T. Per primitive: T_(3) and two-level
-    qutrit rotations (arXiv:2611.08161; R column / 5.139 = 636, 3169, 683 = 471 + 212)."""
-    n = dict(inv=3 * (D - 1), mul=3 * (D - 1), ft=2)
-    t3 = n["inv"] * 636 + n["mul"] * 3169 + n["ft"] * 471
-    rot = n["ft"] * 212
-    qub = n["ft"] * 2823.6 + 330 + (D - 1) / 2 * 2428.8 + n["inv"] * 7 + n["mul"] * 3
-    qrot = n["ft"] * 28 + 10 + (D - 1) / 2 * 264
-    eps = EPS / (LINKS * (t3 + rot + qrot))
-    r = 3.2 + 5.139 * math.log(1 / eps, 3)
-    eps2 = EPS / (LINKS * (rot + qrot))
-    r2 = 3.2 + 5.139 * math.log(1 / eps2, 3)
-    qt = qub + qrot * SLOPE * math.log2(1 / eps2)
-    print(f"\nSigma(216x3), qutrit-qubit, pure gauge, per link and step: {t3} T_(3) + {rot} two-level rotations; qubit side {qt:.0f} T")
-    print(f"  metaplectic R only: {r:.0f} R each, total {LINKS * (t3 + rot) * r:.1e} R (paper, with 6(d-1) multiplications: 1.3e12)")
-    print(f"  T_(3) native: {LINKS * t3:.1e} T_(3), and {LINKS * rot * r2:.1e} R if only the two-level rotations use R")
-    # the two-level rotations synthesised with qutrit gates, by the counting law (measured fall of log distance per gate)
-    for gate, fall in (("T_(3) (Howard-Vala class)", 0.223), ("U_S, growth 62", math.log(62) / 8)):
-        c = math.log(1 / eps2) / fall
-        print(f"  two-level rotations with {gate}: {c:.0f} each, {LINKS * rot * c:.1e} in all; every non-Clifford gate "
-              f"{LINKS * (t3 + rot * c + qt):.1e} (entanglers E not counted)")
-    a, b = per_link("Sigma(216x3)", None)
-    e = EPS / (LINKS * b / SLOPE)
-    print(f"  all-qubit version: {LINKS * (a + b * math.log2(1 / e)):.1e} T")
+# mixed qutrit-qubit circuits of arXiv:2611.08161: (T_(3), two-level qutrit rotations, exact qubit T, qubit R_Z, entanglers)
+MIXED = {
+    "Sigma(216x3)": dict(inv=(636, 0, 7, 0, 90), mul=(3169, 0, 3, 0, 200), ft=(471, 212, 2566, 28, 399), tr=(0, 0, 0, 264, 108),
+                         ph=(0, 0, 238, 10, 12)),
+    # Sigma(72x3): multiplication is the paper's inner block (gated on y_h, so an upper bound), inversion the inner stages of its
+    # cost note, Fourier transform the levels up to X. Trace: the all-qubit circuit is used as a stand-in. Kinetic phase: that of
+    # Sigma(216x3) as a stand-in (Sigma(72x3) has fewer distinct eigenvalues); the published qubit entry uses 512 rotations instead.
+    "Sigma(72x3)": dict(inv=(441, 0, 7, 0, 69), mul=(2974, 0, 3, 0, 179), ft=(294, 36, 716, 0, 126), tr=(0, 0, 1414, 7, 0),
+                        ph=(0, 0, 238, 10, 12)),
+}
+
+
+def qutrit(name):
+    n = dict(inv=3 * (D - 1), mul=3 * (D - 1), ft=2, tr=(D - 1) / 2, ph=1)
+    t3, rot, tq, rz, ent = (sum(n[k] * MIXED[name][k][i] for k in n) for i in range(5))
+    print(f"\n{name}, qutrit-qubit, pure gauge, per link and step: {t3:.0f} T_(3), {rot:.0f} two-level rotations, {tq:.0f} T, {rz:.0f} qubit R_Z, "
+          f"{ent:.0f} entanglers")
+    nat, syn = EPS / (LINKS * (rot + rz)), EPS / (LINKS * (t3 + rot + rz))
+    r = lambda e: 3.2 + 5.139 * math.log(1 / e, 3)
+    qt = lambda e: tq + rz * (SLOPE * math.log2(1 / e) + CONST)
+    print(f"  R only:      {LINKS * (t3 + rot) * r(syn):.1e} R + {LINKS * qt(syn):.1e} T")
+    for g, fall in (("T_(3) alone", 0.223), ("T_(3) and U_S", math.log(62) / 8)):
+        c = math.log(1 / nat) / fall                              # counting law, extrapolated
+        print(f"  {g:13s}: {LINKS * t3:.1e} exact T_(3) + {LINKS * rot * c:.1e} for two-level rotations ({c:.0f} each) + {LINKS * qt(nat):.1e} T "
+              f"= {LINKS * (t3 + rot * c + qt(nat)):.1e}")
+    for label, rots in (("published kinetic phase", None), ("kinetic phase with 10 rotations", 10)):
+        a, b = per_link(name, None)
+        if rots:
+            a, b = a - G[name][5][0] + 330, b - G[name][5][1] + rots * SLOPE
+        e = EPS / (LINKS * b / SLOPE)
+        print(f"  all-qubit, {label}: {LINKS * (a + b * math.log2(1 / e)):.1e} T")
 
 
 def main() -> None:
@@ -103,7 +110,8 @@ def main() -> None:
             print(f"  {name:13s} {tot * LINKS:.1e} T{pub}, rotations {rot * t / tot:4.0%} of it, {t:.0f} T each | "
                   + ", ".join(f"{g} {tot / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:])
                   + f" | against ancilla-free T: " + ", ".join(f"{(tof + rot * rotation('T', eps)) / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:]))
-    qutrit()
+    for name in MIXED:
+        qutrit(name)
 
 
 if __name__ == "__main__":

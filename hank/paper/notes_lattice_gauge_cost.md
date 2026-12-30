@@ -28,16 +28,35 @@ in the Howard-Vala class. With T_(3) native:
 - 3.6e9 T_(3), used exactly; 4.3e9 qubit T;
 - 6.4e7 two-level rotations left (212 per Fourier transform). By the counting law about 165 T_(3) each (1.1e10) or 72 U_S each (4.6e9).
 - All non-Clifford gates: about 1.8e10 with T_(3) alone, 1.2e10 with T_(3) and U_S, against 2.1e10 T for the all-qubit version. The mixed entanglers
-  (about 4e8) are extra. R needs 7.0e11 for the same circuit.
+  (4.0e8) are extra. R needs 7.0e11 for the same circuit.
 - So a set with two gates is best here: one that is exact on the arithmetic, one that is efficient on generic rotations. Q_T sees only the second.
 - Estimate only: the counting law is measured at coarse accuracy and carried to 1e-16.
 
+## Qutrits: Sigma(72x3)
+
+Counts from the mixed circuits in arXiv:2611.08161 and its cost notes: multiplication 2974 T_(3) (gated, so an upper bound), inversion 441, Fourier
+transform 294 T_(3) and only 36 two-level rotations. Stand-ins: the all-qubit trace circuit, and the kinetic phase of Sigma(216x3).
+
+| Pure gauge, all non-Clifford gates | Sigma(72x3) | Sigma(216x3) |
+|---|---|---|
+| all-qubit, published | 1.0e10 | 2.1e10 |
+| all-qubit, kinetic phase with 10 rotations | 4.7e9 | 2.1e10 (already so) |
+| qutrit-qubit, T_(3) alone | 5.5e9 | 1.8e10 |
+| qutrit-qubit, T_(3) and U_S | 4.5e9 | 1.2e10 |
+| qutrit-qubit, R only (R gates) | 6.1e11 | 7.0e11 |
+
+- **Half of the published Sigma(72x3) cost is one gate**: the kinetic phase is charged 2^9 = 512 rotations, one per basis pattern. Sigma(216x3) needs 10, because it
+  rotates once per distinct eigenvalue. Sigma(72x3) has four distinct nonzero eigenvalues, so the same trick should apply; the circuit has not been written. The same
+  holds for the 2^6 to 2^8 entries of Delta(27), Delta(54), Sigma(36x3).
+- With that change the qutrit version no longer beats qubits clearly for Sigma(72x3) (4.5e9 against 4.7e9, within the uncertainty). For Sigma(216x3) the
+  advantage is 1.7. T_(3) and T are counted as equal, which is an assumption: their preparation costs differ and are not known well.
+- Entanglers not included: 2.6e8 and 4.0e8.
+
 ## Points about the published tables (for the authors)
 
-- arXiv:2611.08161 uses 6(d-1) multiplications per link; arXiv:2612.19261 argues for 3(d-1). We use 3(d-1).
-- Six entries of the primitive table in 2612.19261 look inconsistent with its own 9.2 T per rotation: constant apparently missing in BT Fourier, BO Fourier, BO
-  trace, Sigma(36x3) trace, Sigma(72x3) trace; and Delta(27) trace has 4.45 log2 where four rotations give 4.6. Largest effect: about 5% on the BT staggered total.
+- Multiplications: we use 3(d-1) per link, as in arXiv:2612.19261 (settled by the user, 2026-12-30).
+- Small missing constants (9.2 T per rotation) in a few entries of the primitive table; at most about 5%, ignored by decision.
 
 ## Not done
 
-Qutrit version for Sigma(72x3) (its transform: 294 T_(3), 36 two-level rotations, 716 T; multiplication and inversion not yet counted) and for the hopping term.
+Qutrit version of the hopping term; an explicit Sigma(72x3) kinetic-phase circuit and qutrit trace circuit.
