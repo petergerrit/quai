@@ -145,9 +145,10 @@ later (OpenAlex): no overlap. Not checked: anything not on arXiv.
 
 ## Entangling gates (2026-12-30)
 
-**No transversal entangling gate** between two blocks, for any code detecting single errors, for every catalogue group outside the
-Clifford groups: icosahedral, Sigma(60), Sigma(168), Sigma(360x3) at d=3, Sigma(120x4)_1, Sigma(168x4), Sigma(720x4), 2.A7 and Sp(4,3). Full
-argument in `notes_no_transversal_entangling.md`; checked against GAP's tables, not yet by another person. Groups inside the
+**No transversal entangling gate** between two blocks that both carry a catalogue group outside the
+Clifford groups, for exact codes that detect single errors and hold one logical qudit each: icosahedral, Sigma(60), Sigma(168), Sigma(360x3) at d=3, Sigma(120x4)_1, Sigma(168x4), Sigma(720x4), 2.A7 and Sp(4,3). Full
+argument in `notes_no_transversal_entangling.md`; checked against GAP's tables and by a round of AI referees
+(two gaps in the first proof found and repaired, claim unchanged), not yet by a person. The two groups may differ, and sites may be moved. Groups inside the
 Clifford group are not affected (Steane blocks have a transversal CNOT).
 
 **By measurement it works when G contains the Paulis.** `experiments/pauli_subgroups.py`: true for the icosahedral group,
@@ -159,7 +160,8 @@ Sigma(168x4), Sigma(60x4), Sigma(120x4)_1, Sigma(720x4).
 - So Sigma(360x3) and Sp(4,3) codes get every logical Clifford gate this way, and Howard-Vala injection on Sigma(360x3) can be
   completed, at the price of non-transversal Clifford corrections.
 - Sigma(720x4) and Sigma(120x4)_1 can use the ((9,4,3))_4 code, which has the full Sp(4,3).
-- 2.A7, Sigma(168x4) and Sigma(168): no transversal entangling gate on any code, and no Paulis for the measurement route. Open.
+- 2.A7, Sigma(168x4) and Sigma(168): no transversal entangling gate between two blocks that both have one of these groups, and no Paulis for the
+  measurement route. Code switching (below) is the remaining route.
 - Not done: a circuit-level fault analysis. Repeating the measurements needs error recovery between rounds, and no efficient recovery
   circuit is known for these nonadditive codes.
 
@@ -194,10 +196,14 @@ mix, `switch_path.py`; g covariance checked for X, Z, F, S).
   along the way. `switch_blowup.py` treats this: with x = goal + s d the equations for d stay regular at s = 0. Test: branches with
   86 flat directions do leave the CSS code. All eight walks from Sigma(168) have been carried to s = 0 this way (errors below 3e-14, 86 flat directions throughout). The start is singular too (107 flat directions) and passes the same test (one alignment). Still running: four walks again with steps of
   0.05 instead of 0.3 (LQ 1454428), to exclude a jump between branches.
-- **2.A7 and Sigma(168x4)** (in progress): Sigma(168x4) is a subgroup of 2.A7 (explicit unitary, all 336 elements matched to 3e-14), so one code serves both.
+- **2.A7 and Sigma(168x4)**: Sigma(168x4) is a subgroup of 2.A7 (explicit unitary, all 336 elements matched to 3e-14), so one code serves both.
   Two Steane blocks form a ((7,4,3))_4 code with transversal two-qubit Clifford group and block-to-block CNOT, pure, with conj(g) on all sites. Pure 2.A7 codes
   exist on the same 0+7 mix and on 4+3 (found within two starts each). The two groups share an A6 of order 360, which cuts the path problem to 422 real unknowns
-  (`experiments/switch_a6.py`). Walk not yet done.
-- Even if a path exists, it only shows that an error-transparent switching unitary exists. It would act on all seven qutrits at once; no
+  and 308 conditions (`experiments/switch_a6.py`, alignment in `sweep_runs/switching/A6_alignment.npz`).
+  **A path exists numerically**: three of four starting codes (seeds 0, 2, 3) reach the two-Steane code through pure distance-3 codes with the shared A6, 113 flat directions
+  throughout. Both ends are singular (153-155 and 253 flat directions) and both pass the blow-up test (errors at most 1e-12). Seed 0 repeated with steps of 0.01
+  instead of 0.05 gives the same result (correction/step at most 0.28, tangent cosine at least 0.93, so no sign of a jump). Seed 1 stopped at its first step, leaving a start
+  with 158 flat directions; the cause was not examined. Floating-point evidence, not a proof.
+- Such a path only shows that an error-transparent switching unitary exists. It would act on all seven sites at once; no
   circuit is known.
 

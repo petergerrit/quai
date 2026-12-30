@@ -35,22 +35,61 @@ in the Howard-Vala class. With T_(3) native:
 ## Qutrits: Sigma(72x3)
 
 Counts from the mixed circuits in arXiv:2611.08161 and its cost notes: multiplication 2974 T_(3) (gated, so an upper bound), inversion 441, Fourier
-transform 294 T_(3) and only 36 two-level rotations. Stand-ins: the all-qubit trace circuit, and the kinetic phase of Sigma(216x3).
+transform 294 T_(3) and only 36 two-level rotations. Kinetic phase: the new circuit below. Stand-in: the all-qubit trace circuit.
 
 | Pure gauge, all non-Clifford gates | Sigma(72x3) | Sigma(216x3) |
 |---|---|---|
 | all-qubit, published | 1.0e10 | 2.1e10 |
-| all-qubit, kinetic phase with 10 rotations | 4.7e9 | 2.1e10 (already so) |
-| qutrit-qubit, T_(3) alone | 5.5e9 | 1.8e10 |
-| qutrit-qubit, T_(3) and U_S | 4.5e9 | 1.2e10 |
+| all-qubit, grouped kinetic phase | 4.6e9 | 2.1e10 (already so) |
+| qutrit-qubit, T_(3) alone | 5.4e9 | 1.8e10 |
+| qutrit-qubit, T_(3) and U_S | 4.4e9 | 1.2e10 |
 | qutrit-qubit, R only (R gates) | 6.1e11 | 7.0e11 |
 
-- **Half of the published Sigma(72x3) cost is one gate**: the kinetic phase is charged 2^9 = 512 rotations, one per basis pattern. Sigma(216x3) needs 10, because it
-  rotates once per distinct eigenvalue. Sigma(72x3) has four distinct nonzero eigenvalues, so the same trick should apply; the circuit has not been written. The same
-  holds for the 2^6 to 2^8 entries of Delta(27), Delta(54), Sigma(36x3).
-- With that change the qutrit version no longer beats qubits clearly for Sigma(72x3) (4.5e9 against 4.7e9, within the uncertainty). For Sigma(216x3) the
+- Half of the published Sigma(72x3) cost is the kinetic phase, charged 2^9 = 512 rotations. The circuit below replaces it.
+- With that change the qutrit version no longer beats qubits clearly for Sigma(72x3) (4.4e9 against 4.6e9, within the uncertainty). For Sigma(216x3) the
   advantage is 1.7. T_(3) and T are counted as equal, which is an assumption: their preparation costs differ and are not known well.
 - Entanglers not included: 2.6e8 and 4.0e8.
+
+## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)
+
+The published gates use one rotation per register pattern. In the Fourier basis most states share one eigenvalue, so a few flags are enough.
+
+| Group | Eigenvalues (states), units of g^2/2 | Published | New | Ancillas |
+|---|---|---|---|---|
+| Sigma(36x3) | 18 (70), 12 (18), 24 (18), 0 (1), 36 (1) | 2355.2 + 294.4 log2(1/eps) | 83.6 + 3.45 log2(1/eps): 8 Toffolis, 3 rotations | 4 |
+| Sigma(72x3) | 54 (140), 36 (18), 60 (54), 0 (1), 72 (3) | 4710.4 + 588.8 log2(1/eps) | 106.8 + 4.60 log2(1/eps): 10 Toffolis, 4 rotations | 5 |
+
+- Checked with the Fourier transforms built numerically for arXiv:2611.08161: F^dag U_Ph F = exp(-i tau H_E) to 2e-14 for two values of tau; ancillas return
+  to 0 for all register patterns. The Sigma(72x3) eigenvalues agree with the table in its primitive-gate paper.
+- The register layout is that of arXiv:2611.08161. The irrep map printed in the older Sigma(72x3) paper is inconsistent (its block for the 8 has 4 states instead of 64); the
+  cost notes of arXiv:2611.08161 say so too. A different layout that only differs by CNOTs costs nothing extra.
+- Three rotations cannot give the Sigma(72x3) eigenvalues, whatever bits they act on (all assignments tried).
+- Toffolis are paid for twice, as in the published counts. Uncomputing by measurement would halve them.
+
+| Benchmark total, T | pure gauge, published | grouped | staggered, published | grouped |
+|---|---|---|---|---|
+| Sigma(36x3) | 4.4e9 | 1.7e9 (2.6x) | 1.0e10 | 7.3e9 (1.4x) |
+| Sigma(72x3) | 1.0e10 | 4.6e9 (2.2x) | 1.6e10 | 1.1e10 (1.5x) |
+
+Delta(27) and Delta(54) should allow the same (not done).
+
+## Choosing g and the Trotter step to align angles
+
+Phase-gate angles scale as g^2 tau, trace-gate angles as tau/g^2, so both units can be chosen independently. Generic values all cost about the same; the cost drops only
+when a unit is a multiple of 2pi/2^b and the angles in the gate have rational ratios (Sigma(36x3), Sigma(72x3) phase; not Sigma(216x3) or the BO trace).
+Largest possible gain, if aligned rotations were free (hopping rotations counted as fixed):
+
+| Group | pure gauge | staggered |
+|---|---|---|
+| Q8 | 10x | 1.3x |
+| BT, BO | 1.5x | 1.2x |
+| Delta(27) | 1.7x | 1.2x |
+| Delta(54) | 3.3x | 1.6x |
+| Sigma(36x3), published / grouped phase | 2.7x / 1.06x | 1.4x / 1.01x |
+| Sigma(72x3), published / grouped phase | 2.2x / 1.02x | 1.5x / 1.01x |
+| Sigma(216x3) | 1.01x | 1.01x |
+
+So grouping gives nearly all of the gain for the two Sigma groups, at any g and tau. After it the Fourier transform is 68% and 59% of the pure-gauge cost.
 
 ## Points about the published tables (for the authors)
 
@@ -59,4 +98,4 @@ transform 294 T_(3) and only 36 two-level rotations. Stand-ins: the all-qubit tr
 
 ## Not done
 
-Qutrit version of the hopping term; an explicit Sigma(72x3) kinetic-phase circuit and qutrit trace circuit.
+Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); grouped phase gates for Delta(27) and Delta(54).

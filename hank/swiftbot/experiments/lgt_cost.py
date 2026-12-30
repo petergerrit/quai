@@ -11,6 +11,8 @@ log(1/eps) to the required 1e-15..1e-17. That is an extrapolation, and none of t
 """
 import math
 
+from swiftbot.experiments import phase_gate
+
 D, SITES, STEPS, EPS = 3, 1000, 50, 1e-8
 LINKS = D * SITES * STEPS
 SLOPE, CONST = 1.15, 9.2
@@ -31,9 +33,11 @@ PUBLISHED = {"Q8": (7.6e8, 2.6e9), "BT": (2.3e9, 5.3e9), "BO": (3.9e9, 9.7e9), "
 COUNTS = {"T": (17.3, 27.5, 38.4), "sqrt(T)": (7.7, 13.2, 18.2), "P(2pi/9)": (7.5, 12.5, 17.1), "T24": (4.6, 6.9, 9.1)}
 
 
-def per_link(name, matter):
-    """(A, B) per link and step; matter is None, 'S' or 'W'. The mass term is included per link."""
+def per_link(name, matter, grouped=False):
+    """(A, B) per link and step; matter is None, 'S' or 'W'. The mass term is included per link. grouped: kinetic phase of phase_gate.py."""
     n, mul, inv, tr, ft, ph, hop = G[name]
+    if grouped:
+        ph = phase_gate.cost(name)
     out = []
     for i in (0, 1):
         c = 2 * ft[i] + ph[i] + (D - 1) * (tr[i] / 2 + (3 * mul + 3 * inv if i == 0 else 0))
@@ -45,6 +49,24 @@ def per_link(name, matter):
             c += comp * (hop[i] + (4 * n if i == 0 else 0)) + comp * n * one / D
         out.append(c)
     return out
+
+
+GROUPED = ("Sigma(36x3)", "Sigma(72x3)")
+
+
+def shares(name, matter, grouped=False):
+    """Total T of the benchmark and the fraction spent in each primitive; 'tunable' = rotations whose angle depends on g and the step."""
+    n, mul, inv, tr, ft, ph, hop = G[name]
+    if grouped:
+        ph = phase_gate.cost(name)
+    a, b = per_link(name, matter, grouped)
+    bits = math.log2(LINKS * b / SLOPE / EPS)
+    tot, one = a + b * bits, CONST / SLOPE + bits
+    s = {"multiply+invert": 3 * (D - 1) * (mul + inv), "Fourier": 2 * (ft[0] + ft[1] * bits), "phase": ph[0] + ph[1] * bits,
+         "trace": (D - 1) / 2 * (tr[0] + tr[1] * bits)}
+    s["matter"] = tot - sum(s.values())
+    s["tunable"] = (ph[1] + (D - 1) / 2 * tr[1]) * one
+    return tot * LINKS, {k: v / tot for k, v in s.items()}
 
 
 def rotation(gate, eps):
@@ -66,10 +88,10 @@ MIXED = {
     "Sigma(216x3)": dict(inv=(636, 0, 7, 0, 90), mul=(3169, 0, 3, 0, 200), ft=(471, 212, 2566, 28, 399), tr=(0, 0, 0, 264, 108),
                          ph=(0, 0, 238, 10, 12)),
     # Sigma(72x3): multiplication is the paper's inner block (gated on y_h, so an upper bound), inversion the inner stages of its
-    # cost note, Fourier transform the levels up to X. Trace: the all-qubit circuit is used as a stand-in. Kinetic phase: that of
-    # Sigma(216x3) as a stand-in (Sigma(72x3) has fewer distinct eigenvalues); the published qubit entry uses 512 rotations instead.
+    # cost note, Fourier transform the levels up to X. Trace: the all-qubit circuit is used as a stand-in. Kinetic phase:
+    # phase_gate.py, 10 Toffolis and 4 qubit R_Z, with the four qutrit value tests [p=1], [p=2], [q=0], [r=0] as 8 mixed entanglers.
     "Sigma(72x3)": dict(inv=(441, 0, 7, 0, 69), mul=(2974, 0, 3, 0, 179), ft=(294, 36, 716, 0, 126), tr=(0, 0, 1414, 7, 0),
-                        ph=(0, 0, 238, 10, 12)),
+                        ph=(0, 0, 70, 4, 8)),
 }
 
 
@@ -86,10 +108,8 @@ def qutrit(name):
         c = math.log(1 / nat) / fall                              # counting law, extrapolated
         print(f"  {g:13s}: {LINKS * t3:.1e} exact T_(3) + {LINKS * rot * c:.1e} for two-level rotations ({c:.0f} each) + {LINKS * qt(nat):.1e} T "
               f"= {LINKS * (t3 + rot * c + qt(nat)):.1e}")
-    for label, rots in (("published kinetic phase", None), ("kinetic phase with 10 rotations", 10)):
-        a, b = per_link(name, None)
-        if rots:
-            a, b = a - G[name][5][0] + 330, b - G[name][5][1] + rots * SLOPE
+    for label, new in (("published kinetic phase", False), ("grouped kinetic phase", True))[:2 if name in GROUPED else 1]:
+        a, b = per_link(name, None, new)
         e = EPS / (LINKS * b / SLOPE)
         print(f"  all-qubit, {label}: {LINKS * (a + b * math.log2(1 / e)):.1e} T")
 
@@ -110,6 +130,13 @@ def main() -> None:
             print(f"  {name:13s} {tot * LINKS:.1e} T{pub}, rotations {rot * t / tot:4.0%} of it, {t:.0f} T each | "
                   + ", ".join(f"{g} {tot / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:])
                   + f" | against ancilla-free T: " + ", ".join(f"{(tof + rot * rotation('T', eps)) / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:]))
+    print("\nShare of each primitive (matter = hopping and mass; tunable = phase and trace rotations, hopping counted as fixed)")
+    for matter in (None, "S"):
+        for name in G:
+            for new in (False, True)[:2 if name in GROUPED else 1]:
+                tot, sh = shares(name, matter, new)
+                print(f"  {'staggered ' if matter else 'pure gauge'} {name:13s}{' grouped phase' if new else '':14s} {tot:.2e} T | "
+                      + ", ".join(f"{k} {v:.0%}" for k, v in sh.items()) + f" -> aligning g and step gains at most {1 / (1 - sh['tunable']):.2f}x")
     for name in MIXED:
         qutrit(name)
 
