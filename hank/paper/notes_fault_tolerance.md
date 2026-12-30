@@ -72,3 +72,20 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
 6. Kubischta, Teixeira, arXiv:2403.08999
 7. Qutrit T distillation: arXiv:2403.06228, arXiv:2510.10852. Direct CS cultivation: arXiv:2609.09993.
    Qubit icosahedral code: arXiv:2305.07023.
+
+## Numerical codes (2026-12-30)
+
+`tools/covariant_codes.py`, stored in `sweep_runs/codes/`, checked from the stored states by
+`tests/test_covariant_codes.py`. A site may carry the gate g or its complex conjugate.
+
+- **((8,3,3))_3 with transversal Sigma(360x3)**: g on 3 sites, conj(g) on 5. All one- and two-site errors detected to
+  1e-13; 64 equations of full rank at the solution, 138 unknowns. Not found in the literature (brief search: published ones have
+  distance 2). None found on 7 qutrits (150 starts for the 4+3 mix).
+- **((7,4,2))_4 with transversal Sp(4,3)**: g on 4 sites, conj(g) on 3.
+- The same search recovers the known ((7,4,3))_4 for 2.A7 and ((5,3,2))_3.
+- **Shortest length for Sp(4,3).** Encoders in lam^a lam*^b exceed those of SU(4) first at n=7 with 4+3 sites (25 against
+  24). When they do not exceed, all encoders are SU(4)-covariant and Eastin-Knill forbids detecting any
+  single error. So n >= 7 for a ququart logical in the defining representation.
+- 2.A7, Sp(4,3) and Sigma(720x4) contain 16 trace-orthogonal elements, enough for teleportation without the Paulis.
+  Sigma(168x4): the search found only 8; Sigma(60x4): 4.
+- Still missing for all of them: a fault-tolerant entangling gate, and decoding. Existence is numerical.

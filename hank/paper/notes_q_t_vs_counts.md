@@ -154,3 +154,29 @@ adds anything at d=4 (t=5 moved 0-2 of the gates checked, t=7 none), while t=6 m
 of 108 per group and raised Q_T by up to about 0.5 (best random) and 0.3 (median).
 Quote the d=4 values as lower bounds complete to t=7, and do not rank groups by the
 best random Q_T (3.0-3.5).
+
+## 11. Exact counts at d=3 and d=4 (2026-12-30)
+
+`experiments/exact_counts.py` finds the closest n-gate circuit to each of 60 Haar-random targets by comparing with
+every product (up to 5e11 per target), so these are true minima, at coarse accuracy. Distance sqrt(2-2|tr|/d).
+`experiments/exact_ratios.py` rebuilds the numbers. Only g is used, not g^-1; for CS on Sp(4,3) and 2.A7 the inverse
+is a different coset, so allowing it could only help those two.
+
+Reference gates matched per gate, from the mean log distance, at the largest n inside the reference range:
+
+| Set | Reference | Exact | Growth estimate |
+|---|---|---|---|
+| U_S, Sigma(360x3) | HV, Sigma(216x3) | 3.29(3), n=3 | 3.3 |
+| HV, Sigma(360x3) | same | 2.53(4), n=4 | 2.6 |
+| U_S, Sigma(72x3) (same count as on Sigma(216x3)) | same | 2.11(3), n=4 | 2.3 |
+| CS, Sp(4,3) | CS, two-qubit Clifford | 2.52(6), n=2 | 2.6 |
+| CS, 2.A7 | same | 2.20(5), n=2; n=3 is beyond the 7 reference gates, so > 2.33 | 2.8 |
+| T(x)1, 2.A7 | T(x)1, two-qubit Clifford | 1.86(8), n=2 | 2.3 |
+
+- Ratios rise with n towards the estimate, because the first gate gives less than the later ones.
+- **Counting law.** log distance falls by log(r)/(d^2-1) per gate. Measured/predicted: HV .223/.224, U_S on
+  Sigma(360x3) .742/.735, HV on Sigma(360x3) .581/.592, CS on Clifford .145/.140, T(x)1 .149/.148, CS on 2.A7
+  .396/.395, T(x)1 on 2.A7 .355/.353.
+- **Exception: T4 (sqrt(T) type) on the two-qubit Clifford group**, .129 against .201. The fall is still speeding up
+  (.107, .119, .136, .154), but up to n=5 it is worse than T(x)1. The estimated 1.3x gain is not seen at these
+  accuracies; do not quote it as established. T4 on Sp(4,3) and 2.A7 has only n=1,2, too few to test.
