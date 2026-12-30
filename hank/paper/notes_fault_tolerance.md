@@ -122,6 +122,8 @@ Qa the 20 in Sym^5 lam, Qb the 20 in its complement, X the real isometry between
 - The same code serves Sigma(720x4) and Sigma(120x4)_1.
 - Less symmetric versions of the qutrit codes were found too (40 starts per space): Sigma(360x3) 3+5 with order 6 (14 encoders), Sigma(168) 1+6 order 3 (14),
   4+3 order 6 (12), pure 4+3 order 6 (12). No exact form for these yet.
+- Second pass with 300 starts per space (`sweep_runs/symmetric_codes_300starts/`): the same largest symmetries for 3+5, 1+6 and 4+3, and new codes on Sigma(168) 2+5 with
+  order 12 and order 6 (11 encoders each; none found with 40 starts). All spaces were tried; nothing more symmetric was found. Residuals at most 2e-13, no exact forms.
 
 ### Are the two distance-3 codes new? (literature search 2026-12-30)
 
