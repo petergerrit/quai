@@ -17,10 +17,11 @@ less than this many T states to win.
 | tau60 (icosahedral base) | 5.6 | none; its authors say the comparison with T cannot be settled until a protocol exists [3] | open |
 | T12 (Hurwitz base) | 3.1 | none found | open |
 | Random gate | 4.8 | none; benchmark only | not a proposal |
-| CS (two qubits) | 2.8 (*) | direct cultivation: 0.61-0.79 of a three-T route in qubit-ticks, i.e. ~1.8-2.4 T; 0.98-1.28 of it in active locations, 1.08-1.46 with idle noise, i.e. up to ~4.4 T [4] | close to break-even, depends on noise model |
+| CS (two qubits) | ~0.9 (*) | direct cultivation: 0.61-0.79 of a three-T route in qubit-ticks, i.e. ~1.8-2.4 T; 0.98-1.28 of it in active locations, 1.08-1.46 with idle noise, i.e. up to ~4.4 T [4] | loses for general two-qubit unitaries |
 
-(*) From Q_T at t=6 on two-qubit Clifford, 55.1 for T(x)1 against 19.9 for CS. This is a ratio of
-overhead coefficients, not of exact counts, so it is weaker evidence than the rest.
+(*) From the growth in distinct operations per gate on two-qubit Clifford, 8.1 for CS against 9.8 for T(x)1
+(`notes_q_t_vs_counts.md`). An earlier version said 2.8, from Q_T, which does not rank real counts. This is an
+asymptotic estimate, not exact counts.
 
 **At eps = 1e-4** the break-evens barely move for general angles (sqrt(T) 2.1, P(2pi/9) 2.2,
 T24 4.2, random 5.1; T12 3.2, with one of 250 targets needing more than 13 gates). For the root
