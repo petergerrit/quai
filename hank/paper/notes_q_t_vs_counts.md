@@ -205,3 +205,16 @@ named gates have no preferred orientation. Two frames tried (`experiments/growth
 - So with a free orientation the choice of gate hardly matters: the group size sets the count. The same would hold for other groups.
   The price is structure: a turned Howard-Vala gate no longer has Clifford or Pauli injection corrections, and preparing its
   resource state is an open question. The orientation must therefore be stated with every named-gate saving.
+
+Q_T at t=20 (job 1454160, 120 items, none failed; the 48 items also run locally agree to 5e-14). The same 100 random gates on each group:
+
+| Group | Floor | Best | Median |
+|---|---|---|---|
+| Sigma(72x3) | 2.94 | 3.17 | 3.81 |
+| Sigma(168) | 2.74 | 2.98 | 3.60 |
+| Sigma(216x3) | 2.69 | 3.14 | 4.01 |
+| Sigma(360x3) | 2.61 | 2.99 | 3.94 |
+
+- The mean delta on Sigma(168) is .0190(75) below that on Sigma(216x3), although the group is smaller (59 of 100 gates are better).
+- Named and diagonal gates in the tables and figures are for the z7 frame only. The three Howard-Vala classes differ there
+  (Q_T 13.1, 6.5, 19.5), because no Paulis relate them.

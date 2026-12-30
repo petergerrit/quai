@@ -142,3 +142,19 @@ Sigma(168x4), Sigma(60x4), Sigma(120x4)_1, Sigma(720x4).
 - 2.A7, Sigma(168x4) and Sigma(168): no transversal entangling gate on any code, and no Paulis for the measurement route. Open.
 - Not done: a circuit-level fault analysis. Repeating the measurements needs error recovery between rounds, and no efficient recovery
   circuit is known for these nonadditive codes.
+
+## Error rates with ideal recovery (2026-12-30)
+
+`experiments/code_errors.py`: each qutrit depolarised with probability p, Petz recovery (checked against a brute-force calculation on
+a three-qutrit code), logical entanglement infidelity. Not a circuit-level study and not an efficient decoder.
+
+| Code | p=1e-3 | p=1e-2 |
+|---|---|---|
+| bare qutrit | 8.9e-4 | 8.9e-3 |
+| [[5,1,3]]_3 | 1.03e-5 | 1.01e-3 |
+| CSS [[7,1,3]]_3 | 9.5e-6 | 9.4e-4 |
+| Sigma(168) ((7,3,3))_3, mixes 1+6 / 2+5 / 4+3 | 9.7 / 9.7 / 9.8e-6 | 9.6 / 9.6 / 9.7e-4 |
+| Sigma(360x3) ((8,3,3))_3 | 5.7e-6 | 6.0e-4 |
+
+No standard eight-qutrit code was compared, so the lower rate of the last code is not evidence for the group itself.
+A distance-3 code with the full qutrit Clifford group also exists on the 4+3 mix, the mix of one Sigma(168) code.
