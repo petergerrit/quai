@@ -33,6 +33,11 @@ def gate(group: str, name: str) -> np.ndarray:
     d = 3 if group.startswith("S") else 4
     if group == "S1080" and not name.startswith("haar"):
         return dict(get_panel("s1080_aligned"))[name if "@" in name else name + "@0"]
+    if group == "S168" and "@" in name:                      # frame "z7" (stored) or "s4"
+        from swiftbot.experiments.growth_168 import s4_frame
+        name, frame = name.split("@")
+        V = {"z7": lambda: np.eye(3), "s4": s4_frame}[frame]()
+        return _su(V @ dict(get_panel("d3_main"))[name] @ V.conj().T)
     if d == 3:
         return dict(get_panel("d3_main"))[name]
     from swiftbot.experiments.ququart_all import T4, frames

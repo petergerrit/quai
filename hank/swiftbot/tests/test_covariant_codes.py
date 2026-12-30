@@ -20,6 +20,18 @@ def test_multiplicities():
     assert [finite_multiplicity(tr, 4, *x) - su_multiplicity(4, *x) for x in ((0, 7), (9, 0), (4, 3))] == [0, 0, 1]
 
 
+def test_lifts():
+    """Centres and the site mixes they allow."""
+    for g, order in (("S168", 168), ("S1080", 1080), ("s7f", 5040), ("sp43", 51840), ("S648", 648)):
+        assert len(traces(g)) == order, g
+    tr = traces("S168")
+    # no trivial centre condition: three conjugate sites carry a 3, which SU(3) forbids
+    assert finite_multiplicity(tr, 3, 2, 0) == 0 and finite_multiplicity(tr, 3, 0, 3) == 1
+    assert finite_multiplicity(tr, 3, 2, 1) == su_multiplicity(3, 2, 1) == 2
+    tr = traces("sp43")
+    assert all(finite_multiplicity(tr, 4, a, n - a) <= su_multiplicity(4, a, n - a) for n in range(1, 7) for a in range(n + 1))
+
+
 def test_known_qutrit_code():
     C = CovariantCodes("S1080", 0, 5)             # ((5,3,2))_3, arXiv:2402.01638
     c, res, _ = C.solve(C.conditions(2))

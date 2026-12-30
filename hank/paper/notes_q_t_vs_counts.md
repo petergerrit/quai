@@ -47,8 +47,8 @@ The growth differs a lot (last column: gates needed relative to the same gate on
 - r is exact to two gates and sampled at the third (statistical error about 1-2%). It could still fall at later gates.
 - This is the best possible count, not one achieved by a synthesis algorithm. At d=2 the two agree well.
 - A subgroup's larger first step is not a gain: 2^4:A6 with T(x)1 starts at 30 and falls to 10, like Clifford.
-- Neither group is ready to use. 2.A7 has a distance-3 code but not all Paulis; Sp(4,3) has the Paulis but no known
-  distance-3 code. In both, the injection correction for these gates is generally outside the base group.
+- Neither group is ready to use. 2.A7 has a distance-3 code but not all Paulis; Sp(4,3) has the Paulis and, since
+  2026-12-30, a numerical distance-3 code (`notes_fault_tolerance.md`). In both, the injection correction for these gates is generally outside the base group.
 
 ## 4. Correction to the cost note
 

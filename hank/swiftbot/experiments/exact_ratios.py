@@ -36,7 +36,7 @@ def growth(k):
     """Cosets gained per gate, from sweep_runs/growth (largest n reached there)."""
     group, name = k.split("/", 1)
     if name.startswith("haar"):
-        return {"S648": 216}[group]
+        return {"S648": 216, "S168": 168}[group]
     x = json.loads((HANK / f"sweep_runs/growth/d{3 if group[0] == 'S' else 4}_{group}.json").read_text())[name]
     return (x if isinstance(x, dict) else x[0])["next"]
 

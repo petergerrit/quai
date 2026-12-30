@@ -15,17 +15,53 @@ import numpy as np
 from swiftbot.tools.generators import generators, projective_closure
 
 
+def _closure(gens, cap: int = 60000) -> np.ndarray:
+    """All elements of a matrix group, phases kept."""
+    key = lambda A: [x.tobytes() for x in
+                     (np.round(np.stack([A.real, A.imag], -1) * 1e5).astype(np.int64) + 0).reshape(len(A), -1)]
+    F = np.eye(gens[0].shape[0], dtype=complex)[None]
+    seen, parts = set(key(F)), [F]
+    while len(F):
+        new = []
+        for g in gens:
+            C = F @ g
+            keep = [i for i, k in enumerate(key(C)) if not (k in seen or seen.add(k))]
+            new.append(C[keep])
+        if len(seen) > cap:
+            raise ValueError(f"group exceeds {cap} elements")
+        F = np.concatenate(new)
+        parts.append(F)
+    return np.concatenate(parts)
+
+
+@lru_cache(maxsize=None)
+def lift(group: str) -> np.ndarray:
+    """The group as matrices with consistent phases, needed because lam^a lam*^b
+    depends on them. For a perfect group this is the derived subgroup, whose centre
+    may be smaller than Z_d (trivial for Sigma(168), +-1 for Sp(4,3) and 2.A7), so
+    more site mixes are allowed than a - b = 1 mod d. Otherwise Z_d is adjoined."""
+    gens = [np.asarray(g, complex) for g in generators(group)]
+    G = projective_closure(gens)
+    d, r = G.shape[1], np.random.default_rng(0)
+    word = lambda: np.linalg.multi_dot([gens[i] for i in r.integers(len(gens), size=4)])      # short: rounding
+    pairs = [(word(), word()) for _ in range(6)]
+    D = _closure([a @ b @ a.conj().T @ b.conj().T for a, b in pairs], cap=d * len(G))
+    u, _, v = np.linalg.svd(D)
+    D = u @ v
+    centre = np.isclose(np.abs(np.trace(D, axis1=1, axis2=2)), d).sum()
+    if len(D) != centre * len(G):
+        w = np.exp(2j * np.pi * np.arange(d) / d)
+        G = G / np.linalg.det(G)[:, None, None] ** (1 / d)
+        D = (w[:, None, None, None] * G).reshape(-1, d, d)
+    return D
+
+
 def traces(group: str) -> np.ndarray:
-    G = projective_closure(generators(group))
-    d = G.shape[1]
-    return np.trace(G, axis1=1, axis2=2) / np.linalg.det(G) ** (1 / d)
+    return np.trace(lift(group), axis1=1, axis2=2)
 
 
 def finite_multiplicity(tr: np.ndarray, d: int, a: int, b: int) -> int:
-    """dim Hom_G(lam, lam^a lam*^b); zero unless the centre Z_d of SU(d) acts alike.
-    (Transversal phases are free, so the centre may always be adjoined.)"""
-    if (a - b - 1) % d:
-        return 0
+    """dim Hom_G(lam, lam^a lam*^b), from the traces of lift(G)."""
     x = (tr**a * tr.conj() ** (b + 1)).mean()
     assert abs(x - round(x.real)) < 1e-6
     return round(x.real)
@@ -85,9 +121,8 @@ class CovariantCodes:
     """
 
     def __init__(self, group: str, a: int, b: int, size: int | None = None, seed: int = 0):
-        G = projective_closure(generators(group))
+        G = lift(group)
         d = self.d = G.shape[1]
-        G = G / np.linalg.det(G)[:, None, None] ** (1 / d)
         self.G, self.a, self.n = G, a, a + b
         m = finite_multiplicity(np.trace(G, axis1=1, axis2=2), d, a, b)
         self.multiplicity, self.size = m, min(m, size or m)

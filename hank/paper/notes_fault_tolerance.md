@@ -89,8 +89,14 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
 - **Sigma(720x4) and Sigma(120x4)_1 are subgroups of Sp(4,3)** (`experiments/subgroups_of_sp43.py`: explicit unitary, every
   element matched to 1e-15), so the same code serves them. Every group in the d=2,3,4 catalogue now has a distance-3 code.
 - The same search recovers the known ((7,4,3))_4 for 2.A7 and ((5,3,2))_3.
-- **Shortest length for Sp(4,3).** Encoders in lam^a lam*^b exceed those of SU(4) first at n=7 with 4+3 sites (25 against
-  24). When they do not exceed, all encoders are SU(4)-covariant and Eastin-Knill forbids detecting any
+- **((7,3,3))_3 with transversal Sigma(168)**, in three mixes (g + conj(g) sites): 1+6, 2+5, 4+3; residuals below 1e-13, 70
+  equations of full rank. 7+0 gave none in 6 starts. Nothing at n=5 or 6 in any mix (20 starts each). Distance 2 at n=5 (0+5, 1+4, 3+2).
+- **Site mixes, corrected 2026-12-30.** The tool used to demand a - b = 1 mod d. That is right for Sigma(360x3) (centre Z_3) but too
+  strict for Sigma(168) (no centre), 2.A7, Sigma(168x4) and Sp(4,3) (centre +-1). `lift()` now fixes the phases. New mixes tried
+  without success: 2.A7 on 5 (all three mixes, distance 2 and 3), Sp(4,3) on 7 (7+0, 1+6, distance 2), Sigma(168x4) on 5 and
+  Sigma(60) at d=3 on 5 (distance 3, 8 starts, not every mix). Sigma(360x3) on 7 also fails as 7+0 and 1+6 (25 starts).
+- **Shortest length for Sp(4,3).** Encoders in lam^a lam*^b exceed those of SU(4) first at n=7: 4+3 sites (25 against
+  24), and 1+6 and 7+0 (1 against 0; that single encoder detects no error). When they do not exceed, all encoders are SU(4)-covariant and Eastin-Knill forbids detecting any
   single error. So n >= 7 for a ququart logical in the defining representation.
 - 2.A7, Sp(4,3) and Sigma(720x4) contain 16 trace-orthogonal elements, enough for teleportation without the Paulis.
   Sigma(168x4): the search found only 8; Sigma(60x4): 4.
@@ -106,8 +112,11 @@ Full text downloaded and searched by keyword, relevant passages read:
 - 2511.14840, 2604.16023 (intrinsic codes): five-dimensional 3.A6 code, distance 2.
 - 2610.00865: ((7,4,3))_4 for 2.A7; Sp(4,3) not mentioned.
 - 2509.20545: repeats ((5,3,2))_3. 2312.00162: qutrit codes in one SU(3) irrep, only Pauli-type logical gates.
-- 2604.05871: single-qutrit-error-correcting codes from Sigma(168), Sigma(72x3). The group fixes the code states up to a phase, so it
-  gives no logical gates. Closest in spirit; cite.
+- 2604.05871: codes correcting any single-qutrit error from Sigma(168) or Sigma(72x3), at least 12 qutrits. That group fixes the
+  code states up to a phase, so it does not act as a logical gate set; for the Sigma(72x3) code, Sigma(216x3) adds some
+  diagonal logical gates. Closest in spirit; cite.
+- 2403.08999, table: Sigma(168) (there SL(3,2)) on a logical qutrit in four 7-level systems, distance 2. The ((7,3,3))_3 code above
+  uses qutrits only and has distance 3; nothing like it was found.
 - 2504.20847, 2410.02407, 2512.07908, 2603.10981, 2605.22439, 2610.05189, 2612.16341: no overlap.
 
 Also checked: titles of the papers citing 2305.07023, 2403.08999, 2511.14840. Not checked: the papers citing 2402.01638 (the
@@ -116,21 +125,21 @@ citation service refused the request), and anything not on arXiv.
 ## Entangling gates (2026-12-30)
 
 **No transversal entangling gate** between two blocks (one unitary per pair of matching sites) for any code of distance >= 2
-whose transversal group G is the icosahedral group, Sigma(360x3), Sigma(60) at d=3, 2.A7, Sigma(168x4), Sigma(720x4) or Sp(4,3).
+whose transversal group G is the icosahedral group, Sigma(360x3), Sigma(168), Sigma(60) at d=3, 2.A7, Sigma(168x4), Sigma(720x4) or Sp(4,3).
 Argument, not yet checked by anyone else, and resting on the classification of finite linear groups of degree 4, 9, 16:
 
 1. The transversal gates of two blocks act on the logical pair as a finite group H in PU(d^2) (Eastin-Knill), containing G x G.
 2. G x G has no subgroup of the small index an imprimitive H would need, and H of tensor type is local. So an entangling H is
    primitive: either quasisimple type or the normaliser of an extraspecial (Pauli-type) group.
 3. |G|^2 must divide |H|. d=2: 25 divides no such order in PU(4). d=3: only A10 has 5^2, and it has no subgroup of index 14
-   (Sigma(360x3)); A5 x A5 is reducible in its degree-9 representation. d=4: 7^2 (2.A7, PSL(2,7)) allows only A17, whose
+   (Sigma(360x3)); 7^2 (Sigma(168)) divides neither A10 nor the two-qutrit Clifford group; A5 x A5 is reducible in its degree-9 representation. d=4: 7^2 (2.A7, PSL(2,7)) allows only A17, whose
    centre is trivial while SL(2,7) and 2.A7 need -1; 3^8 (Sp(4,3)) divides nothing. Sigma(720x4): order leaves only the
    four-qubit Clifford group, but |tr|^2 = 3 occurs in G and Clifford traces have |tr|^2 = 0 or a power of 2.
 
 Not settled: Sigma(60x4) and Sigma(120x4)_1. Groups inside the Clifford group are not affected (Steane blocks have transversal CNOT).
 
 **By measurement it works when G contains the Paulis.** `experiments/pauli_subgroups.py`: true for the icosahedral group,
-Sigma(360x3) and Sp(4,3) (besides the groups containing the Paulis by construction); false for Sigma(60) at d=3, 2.A7,
+Sigma(360x3) and Sp(4,3) (besides the groups containing the Paulis by construction); false for Sigma(60) and Sigma(168) at d=3, 2.A7,
 Sigma(168x4), Sigma(60x4), Sigma(120x4)_1, Sigma(720x4).
 - Logical Paulis on several blocks are then transversal, so they can be measured with cat states. The resource (Choi) state of any
   Clifford gate, including SUM or CZ between blocks, is fixed by such measurements, as is the logical Bell measurement;
@@ -138,6 +147,6 @@ Sigma(168x4), Sigma(60x4), Sigma(120x4)_1, Sigma(720x4).
 - So Sigma(360x3) and Sp(4,3) codes get every logical Clifford gate this way, and Howard-Vala injection on Sigma(360x3) can be
   completed, at the price of non-transversal Clifford corrections.
 - Sigma(720x4), Sigma(120x4)_1 and Sigma(60x4) can use the ((9,4,3))_4 code, which has the full Sp(4,3).
-- 2.A7 and Sigma(168x4): no transversal entangling gate on any code, and no Paulis for the measurement route. Open.
+- 2.A7, Sigma(168x4) and Sigma(168): no transversal entangling gate on any code, and no Paulis for the measurement route. Open.
 - Not done: a circuit-level fault analysis. Repeating the measurements needs error recovery between rounds, and no efficient recovery
   circuit is known for these nonadditive codes.

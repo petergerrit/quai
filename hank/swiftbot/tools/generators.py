@@ -99,14 +99,16 @@ def _from_blichfeldt(*names: str) -> Callable[[], list[np.ndarray]]:
     return lambda: [np.asarray(_blichfeldt()[n], complex) for n in names]
 
 
-def _psl27() -> list[np.ndarray]:
-    """SL(2,7) on the even functions on F_7 (Weil representation, dimension 4)."""
+def _psl27(sign: int = 1) -> list[np.ndarray]:
+    """SL(2,7) on the even (sign 1, dimension 4) or odd (sign -1, dimension 3)
+    functions on F_7 (Weil representation). The odd part is Sigma(168) in the basis
+    with diag(z, z^2, z^4)-type elements and the cyclic shift."""
     b = np.exp(2j * np.pi / 7)
-    reps = [0, 1, 2, 3]
-    B = np.zeros((7, 4))
+    reps = [0, 1, 2, 3] if sign == 1 else [1, 2, 4]
+    B = np.zeros((7, len(reps)))
     for k, x in enumerate(reps):
         B[x, k] += 1
-        B[-x % 7, k] += 1
+        B[-x % 7, k] += sign
     B /= np.linalg.norm(B, axis=0)
     x = np.arange(7)
     T = np.diag(b ** ((4 * x * x) % 7))                    # x^2 / 2 mod 7
@@ -208,6 +210,7 @@ _ALL = [
     BaseGroup("S216", 3, 72, "Sigma(72x3)"),
     BaseGroup("S648", 3, 216, "Sigma(216x3), one-qutrit Clifford"),
     BaseGroup("S1080", 3, 360, "Sigma(360x3), Valentiner"),
+    BaseGroup("S168", 3, 168, "Sigma(168), PSL(2,7)", lambda: _psl27(-1)),
     # d = 4, primitive with simple normal subgroup
     BaseGroup("s60", 4, 60, "A5", _from_blichfeldt("f1", "f2p", "f3p")),
     BaseGroup("s60x4", 4, 60, "Sigma(60x4)", _from_blichfeldt("f1", "f2", "f3")),
