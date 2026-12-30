@@ -101,7 +101,25 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
   single error. So n >= 7 for a ququart logical in the defining representation.
 - 2.A7, Sp(4,3) and Sigma(720x4) contain 16 trace-orthogonal elements, enough for teleportation without the Paulis.
   Sigma(168x4): the search found only 8; Sigma(60x4): 4.
-- Still missing for all of them: decoding. Existence is numerical. Entangling gates: next section.
+- Still missing for all of them: decoding. Existence is numerical, except for the exact Sp(4,3) code below. Entangling gates: next section.
+
+### An exact ((9,4,3))_4 code for Sp(4,3) (2026-12-30)
+
+`experiments/sp43_closed_form.py` (tested). The symmetric search on lenore found 18 symmetric solutions on the 5+4 mix; the most symmetric
+one is invariant under S4 x S4 (four of the five g sites, all four conj(g) sites). Such encoders are the operators commuting with
+Sp(4,3) on lam x Sym^4 lam = 64 + 36 + 20 + 20 (140 dimensions), a space of dimension 6:
+    E = z1 P64 + z2 P36 + a Qa + b Qb + sqrt6 (X + X^T),
+Qa the 20 in Sym^5 lam, Qb the 20 in its complement, X the real isometry between them.
+- The distance-3 conditions reduce to nine independent equations with rational coefficients (up to sqrt6). Their solution: c = Re(z2 - a) = 3.87747 is the
+  largest root of 1512 X^3 + 19457 X^2 - 60816 X - 144864; Re(z1 - b), Im(z2 - a)^2, Im(z1 - b) = (9/4) Im(z2 - a) and all other constants are in Q(c)
+  (up to the one square root); (Re a, Re b) runs over a conic. So there is a one-parameter family; none of its members is real.
+- Checked: the equations vanish identically modulo the cubic and the conic (sympy); the code built from the formula passes all 36 site pairs to 3e-14
+  and is covariant to 2e-15; 50 points of the family pass to 1e-13; flipping the sign of X fails, as it should.
+- Caveat: the rational coefficients of the nine equations were recognised from double precision (denominators dividing 2^10 9 29, agreement better than 1e-9), not
+  derived by hand. x = y (equal coefficients of X and X^T) was seen in all 84 numerical solutions, not proved to be necessary.
+- The same code serves Sigma(720x4) and Sigma(120x4)_1.
+- Less symmetric versions of the qutrit codes were found too (40 starts per space): Sigma(360x3) 3+5 with order 6 (14 encoders), Sigma(168) 1+6 order 3 (14),
+  4+3 order 6 (12), pure 4+3 order 6 (12). No exact form for these yet.
 
 ### Are the two distance-3 codes new? (literature search 2026-12-30)
 
@@ -170,6 +188,9 @@ mix, `switch_path.py`; g covariance checked for X, Z, F, S).
   start in 170). None on 1+6 or 2+5 (80 and 46 starts). In the solution examined all three-site marginals are maximally mixed too.
 - Pure codes that keep the common transversal S3: 86 flat directions near the Sigma(168) code, 9 of them trivial (site or logical
   unitaries). So the code can be deformed; whether the family reaches the CSS code is being computed (LQ, eight alignments).
+- The walk (`switch_path.py`) comes within 0.03 of the CSS code and then slows down, because the CSS code is a singular point: 962 flat directions there against 86
+  along the way. `switch_blowup.py` treats this: with x = goal + s d the equations for d stay regular at s = 0. Test: branches with
+  86 flat directions do leave the CSS code. Whether the walks from Sigma(168) end on such a branch is still to be checked with their end points.
 - Even if a path exists, it only shows that an error-transparent switching unitary exists. It would act on all seven qutrits at once; no
   circuit is known.
 

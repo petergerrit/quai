@@ -66,3 +66,13 @@ def test_saved_code(path):
         ph = np.trace(M @ g.conj().T) / d
         assert abs(abs(ph) - 1) < 1e-9
         np.testing.assert_allclose(M, ph * g, atol=1e-9)
+
+
+def test_exact_sp43_code():
+    import itertools
+    from swiftbot.experiments import sp43_closed_form as S
+    assert all(r == 0 for r in S.exact_check())
+    parts = S.pieces()
+    V = S.encoder(S.coefficients(-2.0), parts)
+    assert S.violation(V, itertools.combinations(range(9), 2)) < 1e-12
+    assert S.covariance_error(V, parts[-1][777]) < 1e-12
