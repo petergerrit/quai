@@ -11,7 +11,7 @@ log(1/eps) to the required 1e-15..1e-17. That is an extrapolation, and none of t
 """
 import math
 
-from swiftbot.experiments import hopping, phase_gate, phase_gate_more
+from swiftbot.experiments import hopping, kinetic, phase_gate, phase_gate_more
 
 D, SITES, STEPS, EPS = 3, 1000, 50, 1e-8
 LINKS = D * SITES * STEPS
@@ -34,10 +34,11 @@ COUNTS = {"T": (17.3, 27.5, 38.4), "sqrt(T)": (7.7, 13.2, 18.2), "P(2pi/9)": (7.
 
 
 def per_link(name, matter, grouped=False):
-    """(A, B) per link and step; matter is None, 'S' or 'W'. The mass term is included per link. grouped: the new phase, trace and hopping circuits."""
+    """(A, B) per link and step; matter is None, 'S' or 'W'. The mass term is included per link. grouped: the new kinetic, trace and hopping circuits."""
     n, mul, inv, tr, ft, ph, hop = G[name]
     if grouped:
         ph, tr, hop = new_gates(name)
+        ft = (0, 0)
     out = []
     for i in (0, 1):
         c = 2 * ft[i] + ph[i] + (D - 1) * (tr[i] / 2 + (3 * mul + 3 * inv if i == 0 else 0))
@@ -55,24 +56,26 @@ GROUPED = tuple(G)
 
 
 def new_gates(name):
-    """(A, B) of the kinetic-phase and trace gates after grouping, and of the hopping term of hopping.py; the published entry where no new circuit exists."""
+    """(A, B) of the whole kinetic step (kinetic.py, no separate Fourier transform), the grouped trace gate (published where there is no
+    new one) and the hopping term of hopping.py."""
     more = {k: phase_gate.cost(phase_gate_more.compute(*k)) for k in phase_gate_more.GATES}
-    ph = phase_gate.cost(name) if name in phase_gate.QUBITS else more.get((name, "phase"), G[name][5])
-    return ph, more.get((name, "trace"), G[name][3]), hopping.cost(name)
+    return kinetic.cost(name)[0], more.get((name, "trace"), G[name][3]), hopping.cost(name)
 
 
 def shares(name, matter, grouped=False):
     """Total T of the benchmark and the fraction spent in each primitive; 'tunable' = rotations whose angle depends on g and the step."""
     n, mul, inv, tr, ft, ph, hop = G[name]
+    turn = ph[1]
     if grouped:
         ph, tr, hop = new_gates(name)
+        ft, turn = (0, 0), kinetic.cost(name)[1][1]
     a, b = per_link(name, matter, grouped)
     bits = math.log2(LINKS * b / SLOPE / EPS)
     tot, one = a + b * bits, CONST / SLOPE + bits
-    s = {"multiply+invert": 3 * (D - 1) * (mul + inv), "Fourier": 2 * (ft[0] + ft[1] * bits), "phase": ph[0] + ph[1] * bits,
+    s = {"multiply+invert": 3 * (D - 1) * (mul + inv), "Fourier": 2 * (ft[0] + ft[1] * bits), "phase" if not grouped else "kinetic": ph[0] + ph[1] * bits,
          "trace": (D - 1) / 2 * (tr[0] + tr[1] * bits)}
     s["matter"] = tot - sum(s.values())
-    s["tunable"] = (ph[1] + (D - 1) / 2 * tr[1]) * one
+    s["tunable"] = (turn + (D - 1) / 2 * tr[1]) * one
     return tot * LINKS, {k: v / tot for k, v in s.items()}
 
 
@@ -137,7 +140,7 @@ def main() -> None:
             print(f"  {name:13s} {tot * LINKS:.1e} T{pub}, rotations {rot * t / tot:4.0%} of it, {t:.0f} T each | "
                   + ", ".join(f"{g} {tot / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:])
                   + f" | against ancilla-free T: " + ", ".join(f"{(tof + rot * rotation('T', eps)) / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:]))
-    print("\nFactor from one new gate when the new phase, trace and hopping circuits are used")
+    print("\nFactor from one new gate when the new kinetic, trace and hopping circuits are used")
     for matter in (None, "S", "W"):
         for name in GROUPED:
             a, b = per_link(name, matter, True)

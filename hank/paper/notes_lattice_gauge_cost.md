@@ -139,6 +139,54 @@ Benchmark totals with all new circuits (phase, trace, hopping), T gates:
 - Gain from one extra gate on top: T24 1.20-1.81 (staggered), 1.29-1.82 (Wilson); sqrt(T) and P(2pi/9) still lose.
 - The staggered and Wilson columns of the earlier tables in this file use the published hopping term.
 
+## Kinetic step without the full Fourier transform (`experiments/kinetic.py`)
+
+exp(-i tau H_E) = U^dag (phases) U needs a U that separates the *eigenvalues* of H_E, not all matrix elements of all irreps. For the SU(3) groups g = h q with h in Delta(27):
+Fourier transform on p and q; for p != 0 the sum r + p q is the column index, on which q acts digit by digit as the 3x3 matrix itself; what is left of q carries only the irreps of the
+small quotient (Z2, Z4, Q8, SL(2,3)). For p = 0 only the state p = q = r = 0 matters, except for Sigma(216x3), where the 8's split by a character of a Z3 (one more flagged cube-root
+phase). For BT and BO the same holds with Q8 and its two-dimensional irrep. A qutrit Hadamard on two qubits costs 2 rotations and 4 T instead of 10 rotations; asking only "uniform state?" costs 1.
+
+| Whole kinetic step per link | published (2 transforms + phase) | rotations | new | rotations | T, Toffolis | qubits | ratio at log2(1/eps) = 53 |
+|---|---|---|---|---|---|---|---|
+| Q8 | 102 + 9.2 log2(1/eps) | 8 | 46 + 2.3 log2(1/eps) | 2 | 0, 4 | 5 | 3.5 |
+| BT | 490 + 133.4 log2(1/eps) | 116 | 220 + 5.8 log2(1/eps) | 5 | 34, 20 | 9 | 14.4 |
+| BO | 1021 + 170.2 log2(1/eps) | 148 | 377 + 6.9 log2(1/eps) | 6 | 42, 40 | 15 | 13.5 |
+| Delta(27) | 1306 + 161.0 log2(1/eps) | 140 | 156 + 9.2 log2(1/eps) | 8 | 12, 10 | 11 | 15.3 |
+| Delta(54) | 2352 + 239.2 log2(1/eps) | 208 | 252 + 14.9 log2(1/eps) | 13 | 20, 16 | 10 | 14.4 |
+| Sigma(36x3) | 4576 + 404.8 log2(1/eps) | 352 | 318 + 17.2 log2(1/eps) | 15 | 26, 22 | 13 | 21.1 |
+| Sigma(72x3) | 15543 + 731.4 log2(1/eps) | 636 | 438 + 25.3 log2(1/eps) | 22 | 40, 28 | 16 | 30.5 |
+| Sigma(216x3) | 27524 + 991.3 log2(1/eps) | 862 | 1397 + 50.6 log2(1/eps) | 44 | 82, 130 | 33 | 19.6 |
+
+- Checked as complete circuits (register and ancillas, random state over all group elements) against exp(-i tau H_E) computed from the group: error at most 3e-14 for all eight groups, ancillas return to 0.
+- The published transforms are not wrong; they do more. They are still needed wherever the irrep labels and matrix indices themselves are wanted. This step replaces them only inside exp(-i tau H_E).
+- Upper bounds: neighbouring pieces were merged by hand, no optimiser was run, and flags are uncomputed with Toffolis.
+- Not claimed as new without a literature check: the scheme is the usual induction along a normal subgroup, stopped early.
+
+Benchmark totals with all new circuits (kinetic step, trace, hopping), T gates. **These replace the "grouped" and "new" totals above.**
+
+| | pure gauge, published | new | staggered, published | new | Wilson, published | new |
+|---|---|---|---|---|---|---|
+| Q8 | 1.7e8 | 5.6e7 (3.0x) | 7.6e8 | 1.1e8 (7.1x) | 2.6e9 | 2.7e8 (9.6x) |
+| BT | 1.4e9 | 2.7e8 (5.0x) | 2.3e9 | 4.5e8 (5.2x) | 5.3e9 | 9.9e8 (5.3x) |
+| BO | 2.0e9 | 6.4e8 (3.1x) | 3.9e9 | 8.3e8 (4.7x) | 9.7e9 | 1.4e9 (6.9x) |
+| Delta(27) | 1.7e9 | 3.8e8 (4.5x) | 3.7e9 | 5.5e8 (6.6x) | 9.6e9 | 1.1e9 (8.8x) |
+| Delta(54) | 3.8e9 | 4.4e8 (8.6x) | 7.2e9 | 6.2e8 (11.6x) | 1.8e10 | 1.2e9 (14.9x) |
+| Sigma(36x3) | 4.4e9 | 6.7e8 (6.5x) | 1.0e10 | 9.3e8 (10.7x) | 2.7e10 | 1.7e9 (15.7x) |
+| Sigma(72x3) | 1.0e10 | 2.1e9 (4.8x) | 1.6e10 | 2.5e9 (6.6x) | 3.6e10 | 3.7e9 (9.8x) |
+| Sigma(216x3) | 2.1e10 | 9.5e9 (2.2x) | 3.7e10 | 1.0e10 (3.7x) | 8.7e10 | 1.2e10 (7.4x) |
+
+- Staggered shares now: multiplication and inversion 37-64% (Q8 12%), kinetic step 6-24%, trace 6-20% (Sigma(216x3) 47%, still the published circuit), hopping and mass 5-39% (Q8 47%).
+  The next target is multiplication and inversion, then the Sigma(216x3) trace gate.
+- Gain from one extra gate on top: T24 1.03-1.49 (pure gauge), 1.06-1.61 (staggered), 1.12-1.68 (Wilson); sqrt(T) and P(2pi/9) still lose (0.90-1.00). With good circuits Toffolis dominate, so
+  the choice of the extra gate matters less for the large groups.
+- The shares, T24 factors and alignment bounds in the earlier sections were computed with the published transforms. With the new kinetic step, aligning g and the step gains at most 1.55x (Q8) and
+  1.03-1.15x (others) with staggered fermions, 3.0x (Q8) and 1.03-1.26x (others) in pure gauge.
+
+## QASM files (`circuits/qasm`, written by `experiments/qasm.py`)
+
+OpenQASM 2.0 with qelib1.inc for every circuit made here: kinetic step and hopping step (8 groups each), phase gates for use after the published transform (7), trace gates (Q8, BT, Delta(54)).
+Each file is read back with the qiskit parser, simulated, and compared with the exact operator (error at most 3e-14) and with the gate counts used in the cost model.
+
 ## Choosing g and the Trotter step to align angles
 
 Phase-gate angles scale as g^2 tau, trace-gate angles as tau/g^2, so both units can be chosen independently. Generic values all cost about the same; the cost drops only
@@ -164,4 +212,5 @@ So grouping gives nearly all of the gain at any g and tau. Only pure-gauge Q8 ke
 
 ## Not done
 
-Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); a cheaper Fourier transform, now the largest item.
+Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); cheaper multiplication and inversion, now the largest item; a grouped trace gate for Sigma(216x3), BO,
+Delta(27), Sigma(36x3) and Sigma(72x3); QASM for the published multiplication, inversion and trace gates.

@@ -201,8 +201,9 @@ def hopping_step(name, theta):
     return C, N
 
 
-def check(name, theta=0.37, seed=0):
-    C, N = hopping_step(name, theta)
+def states(name, theta=0.37, seed=0):
+    """Random state of register and both sites (ancillas 0), and the exact step applied to it; normalised, over all wires."""
+    N = 2 if name[0] in "QB" else 3
     rng = np.random.default_rng(seed)
     nb, M, a = len(bits(name)), hp.matrices(), hp.fock(2 * N)
     psi, want = (np.zeros((2**nb, 4**N, 4), complex) for _ in range(2))
@@ -217,8 +218,13 @@ def check(name, theta=0.37, seed=0):
         w, e = np.linalg.eigh(H + H.conj().T)
         want[i, :, 0] = (e * np.exp(-1j * theta * w)) @ (e.conj().T @ v)
     s = np.linalg.norm(psi)
-    got = C.apply(psi / s)
-    return np.linalg.norm(got - want.reshape(-1) / s), C
+    return psi.reshape(-1) / s, want.reshape(-1) / s
+
+
+def check(name, theta=0.37, seed=0):
+    C, _ = hopping_step(name, theta)
+    psi, want = states(name, theta, seed)
+    return np.linalg.norm(C.apply(psi) - want), C
 
 
 def main() -> None:
