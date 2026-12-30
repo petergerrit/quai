@@ -183,3 +183,19 @@ Reference gates matched per gate, from the mean log distance, at the largest n i
   (.107, .119, .136, .154), but up to n=5 it is worse than T(x)1. The estimated 1.3x gain is not seen at these
   accuracies; do not quote it as established. On 2.A7 the longer run (20 targets, n=3) gives .433(12) against .443, so
   T4 follows the law there. On Sp(4,3) it has only n=1,2, too few to test.
+
+## 12. Sigma(168) at d=3 (2026-12-30)
+
+168 elements, trivial centre, a 2-design but not a 3-design (sixth trace moment 7 against 6). It contains no qutrit Paulis, so
+named gates have no preferred orientation. Two frames tried (`experiments/growth_168.py`): "z7", with seven diagonal elements, and
+"s4", with 24 signed permutation matrices. Reference: Howard-Vala on the qutrit Clifford group, 60 targets as in section 11.
+
+| Gate | Growth, z7 | Growth, s4 | Exact saving (better frame) | log-distance fall: measured / law |
+|---|---|---|---|---|
+| U_S | 166 | 19 | 2.72(4), n=3 | .651(14) / .639 |
+| Howard-Vala (1,1,0) | 23 | 37 | 1.87(3), n=4 | .413(12) / .450 |
+| random gate (haar000) | 168 | - | 2.76(4), n=3 | .683(18) / .640 |
+| P(theta), five angles | 23 | 17-18 | not run | |
+
+- The largest possible growth is about 168 per gate, so U_S in the z7 frame is close to the best any single gate can do.
+- Only two frames were tried; other orientations may help Howard-Vala.
