@@ -181,7 +181,7 @@ class CovariantCodes:
     def solve(self, F: np.ndarray, starts: int = 20, seed: int = 0):
         """(c, residual, rank deficit of the equations at c), best over starts."""
         from scipy.optimize import least_squares
-        m, rng, best = self.size, np.random.default_rng(seed), (None, np.inf, None)
+        m, rng, best = F.shape[1], np.random.default_rng(seed), (None, np.inf, None)
         c = lambda x: x[:m] + 1j * x[m:]
         fun = lambda x: np.append(np.einsum("a,kab,b->k", c(x).conj(), F, c(x), optimize=True).real, x @ x - 1)
 
