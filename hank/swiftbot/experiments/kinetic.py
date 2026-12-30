@@ -88,8 +88,13 @@ def act_v(C):
     C.x("rh"); C.cx("D", "rh"); C.cz("s", "rh"); quarter(C, "t", "rh"); C.cx("D", "rh"); C.x("rh")
 
 
+def shear(C):
+    """diag(1, w^2, w^2) on r (conjugate for p = 2), up to a phase depending on p"""
+    C.cx("rh", "rl"); C.cx("ph", "rl"); C.rz("rl", -W); C.cx("ph", "rl"); C.cx("rh", "rl")
+
+
 def act_x(C):
-    C.close("r", A2 / 2); C.cx("ph", "rh"); C.rz("rh", W); C.cx("ph", "rh"); C.open("r", A2 / 2)
+    C.close("r", A2 / 2); shear(C); C.open("r", A2 / 2)
     C.x("rh"); C.ccx("rh", "pl", C.new("G")); C.x("rh"); quarter(C, "u", "G")
 
 
@@ -196,7 +201,7 @@ def sigma216(C):
         C.cx("pl", "G0"); C.x("G0"); C.phase("G0", PI / 2); C.x("G0"); C.cx("pl", "G0")
         C.cx("G", "G0"); C.x("G0"); C.cx("rh", "G0")
     C.open("r", A2 / 2); C.both(flag, middle); C.close("r", A2 / 2)
-    C.cx("ph", "rh"); C.rz("rh", W); C.cx("ph", "rh")
+    shear(C)
     C.open("r", A2 / 2); C.both(flag, lambda: quarter(C, "u", "G")); C.close("r", A2 / 2)
     # p != 0: D^y on r, the y-dependent scalar centred on y = 1
     C.new("f1"); C.new("f2"); C.new("f3")
@@ -206,9 +211,9 @@ def sigma216(C):
     # with yh complemented, yh + yl = [y = 0] + ... : y = 0 -> yh = 1, yl = 0; 1 -> 1, 1; 2 -> 0, 1
     C.both(y_not_1, lambda: C.signed("f1", "yh", 4 * PI / 9))
     C.x("yh")
-    C.both(lambda: (C.ccx("rh", "yl", "f1"), C.ccx("f1", "pl", "f2"), C.cx("ph", "yh")), lambda: C.signed("f2", "yh", W))
-    # p = 0: k = (q, r) with nonzero flags ql, rl and signs qh, rh. K = [p = 0, k != 0], D = [p = 0, k = 0]
     C.cx("rh", "rl")
+    C.both(lambda: (C.ccx("rl", "yl", "f1"), C.ccx("f1", "pl", "f2"), C.cx("ph", "yh")), lambda: C.signed("f2", "yh", -W))
+    # p = 0: k = (q, r) with nonzero flags ql, rl and signs qh, rh. K = [p = 0, k != 0], D = [p = 0, k = 0]
     C.zero("pl", "ql", "PQ"); C.x("rl"); C.ccx("PQ", "rl", C.new("D")); C.x("rl")
     C.cx("pl", C.new("K")); C.cx("D", "K"); C.x("K")
     # left multiplication of the Q8 digits by q_k, k = (0, 1) q_k
@@ -222,20 +227,6 @@ def sigma216(C):
     C.both(compute, lambda: p0(lambda: (C.ccx("T1", "pl", "Uk"), C.ccx("T2", "pl", "Tk"), C.ccx("T3", "pl", "Sk"))))
     C.cx("u", "t"); C.ccx("Uk", "t", "s"); C.cx("u", "t"); C.ccx("Tk", "t", "s")
     C.cx("Sk", "s"); C.cx("Tk", "t"); C.cx("Uk", "u")
-    # cube-root phase omega^(k' . (y, 2 u_old)), k' = (0, 1) q'
-    for k in ("tu", "g1", "g2", "J", "nz", "sg", "g3"):
-        C.new(k)
-
-    def trit():
-        C.ccx("t", "u", "tu")
-        for a in ("t", "u", "tu"): C.cx(a, "g3")                                  # g3 = t or u
-        C.ccx("g3", "yl", "g1"); C.cx("u", "g3"); C.x("g3")                       # g3 = 1 + t + tu
-        C.cx("Uk", "u"); C.ccx("u", "g3", "g2"); C.cx("Uk", "u")
-        C.ccx("g1", "g2", "J")
-        C.cx("yh", "tu"); C.ccx("J", "tu", "nz"); C.cx("g1", "nz"); C.cx("g2", "nz")
-        C.x("tu"); C.ccx("g1", "tu", "sg"); C.x("tu"); C.cx("J", "sg"); C.cx("s", "sg"); C.x("sg")
-        C.ccx("nz", "K", "f1")
-    C.both(trit, lambda: C.signed("f1", "sg", W))
     # q8 D^y = D^y (D^-y q8 D^y)
     C.cswap("yh", "t", "u"); C.ccx("yl", "t", "s"); C.ccx("yl", "u", "t"); C.ccx("yl", "t", "u"); C.cswap("yh", "t", "u")
     # Q8 part: s = 1: t = row, u = column of the two-dimensional irrep; s = 0: one-dimensional irreps
@@ -270,6 +261,15 @@ def sigma216(C):
 
 
 BUILD = {"Q8": q8, "BT": bt, "BO": bo, "Delta(27)": delta27, "Delta(54)": delta54, "Sigma(36x3)": sigma36, "Sigma(72x3)": sigma72, "Sigma(216x3)": sigma216}
+
+
+def sparse_permute(gates, at, n, idx):
+    """x, cx, ccx on wire names applied to basis states"""
+    for op in gates:
+        on = np.ones(len(idx), bool)
+        for w in op[1:-1]: on &= (idx >> (n - 1 - at[w]) & 1) != 0
+        idx = np.where(on, idx ^ (1 << (n - 1 - at[op[-1]])), idx)
+    return idx, None
 
 
 def compact(name, C, rot):
@@ -313,7 +313,7 @@ def kinetic_step(name, tau):
 def hamiltonian(name):
     if name[0] in "QB":
         return pm.hamiltonian(name)
-    if name in pg.QUBITS:
+    if name in pg.QUBITS and name != "Sigma(72x3)":                              # digits as in hopping.matrices
         return pg.hamiltonian(name)[0]
     M, lab = hp.matrices(), list(itertools.product(*(range(hp.LEVELS[k]) for k in hp.SHAPE[name])))
     els = np.array([np.linalg.multi_dot([np.linalg.matrix_power(M[k], d) for k, d in zip(hp.SHAPE[name], x)]) for x in lab])

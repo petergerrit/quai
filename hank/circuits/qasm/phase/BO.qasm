@@ -1,7 +1,7 @@
 OPENQASM 2.0;
 include "qelib1.inc";
-// BO: exp(-i tau H_E) after the published Fourier transform, up to a global phase
-// group element = ordered product of generators with digits a b c d (pair dh dl: 00, 01, 10 = 0, 1, 2) e; see swiftbot/experiments/hopping.py for the matrices
+// BO: exp(-i tau H_E) in the irrep basis of the published Fourier transform (in its register layout), up to a global phase
+// group element = ordered product of generators with digits a b c d (pair dh dl: 00, 01, 10 = 0, 1, 2) e
 // ancillas start and end in 0. 0 T, 10 Toffoli, 4 rotations that are not multiples of pi/4
 gate phase_bo(tau) a,b,c,dh,dl,e,anc_o,anc_x3,anc_x1,anc_x2,anc_b
 {

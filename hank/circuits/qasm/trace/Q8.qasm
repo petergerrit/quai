@@ -1,7 +1,7 @@
 OPENQASM 2.0;
 include "qelib1.inc";
 // Q8: exp(-i theta Re tr U(g)) on group elements
-// group element = ordered product of generators with digits a b c; see swiftbot/experiments/hopping.py for the matrices
+// group element = ordered product of generators with digits a b c; see matrices() in swiftbot/experiments/hopping.py
 // ancillas start and end in 0. 0 T, 2 Toffoli, 2 rotations that are not multiples of pi/4
 gate trace_q8(theta) a,b,c,anc_o
 {

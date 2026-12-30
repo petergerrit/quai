@@ -20,9 +20,11 @@ LEVELS = dict(a=2, b=2, c=2, d=3, e=2, p=3, q=3, r=3, s=2, t=2, u=2, y=3)
 
 
 def matrices():
+    """Generators of the register layouts. y is D0 = exp(4 pi i/9) diag(1, w^2, w^2) = C^-1 D and u = D0 V D0^-1, not D and D V D^-1 as in arXiv:2611.08161:
+    then V, u, y generate SL(2,3) (Q8 without y) acting on the digits q, r without extra phases. The elements covered are the same."""
     h = (1 + 1j) / 2
     V = -1j / 3**0.5 * np.array([[1, 1, 1], [1, W3, W3**2], [1, W3**2, W3]])
-    D = np.exp(4j * PI / 9) * np.diag([1, 1, W3])
+    D = np.exp(4j * PI / 9) * np.diag([1, W3**2, W3**2])
     return {"a": -np.eye(2), "b": np.array([[0, 1], [-1, 0]]), "c": np.diag([1j, -1j]), "d": np.array([[-h, -h], [h.conjugate(), -h.conjugate()]]),
             "e": np.array([[1, -1j], [-1j, 1]]) / 2**0.5, "p": W3 * np.eye(3), "q": np.diag([1, W3, W3**2]),
             "r": np.array([[0, 1, 0], [0, 0, 1], [1, 0, 0]]), "s": V @ V, "t": V, "u": D @ V @ D.conj().T, "y": D}
@@ -82,7 +84,7 @@ def digit_gates(name, g):
         elif x in "det":
             out += diagonalised(x)
         elif x == "u":
-            out += diagonalised(x, [("phase", {2: 2 * PI / 3})])
+            out += diagonalised(x, [("phase", {0: 2 * PI / 3})])
     return out
 
 
@@ -99,7 +101,7 @@ COST = {
     "s": (0, 2, 0),      # one controlled fermionic swap and CZs (Delta(54)); part of t for the larger groups
     "t": (10, 0, 4),     # V^(2s+t): basis 2 T and 2 rotations, twice; two controlled S (3 T each); CZs for s
     "u": (10, 0, 6),     # the same conjugated by omega on one mode
-    "y": (0, 12, 6),     # exp(4 pi i y N/9): N has two bits (1 AND), y two: four products (4 ANDs), 4 rotations; omega^(y n2): 1 AND, 2 rotations
+    "y": (0, 12, 6),     # exp(-2 pi i y N/9): N has two bits (1 AND), y two: four products (4 ANDs), 4 rotations; omega^(y n0): 1 AND, 2 rotations
 }
 
 
@@ -185,7 +187,7 @@ def check_controlled():
         assert np.isclose(signed(nz & (i ^ j ^ ij), h ^ maj), w(x * N))                                               # p
         par = n0 ^ n1 ^ n2
         bits = (l & par) + 2 * (h & par) + 2 * (l & maj) + 4 * (h & maj)
-        assert np.isclose(np.exp(4j * PI / 9 * bits) * signed(nz & n2, h), np.exp(4j * PI / 9 * x * N) * w(x * n2))   # y
+        assert np.isclose(np.exp(-2j * PI / 9 * bits) * signed(nz & n0, h), np.exp(4j * PI / 9 * x * N) * w(2 * x * (n1 + n2)))   # y
         for e in (0, 1):
             assert np.isclose(np.exp(1j * PI / 4 * ((e & n0) - (e & n1))), np.exp(1j * PI / 4 * e * (n0 - n1)))       # e
     I, X, Z = np.eye(2), np.array([[0, 1], [1, 0]]), np.diag([1, -1])

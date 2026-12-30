@@ -13,8 +13,10 @@ import numpy as np
 from swiftbot.experiments import hopping as hp
 from swiftbot.experiments import hopping_circuit as hc
 from swiftbot.experiments import kinetic as kn
+from swiftbot.experiments import multiply as mu
 from swiftbot.experiments import phase_gate as pg
 from swiftbot.experiments import phase_gate_more as pm
+from swiftbot.experiments import trace_gate as tg
 
 PI = np.pi
 NAMED = {1: "t", 2: "s", 3: "s t", 4: "z", 5: "z t", 6: "sdg", 7: "tdg"}
@@ -34,6 +36,9 @@ def diagonal(circ, x):
     return C
 
 
+PUB = "exp(-i tau H_E) in the irrep basis of the published Fourier transform (in its register layout), up to a global phase"
+
+
 def catalogue():
     """(kind, group) -> (function of the angle returning a Circuit, angle of the check, parameter name, what it does)"""
     out = {}
@@ -41,10 +46,14 @@ def catalogue():
         out["kinetic", name] = (lambda x, n=name: kn.kinetic_step(n, x)[0], 0.7, "tau", "exp(-i tau H_E) on group elements, H_E = sum over gamma in Gamma of (1 - R(gamma)), up to a global phase")
         out["hopping", name] = (lambda x, n=name: hc.hopping_step(n, x)[0], 0.37, "theta", "exp(-i theta (psi1^dag U(g) psi2 + h.c.)); f = psi1, g = psi2, Jordan-Wigner in wire order")
     for name in pg.QUBITS:
-        out["phase", name] = (lambda x, n=name: diagonal(pg.circuit(n), x), 0.7, "tau", "exp(-i tau H_E) after the published Fourier transform, up to a global phase")
+        out["phase", name] = (lambda x, n=name: diagonal(pg.circuit(n), x), 0.7, "tau", PUB)
     for name, gate in pm.GATES:
-        what = "exp(-i tau H_E) after the published Fourier transform, up to a global phase" if gate == "phase" else "exp(-i theta Re tr U(g)) on group elements"
+        what = PUB if gate == "phase" else "exp(-i theta Re tr U(g)) on group elements"
         out[gate, name] = (lambda x, n=name, k=gate: diagonal(pm.compute(n, k), x), 0.7, "tau" if gate == "phase" else "theta", what)
+    for name in tg.NAMES:
+        out["trace", name] = (lambda x, n=name: diagonal(tg.compute(n), x), 0.7, "theta", "exp(-i theta Re tr U(g)) on group elements")
+    for name in hp.SHAPE:
+        out["multiply", name] = (lambda x, n=name: mu.multiply(n), 0.0, "", "|g>|h> -> |g>|g h>; reversed: |g>|h> -> |g>|g^-1 h>")
     return out
 
 
@@ -60,8 +69,8 @@ def number(x):
 def text(kind, name, build, x, par, what):
     A, B = build(1.0), build(2.0)
     t, tof, rot = build(x).counts()
-    data = [w for w in A.at if w in kn.bits(name) or (kind == "hopping" and w[0] in "fg")]
-    label = {w: w if w in data else "anc_" + w.lower() for w in A.at}
+    data = A.data if kind == "multiply" else [w for w in A.at if w in kn.bits(name) or (kind == "hopping" and w[0] in "fg")]
+    label = {w: ("g_" + w[1:] if w[0] == "1" else "h_" + w if kind == "multiply" else w) if w in data else "anc_" + w.lower() for w in A.at}
     anc = [w for w in A.at if w not in data]
     gate = f"{kind}_{name.lower().replace('(', '').replace(')', '')}"
     lines = []
@@ -81,11 +90,11 @@ def text(kind, name, build, x, par, what):
     order = " ".join(k + (" (pair " + k + "h " + k + "l: 00, 01, 10 = 0, 1, 2)" if hp.LEVELS[k] == 3 else "") for k in hp.SHAPE[name])
     return "\n".join([
         "OPENQASM 2.0;", 'include "qelib1.inc";', f"// {name}: {what}",
-        f"// group element = ordered product of generators with digits {order}; see swiftbot/experiments/hopping.py for the matrices",
+        f"// group element = ordered product of generators with digits {order}" + ("" if kind == "phase" else "; see matrices() in swiftbot/experiments/hopping.py"),
         f"// ancillas start and end in 0. {t} T, {tof} Toffoli, {rot} rotations that are not multiples of pi/4",
-        f"gate {gate}({par}) {','.join(label[w] for w in A.at)}", "{"] + ["  " + x for x in lines] + ["}",
+        f"gate {gate}{f'({par})' if par else ''} {','.join(label[w] for w in A.at)}", "{"] + ["  " + x for x in lines] + ["}",
         f"qreg q[{len(data)}];", f"qreg anc[{len(anc)}];",
-        f"{gate}({x}) " + ",".join(f"q[{data.index(w)}]" if w in data else f"anc[{anc.index(w)}]" for w in A.at) + ";", ""])
+        f"{gate}{f'({x})' if par else ''} " + ",".join(f"q[{data.index(w)}]" if w in data else f"anc[{anc.index(w)}]" for w in A.at) + ";", ""])
 
 
 def read(path):
@@ -115,9 +124,20 @@ def exact(kind, name, n, x):
         psi, want = hc.states(name, x)
         i = np.flatnonzero(abs(psi) + abs(want))
         return i, psi[i], want[i]
+    if kind == "multiply":                                                        # superposition of random pairs (all pairs: multiply.check)
+        tab, idx = mu.table(name)
+        rng, N, m = np.random.default_rng(0), len(idx), len(kn.bits(name))
+        g, h = np.divmod(rng.choice(N * N, min(N * N, 20000), replace=False), N)
+        v = rng.normal(size=len(g)) + 1j * rng.normal(size=len(g))
+        v /= np.linalg.norm(v)
+        return ((idx[g] << m) | idx[h]) << (n - 2 * m), v, (((idx[g] << m) | tab[g, h]) << (n - 2 * m), v)
     i, v, want = kn.states(name, n, tau=x)
     if kind == "kinetic":
         return i, v, want
+    if kind == "trace" and name in tg.NAMES:
+        tr, idx = tg.values(name)
+        assert (idx << (n - len(kn.bits(name))) == i).all()
+        return i, v, v * np.exp(-1j * x * tr)
     if kind == "trace":
         return i, v, v * np.exp(-1j * x * np.trace(pm.product(pm.generators(name), pm.labels(name)), axis1=1, axis2=2).real)
     lam = pg.run(name, pg.encode(pg.labels(name))) if name in pg.QUBITS else pm.check(name, "phase")[1]
@@ -128,8 +148,9 @@ def verify(path, kind, name, x):
     """Distance of the file's output from the exact output after removing one global phase; also the gate counts of the file."""
     gates, n = read(path)
     i, v, want = exact(kind, name, n, x)
+    i2, want = want if isinstance(want, tuple) else (i, want)
     j, out = kn.sparse_run(gates, n, i, v)
-    k, at = np.unique(np.concatenate([i, j]), return_inverse=True)
+    k, at = np.unique(np.concatenate([i2, j]), return_inverse=True)
     a, b = np.zeros(len(k), complex), np.zeros(len(k), complex)
     a[at[:len(i)]], b[at[len(i):]] = want, out
     z = np.vdot(b, a)

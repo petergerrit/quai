@@ -1,7 +1,7 @@
 OPENQASM 2.0;
 include "qelib1.inc";
 // BT: exp(-i theta (psi1^dag U(g) psi2 + h.c.)); f = psi1, g = psi2, Jordan-Wigner in wire order
-// group element = ordered product of generators with digits a b c d (pair dh dl: 00, 01, 10 = 0, 1, 2); see swiftbot/experiments/hopping.py for the matrices
+// group element = ordered product of generators with digits a b c d (pair dh dl: 00, 01, 10 = 0, 1, 2); see matrices() in swiftbot/experiments/hopping.py
 // ancillas start and end in 0. 16 T, 8 Toffoli, 16 rotations that are not multiples of pi/4
 gate hopping_bt(theta) a,b,c,dh,dl,f0,f1,g0,g1,anc_a0,anc_a1
 {

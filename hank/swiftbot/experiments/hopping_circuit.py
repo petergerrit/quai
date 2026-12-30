@@ -129,7 +129,7 @@ def group_element(C, name, n):
                 C.givens(n[x[1]], n[x[2]], x[3])
 
     def eigen(key):
-        Y = ([("phase", {2: W})] if key == "u" else []) + hp.eigenbasis(M["t"] if key in "tu" else M[key])
+        Y = ([("phase", {0: W})] if key == "u" else []) + hp.eigenbasis(M["t"] if key in "tu" else M[key])
         y = np.linalg.multi_dot([np.eye(len(n)), np.eye(len(n))] + [hp.one_body(x, len(n)) for x in Y])
         return Y, np.angle(np.diag(y.conj().T @ M[key] @ y))
     for k in keys[::-1]:
@@ -174,12 +174,12 @@ def group_element(C, name, n):
                         C.cz("s", m)
             basis(Y, False)
         elif k == "y":
-            C.both(lambda: (C.cx(h, l), C.ccx(l, n[2], "A0")), lambda: C.signed("A0", h, W))
+            C.both(lambda: (C.cx(h, l), C.ccx(l, n[0], "A0")), lambda: C.signed("A0", h, W))
 
             def products():
                 for d, i in ((l, 1), (h, 2)):
                     for m, j in ((n[0], 1), ("A0", 2)):
-                        C.ccx(d, m, "A1"); C.phase("A1", 4 * PI / 9 * i * j); C.ccx(d, m, "A1")
+                        C.ccx(d, m, "A1"); C.phase("A1", -2 * PI / 9 * i * j); C.ccx(d, m, "A1")
             C.both(lambda: (C.cx(n[0], n[1]), C.cx(n[0], n[2]), C.ccx(n[1], n[2], "A0"), C.cx(n[0], "A0"), C.cx(n[1], n[0]), C.cx(n[2], n[0])), products)
 
 

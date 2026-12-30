@@ -1,17 +1,17 @@
 OPENQASM 2.0;
 include "qelib1.inc";
 // Sigma(216x3): exp(-i theta (psi1^dag U(g) psi2 + h.c.)); f = psi1, g = psi2, Jordan-Wigner in wire order
-// group element = ordered product of generators with digits p (pair ph pl: 00, 01, 10 = 0, 1, 2) q (pair qh ql: 00, 01, 10 = 0, 1, 2) r (pair rh rl: 00, 01, 10 = 0, 1, 2) s t u y (pair yh yl: 00, 01, 10 = 0, 1, 2); see swiftbot/experiments/hopping.py for the matrices
+// group element = ordered product of generators with digits p (pair ph pl: 00, 01, 10 = 0, 1, 2) q (pair qh ql: 00, 01, 10 = 0, 1, 2) r (pair rh rl: 00, 01, 10 = 0, 1, 2) s t u y (pair yh yl: 00, 01, 10 = 0, 1, 2); see matrices() in swiftbot/experiments/hopping.py
 // ancillas start and end in 0. 40 T, 48 Toffoli, 46 rotations that are not multiples of pi/4
 gate hopping_sigma216x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,yh,yl,f0,f1,f2,g0,g1,g2,anc_a0,anc_a1
 {
   cx yh,yl;
-  ccx yl,g2,anc_a0;
+  ccx yl,g0,anc_a0;
   rz(-2*pi/3) yh;
   cx anc_a0,yh;
   rz(2*pi/3) yh;
   cx anc_a0,yh;
-  ccx yl,g2,anc_a0;
+  ccx yl,g0,anc_a0;
   cx yh,yl;
   cx g0,g1;
   cx g0,g2;
@@ -20,16 +20,16 @@ gate hopping_sigma216x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,yh,yl,f0,f1,f2,g0,g1,g2,a
   cx g1,g0;
   cx g2,g0;
   ccx yl,g0,anc_a1;
-  u1(4*pi/9) anc_a1;
+  u1(-2*pi/9) anc_a1;
   ccx yl,g0,anc_a1;
   ccx yl,anc_a0,anc_a1;
-  u1(8*pi/9) anc_a1;
+  u1(-4*pi/9) anc_a1;
   ccx yl,anc_a0,anc_a1;
   ccx yh,g0,anc_a1;
-  u1(8*pi/9) anc_a1;
+  u1(-4*pi/9) anc_a1;
   ccx yh,g0,anc_a1;
   ccx yh,anc_a0,anc_a1;
-  u1(16*pi/9) anc_a1;
+  u1(-8*pi/9) anc_a1;
   ccx yh,anc_a0,anc_a1;
   cx g2,g0;
   cx g1,g0;
@@ -37,7 +37,7 @@ gate hopping_sigma216x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,yh,yl,f0,f1,f2,g0,g1,g2,a
   ccx g1,g2,anc_a0;
   cx g0,g2;
   cx g0,g1;
-  u1(-2*pi/3) g2;
+  u1(-2*pi/3) g0;
   sdg g1;
   h g1;
   h g2;
@@ -120,7 +120,7 @@ gate hopping_sigma216x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,yh,yl,f0,f1,f2,g0,g1,g2,a
   h g1;
   h g2;
   s g2;
-  u1(2*pi/3) g2;
+  u1(2*pi/3) g0;
   sdg g1;
   h g1;
   h g2;
@@ -491,7 +491,7 @@ gate hopping_sigma216x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,yh,yl,f0,f1,f2,g0,g1,g2,a
   h g2;
   h g1;
   s g1;
-  u1(-2*pi/3) g2;
+  u1(-2*pi/3) g0;
   sdg g2;
   h g2;
   h g1;
@@ -574,7 +574,7 @@ gate hopping_sigma216x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,yh,yl,f0,f1,f2,g0,g1,g2,a
   h g2;
   h g1;
   s g1;
-  u1(2*pi/3) g2;
+  u1(2*pi/3) g0;
   cx g0,g1;
   cx g0,g2;
   ccx g1,g2,anc_a0;
@@ -582,16 +582,16 @@ gate hopping_sigma216x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,yh,yl,f0,f1,f2,g0,g1,g2,a
   cx g1,g0;
   cx g2,g0;
   ccx yh,anc_a0,anc_a1;
-  u1(-16*pi/9) anc_a1;
+  u1(8*pi/9) anc_a1;
   ccx yh,anc_a0,anc_a1;
   ccx yh,g0,anc_a1;
-  u1(-8*pi/9) anc_a1;
+  u1(4*pi/9) anc_a1;
   ccx yh,g0,anc_a1;
   ccx yl,anc_a0,anc_a1;
-  u1(-8*pi/9) anc_a1;
+  u1(4*pi/9) anc_a1;
   ccx yl,anc_a0,anc_a1;
   ccx yl,g0,anc_a1;
-  u1(-4*pi/9) anc_a1;
+  u1(2*pi/9) anc_a1;
   ccx yl,g0,anc_a1;
   cx g2,g0;
   cx g1,g0;
@@ -600,12 +600,12 @@ gate hopping_sigma216x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,yh,yl,f0,f1,f2,g0,g1,g2,a
   cx g0,g2;
   cx g0,g1;
   cx yh,yl;
-  ccx yl,g2,anc_a0;
+  ccx yl,g0,anc_a0;
   cx anc_a0,yh;
   rz(-2*pi/3) yh;
   cx anc_a0,yh;
   rz(2*pi/3) yh;
-  ccx yl,g2,anc_a0;
+  ccx yl,g0,anc_a0;
   cx yh,yl;
 }
 qreg q[17];

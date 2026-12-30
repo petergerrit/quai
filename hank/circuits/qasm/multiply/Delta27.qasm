@@ -1,0 +1,69 @@
+OPENQASM 2.0;
+include "qelib1.inc";
+// Delta(27): |g>|h> -> |g>|g h>; reversed: |g>|h> -> |g>|g^-1 h>
+// group element = ordered product of generators with digits p (pair ph pl: 00, 01, 10 = 0, 1, 2) q (pair qh ql: 00, 01, 10 = 0, 1, 2) r (pair rh rl: 00, 01, 10 = 0, 1, 2); see matrices() in swiftbot/experiments/hopping.py
+// ancillas start and end in 0. 0 T, 14 Toffoli, 0 rotations that are not multiples of pi/4
+gate multiply_delta27 g_ph,g_pl,g_qh,g_ql,g_rh,g_rl,h_ph,h_pl,h_qh,h_ql,h_rh,h_rl,anc_m,anc_n
+{
+  cx g_rh,g_rl;
+  cx h_qh,h_ql;
+  ccx g_rl,h_ql,anc_m;
+  cx g_rh,h_qh;
+  cx anc_m,h_qh;
+  cx h_pl,h_ph;
+  ccx h_qh,h_ph,h_pl;
+  cx h_pl,h_ph;
+  cx anc_m,h_qh;
+  x h_ph;
+  ccx anc_m,h_ph,h_pl;
+  x h_ph;
+  cx h_pl,h_ph;
+  ccx h_qh,h_ph,h_pl;
+  cx h_pl,h_ph;
+  cx g_rh,h_qh;
+  ccx g_rl,h_ql,anc_m;
+  cx h_qh,h_ql;
+  cx g_rh,g_rl;
+  cx g_rh,g_rl;
+  cx g_rl,g_rh;
+  cx h_rl,h_rh;
+  ccx g_rh,h_rh,h_rl;
+  cx h_rl,h_rh;
+  cx g_rl,g_rh;
+  x h_rh;
+  ccx g_rl,h_rh,h_rl;
+  x h_rh;
+  cx h_rl,h_rh;
+  ccx g_rh,h_rh,h_rl;
+  cx h_rl,h_rh;
+  cx g_rh,g_rl;
+  cx g_qh,g_ql;
+  cx g_ql,g_qh;
+  cx h_ql,h_qh;
+  ccx g_qh,h_qh,h_ql;
+  cx h_ql,h_qh;
+  cx g_ql,g_qh;
+  x h_qh;
+  ccx g_ql,h_qh,h_ql;
+  x h_qh;
+  cx h_ql,h_qh;
+  ccx g_qh,h_qh,h_ql;
+  cx h_ql,h_qh;
+  cx g_qh,g_ql;
+  cx g_ph,g_pl;
+  cx g_pl,g_ph;
+  cx h_pl,h_ph;
+  ccx g_ph,h_ph,h_pl;
+  cx h_pl,h_ph;
+  cx g_pl,g_ph;
+  x h_ph;
+  ccx g_pl,h_ph,h_pl;
+  x h_ph;
+  cx h_pl,h_ph;
+  ccx g_ph,h_ph,h_pl;
+  cx h_pl,h_ph;
+  cx g_ph,g_pl;
+}
+qreg q[12];
+qreg anc[2];
+multiply_delta27 q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7],q[8],q[9],q[10],q[11],anc[0],anc[1];

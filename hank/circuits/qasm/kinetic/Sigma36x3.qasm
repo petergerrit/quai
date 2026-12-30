@@ -1,7 +1,7 @@
 OPENQASM 2.0;
 include "qelib1.inc";
 // Sigma(36x3): exp(-i tau H_E) on group elements, H_E = sum over gamma in Gamma of (1 - R(gamma)), up to a global phase
-// group element = ordered product of generators with digits p (pair ph pl: 00, 01, 10 = 0, 1, 2) q (pair qh ql: 00, 01, 10 = 0, 1, 2) r (pair rh rl: 00, 01, 10 = 0, 1, 2) s t; see swiftbot/experiments/hopping.py for the matrices
+// group element = ordered product of generators with digits p (pair ph pl: 00, 01, 10 = 0, 1, 2) q (pair qh ql: 00, 01, 10 = 0, 1, 2) r (pair rh rl: 00, 01, 10 = 0, 1, 2) s t; see matrices() in swiftbot/experiments/hopping.py
 // ancillas start and end in 0. 26 T, 22 Toffoli, 15 rotations that are not multiples of pi/4
 gate kinetic_sigma36x3(tau) ph,pl,qh,ql,rh,rl,s,t,anc_x0,anc_x1,anc_x2,anc_x3,anc_x4
 {

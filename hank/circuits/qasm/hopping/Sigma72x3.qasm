@@ -1,11 +1,11 @@
 OPENQASM 2.0;
 include "qelib1.inc";
 // Sigma(72x3): exp(-i theta (psi1^dag U(g) psi2 + h.c.)); f = psi1, g = psi2, Jordan-Wigner in wire order
-// group element = ordered product of generators with digits p (pair ph pl: 00, 01, 10 = 0, 1, 2) q (pair qh ql: 00, 01, 10 = 0, 1, 2) r (pair rh rl: 00, 01, 10 = 0, 1, 2) s t u; see swiftbot/experiments/hopping.py for the matrices
+// group element = ordered product of generators with digits p (pair ph pl: 00, 01, 10 = 0, 1, 2) q (pair qh ql: 00, 01, 10 = 0, 1, 2) r (pair rh rl: 00, 01, 10 = 0, 1, 2) s t u; see matrices() in swiftbot/experiments/hopping.py
 // ancillas start and end in 0. 40 T, 24 Toffoli, 34 rotations that are not multiples of pi/4
 gate hopping_sigma72x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,f0,f1,f2,g0,g1,g2,anc_a0,anc_a1
 {
-  u1(-2*pi/3) g2;
+  u1(-2*pi/3) g0;
   sdg g1;
   h g1;
   h g2;
@@ -88,7 +88,7 @@ gate hopping_sigma72x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,f0,f1,f2,g0,g1,g2,anc_a0,a
   h g1;
   h g2;
   s g2;
-  u1(2*pi/3) g2;
+  u1(2*pi/3) g0;
   sdg g1;
   h g1;
   h g2;
@@ -459,7 +459,7 @@ gate hopping_sigma72x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,f0,f1,f2,g0,g1,g2,anc_a0,a
   h g2;
   h g1;
   s g1;
-  u1(-2*pi/3) g2;
+  u1(-2*pi/3) g0;
   sdg g2;
   h g2;
   h g1;
@@ -542,7 +542,7 @@ gate hopping_sigma72x3(theta) ph,pl,qh,ql,rh,rl,s,t,u,f0,f1,f2,g0,g1,g2,anc_a0,a
   h g2;
   h g1;
   s g1;
-  u1(2*pi/3) g2;
+  u1(2*pi/3) g0;
 }
 qreg q[15];
 qreg anc[2];

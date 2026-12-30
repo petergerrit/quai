@@ -9,9 +9,10 @@ Benchmark of those papers: Kogut-Susskind, d = 3, 10^3 sites, 50 steps, one flav
 Rotation cost of the other gates: exact ancilla-free minimal counts at eps = 1e-2..1e-4 (tab_gate_counts), continued linearly in
 log(1/eps) to the required 1e-15..1e-17. That is an extrapolation, and none of them has a worked-out repeat-until-success method.
 """
+import functools
 import math
 
-from swiftbot.experiments import hopping, kinetic, phase_gate, phase_gate_more
+from swiftbot.experiments import hopping, kinetic, multiply, phase_gate, phase_gate_more, trace_gate
 
 D, SITES, STEPS, EPS = 3, 1000, 50, 1e-8
 LINKS = D * SITES * STEPS
@@ -37,8 +38,8 @@ def per_link(name, matter, grouped=False):
     """(A, B) per link and step; matter is None, 'S' or 'W'. The mass term is included per link. grouped: the new kinetic, trace and hopping circuits."""
     n, mul, inv, tr, ft, ph, hop = G[name]
     if grouped:
-        ph, tr, hop = new_gates(name)
-        ft = (0, 0)
+        ph, tr, hop, mul = new_gates(name)
+        ft, inv = (0, 0), 0
     out = []
     for i in (0, 1):
         c = 2 * ft[i] + ph[i] + (D - 1) * (tr[i] / 2 + (3 * mul + 3 * inv if i == 0 else 0))
@@ -55,11 +56,25 @@ def per_link(name, matter, grouped=False):
 GROUPED = tuple(G)
 
 
+@functools.lru_cache(None)
 def new_gates(name):
-    """(A, B) of the whole kinetic step (kinetic.py, no separate Fourier transform), the grouped trace gate (published where there is no
-    new one) and the hopping term of hopping.py."""
+    """(A, B) of the whole kinetic step (kinetic.py, no separate Fourier transform), the grouped trace gate, the hopping term of hopping.py and the
+    T count of one multiplication (multiply.py; no inversions are needed, see loops.py)."""
     more = {k: phase_gate.cost(phase_gate_more.compute(*k)) for k in phase_gate_more.GATES}
-    return kinetic.cost(name)[0], more.get((name, "trace"), G[name][3]), hopping.cost(name)
+    trace = more[name, "trace"] if (name, "trace") in more else phase_gate.cost(trace_gate.compute(name))
+    return kinetic.cost(name)[0], trace, hopping.cost(name), multiply.cost(name)[0]
+
+
+def improved(name):
+    """(A, B) per link and step, pure gauge, new circuits, for the O(a^2)-improved Hamiltonian of arXiv:2203.02823 at its classical couplings (no bent
+    loops): d - 1 rectangles per link (one trace gate and 10 multiplications each) and one two-link term (one kinetic step, 2 multiplications) on top."""
+    ph, tr, _, mul = new_gates(name)
+    a, b = per_link(name, None, True)
+    return a + (D - 1) * (tr[0] + 10 * mul) + ph[0] + 2 * mul, b + (D - 1) * tr[1] + ph[1]
+
+
+def total(a, b):
+    return LINKS * (a + b * math.log2(LINKS * b / SLOPE / EPS))
 
 
 def shares(name, matter, grouped=False):
@@ -67,8 +82,8 @@ def shares(name, matter, grouped=False):
     n, mul, inv, tr, ft, ph, hop = G[name]
     turn = ph[1]
     if grouped:
-        ph, tr, hop = new_gates(name)
-        ft, turn = (0, 0), kinetic.cost(name)[1][1]
+        ph, tr, hop, mul = new_gates(name)
+        ft, inv, turn = (0, 0), 0, kinetic.cost(name)[1][1]
     a, b = per_link(name, matter, grouped)
     bits = math.log2(LINKS * b / SLOPE / EPS)
     tot, one = a + b * bits, CONST / SLOPE + bits
@@ -140,7 +155,7 @@ def main() -> None:
             print(f"  {name:13s} {tot * LINKS:.1e} T{pub}, rotations {rot * t / tot:4.0%} of it, {t:.0f} T each | "
                   + ", ".join(f"{g} {tot / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:])
                   + f" | against ancilla-free T: " + ", ".join(f"{(tof + rot * rotation('T', eps)) / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:]))
-    print("\nFactor from one new gate when the new kinetic, trace and hopping circuits are used")
+    print("\nFactor from one new gate when all new circuits are used")
     for matter in (None, "S", "W"):
         for name in GROUPED:
             a, b = per_link(name, matter, True)
@@ -155,6 +170,10 @@ def main() -> None:
                 tot, sh = shares(name, matter, new)
                 print(f"  {'staggered ' if matter else 'pure gauge'} {name:13s}{' new' if new else '':14s} {tot:.2e} T | "
                       + ", ".join(f"{k} {v:.0%}" for k, v in sh.items()) + f" -> aligning g and step gains at most {1 / (1 - sh['tunable']):.2f}x")
+    print("\nPure gauge, new circuits: Kogut-Susskind and improved Hamiltonian (Sigma(216x3) improved, published: 6.8e10)")
+    for name in G:
+        x, y = total(*per_link(name, None, True)), total(*improved(name))
+        print(f"  {name:13s} {x:.1e} {y:.1e} ({y / x:.1f}x)")
     for name in MIXED:
         qutrit(name)
 
