@@ -56,6 +56,8 @@ The published gates use one rotation per register pattern. In the Fourier basis 
 
 | Group | Eigenvalues (states), units of g^2/2 | Published | New | Ancillas |
 |---|---|---|---|---|
+| Delta(27) | 24 (18), 27 (8), 0 (1) | 588.8 + 73.6 log2(1/eps) | 46.4 + 2.30 log2(1/eps): 4 Toffolis, 2 rotations | 2 |
+| Delta(54) | 15 (18), 21 (18), 18 (16), 0 (1), 36 (1) | 1177.6 + 147.2 log2(1/eps) | 69.6 + 3.45 log2(1/eps): 6 Toffolis, 3 rotations | 3 |
 | Sigma(36x3) | 18 (70), 12 (18), 24 (18), 0 (1), 36 (1) | 2355.2 + 294.4 log2(1/eps) | 83.6 + 3.45 log2(1/eps): 8 Toffolis, 3 rotations | 4 |
 | Sigma(72x3) | 54 (140), 36 (18), 60 (54), 0 (1), 72 (3) | 4710.4 + 588.8 log2(1/eps) | 106.8 + 4.60 log2(1/eps): 10 Toffolis, 4 rotations | 5 |
 
@@ -63,15 +65,17 @@ The published gates use one rotation per register pattern. In the Fourier basis 
   to 0 for all register patterns. The Sigma(72x3) eigenvalues agree with the table in its primitive-gate paper.
 - The register layout is that of arXiv:2611.08161. The irrep map printed in the older Sigma(72x3) paper is inconsistent (its block for the 8 has 4 states instead of 64); the
   cost notes of arXiv:2611.08161 say so too. A different layout that only differs by CNOTs costs nothing extra.
-- Three rotations cannot give the Sigma(72x3) eigenvalues, whatever bits they act on (all assignments tried).
+- For all four groups fewer rotations cannot give the eigenvalues, whatever bits they act on (all assignments tried).
 - Toffolis are paid for twice, as in the published counts. Uncomputing by measurement would halve them.
 
 | Benchmark total, T | pure gauge, published | grouped | staggered, published | grouped |
 |---|---|---|---|---|
+| Delta(27) | 1.7e9 | 1.1e9 (1.6x) | 3.7e9 | 3.0e9 (1.2x) |
+| Delta(54) | 3.8e9 | 2.5e9 (1.5x) | 7.2e9 | 5.9e9 (1.2x) |
 | Sigma(36x3) | 4.4e9 | 1.7e9 (2.6x) | 1.0e10 | 7.3e9 (1.4x) |
 | Sigma(72x3) | 1.0e10 | 4.6e9 (2.2x) | 1.6e10 | 1.1e10 (1.5x) |
 
-Delta(27) and Delta(54) should allow the same (not done).
+For Delta(54) the trace gate (128 rotations, 53% of the new pure-gauge total) is now the largest item; Re tr takes five values, so it should group the same way (not done).
 
 ## Choosing g and the Trotter step to align angles
 
@@ -83,13 +87,14 @@ Largest possible gain, if aligned rotations were free (hopping rotations counted
 |---|---|---|
 | Q8 | 10x | 1.3x |
 | BT, BO | 1.5x | 1.2x |
-| Delta(27) | 1.7x | 1.2x |
-| Delta(54) | 3.3x | 1.6x |
+| Delta(27), published / grouped phase | 1.7x / 1.06x | 1.2x / 1.02x |
+| Delta(54), published / grouped phase | 3.3x / 2.2x | 1.6x / 1.3x |
 | Sigma(36x3), published / grouped phase | 2.7x / 1.06x | 1.4x / 1.01x |
 | Sigma(72x3), published / grouped phase | 2.2x / 1.02x | 1.5x / 1.01x |
 | Sigma(216x3) | 1.01x | 1.01x |
 
-So grouping gives nearly all of the gain for the two Sigma groups, at any g and tau. After it the Fourier transform is 68% and 59% of the pure-gauge cost.
+So grouping gives nearly all of the gain for Delta(27), Sigma(36x3) and Sigma(72x3), at any g and tau. After it the Fourier transform is 71%, 68% and 59% of the
+pure-gauge cost.
 
 ## Points about the published tables (for the authors)
 
@@ -98,4 +103,4 @@ So grouping gives nearly all of the gain for the two Sigma groups, at any g and 
 
 ## Not done
 
-Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); grouped phase gates for Delta(27) and Delta(54).
+Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); a grouped trace gate for Delta(54); grouped phase gates for BT and BO.

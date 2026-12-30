@@ -51,7 +51,7 @@ def per_link(name, matter, grouped=False):
     return out
 
 
-GROUPED = ("Sigma(36x3)", "Sigma(72x3)")
+GROUPED = tuple(phase_gate.QUBITS)
 
 
 def shares(name, matter, grouped=False):
