@@ -145,3 +145,12 @@ units of 1/18 turn. Script `growth_d3_pairsD.py`.
   rest reach too few operations in the first step to win.
 - Clifford: exact to 2-3 gates, then sampled. Sigma(360x3): exact for the first gate, sampled at the second, one aligned copy.
 - U_S alone on Sigma(360x3) (3.3) beats the best pair of D gates (3.1).
+
+## d=4 convergence in t (2026-12-29)
+
+All 18 groups are complete to t=7 (900 items). Going from t=6 to t=7 changes none
+of the 108 extensions on any group. This is not proof of convergence: odd t rarely
+adds anything at d=4 (t=5 moved 0-2 of the gates checked, t=7 none), while t=6 moved 6-50
+of 108 per group and raised Q_T by up to about 0.5 (best random) and 0.3 (median).
+Quote the d=4 values as lower bounds complete to t=7, and do not rank groups by the
+best random Q_T (3.0-3.5).
