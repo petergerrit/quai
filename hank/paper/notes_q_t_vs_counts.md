@@ -92,9 +92,12 @@ Clifford gates on both sides. Script `growth_d3_DR.py`. Savings are relative to 
 | R | 8.9 | 1.2 | 57 | 2.3 |
 | D, one-angle classes (4) | 9.8-11.1 | 1.3 | 59 | 2.3 |
 | D, two-angle classes (3) | 19-20 | 1.7 | 117 | 2.7 |
-| any D gate at each step | 102 | 2.6 | not run | |
+| any D gate at each step | 103 | 2.6 | about 2050 | 4.3 |
 
-- "Any D" counts every D gate as one unit, although they need different resource states.
+- "Any D" counts every D gate as one unit, although they need different resource states. On Sigma(360x3) that is 321
+  gates, 6 of them diagonal Clifford gates that this group lacks. One gate reaches 2140 operations (exact); the growth
+  at the second gate is sampled (60 samples, error about 3%) on three of the six copies. It can exceed the single-gate
+  maximum of 360 because each step has a choice of gate. Script `growth_d3_anyD.py`.
 - Only the Howard-Vala class has its injection corrections inside the Clifford group.
 - Sigma(72x3) again matches Sigma(216x3).
 
