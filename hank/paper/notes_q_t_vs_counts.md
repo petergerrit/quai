@@ -123,7 +123,9 @@ Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.5 after five
 | 2.A7 | 789 | 3.0 |
 | Sp(4,3), best copy | 1593 | 3.3 |
 
-- The other ten groups lie inside the two-qubit Clifford group, so they cannot beat 1.3 in the long run (estimate only; section 11 does not see the 1.3). Their first steps
+- **Orientation (added 2026-12-30).** Sigma(60x4) is conjugate to a subgroup of the Clifford group; its 59 is for a copy turned away from
+  it. Turning any group away from the gate's frame can only be ruled out by what fault tolerance needs, see section 12.
+- The other ten groups lie inside the two-qubit Clifford group; in that position they cannot beat 1.3 in the long run (estimate only; section 11 does not see the 1.3). Their first steps
   can look better and then fall (A5 goes from 60 to 41, Sigma(360x4) from 120 to 29 by the third gate).
 - Values outside the Clifford group are the best of up to 40 sampled copies (12 and 64 for Sp(4,3) and 2.A7), at two or
   three gates deep, so they are optimistic. Data `sweep_runs/growth/d4_*.json`.
@@ -198,4 +200,8 @@ named gates have no preferred orientation. Two frames tried (`experiments/growth
 | P(theta), five angles | 23 | 17-18 | not run | |
 
 - The largest possible growth is about 168 per gate, so U_S in the z7 frame is close to the best any single gate can do.
-- Only two frames were tried; other orientations may help Howard-Vala.
+- **Generic orientations.** In each of 12 random orientations Howard-Vala and P(2pi/9) reach the maximum growth, 168. The exact saving for
+  Howard-Vala in one of them is 2.77(4) at n=3 (fall .665(13), law .640), as good as U_S.
+- So with a free orientation the choice of gate hardly matters: the group size sets the count. The same would hold for other groups.
+  The price is structure: a turned Howard-Vala gate no longer has Clifford or Pauli injection corrections, and preparing its
+  resource state is an open question. The orientation must therefore be stated with every named-gate saving.
