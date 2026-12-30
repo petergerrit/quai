@@ -82,6 +82,12 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
   1e-13; 64 equations of full rank at the solution, 138 unknowns. Not found in the literature (brief search: published ones have
   distance 2). None found on 7 qutrits (150 starts for the 4+3 mix).
 - **((7,4,2))_4 with transversal Sp(4,3)**: g on 4 sites, conj(g) on 3.
+- **((9,4,3))_4 with transversal Sp(4,3)**: g on 5 sites, conj(g) on 4; all 144 encoders, 81 equations, full rank;
+  largest violation 1.4e-13. Found on LQ (job 1453422). An earlier try with only 60 encoders failed. The 7+2 and 3+6 mixes
+  had not converged when this was written. The file `sp43_5_4_d3.npz` is 16 MB, so it is not in git: copies in
+  `sweep_runs/codes/` here and on LQ under /project; rebuild with `find_code sp43 5 4 3`.
+- **Sigma(720x4) and Sigma(120x4)_1 are subgroups of Sp(4,3)** (`experiments/subgroups_of_sp43.py`: explicit unitary, every
+  element matched to 1e-15), so the same code serves them. Every group in the d=2,3,4 catalogue now has a distance-3 code.
 - The same search recovers the known ((7,4,3))_4 for 2.A7 and ((5,3,2))_3.
 - **Shortest length for Sp(4,3).** Encoders in lam^a lam*^b exceed those of SU(4) first at n=7 with 4+3 sites (25 against
   24). When they do not exceed, all encoders are SU(4)-covariant and Eastin-Knill forbids detecting any

@@ -123,7 +123,7 @@ Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.5 after five
 | 2.A7 | 789 | 3.0 |
 | Sp(4,3), best copy | 1593 | 3.3 |
 
-- The other ten groups lie inside the two-qubit Clifford group, so they cannot beat 1.3 in the long run. Their first steps
+- The other ten groups lie inside the two-qubit Clifford group, so they cannot beat 1.3 in the long run (estimate only; section 11 does not see the 1.3). Their first steps
   can look better and then fall (A5 goes from 60 to 41, Sigma(360x4) from 120 to 29 by the third gate).
 - Values outside the Clifford group are the best of up to 40 sampled copies (12 and 64 for Sp(4,3) and 2.A7), at two or
   three gates deep, so they are optimistic. Data `sweep_runs/growth/d4_*.json`.
@@ -171,11 +171,13 @@ Reference gates matched per gate, from the mean log distance, at the largest n i
 | U_S, Sigma(72x3) (same count as on Sigma(216x3)) | same | 2.11(3), n=4 | 2.3 |
 | CS, Sp(4,3) | CS, two-qubit Clifford | 2.52(6), n=2 | 2.6 |
 | CS, 2.A7 | same | 2.20(5), n=2; n=3 is beyond the 7 reference gates, so > 2.33 | 2.8 |
-| T(x)1, 2.A7 | T(x)1, two-qubit Clifford | 1.86(8), n=2 | 2.3 |
+| T(x)1, 2.A7 | T(x)1, two-qubit Clifford | 2.04(4), n=3 (1.86(8) at n=2) | 2.3 |
+| T(x)1, Sp(4,3) | same | 3.07(7), n=2 | -- |
+| one random gate, Sigma(216x3) | HV, Sigma(216x3) | 2.91(4), n=3 | -- |
 
 - Ratios rise with n towards the estimate, because the first gate gives less than the later ones.
 - **Counting law.** log distance falls by log(r)/(d^2-1) per gate. Measured/predicted: HV .223/.224, U_S on
-  Sigma(360x3) .742/.735, HV on Sigma(360x3) .581/.592, CS on Clifford .145/.140, T(x)1 .149/.148, CS on 2.A7
+  Sigma(360x3) .742/.735, HV on Sigma(360x3) .581/.592, CS on Clifford .145/.140, T(x)1 .151/.148, CS on 2.A7
   .396/.395, T(x)1 on 2.A7 .355/.353.
 - **Exception: T4 (sqrt(T) type) on the two-qubit Clifford group**, .129 against .201. The fall is still speeding up
   (.107, .119, .136, .154), but up to n=5 it is worse than T(x)1. The estimated 1.3x gain is not seen at these
