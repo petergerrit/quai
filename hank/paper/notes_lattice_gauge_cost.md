@@ -118,7 +118,7 @@ colour and eigenvalue squish circuits disappear.
 | Sigma(216x3) | 58544 + 897 | 799 + 52.9 | 780 -> 46 | 29.4 |
 
 - Checked: for every element of all eight groups the product of the fermionic gates equals the exact exponential (error at most 2e-15, one theta), and the controlled phases match on every
-  digit and occupation value. Not checked: one complete Clifford+T circuit with the register simulated at once; the T counts of the controlled gates are counted by hand (`COST`).
+  digit and occupation value. The complete step (register, both sites and ancillas, 9 to 19 qubits) is also simulated as one circuit of X, CNOT, H, S, T, Toffoli and R_Z on a random state (`hopping_circuit.py`): error at most 2e-14 for all eight groups, ancillas return to 0, and the gates counted in the circuit equal the counts used here.
 - Counting as published: Toffoli = 7 T, flags computed and uncomputed, 1.15 log2(1/eps) + 9.2 T per rotation. Counts are upper bounds (omega phases of p and q are not merged).
 - Wilson fermions: one such term per spinor component, as in arXiv:2612.19261. Both assume the Jordan-Wigner strings between the sites cost only Clifford gates.
 
@@ -164,4 +164,4 @@ So grouping gives nearly all of the gain at any g and tau. Only pure-gauge Q8 ke
 
 ## Not done
 
-Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); a cheaper Fourier transform, now the largest item; one complete simulated circuit for the new hopping term.
+Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); a cheaper Fourier transform, now the largest item.
