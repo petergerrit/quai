@@ -127,3 +127,21 @@ Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.5 after five
   can look better and then fall (A5 goes from 60 to 41, Sigma(360x4) from 120 to 29 by the third gate).
 - Values outside the Clifford group are the best of up to 40 sampled copies (12 and 64 for Sp(4,3) and 2.A7), at two or
   three gates deep, so they are optimistic. Data `sweep_runs/growth/d4_*.json`.
+
+## 9. One, two or all D gates
+
+Savings relative to Howard-Vala on the qutrit Clifford group. Gates in one class C D C count as one gate; exponents are in
+units of 1/18 turn. Script `growth_d3_pairsD.py`.
+
+| Allowed at each step | Qutrit Clifford | saving | Sigma(360x3) | saving |
+|---|---|---|---|---|
+| best 1 D gate | (0,1,9), growth 19.7 | 1.7 | (0,1,5), 118 | 2.7 |
+| best 2 D gates | (0,2,9) + (0,1,2), 39 | 2.1 | (0,1,9) + (0,1,5), 236 | 3.1 |
+| all D gates | 9 classes, 103 | 2.6 | 27 classes, about 2050 | 4.3 |
+
+- The leading choices are tied within the sampling error: three single gates and three pairs on the Clifford group; most
+  120-operation gates and their pairs on Sigma(360x3) (117 against 113, 236 against 219).
+- All 9 gates and 36 pairs were run on the Clifford group. On Sigma(360x3) 10 of 27 gates and 45 of 351 pairs were run; the
+  rest reach too few operations in the first step to win.
+- Clifford: exact to 2-3 gates, then sampled. Sigma(360x3): exact for the first gate, sampled at the second, one aligned copy.
+- U_S alone on Sigma(360x3) (3.3) beats the best pair of D gates (3.1).

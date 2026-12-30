@@ -43,18 +43,17 @@ that none exists. Papers were searched and read in the relevant parts, not end t
 delta(g) for a fixed matrix g depends on how the base group is rotated relative to g. Random gates do
 not have this problem. Our stored Sigma(360x3) basis contains the qutrit X but **not** Z, so values
 computed there for Howard-Vala and U_S do not describe those gates in their usual basis.
-The panel `s1080_aligned` uses the six bases that contain both. Values at t=10 (unchanged since t=8,
-but the same gates on Sigma(216x3) kept stepping up at higher t, so these are lower bounds):
+The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
 
 | Gate | delta | Q_T |
 |---|---|---|
-| Howard-Vala, best 12 of 18 | 0.488 | 8.2 |
+| Howard-Vala, best 12 of 18 | 0.538 | 9.5 |
 | Howard-Vala, other 6 | 0.676 | 15.1 |
 | U_S, depending on the copy | 0.171-0.227 | 3.3-4.0 |
 
 - The earlier "Howard-Vala reaches Q_T 5.1 on Sigma(360x3)" is a statement about a rotated gate. The
-  usual gates give 8.2 at t=10, against 16.6 on the qutrit Clifford group at the same t: 2 times lower,
-  not 4. (The Clifford value rises to 21.7 by t=12; the aligned one is not known past t=10.)
+  usual gates give 9.5, against 21.7 on the qutrit Clifford group (both t=20). For real gate counts see
+  `notes_q_t_vs_counts.md`.
 - d=2: z is a two-fold axis of the stored Hurwitz and icosahedral groups, and P(theta) values assume that.
 - Checked: no named gate in our d=2 and d=3 tables depends on which Clifford conjugate of the group is used
   (apart from U_S on Sigma(360x3), above). T24 on the icosahedral group does (.384 or .494) and is not quoted.
