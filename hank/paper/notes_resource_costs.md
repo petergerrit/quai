@@ -22,6 +22,10 @@ less than this many T states to win.
 (*) From Q_T at t=6 on two-qubit Clifford, 55.1 for T(x)1 against 19.9 for CS. This is a ratio of
 overhead coefficients, not of exact counts, so it is weaker evidence than the rest.
 
+**At eps = 1e-4** the break-evens barely move for general angles (sqrt(T) 2.1, P(2pi/9) 2.2,
+T24 4.2, random 5.1; T12 3.2, with one of 250 targets needing more than 13 gates). For the root
+phases P(2pi/9) rises from 11 to 16. tau60 was not run at 1e-4.
+
 ## Points that matter for the claims
 
 - **P(2pi/9) lies in no finite level of the Clifford hierarchy.** Injecting its state fails half
