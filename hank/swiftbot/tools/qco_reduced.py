@@ -161,7 +161,9 @@ class AdaptedBasis:
                 self.U, self.blocks = self._build(P, np.random.default_rng([seed, k]))
                 self.residual = self._check(P)
                 return
-            except ArithmeticError as exc:
+            except (ArithmeticError, np.linalg.LinAlgError) as exc:
+                # LAPACK can fail to converge on these highly degenerate
+                # matrices; another random group-algebra element is as good.
                 problems.append(str(exc))
         raise RuntimeError(f"no adapted basis for weight {irrep.weight}: {problems}")
 

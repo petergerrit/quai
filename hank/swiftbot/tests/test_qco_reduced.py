@@ -114,3 +114,18 @@ def test_runner_reports_failures(tmp_path):
     m.write_text(json.dumps({"group": "nope", "panel": "d2_structured", "weight": [2],
                              "dim": 3}) + "\n")
     assert run.work(m, tmp_path / "o", 1, 4, 0.05, (0, 1)) == 1
+
+
+def test_basis_retries_when_the_eigensolver_fails(monkeypatch):
+    real, calls = np.linalg.eigh, []
+
+    def flaky(A):
+        calls.append(1)
+        if len(calls) == 1:
+            raise np.linalg.LinAlgError("Eigenvalues did not converge")
+        return real(A)
+    U, pi = panels.haar(3, 1, 7), Q.Irrep((3, 3))
+    want = Q.AdaptedBasis(pi, generators("S216")).norm(U)
+    monkeypatch.setattr(np.linalg, "eigh", flaky)
+    got = Q.AdaptedBasis(pi, generators("S216")).norm(U)
+    assert len(calls) >= 2 and abs(got - want) < 1e-11
