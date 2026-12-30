@@ -56,8 +56,12 @@ but the same gates on Sigma(216x3) kept stepping up at higher t, so these are lo
   usual gates give 8.2 at t=10, against 16.6 on the qutrit Clifford group at the same t: 2 times lower,
   not 4. (The Clifford value rises to 21.7 by t=12; the aligned one is not known past t=10.)
 - d=2: z is a two-fold axis of the stored Hurwitz and icosahedral groups, and P(theta) values assume that.
-- d=4: the groups not built from two-qubit Paulis (Sigma(n x 4), 2.A7, Sp(4,3)) are in arbitrary stored
-  bases. Their named-gate columns (T(x)1, CS, sqrt(SWAP), P) should be dropped or optimised over orientation.
+- Checked: no named gate in our d=2 and d=3 tables depends on which Clifford conjugate of the group is used
+  (apart from U_S on Sigma(360x3), above). T24 on the icosahedral group does (.384 or .494) and is not quoted.
+- d=4: only the two-qubit Clifford group and 2^4:A6 give named gates a unique value. The other 2^4:H groups
+  contain the Paulis but have 6 or 36 Clifford conjugates that disagree (for some, T(x)1 is universal on one copy
+  and not on another), and the remaining groups lack the Paulis. `tab_d4_named.tex` keeps just those two groups;
+  for the rest, only random-gate results are quoted. The injection table lists 2^4:A5 and 2^4:S5 in one orientation.
 
 ## Sources
 
