@@ -68,14 +68,36 @@ The published gates use one rotation per register pattern. In the Fourier basis 
 - For all four groups fewer rotations cannot give the eigenvalues, whatever bits they act on (all assignments tried).
 - Toffolis are paid for twice, as in the published counts. Uncomputing by measurement would halve them.
 
-| Benchmark total, T | pure gauge, published | grouped | staggered, published | grouped |
+### Six more gates (`experiments/phase_gate_more.py`)
+
+| Gate | Values (states) | Rotations published -> new | New T count | Ancillas |
 |---|---|---|---|---|
+| Q8 phase | 6 (4), 8 (3), 0 (1) | 8 -> 2 | 46.4 + 2.30 log2(1/eps) | 2 |
+| Q8 trace | 0 (6), +-2 (1 each) | 8 -> 2 | 32.4 + 2.30 log2(1/eps) | 1 |
+| BT phase | 8 (9), 10 (8), 4 (4), 12 (2), 0 (1) | 32 -> 3 | 83.6 + 3.45 log2(1/eps) | 4 |
+| BT trace | +-1 (8 each), 0 (6), +-2 (1 each) | 11 -> 3 | 69.6 + 3.45 log2(1/eps) | 3 |
+| BO phase | 6 (20), 4, 8 (9 each), 6-+3 sqrt2 (4 each), 0, 12 (1 each) | 64 -> 4 | 106.8 + 4.60 log2(1/eps) | 5 |
+| Delta(54) trace | 0 (24), 1/2 (18), -1 (9), -3/2 (2), 3 (1) | 128 -> 3 | 97.6 + 3.45 log2(1/eps) | 5 |
+
+- Trace gates checked against Re tr of every group element; phase gates against F H_E F^dag with F built from explicit irreps (error at most 1e-14).
+- For BT and BO the register layout is taken from the text of the fast-transform paper, not from its circuits. The order of the two 3's of BO is not clear there; the other
+  order costs one or two more CNOTs and nothing else.
+
+### Benchmark totals with all grouped gates
+
+| T gates | pure gauge, published | grouped | staggered, published | grouped |
+|---|---|---|---|---|
+| Q8 | 1.7e8 | 6.0e7 (2.8x) | 7.6e8 | 6.4e8 (1.2x) |
+| BT | 1.4e9 | 1.0e9 (1.4x) | 2.3e9 | 2.0e9 (1.2x) |
+| BO | 2.0e9 | 1.4e9 (1.4x) | 3.9e9 | 3.3e9 (1.2x) |
 | Delta(27) | 1.7e9 | 1.1e9 (1.6x) | 3.7e9 | 3.0e9 (1.2x) |
-| Delta(54) | 3.8e9 | 2.5e9 (1.5x) | 7.2e9 | 5.9e9 (1.2x) |
+| Delta(54) | 3.8e9 | 1.2e9 (3.2x) | 7.2e9 | 4.5e9 (1.6x) |
 | Sigma(36x3) | 4.4e9 | 1.7e9 (2.6x) | 1.0e10 | 7.3e9 (1.4x) |
 | Sigma(72x3) | 1.0e10 | 4.6e9 (2.2x) | 1.6e10 | 1.1e10 (1.5x) |
 
-For Delta(54) the trace gate (128 rotations, 53% of the new pure-gauge total) is now the largest item; Re tr takes five values, so it should group the same way (not done).
+- The Fourier transform is now 57-76% of the pure-gauge cost for all of these except Q8; with staggered fermions the hopping term is 48-90%.
+- Gain from one extra gate on top of the grouped circuits: T24 1.17-1.80 (pure gauge), 1.32-1.86 (staggered), 1.40-1.89 (Wilson). sqrt(T) and P(2pi/9) still lose
+  (0.87-0.98). So the conclusion of the first section stands, with somewhat smaller T24 gains for the larger groups.
 
 ## Choosing g and the Trotter step to align angles
 
@@ -85,16 +107,15 @@ Largest possible gain, if aligned rotations were free (hopping rotations counted
 
 | Group | pure gauge | staggered |
 |---|---|---|
-| Q8 | 10x | 1.3x |
-| BT, BO | 1.5x | 1.2x |
+| Q8, published / grouped | 10x / 2.6x | 1.3x / 1.07x |
+| BT, BO, published / grouped | 1.5x / 1.06x | 1.2x / 1.03x |
 | Delta(27), published / grouped phase | 1.7x / 1.06x | 1.2x / 1.02x |
-| Delta(54), published / grouped phase | 3.3x / 2.2x | 1.6x / 1.3x |
+| Delta(54), published / grouped | 3.3x / 1.05x | 1.6x / 1.01x |
 | Sigma(36x3), published / grouped phase | 2.7x / 1.06x | 1.4x / 1.01x |
 | Sigma(72x3), published / grouped phase | 2.2x / 1.02x | 1.5x / 1.01x |
 | Sigma(216x3) | 1.01x | 1.01x |
 
-So grouping gives nearly all of the gain for Delta(27), Sigma(36x3) and Sigma(72x3), at any g and tau. After it the Fourier transform is 71%, 68% and 59% of the
-pure-gauge cost.
+So grouping gives nearly all of the gain at any g and tau. Only pure-gauge Q8 keeps a real gain from alignment.
 
 ## Points about the published tables (for the authors)
 
@@ -103,4 +124,4 @@ pure-gauge cost.
 
 ## Not done
 
-Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); a grouped trace gate for Delta(54); grouped phase gates for BT and BO.
+Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); cheaper Fourier transforms and hopping terms, now the largest items.

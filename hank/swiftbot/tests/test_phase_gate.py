@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from swiftbot.experiments import phase_gate as pg
+from swiftbot.experiments import phase_gate_more as more
 
 
 @pytest.mark.parametrize("name,values", [("Delta(27)", {0: 1, 24: 18, 27: 8}), ("Delta(54)", {0: 1, 15: 18, 18: 16, 21: 18, 36: 1}),
@@ -19,3 +20,8 @@ def test_phase_gate(name, values):
 def test_rotation_counts():
     for name in pg.QUBITS:
         assert len(pg.circuit(name)[2]) == pg.fewest_rotations(np.unique(pg.run(name, pg.encode(pg.labels(name)))))
+
+
+@pytest.mark.parametrize("name,gate", more.GATES)
+def test_more_gates(name, gate):
+    assert more.check(name, gate)[0] < 1e-12

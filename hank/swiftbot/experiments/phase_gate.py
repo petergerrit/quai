@@ -48,8 +48,8 @@ def circuit(name):
 
 
 def run(name, bits):
-    """Send basis states (rows of data bits) through the gates. Returns the eigenvalue each state is given."""
-    w, gates, rot, const = circuit(name)
+    """Send basis states (rows of data bits) through the gates. Returns the eigenvalue each state is given. name: a group or a circuit."""
+    w, gates, rot, const = circuit(name) if isinstance(name, str) else name
     at = {k: i for i, k in enumerate(w)}
     x = np.zeros((len(bits), len(w)), int)
     x[:, :bits.shape[1]] = bits
@@ -94,7 +94,7 @@ def hamiltonian(name):
 
 def cost(name):
     """(A, B) of the T count A + B log2(1/eps); every Toffoli is paid for twice (compute, uncompute)."""
-    _, gates, rot, _ = circuit(name)
+    _, gates, rot, _ = circuit(name) if isinstance(name, str) else name
     tof = 2 * sum(g[0] == "ccx" for g in gates)
     return T_PER_TOFFOLI * tof + T_PER_ROTATION * len(rot), 1.15 * len(rot)
 
