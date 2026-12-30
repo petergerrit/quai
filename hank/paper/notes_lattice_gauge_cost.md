@@ -159,7 +159,7 @@ small quotient (Z2, Z4, Q8, SL(2,3)). For p = 0 only the state p = q = r = 0 mat
 - Checked as complete circuits (register and ancillas, random state over all group elements) against exp(-i tau H_E) computed from the group: error at most 3e-14 for all eight groups, ancillas return to 0.
 - The published transforms are not wrong; they do more. They are still needed wherever the irrep labels and matrix indices themselves are wanted. This step replaces them only inside exp(-i tau H_E).
 - Upper bounds: neighbouring pieces were merged by hand, no optimiser was run, and flags are uncomputed with Toffolis.
-- Not claimed as new without a literature check: the scheme is the usual induction along a normal subgroup, stopped early.
+- The scheme is the usual induction along a normal subgroup, stopped early; see the literature section below.
 
 ## Digits of the register
 
@@ -214,6 +214,18 @@ Benchmark totals with all new circuits (kinetic step, multiplication without inv
 - Aligning g and the step gains at most 1.09-1.55x with staggered fermions, 1.14-1.50x in pure gauge (Q8: 3.0x). The table in the next section uses the published transforms.
 - "Published" totals use 3(d-1) multiplications and 3(d-1) inversions per link. Same T cost per Toffoli and rotation on both sides. The large ratios are for circuits that were never optimised for T count.
 
+## What is known already (literature check, 2026-12-30)
+
+- **Plaquette without inversions: known.** Gonzalez-Cuadra, Zache, Carrasco, Kraus, Zoller, arXiv:2203.15541, Eq. (6): six controlled multiplications, three of them daggered, one single-link gate, no inversion.
+  The remark that U_x^dag gives the inversion is in Lamm, Lawrence, Yamauchi, arXiv:1903.08807, Sec. II. The primitive-gate papers list the inversion as a separate gate. Cite these; not a new result.
+  Rectangle and two-link term without inversions: the two-link construction is arXiv:2203.02823 Eqs. (8), (9); dropping the inversions there is a direct consequence, not a separate claim.
+- **Structure of the kinetic step: known.** Fourier transform of N, representation of N extended to G acting on the column index, then the transform of the quotient: this is Clifford theory / the little-group algorithm,
+  as a circuit in Bruinsma, Posta, Stokvis, Grinko, Ozols, arXiv:2608.28573, Sec. 7 (nonabelian quotients allowed; discusses BT, BO and the SU(3) subgroups but gives no circuits for them). The factorisation with
+  Weil operators as monomial matrices times small Fourier transforms is in Cheng, arXiv:2612.42441 (classical transforms, solvable groups).
+- **Not found:** stopping the transform where the eigenvalues of H_E are already separated, or gate counts from doing so. Say "we are not aware of", not "first": titles, abstracts and passages of about 15 papers
+  were checked, one planned search (irrep-label-only sampling) did not run, and citing lists were not followed.
+- **Ours as far as we know:** the digit choice X0, D0, the explicit circuits and their counts. The hopping construction is arXiv:1607.08121 Eq. (67).
+
 ## QASM files (`circuits/qasm`, written by `experiments/qasm.py`)
 
 OpenQASM 2.0 with qelib1.inc for every circuit made here: kinetic step, hopping step, multiplication and trace (8 groups each), phase gates for use after the published transform (7).
@@ -245,4 +257,4 @@ So grouping gives nearly all of the gain at any g and tau. Only pure-gauge Q8 ke
 ## Not done
 
 Qutrit versions of the new circuits (the qutrit-qubit tables above use the published multiplication and transforms and are no longer a fair comparison with the new qubit totals); fewer ancillas for the
-Sigma(216x3) trace; literature check for the kinetic-step shortcut and for loops without inversions; circuit optimiser runs.
+Sigma(216x3) trace; circuit optimiser runs.
