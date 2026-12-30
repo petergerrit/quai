@@ -1,8 +1,6 @@
-"""Figures and tables for the rewritten paper, from sweep_runs/lq_prod and
-sweep_runs/gate_counts. Rerun after new results land: the highest complete
-design order t is found automatically.
-
-    cd hank && PYTHONPATH=. swiftbot/.venv/bin/python paper/figures/make_figures.py
+"""Figures and tables from the gate-set runs, read from the packed results in
+sweep_runs/packed. Called by paper/build.py, which also packs new raw results.
+The highest complete design order t is found automatically.
 """
 from __future__ import annotations
 
@@ -19,7 +17,7 @@ from swiftbot.tools.qco import compute_qt, q_opt
 from swiftbot.tools.qco_reduced import delta_of_t
 
 HANK = Path(__file__).resolve().parents[2]
-PROD, OUT = HANK / "sweep_runs/lq_prod", HANK / "paper/figures"
+PROD, OUT = HANK / "sweep_runs/packed", HANK / "paper/figures"
 TAB = HANK / "paper/tables"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
@@ -104,15 +102,15 @@ def d3_data(res, group):
 
 
 def save(fig, name):
-    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
     print(name)
 
 
 def fig_d2():
-    rnd = collect(PROD / "d2")
-    fin = collect(PROD / "d2_best")
+    rnd = collect(PROD / "d2.npz")
+    fin = collect(PROD / "d2_best.npz")
     fig, axs = plt.subplots(3, 1, figsize=(3.4, 4.3), sharex=True)
     for ax, (g, lab, gold) in zip(axs, (("hurwitz", "Hurwitz, 12 elements", "T12"),
                                         ("clifford", "Clifford, 24 elements", "T24"),
@@ -143,7 +141,7 @@ def fig_d2():
 
 
 def fig_d3():
-    res = collect(PROD / "d3")
+    res = collect(PROD / "d3.npz")
     fig, axs = plt.subplots(1, 4, figsize=(7.0, 2.4), sharey=True)
     for ax, g in zip(axs, ("S216", "S168", "S648", "S1080")):
         D = d3_data(res, g)
@@ -168,7 +166,7 @@ def fig_d3():
 
 def fig_d3_size():
     """Q_T against |C/Z| at d=3 (replaces the old t=10 version)."""
-    res = collect(PROD / "d3")
+    res = collect(PROD / "d3.npz")
     Ds = [d3_data(res, g) for g in ("S108", "S216", "S168", "S648", "S1080")]
     x = np.array([D.n for D in Ds])
     fig, ax = plt.subplots(figsize=(3.4, 3.3))
@@ -200,7 +198,7 @@ def fig_d3_size():
 
 def fig_d3_haar():
     """The same 100 random matrices on every group: histogram and strip."""
-    res = collect(PROD / "d3")
+    res = collect(PROD / "d3.npz")
     gs = ("S216", "S168", "S648", "S1080")
     Ds = [d3_data(res, g) for g in gs]
     H = np.array([D.d[-1, D.haar] for D in Ds])
@@ -240,7 +238,7 @@ def eigen_gaps(U):
 def fig_d3_torus():
     """delta over all diagonal SU(3) gates, in barycentric eigenphase gaps."""
     from swiftbot.lq.panels import d3_main
-    res, gates = collect(PROD / "d3"), dict(d3_main())
+    res, gates = collect(PROD / "d3.npz"), dict(d3_main())
     corner = np.array([[0, 0], [1, 0], [0.5, 3 ** 0.5 / 2]])
     cmap = matplotlib.colors.LinearSegmentedColormap.from_list("b", ["#0b2f5e", BLUE, "#d9e8fa"])
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.6))
@@ -275,7 +273,7 @@ def fig_d3_torus():
 
 
 def fig_d4():
-    res = collect(PROD / "d4")
+    res = collect(PROD / "d4.npz")
     gs = sorted(LABEL4, key=lambda g: (CATALOGUE[g].order, g))
     Ds = [Data(res, g, "d4_main") for g in gs]
     y = np.arange(len(gs))[::-1]
@@ -357,7 +355,7 @@ def fmt(d, n):
 
 def table_d2():
     """Against arXiv:2505.00683, whose optimised values are at t=500."""
-    st, fin = collect(PROD / "d2"), collect(PROD / "d2_best")
+    st, fin = collect(PROD / "d2.npz"), collect(PROD / "d2_best.npz")
     at = lambda g, k, t=500: delta_of_t(*st[g, "d2_structured"][1:], t)[[str(x) for x in st[g, "d2_structured"][0]].index(k)]
     best = lambda g, p="d2_random": next(
         (delta_of_t(w, v, 500).min() for k, (_, w, v) in fin.items() if k[0] == g and k[1].startswith(p)), None)
@@ -396,7 +394,7 @@ def table_d2():
 def tables():
     TAB.mkdir(exist_ok=True)
     table_d2()
-    res = collect(PROD / "d3")
+    res = collect(PROD / "d3.npz")
     gs = ("S108", "S216", "S168", "S648", "S1080")
     Ds = [d3_data(res, g) for g in gs]
     rows = [("Floor", [floor(D.n) for D in Ds]),
@@ -418,7 +416,7 @@ def tables():
     s += [lab + " & " + " & ".join(fmt(d, D.n) for d, D in zip(r, Ds)) + r" \\" for lab, r in rows]
     (TAB / "tab_d3.tex").write_text("\n".join(s + [r"\bottomrule", r"\end{tabular}", ""]))
 
-    res = collect(PROD / "d4")
+    res = collect(PROD / "d4.npz")
     cols = (("CS", r"$CS$"), ("sqrtSWAP", r"$\sqrt{\mathrm{SWAP}}$"), ("Tx1", r"$T{\otimes}1$"),
             ("TxT", r"$T{\otimes}T$"), ("P(2pi/5)", r"$P(2\pi/5)$"), ("P(pi/4)", r"$P(\pi/4)$"))
     show = lambda x: "$\\infty$" if np.isinf(x) else f"{x:.2f}" if x < 10 else f"{x:.1f}"

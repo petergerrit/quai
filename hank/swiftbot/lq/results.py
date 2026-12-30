@@ -13,7 +13,11 @@ from swiftbot.tools.qco_reduced import delta_of_t
 
 
 def collect(out: str | Path) -> dict[tuple[str, str], tuple]:
-    """{(group, panel): (extension names, weights, norms[weight, extension])}"""
+    """{(group, panel): (extension names, weights, norms[weight, extension])}, from a folder of runner output or a file written by pack()"""
+    if str(out).endswith(".npz"):
+        z = np.load(out)
+        return {tuple(k.split("|")): (tuple(z[f"names{i}"]), [tuple(int(x) for x in w) for w in z[f"weights{i}"]], z[f"norms{i}"].astype(float))
+                for i, k in enumerate(z["keys"])}
     rows = defaultdict(list)
     for p in sorted(Path(out).glob("*.npz")):
         z = np.load(p)
@@ -25,6 +29,15 @@ def collect(out: str | Path) -> dict[tuple[str, str], tuple]:
             raise ValueError(f"{k}: files disagree on the extension list")
         res[k] = (v[0][2], [x[0] for x in v], np.array([x[1] for x in v]))
     return res
+
+
+def pack(folder: str | Path, path: str | Path) -> None:
+    """All results of a folder in one file. Panels with thousands of random extensions are stored in single precision (1e-7 relative)."""
+    res, data = collect(folder), {}
+    for i, (names, weights, norms) in enumerate(res.values()):
+        data |= {f"names{i}": np.array(names), f"weights{i}": np.array(weights), f"norms{i}": norms.astype(np.float32) if len(names) > 1000 else norms}
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, keys=np.array(["|".join(k) for k in res]), **data)
 
 
 def table(res: dict, group: str, panel: str, t: int) -> list[dict]:

@@ -51,7 +51,7 @@ Total non-Clifford gates, all new circuits on both sides, T_(3) and T counted th
 | Delta(27) | 5.0e7 / 2.0e8 (4.0x) | 1.3e8 / 3.8e8 (2.9x) | 3.8e8 / 9.1e8 (2.4x) | 1.4e8 / 6.7e8 (4.9x) | 1.8e6 | 84 T |
 | Delta(54) | 8.7e7 / 2.9e8 (3.3x) | 1.7e8 / 4.6e8 (2.7x) | 4.4e8 / 1.0e9 (2.3x) | 2.3e8 / 8.9e8 (3.8x) | 3.9e6 | 51 T |
 | Sigma(36x3) | 1.1e8 / 4.0e8 (3.7x) | 2.7e8 / 6.6e8 (2.4x) | 7.8e8 / 1.5e9 (1.9x) | 3.1e8 / 1.3e9 (4.2x) | 7.2e6 | 41 T |
-| Sigma(72x3) | 1.4e8 / 6.2e8 (4.5x) | 3.9e8 / 1.0e9 (2.6x) | 1.2e9 / 2.2e9 (1.9x) | 3.9e8 / 2.1e9 (5.4x) | 1.0e7 | 47 T |
+| Sigma(72x3) | 1.4e8 / 6.2e8 (4.5x) | 3.8e8 / 1.0e9 (2.6x) | 1.2e9 / 2.2e9 (1.9x) | 3.9e8 / 2.1e9 (5.4x) | 1.0e7 | 47 T |
 | Sigma(216x3) | 4.0e8 / 1.1e9 (2.8x) | 6.5e8 / 1.7e9 (2.5x) | 1.4e9 / 3.3e9 (2.3x) | 1.1e9 / 3.6e9 (3.1x) | 1.9e7 | 38 T |
 
 Break-even: the cost of one mixed entangler, in T, at which the qubit version is as cheap. Over all cases it is between 35 T and 119 T.
