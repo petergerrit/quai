@@ -75,6 +75,25 @@ class Data:
         return idx[int(self.d[-1, idx].argmin())]
 
 
+def d3_data(res, group):
+    """Data on the main d=3 panel. The stored Sigma(360x3) basis does not contain
+    the qutrit Z, so there the named and diagonal gates come from the aligned
+    panel: U_S from the best of its six copies, the rest agree on all copies. If
+    that panel stops at a smaller t its last value is kept, still a lower bound."""
+    D = Data(res, group, "d3_main")
+    if group != "S1080":
+        return D
+    A = Data(res, group, "s1080_aligned")
+    m = min(len(A.t), len(D.t))
+    for i, k in enumerate(D.names):
+        if not k.startswith("haar"):
+            j = [q for q, x in enumerate(A.names) if x.rsplit("@", 1)[0] == k]
+            D.d[:m, i] = A.d[:m, A.best(j)]
+            D.d[m:, i] = D.d[m - 1, i]
+    D.aligned_t = int(A.t[m - 1])
+    return D
+
+
 def save(fig, name):
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
     fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight")
@@ -93,7 +112,7 @@ def fig_d2():
         names, w, v = rnd[g, "d2_random"]
         q = np.array([qt(x, n) for x in delta_of_t(w, v, 50)])
         ax.hist(q, bins=np.arange(2.8, 9, 0.1), color=BLUE, alpha=0.45, lw=0)
-        (_, wb, vb), = [x for k, x in fin.items() if k[0] == g]
+        (_, wb, vb), = [x for k, x in fin.items() if k[0] == g and k[1].startswith("d2_random")]
         names, w, v = rnd[g, "d2_structured"]
         k = [str(x) for x in names].index(gold)
         top = ax.get_ylim()[1]
@@ -118,10 +137,11 @@ def fig_d3():
     res = collect(PROD / "d3")
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.6), sharey=True)
     for ax, g in zip(axs, ("S216", "S648", "S1080")):
-        D = Data(res, g, "d3_main")
-        ax.plot(D.t, D.curve("HV(1,1,0)"), color=ORANGE, label="Howard-Vala (1,1,0)")
-        ax.plot(D.t, D.curve("HV(1,1,1)"), color=ORANGE, ls=(0, (4, 1.5)), label="Howard-Vala (1,1,1)")
-        ax.plot(D.t, D.curve("U_S"), color=AQUA, label="$U_S$")
+        D = d3_data(res, g)
+        k = D.t <= getattr(D, "aligned_t", D.t[-1])     # no data past the aligned run
+        ax.plot(D.t[k], D.curve("HV(1,1,0)")[k], color=ORANGE, label="Howard-Vala (1,1,0)")
+        ax.plot(D.t[k], D.curve("HV(1,1,1)")[k], color=ORANGE, ls=(0, (4, 1.5)), label="Howard-Vala (1,1,1)")
+        ax.plot(D.t[k], D.curve("U_S")[k], color=AQUA, label="$U_S$")
         ax.plot(D.t, np.median(D.d[:, D.haar], 1), color=BLUE, ls=(0, (4, 1.5)), label="Random, median of 100")
         ax.plot(D.t, D.d[:, D.best(D.haar)], color=BLUE, label="Random, best of 100")
         ax.axhline(floor(D.n), color=INK, ls="--", lw=0.9, label="Floor")
@@ -140,7 +160,7 @@ def fig_d3():
 def fig_d3_size():
     """Q_T against |C/Z| at d=3 (replaces the old t=10 version)."""
     res = collect(PROD / "d3")
-    Ds = [Data(res, g, "d3_main") for g in ("S108", "S216", "S648", "S1080")]
+    Ds = [d3_data(res, g) for g in ("S108", "S216", "S648", "S1080")]
     x = np.array([D.n for D in Ds])
     fig, ax = plt.subplots(figsize=(3.4, 3.3))
     at = lambda f: [qt(f(D), D.n) for D in Ds]
@@ -173,7 +193,7 @@ def fig_d3_haar():
     """The same 100 random matrices on every group: histogram and strip."""
     res = collect(PROD / "d3")
     gs = ("S216", "S648", "S1080")
-    Ds = [Data(res, g, "d3_main") for g in gs]
+    Ds = [d3_data(res, g) for g in gs]
     H = np.array([D.d[-1, D.haar] for D in Ds])
     bins = np.arange(0.12, 0.62, 0.02)
     fig, axs = plt.subplots(3, 1, figsize=(3.4, 3.8), sharex=True, sharey=True)
@@ -218,7 +238,7 @@ def fig_d3_torus():
     kinds = (("diag", "o", 16, "Random diagonal"), ("P(", "s", 26, r"$P(\theta)$"),
              ("HV", "D", 26, "Howard-Vala"))
     for ax, g in zip(axs, ("S216", "S648", "S1080")):
-        D = Data(res, g, "d3_main")
+        D = d3_data(res, g)
         ax.fill(*corner.T, facecolor="none", edgecolor=MUTED, lw=0.8)
         for pre, m, size, lab in kinds:
             idx = [i for i, k in enumerate(D.names) if k.startswith(pre)]
@@ -240,7 +260,7 @@ def fig_d3_torus():
     cb.set_label(rf"$\delta(t)$ at $t={D.t[-1]}$")
     cb.outline.set_visible(False)
     save(fig, "fig_d3_diagonal")
-    A, B = (Data(res, g, "d3_main") for g in ("S216", "S648"))
+    A, B = (d3_data(res, g) for g in ("S216", "S648"))
     k = [i for i, x in enumerate(A.names) if x.startswith(("diag", "P(", "HV"))]
     print("  diagonal gates, S216 against S648: largest difference %.1e" % abs(A.d[-1, k] - B.d[-1, k]).max())
 
@@ -327,11 +347,50 @@ def fmt(d, n):
     return "--" if d > 1 - 1e-9 else f"{d:.3f} & {qt(d, n):.2f}"
 
 
+def table_d2():
+    """Against arXiv:2505.00683, whose optimised values are at t=500."""
+    st, fin = collect(PROD / "d2"), collect(PROD / "d2_best")
+    at = lambda g, k, t=500: delta_of_t(*st[g, "d2_structured"][1:], t)[[str(x) for x in st[g, "d2_structured"][0]].index(k)]
+    best = lambda g, p="d2_random": next(
+        (delta_of_t(w, v, 500).min() for k, (_, w, v) in fin.items() if k[0] == g and k[1].startswith(p)), None)
+    rows = [("Clifford", r"$P(\pi/4)$", at("clifford", "P(pi/4)"), r"$\approx 52$"),
+            ("Clifford", r"Order 8, best of $10^4$", best("clifford", "d2_order8"), r"$\approx 3.7$"),
+            ("Clifford", r"Haar, best of $10^4$", best("clifford"), "--"),
+            ("Clifford", "$T_{24}$", at("clifford", "T24"), "--"),
+            ("Hurwitz", "$T_{12}$", at("hurwitz", "T12"), r"$\approx 4$"),
+            ("Hurwitz", r"$\pi$ rotation, best of $10^4$", best("hurwitz", "d2_pi"), r"$\approx 4.1$"),
+            ("Hurwitz", r"Haar, best of $10^4$", best("hurwitz"), "--"),
+            ("Icosahedral", r"Haar, best of $10^4$", best("BI"), "--"),
+            ("Icosahedral", "$T_{12}$", at("BI", "T12"), "--")]
+    key = {"Clifford": "clifford", "Hurwitz": "hurwitz", "Icosahedral": "BI"}
+    s = ["% generated by make_figures.py; t=500; order-8 and pi-rotation rows appear once those runs exist",
+         r"\begin{tabular}{llcccc}", r"\toprule",
+         r"Base ($|\mathcal{C}/Z|$) & Extension & $\delta$ & $Q_T$ & Published & Floor \\", r"\midrule"]
+    for g, lab, d, pub in rows:
+        if d is None:
+            print("  table_d2: no data yet for", g, lab)
+            continue
+        n = CATALOGUE[key[g]].order
+        s.append(f"{g} ({n}) & {lab} & {fmt(d, n)} & {pub} & {q_opt(n):.2f} " + r"\\")
+    (TAB / "tab_d2_validation.tex").write_text("\n".join(s + [r"\bottomrule", r"\end{tabular}", ""]))
+
+    ang = [("2pi/5", r"2\pi/5"), ("pi/4", r"\pi/4"), ("2pi/9", r"2\pi/9"), ("pi/5", r"\pi/5"),
+           ("pi/8", r"\pi/8"), ("pi/9", r"\pi/9"), ("pi/18", r"\pi/18")]
+    gs = [("hurwitz", "Hurwitz"), ("clifford", "Clifford"), ("BI", "Icosahedral")]
+    s = ["% generated by make_figures.py; t=500, z along a two-fold axis for Hurwitz and icosahedral",
+         r"\begin{tabular}{l" + "cc" * 3 + "}", r"\toprule",
+         " & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{l} ({CATALOGUE[g].order})}}" for g, l in gs) + r" \\",
+         r"$\theta$" + r" & $\delta$ & $Q_T$" * 3 + r" \\", r"\midrule"]
+    s += [f"${l}$ & " + " & ".join(fmt(at(g, f"P({k})"), CATALOGUE[g].order) for g, _ in gs) + r" \\" for k, l in ang]
+    (TAB / "tab_d2_diagonal.tex").write_text("\n".join(s + [r"\bottomrule", r"\end{tabular}", ""]))
+
+
 def tables():
     TAB.mkdir(exist_ok=True)
+    table_d2()
     res = collect(PROD / "d3")
     gs = ("S108", "S216", "S648", "S1080")
-    Ds = [Data(res, g, "d3_main") for g in gs]
+    Ds = [d3_data(res, g) for g in gs]
     rows = [("Floor", [floor(D.n) for D in Ds]),
             ("Random, best of 100", [D.d[-1, D.haar].min() for D in Ds]),
             ("Random, median", [np.median(D.d[-1, D.haar]) for D in Ds]),
@@ -343,7 +402,8 @@ def tables():
                    ("P(2pi/9)", r"$P(2\pi/9)$"), ("P(pi/9)", r"$P(\pi/9)$"),
                    ("P(pi/18)", r"$P(\pi/18)$")):
         rows.append((lab, [D.curve(k)[-1] for D in Ds]))
-    s = [f"% generated by make_figures.py, t={Ds[0].t[-1]}", r"\begin{tabular}{l" + "cc" * len(gs) + "}",
+    s = [f"% generated by make_figures.py, t={Ds[0].t[-1]}; named and diagonal gates on Sigma(360x3) are in the "
+         f"aligned basis, t={Ds[-1].aligned_t}, U_S on its best copy", r"\begin{tabular}{l" + "cc" * len(gs) + "}",
          r"\toprule", " & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{SIGMA3[g]} ({D.n})}}" for g, D in zip(gs, Ds)) + r" \\",
          "Extension" + r" & $\delta$ & $Q_T$" * len(gs) + r" \\", r"\midrule"]
     s += [lab + " & " + " & ".join(fmt(d, D.n) for d, D in zip(r, Ds)) + r" \\" for lab, r in rows]
@@ -364,7 +424,7 @@ def tables():
 
     zT = counts("T")
     es = sorted(zT["eps"], reverse=True)
-    s = [r"% generated by make_figures.py; break-even = mean T count / mean count at the finest eps",
+    s = [r"% generated by make_figures.py; * = lower bound, 1 of 250 targets unsolved; break-even = mean T count / mean count at the finest eps",
          r"\begin{tabular}{l" + "c" * (2 * len(es) + 1) + "}", r"\toprule",
          "Extension & " + " & ".join(rf"\multicolumn{{{len(es)}}}{{c}}{{{h}}}" for h in ("General angles", "Root phases")) + r" & Break-even \\",
          r"$\varepsilon$" + "".join(rf" & $10^{{{int(round(np.log10(e)))}}}$" for e in es * 2) + r" & ($T$ gates) \\", r"\midrule"]
@@ -375,12 +435,21 @@ def tables():
             continue
         c = np.array([str(x).startswith("cont") for x in z["labels"]])
         m = [mean_curve(z, sel, es) for sel in (c, ~c)]
+        # up to 1% unsolved: count those targets at one gate past the search, a lower bound
+        star = [np.zeros(len(es), bool), np.zeros(len(es), bool)]
+        for a, sel in enumerate((c, ~c)):
+            hit = z["best"][sel][:, :, None] <= np.array(es) + 1e-10
+            miss = ~hit.any(1)
+            for b in np.flatnonzero((miss.sum(0) > 0) & (miss.mean(0) <= 0.01)):
+                m[a][b] = np.where(miss[:, b], hit.shape[1], hit[:, :, b].argmax(1)).mean()
+                star[a][b] = True
         lim = np.array(es) < min(z["eps"]) * 0.999        # finer than this run went
         for x in m:
             x[lim] = np.nan
         base = m[0] if base is None else base
         be = [a / b for a, b in zip(base, m[0]) if np.isfinite(a * b)]
-        s.append(lab + " & " + " & ".join("--" if np.isnan(x) else f"{x:.1f}" for x in np.concatenate(m)) + (f" & {be[-1]:.1f}" if be else " & --") + r" \\")
+        s.append(lab + " & " + " & ".join("--" if np.isnan(x) else f"{x:.1f}" + "$^*$" * bool(y)
+                                             for x, y in zip(np.concatenate(m), np.concatenate(star))) + (f" & {be[-1]:.1f}" if be else " & --") + r" \\")
     (TAB / "tab_gate_counts.tex").write_text("\n".join(s + [r"\bottomrule", r"\end{tabular}", ""]))
     print("tables")
 

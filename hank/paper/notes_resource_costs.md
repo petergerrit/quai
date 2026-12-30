@@ -10,7 +10,7 @@ less than this many T states to win.
 | Gate | Break-even | Published cost of one gate | Verdict today |
 |---|---|---|---|
 | T | 1 | 1 (cultivation [1]) | baseline |
-| P(pi/8) = sqrt(T) | 2.1 | cultivated sqrt(T) state ~10x a T state, plus 0.5 T for the correction [2]; or by catalysis, 5 T per 2 gates plus one reusable sqrt(T) state [2] | loses, narrowly by catalysis (2.5 vs 2.1) |
+| P(pi/8) = sqrt(T) | 2.1 | cultivated sqrt(T) state ~10x a T state, plus 0.5 T for the correction [2]; or by catalysis, 5 T per 2 gates plus one reusable sqrt(T) state [2] | loses on these numbers, narrowly by catalysis (2.5 vs 2.1); see the update below |
 | P(2pi/9), general angles | 2.2 | none found | open; see below |
 | P(2pi/9), 9th/18th-root phases | 11 | none found | the most promising case |
 | T24 | 4.0 | none found | open; no protocol known |
@@ -24,7 +24,15 @@ overhead coefficients, not of exact counts, so it is weaker evidence than the re
 
 **At eps = 1e-4** the break-evens barely move for general angles (sqrt(T) 2.1, P(2pi/9) 2.2,
 T24 4.2, random 5.1; T12 3.2, with one of 250 targets needing more than 13 gates). For the root
-phases P(2pi/9) rises from 11 to 16. tau60 was not run at 1e-4.
+phases P(2pi/9) rises from 11 to 16. tau60 needs at least 6.8 gates on average (249 of 250 solved within 7), so its break-even is at most 5.6.
+
+## Update: sqrt(T) no longer clearly loses
+
+Ref. [8] gives fault-tolerant sqrt(T) state preparation and injection, and reports that access to
+sqrt(T) lowers the space-time cost of synthesising Haar-random rotations by about 20-30% against
+Clifford+T. So the sqrt(T) row above reflects ref. [2] only: with better preparation, a set holding
+both T and sqrt(T) does come out ahead. Ref. [9] gives codes with transversal fine dyadic Z
+rotations (Clifford-hierarchy angles), which helps pi/8, pi/16, ... but not 2pi/9 or 2pi/5.
 
 ## Points that matter for the claims
 
@@ -50,8 +58,8 @@ phases P(2pi/9) rises from 11 to 16. tau60 was not run at 1e-4.
 ## Safe wording for the paper
 
 Alternative extensions reduce the number of non-Clifford gates by 2-6x for general rotations and
-by 11x or more for ninth-root phases. With published state-preparation costs, none has yet been
-shown to beat T for general rotations.
+by 11x or more for ninth-root phases. With published state-preparation costs, the only one reported
+to beat Clifford+T for general rotations is sqrt(T) used alongside T, by about 20-30% [8].
 
 ## Sources
 
@@ -65,3 +73,5 @@ Relevant passages were extracted from the full PDFs, not read end to end; check 
 5. Choi, Chong, Englund, Ding, arXiv:2303.17380
 6. Yoshioka et al., arXiv:2510.08290
 7. Prakash, Saha, arXiv:2403.06228, Quantum 9, 1768 (search excerpt only)
+8. Yenilen, Mueller, Rispler, arXiv:2608.25797
+9. Dastbasteh, Otxoa, Crespo, Etxezarreta Martinez, arXiv:2608.11160

@@ -11,7 +11,7 @@ from swiftbot.tools import groups as gmod
 from swiftbot.tools import qco as qcomod
 from swiftbot.tools import qco_reduced as Q
 from swiftbot.tools.generators import (
-    CATALOGUE, generators, orbit_size, phase_order, projective_closure)
+    CATALOGUE, _keys, _su, generators, orbit_size, phase_order, projective_closure)
 
 
 def _old_kernel(tmp_path, monkeypatch, group, U, t, **kw):
@@ -129,3 +129,24 @@ def test_basis_retries_when_the_eigensolver_fails(monkeypatch):
     monkeypatch.setattr(np.linalg, "eigh", flaky)
     got = Q.AdaptedBasis(pi, generators("S216")).norm(U)
     assert len(calls) >= 2 and abs(got - want) < 1e-11
+
+
+def test_s1080_alignments_contain_the_qutrit_paulis():
+    G = projective_closure(generators("S1080"))
+    om = np.exp(2j * np.pi / 3)
+    XZ = _keys(np.array([np.roll(np.eye(3), 1, 0).astype(complex), np.diag([1, om, om**2])]))
+    Vs, groups = panels.s1080_alignments(), set()
+    for V in Vs:
+        K = frozenset(_keys(np.array([_su(V.conj().T @ g @ V) for g in G])))
+        assert len(K) == 360 and all(k in K for k in XZ)
+        groups.add(K)
+    assert len(Vs) == len(groups) == 6
+
+
+def test_named_gate_overhead_depends_on_the_base_orientation():
+    """HV(1,1,1) on Sigma(360x3): the six aligned copies agree, the stored basis differs."""
+    p = dict(panels.get_panel("s1080_aligned"))
+    a = [p[f"HV(1,1,1)@{k}"] for k in range(6)] + [dict(panels.get_panel("d3_main"))["HV(1,1,1)"]]
+    w, v = Q.delta_by_weight(generators("S1080"), a, 5)
+    d = Q.delta_of_t(w, v, 5)
+    assert np.ptp(d[:6]) < 1e-10 and abs(d[6] - d[0]) > 0.05

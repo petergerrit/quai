@@ -1,0 +1,18 @@
+% written by hand 2026-12-29; sources and checks in paper/notes_fault_tolerance.md
+\begin{tabular}{llcl}
+\toprule
+$d$ & Base group & Best distance found & Code with this transversal group \\
+\midrule
+2 & Clifford, Hurwitz & 3 & Steane $[[7,1,3]]$ \\
+2 & Icosahedral & 3 & $((7,2,3))$~\cite{Kubischta:2I} \\
+\midrule
+3 & $\Sigma(36{\times}3)$, $\Sigma(72{\times}3)$, $\Sigma(216{\times}3)$ & 5 & Qutrit Steane $[[7,1,3]]_3$~\cite{Tirler:2026qutrit}, Golay $[[11,1,5]]_3$~\cite{Prakash:2020lowoverhead} \\
+3 & $\Sigma(360{\times}3)$, $\Sigma(60)$ & 2 & $((5,3,2))_3$, $((7,3,2))_3$~\cite{KubischtaTeixeira:2024} \\
+\midrule
+4 & Two-qubit Clifford and its subgroups$^a$ & 3 & Two Steane blocks \\
+4 & $2{\cdot}A_7$, $\Sigma(168{\times}4)$, $\Sigma(60{\times}4)$ & 3 & $((7,4,3))_4$~\cite{Teixeira:2026A7} \\
+4 & $\Sigma(120{\times}4)_1$, $\Sigma(720{\times}4)$, $\mathrm{Sp}(4,3)$ & none found & --$^b$ \\
+\bottomrule
+\multicolumn{4}{p{0.95\linewidth}}{\footnotesize $^a$ All $2^4{:}H$ groups, $A_5$, $\Sigma(120{\times}4)_2$ and $\Sigma(360{\times}4)$.
+$^b$ A distance-2 code with physical ququarts carrying $\mathrm{Sp}(4,3)$ is known, but its logical space has dimension 5~\cite{KubischtaTeixeira:2024characters}.}
+\end{tabular}

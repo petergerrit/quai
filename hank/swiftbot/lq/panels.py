@@ -57,6 +57,19 @@ def d2_random() -> Panel:
     return [(f"haar{k:05d}", M) for k, M in enumerate(haar(2, 10000, 42))]
 
 
+def d2_order8() -> Panel:
+    """U^dag P(pi/4) U and U^dag P(3pi/4) U in turn, U Haar: the order-8 ensemble
+    of arXiv:2505.00683 for the Clifford group."""
+    return [(f"r8_{k:05d}", _su(U.conj().T @ phase_gate(2, (1 + 2 * (k % 2)) * PI / 4) @ U))
+            for k, U in enumerate(haar(2, 10000, 43))]
+
+
+def d2_pi() -> Panel:
+    """Random pi rotations, their ensemble for the 12-element group."""
+    return [(f"pi_{k:05d}", _su(U.conj().T @ phase_gate(2, PI) @ U))
+            for k, U in enumerate(haar(2, 10000, 44))]
+
+
 def d3_main() -> Panel:
     from swiftbot.stages.s3_efficiency import materialize_howard_vala as hv
     out = [(f"HV({z},{g},{e})", hv(3, z=z, gamma=g, eps=e))
@@ -97,8 +110,48 @@ def d3_set() -> Panel:
     return [("CliffordD", _clifford_D_set())]
 
 
-PANELS = {"d2_structured": d2_structured, "d2_random": d2_random, "d3_main": d3_main,
-          "d3_set": d3_set, "d4_main": d4_main}
+@lru_cache(maxsize=None)
+def s1080_alignments() -> tuple[np.ndarray, ...]:
+    """Unitaries V such that V^dag C V contains the qutrit X and Z, for the stored
+    Sigma(360x3) group C, one per distinct subgroup V^dag C V (there are six).
+
+    The stored basis contains X but not Z, so a gate written in the usual
+    Weyl-Heisenberg basis (Howard-Vala, U_S) must be carried over with these."""
+    om = np.exp(2j * PI / 3)
+    G = projective_closure(generators("S1080"))
+    scalar = lambda M: abs(abs(np.trace(M)) - 3) < 1e-9
+    unit = lambda M: M / (M @ M @ M)[0, 0] ** (1 / 3)
+    o3 = [unit(g) for g in G if not scalar(g) and scalar(g @ g @ g)]
+    g, h = next((g, h) for g in o3 for h in o3
+                if abs((g @ h @ g.conj().T @ h.conj().T)[0, 0] - om) < 1e-9)
+    ev, W = np.linalg.eig(g)
+    W = W[:, [int(np.argmin(abs(ev / ev[0] - om**k))) for k in range(3)]]
+    W /= np.linalg.norm(W, axis=0)
+    H, D = W.conj().T @ h @ W, np.eye(3, dtype=complex)
+    for i in (0, 1):
+        D[i + 1, i + 1] = D[i, i] * H[i + 1, i]
+    W = W @ D
+    # the Clifford group permutes the aligned copies
+    A, out, seen = np.array([W.conj().T @ x @ W for x in G]), [], set()
+    for c in projective_closure(generators("S648")):
+        k = frozenset(_keys(np.array([_su(c @ a @ c.conj().T) for a in A])))
+        if k not in seen:
+            seen.add(k)
+            out.append(W @ c.conj().T)
+    return tuple(out)
+
+
+def s1080_aligned() -> Panel:
+    """The named d=3 gates for Sigma(360x3) in a basis where it contains X and Z,
+    as conjugated gates on the stored group. "@k" labels the six copies; the 50
+    random diagonal gates are done on copy 0 only."""
+    return [(f"{n}@{k}", _su(V @ M @ V.conj().T))
+            for k, V in enumerate(s1080_alignments()) for n, M in d3_main()
+            if not n.startswith("haar") and (k == 0 or not n.startswith("diag"))]
+
+
+PANELS = {"d2_structured": d2_structured, "d2_random": d2_random, "d2_order8": d2_order8, "d2_pi": d2_pi, "d3_main": d3_main,
+          "d3_set": d3_set, "s1080_aligned": s1080_aligned, "d4_main": d4_main}
 
 
 @lru_cache(maxsize=None)
