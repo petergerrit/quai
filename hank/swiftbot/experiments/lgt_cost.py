@@ -11,7 +11,7 @@ log(1/eps) to the required 1e-15..1e-17. That is an extrapolation, and none of t
 """
 import math
 
-from swiftbot.experiments import phase_gate, phase_gate_more
+from swiftbot.experiments import hopping, phase_gate, phase_gate_more
 
 D, SITES, STEPS, EPS = 3, 1000, 50, 1e-8
 LINKS = D * SITES * STEPS
@@ -34,10 +34,10 @@ COUNTS = {"T": (17.3, 27.5, 38.4), "sqrt(T)": (7.7, 13.2, 18.2), "P(2pi/9)": (7.
 
 
 def per_link(name, matter, grouped=False):
-    """(A, B) per link and step; matter is None, 'S' or 'W'. The mass term is included per link. grouped: the new phase and trace gates."""
+    """(A, B) per link and step; matter is None, 'S' or 'W'. The mass term is included per link. grouped: the new phase, trace and hopping circuits."""
     n, mul, inv, tr, ft, ph, hop = G[name]
     if grouped:
-        ph, tr = new_gates(name)
+        ph, tr, hop = new_gates(name)
     out = []
     for i in (0, 1):
         c = 2 * ft[i] + ph[i] + (D - 1) * (tr[i] / 2 + (3 * mul + 3 * inv if i == 0 else 0))
@@ -51,20 +51,21 @@ def per_link(name, matter, grouped=False):
     return out
 
 
-GROUPED = tuple(G)[:-1]
+GROUPED = tuple(G)
 
 
 def new_gates(name):
-    """(A, B) of the kinetic-phase and trace gates after grouping; the published entry where no new circuit exists."""
+    """(A, B) of the kinetic-phase and trace gates after grouping, and of the hopping term of hopping.py; the published entry where no new circuit exists."""
     more = {k: phase_gate.cost(phase_gate_more.compute(*k)) for k in phase_gate_more.GATES}
-    return phase_gate.cost(name) if name in phase_gate.QUBITS else more[name, "phase"], more.get((name, "trace"), G[name][3])
+    ph = phase_gate.cost(name) if name in phase_gate.QUBITS else more.get((name, "phase"), G[name][5])
+    return ph, more.get((name, "trace"), G[name][3]), hopping.cost(name)
 
 
 def shares(name, matter, grouped=False):
     """Total T of the benchmark and the fraction spent in each primitive; 'tunable' = rotations whose angle depends on g and the step."""
     n, mul, inv, tr, ft, ph, hop = G[name]
     if grouped:
-        ph, tr = new_gates(name)
+        ph, tr, hop = new_gates(name)
     a, b = per_link(name, matter, grouped)
     bits = math.log2(LINKS * b / SLOPE / EPS)
     tot, one = a + b * bits, CONST / SLOPE + bits
@@ -114,7 +115,7 @@ def qutrit(name):
         c = math.log(1 / nat) / fall                              # counting law, extrapolated
         print(f"  {g:13s}: {LINKS * t3:.1e} exact T_(3) + {LINKS * rot * c:.1e} for two-level rotations ({c:.0f} each) + {LINKS * qt(nat):.1e} T "
               f"= {LINKS * (t3 + rot * c + qt(nat)):.1e}")
-    for label, new in (("published kinetic phase", False), ("grouped kinetic phase", True))[:2 if name in GROUPED else 1]:
+    for label, new in (("published kinetic phase", False), ("new circuits", True))[:2 if name in GROUPED else 1]:
         a, b = per_link(name, None, new)
         e = EPS / (LINKS * b / SLOPE)
         print(f"  all-qubit, {label}: {LINKS * (a + b * math.log2(1 / e)):.1e} T")
@@ -136,7 +137,7 @@ def main() -> None:
             print(f"  {name:13s} {tot * LINKS:.1e} T{pub}, rotations {rot * t / tot:4.0%} of it, {t:.0f} T each | "
                   + ", ".join(f"{g} {tot / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:])
                   + f" | against ancilla-free T: " + ", ".join(f"{(tof + rot * rotation('T', eps)) / (tof + rot * rotation(g, eps)):.2f}" for g in list(COUNTS)[1:]))
-    print("\nFactor from one new gate when the grouped phase and trace gates are used")
+    print("\nFactor from one new gate when the new phase, trace and hopping circuits are used")
     for matter in (None, "S", "W"):
         for name in GROUPED:
             a, b = per_link(name, matter, True)
@@ -149,7 +150,7 @@ def main() -> None:
         for name in G:
             for new in (False, True)[:2 if name in GROUPED else 1]:
                 tot, sh = shares(name, matter, new)
-                print(f"  {'staggered ' if matter else 'pure gauge'} {name:13s}{' grouped' if new else '':14s} {tot:.2e} T | "
+                print(f"  {'staggered ' if matter else 'pure gauge'} {name:13s}{' new' if new else '':14s} {tot:.2e} T | "
                       + ", ".join(f"{k} {v:.0%}" for k, v in sh.items()) + f" -> aligning g and step gains at most {1 / (1 - sh['tunable']):.2f}x")
     for name in MIXED:
         qutrit(name)

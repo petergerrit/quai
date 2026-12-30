@@ -99,6 +99,46 @@ The published gates use one rotation per register pattern. In the Fourier basis 
 - Gain from one extra gate on top of the grouped circuits: T24 1.17-1.80 (pure gauge), 1.32-1.86 (staggered), 1.40-1.89 (Wilson). sqrt(T) and P(2pi/9) still lose
   (0.87-0.98). So the conclusion of the first section stands, with somewhat smaller T24 gains for the larger groups.
 
+## Hopping term without diagonalising the link (`experiments/hopping.py`)
+
+exp(-i theta (psi1^dag U(g) psi2 + h.c.)) = W^dag hop W, with W = sum_g |g><g| (x) R(g) acting on the fermions of one site and hop independent of g. **Known**: this is
+Eq. (67) of Zohar, Farace, Reznik, Cirac, "Digital lattice gauge theories", arXiv:1607.08121 (H_GM = U_W H_t U_W^dag; the paper treats finite groups too). That paper is not in the
+bibliography of arXiv:2612.19261. New here, as far as we know: W written digit by digit for the ordered product that stores g, and its T count. No angle is computed from g, so the
+colour and eigenvalue squish circuits disappear.
+
+| Per link, staggered | published | new | rotations | ratio at log2(1/eps) = 53 |
+|---|---|---|---|---|
+| Q8 | 609 + 64.4 log2(1/eps) | 77 + 4.6 log2(1/eps) | 56 -> 4 | 12.5 |
+| BT | 1072 + 101.2 | 219 + 18.4 | 88 -> 16 | 5.4 |
+| BO | 2296 + 193.2 | 287 + 18.4 | 168 -> 16 | 9.9 |
+| Delta(27) | 2648 + 193.2 | 297 + 16.1 | 168 -> 14 | 11.2 |
+| Delta(54) | 5562 + 312.8 | 325 + 16.1 | 272 -> 14 | 18.8 |
+| Sigma(36x3) | 13465 + 441.6 | 390 + 25.3 | 384 -> 22 | 21.3 |
+| Sigma(72x3) | 18885 + 441.6 | 521 + 39.1 | 384 -> 34 | 16.3 |
+| Sigma(216x3) | 58544 + 897 | 799 + 52.9 | 780 -> 46 | 29.4 |
+
+- Checked: for every element of all eight groups the product of the fermionic gates equals the exact exponential (error at most 2e-15, one theta), and the controlled phases match on every
+  digit and occupation value. Not checked: one complete Clifford+T circuit with the register simulated at once; the T counts of the controlled gates are counted by hand (`COST`).
+- Counting as published: Toffoli = 7 T, flags computed and uncomputed, 1.15 log2(1/eps) + 9.2 T per rotation. Counts are upper bounds (omega phases of p and q are not merged).
+- Wilson fermions: one such term per spinor component, as in arXiv:2612.19261. Both assume the Jordan-Wigner strings between the sites cost only Clifford gates.
+
+Benchmark totals with all new circuits (phase, trace, hopping), T gates:
+
+| | staggered, published | new | Wilson, published | new |
+|---|---|---|---|---|
+| Q8 | 7.6e8 | 1.1e8 (6.8x) | 2.6e9 | 2.7e8 (9.5x) |
+| BT | 2.3e9 | 1.2e9 (2.0x) | 5.3e9 | 1.7e9 (3.0x) |
+| BO | 3.9e9 | 1.6e9 (2.5x) | 9.7e9 | 2.2e9 (4.5x) |
+| Delta(27) | 3.7e9 | 1.3e9 (2.9x) | 9.6e9 | 1.8e9 (5.3x) |
+| Delta(54) | 7.2e9 | 1.4e9 (5.2x) | 1.7e10 | 1.9e9 (9.0x) |
+| Sigma(36x3) | 1.0e10 | 2.0e9 (5.1x) | 2.7e10 | 2.8e9 (9.7x) |
+| Sigma(72x3) | 1.6e10 | 5.0e9 (3.3x) | 3.6e10 | 6.2e9 (5.8x) |
+| Sigma(216x3) | 3.7e10 | 2.2e10 (1.7x) | 8.7e10 | 2.3e10 (3.7x) |
+
+- With staggered fermions the hopping and mass terms fall to 3-15% of the total (Q8: 45%), and the Fourier transform is 51-65% (Q8: 4%).
+- Gain from one extra gate on top: T24 1.20-1.81 (staggered), 1.29-1.82 (Wilson); sqrt(T) and P(2pi/9) still lose.
+- The staggered and Wilson columns of the earlier tables in this file use the published hopping term.
+
 ## Choosing g and the Trotter step to align angles
 
 Phase-gate angles scale as g^2 tau, trace-gate angles as tau/g^2, so both units can be chosen independently. Generic values all cost about the same; the cost drops only
@@ -124,4 +164,4 @@ So grouping gives nearly all of the gain at any g and tau. Only pure-gauge Q8 ke
 
 ## Not done
 
-Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); cheaper Fourier transforms and hopping terms, now the largest items.
+Qutrit version of the hopping term; a qutrit trace circuit for Sigma(72x3); a cheaper Fourier transform, now the largest item; one complete simulated circuit for the new hopping term.
