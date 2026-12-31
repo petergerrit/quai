@@ -460,12 +460,12 @@ def sandwich(C, rot, t):
 
 # ---------------------------------------------------------------- hopping term
 
-def group_element(C, name):
+def group_element(C, name, kb="kb", cb="cb"):
     """R(g) on a site: k = particle number mod 3, c = colour (k = 1), missing colour (k = 2), or 0 empty and 1 full (k = 0). U acts on c for k = 1, U* for k = 2."""
-    if "s" in KEYS[name]: weil(C, "kb", "cb", False)
-    k = C.span(lambda: (C.sq("kb", "k2"), C.mul("k2", "r", "k2r")))
-    C.sum("k2r", "cb", -1); mx_undo(C, k)                                         # E^r
-    C.abc("q", "kb", "cb", 1); C.f("kb"); C.sum("p", "kb", -1); C.f("kb", -1)     # C^q, omega^p
+    if "s" in KEYS[name]: weil(C, kb, cb, False)
+    k = C.span(lambda: (C.sq(kb, "k2"), C.mul("k2", "r", "k2r")))
+    C.sum("k2r", cb, -1); mx_undo(C, k)                                         # E^r
+    C.abc("q", kb, cb, 1); C.f(kb); C.sum("p", kb, -1); C.f(kb, -1)     # C^q, omega^p
 
 
 def occupations(C, x):
@@ -576,10 +576,10 @@ STEPS = {"multiply": (lambda n, x: multiply(n), *mx.STEPS["multiply"][1:]),
 STATE = ("ka", "ca", "kb", "cb")
 
 
-def text(kind, name):
-    build, par, what = STEPS[kind]
+def text(kind, name, step=None):
+    build, par, what = step or STEPS[kind]
     A, B = build(name, 1.0), build(name, 2.0)
-    n, role = A.tally(), lambda w: "data" if w in A.data or w in STATE else "borrowed" if w == "chi" else "ancilla"
+    n, role = A.tally(), lambda w: "data" if w in A.data or w in STATE or w[0] == "n" else "borrowed" if w == "chi" else "ancilla"
     out = [f"# {name} {kind}: {what}", f"# {n['T3']} T_(3), {n['diag']} diagonal and {n['other']} other one-qutrit gates to synthesise", f"parameter {par or '-'}"]
     out += [f"wire {w} 3 {role(w)}" for w in A.at]
     for g, h in zip(A.g, B.g, strict=True):
@@ -589,7 +589,9 @@ def text(kind, name):
         elif abs(m - np.diag(np.diag(m))).max() < 1e-12:
             e = np.angle(np.diag(np.array(_small(build, name, sum(x[:5] == "diag " for x in out))))) / 1e-3
             out.append(f"diag {g[1]} {-e[1]:.12g} {-e[2]:.12g}")
-        else: out.append(f"rot12 {g[1]}")
+        else:
+            z = 1j * d[2, 1] / np.sin(2)                                          # phase, left out if 1
+            out.append(f"rot12 {g[1]}" + ("" if abs(z - 1) < 1e-12 else f" {z.real:.12g} {z.imag:.12g}"))
     return "\n".join(out) + "\n"
 
 
@@ -616,7 +618,9 @@ def read(path, x):
             if w[3] == "data" and w[1] not in STATE: C.data.append(w[1])
         elif w[0] == "u": v = np.array(w[2:], float); C.u(w[1], (v[::2] + 1j * v[1::2]).reshape(3, 3))
         elif w[0] == "diag": diag(C, w[1], float(w[2]), float(w[3]), x)
-        elif w[0] == "rot12": C.u(w[1], [[1, 0, 0], [0, np.cos(x), -1j * np.sin(x)], [0, -1j * np.sin(x), np.cos(x)]])
+        elif w[0] == "rot12":
+            z = complex(*map(float, w[2:])) if w[2:] else 1
+            C.u(w[1], [[1, 0, 0], [0, np.cos(x), -1j * np.sin(x) * np.conj(z)], [0, -1j * np.sin(x) * z, np.cos(x)]])
         else: C.g.append((w[0], *(int(a) if a.lstrip("-").isdigit() else a for a in w[1:])))
     return C
 

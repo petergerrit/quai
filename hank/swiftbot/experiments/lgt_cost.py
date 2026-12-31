@@ -35,7 +35,8 @@ COUNTS = {"T": (17.3, 27.5, 38.4), "sqrt(T)": (7.7, 13.2, 18.2), "P(2pi/9)": (7.
 
 
 def per_link(name, matter, grouped=False):
-    """(A, B) per link and step; matter is None, 'S' or 'W'. The mass term is included per link. grouped: the new kinetic, trace and hopping circuits."""
+    """(A, B) per link and step; matter is None, 'S', 'W' or 'W1' (Wilson with r = 1, see wilson_qutrit.py: two hopping components, spin rotations
+    shared by the two links of a site in one direction). The mass term is included per link. grouped: the new kinetic, trace and hopping circuits."""
     n, mul, inv, tr, ft, ph, hop = G[name]
     if grouped:
         ph, tr, hop, mul = new_gates(name)
@@ -49,6 +50,8 @@ def per_link(name, matter, grouped=False):
             c += hop[i] + n * one / D
         if matter == "W":
             c += comp * (hop[i] + (4 * n if i == 0 else 0)) + comp * n * one / D
+        if matter == "W1":
+            c += comp / 2 * (hop[i] + (4 * n if i == 0 else 0)) + comp * n * one / D
         out.append(c)
     return out
 
@@ -141,13 +144,14 @@ def mixed_gates(name):
 
 
 def per_link_mixed(name, matter):
-    """the same four counts per link and step; matter None, 'S', 'W' or 'I' (pure gauge, improved Hamiltonian)"""
+    """the same four counts per link and step; matter None, 'S', 'W', 'W1' or 'I' (pure gauge, improved Hamiltonian)"""
     g, n = mixed_gates(name), 3
     c = [g["kinetic"][i] + (D - 1) / 2 * g["trace"][i] + 3 * (D - 1) * g["multiply"][i] for i in range(4)]
     comp = 2 * math.ceil(D / 2)
     if matter == "I": c = [x + (D - 1) * (g["trace"][i] + 10 * g["multiply"][i]) + g["kinetic"][i] + 2 * g["multiply"][i] for i, x in enumerate(c)]
     if matter == "S": c = [x + g["hopping"][i] + (n / D if i == 2 else 0) for i, x in enumerate(c)]
     if matter == "W": c = [x + comp * (g["hopping"][i] + (4 * n if i == 1 else n / D if i == 2 else 0)) for i, x in enumerate(c)]
+    if matter == "W1": c = [x + comp / 2 * (g["hopping"][i] + (4 * n if i == 1 else 0)) + (comp * n / D if i == 2 else 0) for i, x in enumerate(c)]
     return c
 
 
@@ -163,11 +167,15 @@ def pure_gates(name):
 
 
 def per_link_pure(name, matter):
-    """the same counts per link and step; matter None, 'S' or 'I'. Mass term: value m n on (k, c): 12 T_(3) and 2 diagonal gates per site."""
+    """the same counts per link and step; matter None, 'S', 'W1' or 'I'. Mass term: value m n on (k, c): 12 T_(3) and 2 diagonal gates per site;
+    Wilson: 12 modes, two at a time through the free sum a + b, 6 diagonal gates per site."""
     g = pure_gates(name)
     c = [g["kinetic"][i] + (D - 1) / 2 * g["trace"][i] + 3 * (D - 1) * g["multiply"][i] for i in range(3)]
     if matter == "I": c = [x + (D - 1) * (g["trace"][i] + 10 * g["multiply"][i]) + g["kinetic"][i] + 2 * g["multiply"][i] for i, x in enumerate(c)]
     if matter == "S": c = [x + g["hopping"][i] + (12, 2, 0)[i] / D for i, x in enumerate(c)]
+    if matter == "W1":
+        from swiftbot.experiments import wilson_qutrit
+        c = [x + y + z / D for x, y, z in zip(c, wilson_qutrit.gates(name), (0, 6, 0))]
     return c
 
 
@@ -193,7 +201,7 @@ def total_mixed(name, matter):
 def compare_pure():
     from swiftbot.experiments.pure_qutrit import NAMES
     print("\nPure qutrit circuits (pure_qutrit.py): total non-Clifford gates; synthesis with U_S or T_(3) at the counting law, or with R by a known algorithm")
-    for matter, title in ((None, "pure"), ("S", "staggered"), ("I", "improved")):
+    for matter, title in ((None, "pure"), ("S", "staggered"), ("W1", "Wilson r1"), ("I", "improved")):
         for name in NAMES:
             c = per_link_pure(name, matter)
             q = total(*improved(name)) if matter == "I" else total(*per_link(name, matter, True))
@@ -206,7 +214,7 @@ def compare_mixed():
     from swiftbot.experiments.mixed import NAMES
     print("\nQutrit-qubit circuits of mixed.py against the qubit circuits, both new. T_(3) and T count the same; 'even' = cost of one mixed entangler, in T, at "
           "which\nboth are equal; T24 = both with that gate added for the rotations")
-    for matter, title in ((None, "pure"), ("S", "staggered"), ("W", "Wilson"), ("I", "improved")):
+    for matter, title in ((None, "pure"), ("S", "staggered"), ("W", "Wilson"), ("W1", "Wilson r1"), ("I", "improved")):
         for name in NAMES:
             a, b = improved(name) if matter == "I" else per_link(name, matter, True)
             qubit, rq = total(a, b), b / SLOPE

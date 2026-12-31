@@ -16,5 +16,12 @@ Lines: `# comment`; `parameter name`; `wire name 3 data|ancilla|borrowed` (ancil
 | `f3 a s`, `z3 a k` | \|x> -> sum_y omega^(s x y) \|y> / sqrt 3; omega^(k x) | free (Clifford) |
 | `t3 a s` | zeta^(s [x]), [x] = 0, 1, -1 | one T_(3) |
 | `diag a A B` | diag(1, e^(-i t A), e^(-i t B)), t the parameter | synthesised |
-| `rot12 a` | exp(-i t X) on levels 1 and 2 | synthesised |
+| `rot12 a [re im]` | exp(-i t (z \|2><1\| + h.c.)), z = re + i im, or 1 if left out | synthesised |
 | `u a ...` | fixed 3x3 matrix, row by row, real and imaginary parts | synthesised |
+
+## Wilson fermions (`wilson/`)
+
+One file per group and direction k = 1, 2, 3, written and checked by `python -m swiftbot.experiments.wilson_qutrit`. Operator: exp(-i t H), H = psi_x^dag gamma^0 (i gamma^k - 1)/2 U(g) psi_y + h.c.,
+Wilson parameter r = 1, gamma^0 = diag(1, 1, -1, -1), gamma^k = ((0, sigma_k), (-sigma_k, 0)).
+Wire `n<site><spinor><colour>` holds one mode, 0 or 1. Mode order for the signs: site x then y; spinor components 0, 2, 1, 3; colours 0, 1, 2. All signs between these 24 modes are in the circuit,
+strings through other sites are not. Each file is one complete link term with four spin rotations; neighbouring links of one direction share them (see `gates` in `wilson_qutrit.py`).

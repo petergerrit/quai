@@ -99,7 +99,27 @@ Total non-Clifford gates, pure gauge / staggered:
 - With a known algorithm (R, 3.2 + 5.139 log3(1/eps) per two-level rotation; two per diagonal gate, six per other gate, an upper bound), pure qutrits beat qubits only for Delta(27) pure gauge and are
   0.5 to 0.8 times as good otherwise. Like for like at the counting-law level: qubits with T24 need 8.7e8 for Sigma(216x3) pure gauge, qutrits with U_S 3.2e8.
 - So for qutrits a good generic gate matters: U_S instead of T_(3) saves 1.6x (Sigma(216x3)), and a synthesis algorithm for it is the missing piece.
-- All columns count T, T_(3), U_S and R as equal, which is an assumption. The Wilson case was not done for pure qutrits (the spin components need their own encoding).
+- All columns count T, T_(3), U_S and R as equal, which is an assumption.
+
+### Wilson fermions, r = 1 (`experiments/wilson_qutrit.py`, files in `circuits/pure_qutrit/wilson`)
+
+- M = gamma^0 (i gamma^k - 1) has rank 2, so two of the four spinor components hop. At one site the forward link uses u_a and the backward link v_a, all orthogonal: the same spin rotation serves both, all links of
+  one direction commute (checked numerically) and each site is rotated once before and once after them. The published count uses four components and four rotations per link, which also covers r != 1.
+- Both savings hold for every architecture and are applied to all columns below. For qubits they give 1.5-1.6x over the four-component count, with the same new circuits. Not checked whether this is in the literature.
+- Pure qutrit circuit: one mode per qutrit; three modes are packed into (k, c) for the group element, which is exact as before. The 45-degree spin rotations are free of synthesis for qubits (2 T each) but contain
+  sqrt(1/2) on two levels, so qutrits must synthesise them: 12 of the 18 synthesised fermion gates per link.
+- Fermion part per link, mean of the directions: 1448 (Delta(27)) to 1656 (Sigma(216x3)) T_(3) and 18 synthesised gates, plus 2 diagonal gates for the mass.
+- Checked on random 1, 2, 3 and 22 particle states of the 24 modes with random group elements, against determinants of the one-body matrix; not on the whole Fock space.
+- Not optimised: two sign steps and one conversion per component could be merged.
+
+| r = 1 | qubit | mixed (entanglers extra) | pure qutrit, U_S | T_(3) only | R by known algorithm |
+|---|---|---|---|---|---|
+| Delta(27) | 5.7e8 | 2.4e8 | 4.4e8 | 7.3e8 | 3.1e9 |
+| Delta(54) | 6.7e8 | 2.8e8 | 5.2e8 | 8.6e8 | 3.6e9 |
+| Sigma(36x3) | 9.5e8 | 4.6e8 | 5.8e8 | 9.4e8 | 3.9e9 |
+| Sigma(72x3) | 1.4e9 | 6.6e8 | 6.2e8 | 9.8e8 | 4.0e9 |
+| Sigma(216x3) | 2.2e9 | 9.3e8 | 7.6e8 | 1.2e9 | 4.7e9 |
+
 
 ## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)
 
