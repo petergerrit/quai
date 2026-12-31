@@ -80,6 +80,23 @@ def lattice_tables():
           "l" + "ccccc" * 3, [" & " + " & ".join(rf"\multicolumn{{5}}{{c}}{{{x}}}" for x in ("Pure gauge", "Staggered", "Wilson, $r=1$")) + r" \\",
                               "Group" + r" & Qubit & Mixed & Qutrit, $U_S$ & Qutrit, $T_{(3)}$ & Qutrit, $R$" * 3 + r" \\"], rows)
 
+    resource_table()
+
+
+def resource_table():
+    """measured uncomputation, both entangler types: experiments/resources.py"""
+    from swiftbot.experiments import resources as rs
+    rows = []
+    for g in TEX:
+        if g[0] in "QB": continue
+        r = [TEX[g]]
+        for m in (None, "S", "W1"):
+            r += [num(rs.total("qubit", g, m)), num(rs.total("mixed", g, m)), num(lc.LINKS * rs.per_link("mixed", g, m)["E"]), f"{rs.even(g, m):.0f}"]
+        rows.append(r)
+    write("tab_lgt_resources.tex", "Toffoli 4 T, erased by measurement; e32 = one entangler, 3 T_(3), R half of the time; T, T_(3), R count one; mixed = without the entanglers; even = T per entangler at which mixed and qubit cost the same",
+          "l" + "cccc" * 3, [" & " + " & ".join(rf"\multicolumn{{4}}{{c}}{{{x}}}" for x in ("Pure gauge", "Staggered", "Wilson, $r=1$")) + r" \\",
+                             "Group" + r" & Qubit & Mixed & Entanglers & Even" * 3 + r" \\"], rows)
+
 
 def main() -> None:
     if "--pack" in sys.argv:

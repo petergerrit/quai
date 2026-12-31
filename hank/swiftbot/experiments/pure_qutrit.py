@@ -239,12 +239,20 @@ def weil(C, lab, r, transpose):
 
 # ---------------------------------------------------------------- simulation
 
-def run(gates, C, idx, amp):
+def run(gates, C, idx, amp, see=None):
     """like mixed.run, with 'add' and 'u'"""
     st, part = mx.strides(C), []
+    get = lambda w: idx // st[w] % 3
     for g in list(gates) + [None]:
         if g is None or g[0] in ("add", "u"):
-            if part: idx, amp = mx.run(part, C, idx, amp); part = []
+            if part:
+                left = [len(part)]                                                # the last call of the piece is the first of the next one
+
+                def inner(got):
+                    if left[0]: see(got)
+                    left[0] -= 1
+                idx, amp = mx.run(part, C, idx, amp, inner if see else None); part = []
+            if see: see(get)
             if g is None: break
             s, x = st[g[1]], idx // st[g[1]] % 3
             if g[0] == "add": idx = idx + ((x + g[2]) % 3 - x) * s

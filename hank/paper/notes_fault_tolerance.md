@@ -185,7 +185,7 @@ measure; it reproduces the [[5,1,3]]_3 value): n=8, 277 codes, best 5.65e-6, med
 535 codes, best 8.9e-6, median 9.3e-6 and 8.9e-4. So the new codes are as good as good stabiliser codes, not better.
 A distance-3 code with the full qutrit Clifford group also exists on the 4+3 mix, the mix of one Sigma(168) code.
 
-## Switching between a Sigma(168) code and a CSS code (2026-12-30, in progress)
+## Switching between a Sigma(168) code and a CSS code (2026-12-30)
 
 Aim: an entangling gate for Sigma(168) by switching to a CSS [[7,1,3]]_3 code with transversal Clifford and SUM (constructed for the same 4+3
 mix, `switch_path.py`; g covariance checked for X, Z, F, S).

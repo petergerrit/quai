@@ -30,9 +30,9 @@ T_(3) = diag(1, zeta, zeta^-1), zeta = e^(2 pi i/9). Each file is read back, sim
 |---|---|---|---|---|
 | Delta(27) | 4 / 0 / 0 / 0 | 8 / 28 / 2 / 6 | 0 / 28 / 2 / 6 | 0 / 84 / 6 / 20 |
 | Delta(54) | 4 / 0 / 0 / 2 | 8 / 42 / 3 / 8 | 8 / 56 / 4 / 6 | 0 / 112 / 6 / 20 |
-| Sigma(36x3) | 8 / 7 / 0 / 3 | 20 / 70 / 3 / 12 | 8 / 98 / 4 / 18 | 20 / 28 / 6 / 76 |
-| Sigma(72x3) | 8 / 14 / 0 / 5 | 26 / 112 / 4 / 20 | 8 / 140 / 4 / 18 | 26 / 28 / 6 / 84 |
-| Sigma(216x3) | 24 / 49 / 0 / 9 | 44 / 562 / 10 / 42 | 8 / 336 / 10 / 30 | 44 / 28 / 6 / 84 |
+| Sigma(36x3) | 8 / 7 / 0 / 3 | 20 / 70 / 3 / 12 | 8 / 98 / 4 / 18 | 20 / 28 / 6 / 64 |
+| Sigma(72x3) | 8 / 14 / 0 / 5 | 26 / 112 / 4 / 20 | 8 / 140 / 4 / 18 | 26 / 28 / 6 / 72 |
+| Sigma(216x3) | 24 / 49 / 0 / 9 | 44 / 562 / 10 / 42 | 8 / 336 / 10 / 30 | 44 / 28 / 6 / 72 |
 
 Published for Sigma(216x3): multiplication 3169 T_(3), 200 entanglers, plus an inversion (636, 90); one Fourier transform 471 T_(3), 212 two-level rotations, 399 entanglers.
 
@@ -61,7 +61,7 @@ Break-even: the cost of one mixed entangler, in T, at which the qubit version is
 - **U_S has no use in the mixed circuits:** no two-level qutrit rotation is left. T_(3) is used exactly, for arithmetic. All remaining rotations are single-qubit ones with free angles, and a better qubit
   gate for them (T24) gains 1.3 to 1.8 on top.
 - The application asks for exact arithmetic gates (T_(3), Toffoli) and one good gate for generic angles. Q_T describes only the second.
-- Open assumptions: T_(3) and T cost the same; the entanglers have an exact fault-tolerant implementation. Neither is settled in the literature we know.
+- Open assumptions: T_(3) and T cost the same; the entanglers have an exact fault-tolerant implementation (proposals exist, see "Measured uncomputation" below).
 - T24 numbers continue counts measured at 1e-2..1e-4 to 1e-16, as before.
 
 ## Pure qutrit circuits (`experiments/pure_qutrit.py`, files in `circuits/pure_qutrit`)
@@ -123,7 +123,7 @@ Total non-Clifford gates, pure gauge / staggered (staggered mixed and pure qutri
 - With T_(3) only, an R costs 14 T_(3); then the first Wilson circuit (commit e925b75) is cheaper, 7.3e8 to 1.2e9.
 - **Mixed circuits, same idea** (`mixed.packed_element`, the three Sigma groups): the three mode bits are packed into qutrits (k, c) with 16 entanglers and no T, where V and X0 are products of quadratic phases, so the group
   element needs no rotation (8 to 16 before). Hopping, T_(3) / T / rotations / entanglers: Sigma(36x3) 20 / 28 / 6 / 76 (before 0 / 104 / 14 / 20), Sigma(72x3) 26 / 28 / 6 / 84 (0 / 124 / 22 / 28), Sigma(216x3)
-  44 / 28 / 6 / 84 (6 / 124 / 22 / 40). Exact on all group elements and all occupations (error 7e-15). Worth it if an entangler costs less than 10, 20 and 25 T. For Delta(27) and Delta(54) the old circuit is kept: it has no such rotations.
+  44 / 28 / 6 / 84 (6 / 124 / 22 / 40); since 2026-12-31 12 entanglers fewer each (one stored flag in `pack`). Exact on all group elements and all occupations (error 7e-15). Worth it if an entangler costs less than 10, 20 and 25 T. For Delta(27) and Delta(54) the old circuit is kept: it has no such rotations.
 - **With both sides reworked, pure qutrits with U_S and mixed circuits are close: neither wins everywhere.** Staggered: qutrit/mixed 0.64, 0.91, 1.2, 1.2, 0.80 in the order of the table; Wilson 1.2, 1.3, 1.5, 1.4, 1.04.
   Counting each mixed entangler as one gate adds at most about 11% to the mixed totals; it only tips the near tie for Sigma(216x3) Wilson (6.3e8 mixed, 6.1e8 qutrit). Mixed has the advantage that its rotations use a known algorithm; the U_S column does not.
 - Qubit fermion circuits were not reworked: signs are Clifford there already, and the packing uses qutrit arithmetic.
@@ -341,6 +341,67 @@ So grouping gives nearly all of the gain at any g and tau. Only pure-gauge Q8 ke
 
 - Multiplications: we use 3(d-1) per link, as in arXiv:2612.19261 (settled by the user, 2026-12-30).
 - Small missing constants (9.2 T per rotation) in a few entries of the primitive table; at most about 5%, ignored by decision.
+
+## Measured uncomputation, the two entanglers, qubits and depth (2026-12-31, `experiments/resources.py`)
+
+The tables above pay 7 T per Toffoli, pay again for erasing, and count both mixed entanglers as one gate. That is the convention of the published counts, so those ratios stay. This section uses cheaper and more
+honest rules for our own circuits, on all three architectures:
+
+- Toffoli: 4 T (Jones, arXiv:1212.5069; Gidney, arXiv:1709.06648). A gate that always leaves its target in 0 is replaced by a measurement and a phase correction. Clifford, so free, for a b on bits and for a b, a^2 on trits.
+  Which gates erase is found by running each circuit on a random superposition of all inputs (fermion modes of pure qutrits: random occupations).
+- `e23` (a bit exchanges two levels of a qutrit) is the controlled charge conjugation L(C) up to qutrit shifts: one entangler.
+- `e32` (qutrit value flips a qubit) is one L(C), 3 T_(3), measurements, and R = diag(1, 1, -1) half of the time if the target was not clean; erasing a flag is only that R. Checked for every outcome (`tests/test_resources.py`).
+- T, T_(3) and R count one gate each, as before.
+
+**The entangler exists in the literature as a proposal.** Sajith et al., arXiv:2505.18265: a qubit surface code is slid through a qutrit surface code, about d rounds, through the topological order D(S3); fault tolerance is argued for
+local stochastic noise, circuit-level noise and a threshold are left open. Marecek and Lawrence, arXiv:2612.07095: which gates L(C) makes exactly, and a cost model. Huang et al., arXiv:2510.20890: lattice surgery through D(S3).
+Chen et al., arXiv:2411.09697: L(C) between a Shor code and a qutrit code. (Relevant passages read, not every proof.) Price: in the model of arXiv:2612.07095 nine L(C) with five patches kept alive cost 18 times a native D4 CCZ gadget,
+so 2 CCZ gadgets per L(C) with idle patches included; two patches for d rounds against three patches for d rounds would be 2/3. The error suppression in the non-Abelian phase is unknown, so give results as a function of the price.
+
+Totals (T, T_(3), R; `tab_lgt_resources.tex`), mixed without the entanglers, and the price in T at which mixed and qubit circuits are equal:
+
+| | pure: qubit | mixed | equal at | staggered: qubit | mixed | equal at | Wilson r = 1: qubit | mixed | equal at |
+|---|---|---|---|---|---|---|---|---|---|
+| Delta(27) | 1.5e8 | 4.7e7 | 112 | 3.1e8 | 1.2e8 | 55 | 4.9e8 | 2.3e8 | 47 |
+| Delta(54) | 2.2e8 | 7.9e7 | 47 | 3.8e8 | 1.6e8 | 41 | 5.7e8 | 2.6e8 | 39 |
+| Sigma(36x3) | 2.9e8 | 9.2e7 | 33 | 5.4e8 | 1.7e8 | 26 | 8.1e8 | 2.7e8 | 24 |
+| Sigma(72x3) | 4.4e8 | 1.1e8 | 36 | 8.1e8 | 1.9e8 | 34 | 1.2e9 | 3.0e8 | 33 |
+| Sigma(216x3) | 7.9e8 | 3.1e8 | 35 | 1.3e9 | 3.9e8 | 39 | 1.8e9 | 5.0e8 | 41 |
+
+- Measured uncomputation saves the qubit circuits 7-45% (least with Wilson fermions, most for the improved Hamiltonian), the pure qutrit circuits (U_S) 5-16%. The mixed circuits still gain 3-23% although each `e32` now carries its T_(3).
+- Including entanglers at 8 T each, Sigma(216x3): 4.2e8, 5.8e8, 7.6e8 (pure, staggered, Wilson), 1.9 to 2.4 times below qubits; at 20 T: 5.8e8, 8.5e8, 1.15e9, 1.4 to 1.6 times below.
+
+Lattice, 10^3 sites, staggered (`resources.lattice`). Layers: one step, everything that commutes and does not overlap at once; a layer is one non-Clifford gate deep, rotations count as one layer here but take about 73 T one after the
+other. Upper bounds: gates are placed as early as possible in the given order, no reordering. Wires in use at the same time, helpers reused as soon as they are 0:
+
+| | state | serial helpers | parallel, all wires | layers, of them rotations |
+|---|---|---|---|---|
+| Delta(27) qubit | 21000 qubits | 5 | 36000 | 381, 94 |
+| Delta(27) mixed | 3000 qubits, 9000 qutrits | 5 + 1 | 18000 + 12000 | 358, 44 |
+| Sigma(36x3) qubit | 27000 | 17 | 42000 | 824, 150 |
+| Sigma(36x3) mixed | 9000 + 9000 | 21 + 3 | 33000 + 12000 | 1107, 46 |
+| Sigma(72x3) qubit | 30000 | 20 | 51000 | 1359, 229 |
+| Sigma(72x3) mixed | 12000 + 9000 | 24 + 8 | 39000 + 27000 | 1251, 47 |
+| Sigma(216x3) qubit | 36000 | 41 | 102000 | 1984, 311 |
+| Sigma(216x3) mixed | 12000 + 12000 | 48 + 9 | 105000 + 33000 | 1869, 47 |
+
+- The mixed circuits have 2 to 7 times fewer rotation layers; since a rotation is about 73 T deep, that dominates the depth. For the largest group they do not save wires when everything runs in parallel.
+- These are logical wires. No code distance, routing or factories.
+
+## One whole Trotter step (`experiments/trotter.py`, files in `circuits/trotter`)
+
+All parts in one circuit with shared helper wires: kinetic steps, loop (multiplications, trace, multiplications undone), hopping with the Jordan-Wigner strings through other sites, staggered mass.
+
+| | amplitudes | against the exact exponentials | gauge transformation of every site | error against exp(-iHt), 1, 2, 4, 8 steps |
+|---|---|---|---|---|
+| Q8, open plaquette, 4 sites, qubits | 286720 | 1e-14 | 2e-15 | 0.0379, 0.0189, 0.0094, 0.0047 |
+| Delta(27), 2 sites, 2 links, qubits | 14580 | 1e-14 | 3e-15 | 0.0398, 0.0199, 0.0099, 0.0050 |
+| Delta(27), the same, mixed | 14580 | 1e-14 | 3e-15 | the same |
+| Sigma(36x3), 2 sites, 2 links, mixed | 233280 | 8e-15 | 3e-15 | 0.0346, 0.0173, 0.0086, 0.0043 |
+
+- Random states over all links at half filling. The circuits are read back from the files. The error halves with the step, so the pieces add up to the intended H, with consistent signs and link directions.
+- The counts of the assembled circuits equal the sum of the parts used in the cost model.
+- Not covered: Wilson fermions, pure qutrits, and the three groups Delta(54), Sigma(72x3), Sigma(216x3) as a whole step (their parts are checked one by one).
 
 ## Not done
 

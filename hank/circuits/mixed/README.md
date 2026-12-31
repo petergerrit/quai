@@ -10,7 +10,7 @@ Lines: `# comment`; `parameter name`; `wire name dimension data|ancilla` (ancill
 
 | Gate | Action | Counted as |
 |---|---|---|
-| `x a`, `h a`, `cx a b`, `ccx a b c` | qubit gates | `ccx`: 7 T |
+| `x a`, `h a`, `cx a b`, `ccx a b c` | qubit gates | `ccx`: 7 T in the file headers; 4 T or free with measurements, see `swiftbot/experiments/resources.py` |
 | `phase a f s`, `rz a f s` | diag(1, e^(i A)), diag(e^(-iA/2), e^(iA/2)), A = f + s * parameter | T, or a rotation |
 | `neg a` | x -> -x | free (Clifford) |
 | `sum a b k` | b -> b + k a | free (Clifford) |
@@ -18,4 +18,4 @@ Lines: `# comment`; `parameter name`; `wire name dimension data|ancilla` (ancill
 | `z3 a k` | omega^(k x) | free (Clifford) |
 | `t3 a s` | zeta^(s [x]), [x] = 0, 1, -1 | one T_(3) |
 | `e23 c a i j` | if qubit c = 1, exchange levels i and j of qutrit a | one mixed entangler |
-| `e32 a v c` | if qutrit a = v, flip qubit c | one mixed entangler |
+| `e32 a v c` | if qutrit a = v, flip qubit c | one mixed entangler in the file headers; its T_(3) and R are counted in `resources.py` |

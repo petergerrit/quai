@@ -1,0 +1,493 @@
+# one Trotter step, Delta(27) ring mixed: A = 0.13, B = 0.9, K = 0.7, M = 0.4, dt = 0.2; global phase left out: -1.2480000000000002; see swiftbot/experiments/trotter.py
+parameter -
+wire p_0 3 data
+wire q_0 3 data
+wire r_0 3 data
+wire p_1 3 data
+wire q_1 3 data
+wire r_1 3 data
+wire fa00 2 data
+wire fa01 2 data
+wire fa02 2 data
+wire fa10 2 data
+wire fa11 2 data
+wire fa12 2 data
+wire a2x0 2 ancilla
+wire a2x1 2 ancilla
+wire a2x2 2 ancilla
+wire a2x3 2 ancilla
+wire a2x4 2 ancilla
+f3 p_0 1
+f3 q_0 1
+f3 r_0 1
+sum p_0 r_0 1
+sum q_0 r_0 1
+t3 r_0 -1
+sum q_0 r_0 1
+t3 r_0 1
+sum p_0 r_0 1
+t3 r_0 -1
+sum q_0 r_0 2
+t3 r_0 1
+sum p_0 r_0 1
+sum q_0 r_0 2
+f3 r_0 -1
+e32 p_0 0 a2x0
+x a2x0
+f3 r_0 1
+e32 q_0 0 a2x1
+e32 r_0 0 a2x2
+ccx a2x1 a2x2 a2x3
+x a2x0
+ccx a2x0 a2x3 a2x4
+x a2x0
+x a2x0
+phase a2x0 -0.078000000000000014 0
+phase a2x4 0.70200000000000007 0
+x a2x0
+x a2x0
+ccx a2x0 a2x3 a2x4
+x a2x0
+ccx a2x1 a2x2 a2x3
+e32 r_0 0 a2x2
+e32 q_0 0 a2x1
+f3 r_0 -1
+x a2x0
+e32 p_0 0 a2x0
+f3 r_0 1
+sum q_0 r_0 1
+sum p_0 r_0 2
+t3 r_0 -1
+sum q_0 r_0 1
+t3 r_0 1
+sum p_0 r_0 2
+t3 r_0 -1
+sum q_0 r_0 2
+t3 r_0 1
+sum q_0 r_0 2
+sum p_0 r_0 2
+f3 r_0 -1
+f3 q_0 -1
+f3 p_0 -1
+f3 p_1 1
+f3 q_1 1
+f3 r_1 1
+sum p_1 r_1 1
+sum q_1 r_1 1
+t3 r_1 -1
+sum q_1 r_1 1
+t3 r_1 1
+sum p_1 r_1 1
+t3 r_1 -1
+sum q_1 r_1 2
+t3 r_1 1
+sum p_1 r_1 1
+sum q_1 r_1 2
+f3 r_1 -1
+e32 p_1 0 a2x0
+x a2x0
+f3 r_1 1
+e32 q_1 0 a2x1
+e32 r_1 0 a2x2
+ccx a2x1 a2x2 a2x3
+x a2x0
+ccx a2x0 a2x3 a2x4
+x a2x0
+x a2x0
+phase a2x0 -0.078000000000000014 0
+phase a2x4 0.70200000000000007 0
+x a2x0
+x a2x0
+ccx a2x0 a2x3 a2x4
+x a2x0
+ccx a2x1 a2x2 a2x3
+e32 r_1 0 a2x2
+e32 q_1 0 a2x1
+f3 r_1 -1
+x a2x0
+e32 p_1 0 a2x0
+f3 r_1 1
+sum q_1 r_1 1
+sum p_1 r_1 2
+t3 r_1 -1
+sum q_1 r_1 1
+t3 r_1 1
+sum p_1 r_1 2
+t3 r_1 -1
+sum q_1 r_1 2
+t3 r_1 1
+sum q_1 r_1 2
+sum p_1 r_1 2
+f3 r_1 -1
+f3 q_1 -1
+f3 p_1 -1
+sum p_1 p_0 2
+sum q_1 q_0 2
+sum r_1 r_0 2
+f3 p_0 1
+sum q_0 p_0 1
+sum r_1 p_0 2
+t3 p_0 -1
+sum q_0 p_0 1
+t3 p_0 1
+sum r_1 p_0 2
+t3 p_0 -1
+sum q_0 p_0 2
+t3 p_0 1
+sum q_0 p_0 2
+sum r_1 p_0 2
+f3 p_0 -1
+e32 q_0 0 a2x0
+e32 r_0 0 a2x1
+ccx a2x0 a2x1 a2x2
+e32 p_0 0 a2x3
+ccx a2x2 a2x3 a2x4
+phase a2x2 -0.27000000000000002 0
+phase a2x4 0.81000000000000005 0
+ccx a2x2 a2x3 a2x4
+e32 p_0 0 a2x3
+ccx a2x0 a2x1 a2x2
+e32 r_0 0 a2x1
+e32 q_0 0 a2x0
+f3 p_0 1
+sum r_1 p_0 1
+sum q_0 p_0 1
+t3 p_0 -1
+sum q_0 p_0 1
+t3 p_0 1
+sum r_1 p_0 1
+t3 p_0 -1
+sum q_0 p_0 2
+t3 p_0 1
+sum r_1 p_0 1
+sum q_0 p_0 2
+f3 p_0 -1
+sum r_1 r_0 1
+sum q_1 q_0 1
+sum p_1 p_0 1
+e32 r_0 0 a2x0
+x a2x0
+e32 r_0 2 a2x1
+cx a2x1 a2x0
+cx fa11 fa10
+ccx a2x0 fa10 fa11
+cx fa11 fa10
+h fa11
+ccx a2x0 fa10 fa11
+h fa11
+cx a2x1 a2x0
+cx fa12 fa11
+ccx a2x0 fa11 fa12
+cx fa12 fa11
+h fa12
+ccx a2x0 fa11 fa12
+h fa12
+cx fa11 fa10
+ccx a2x1 fa10 fa11
+cx fa11 fa10
+h fa11
+ccx a2x1 fa10 fa11
+h fa11
+e32 r_0 2 a2x1
+x a2x0
+e32 r_0 0 a2x0
+z3 p_0 2
+e23 fa10 p_0 1 2
+z3 p_0 1
+e23 fa10 p_0 1 2
+sum q_0 p_0 1
+z3 p_0 2
+e23 fa11 p_0 1 2
+z3 p_0 1
+e23 fa11 p_0 1 2
+sum q_0 p_0 1
+z3 p_0 2
+e23 fa12 p_0 1 2
+z3 p_0 1
+e23 fa12 p_0 1 2
+sum q_0 p_0 1
+h fa00
+h fa10
+cx fa00 fa01
+cx fa01 fa02
+cx fa02 fa10
+rz fa10 0.13999999999999999 0
+cx fa02 fa10
+cx fa01 fa02
+cx fa00 fa01
+h fa00
+h fa10
+phase fa00 -1.5707963267948966 0
+h fa00
+phase fa10 -1.5707963267948966 0
+h fa10
+cx fa00 fa01
+cx fa01 fa02
+cx fa02 fa10
+rz fa10 0.13999999999999999 0
+cx fa02 fa10
+cx fa01 fa02
+cx fa00 fa01
+h fa00
+phase fa00 1.5707963267948966 0
+h fa10
+phase fa10 1.5707963267948966 0
+h fa01
+h fa11
+cx fa01 fa02
+cx fa02 fa10
+cx fa10 fa11
+rz fa11 0.13999999999999999 0
+cx fa10 fa11
+cx fa02 fa10
+cx fa01 fa02
+h fa01
+h fa11
+phase fa01 -1.5707963267948966 0
+h fa01
+phase fa11 -1.5707963267948966 0
+h fa11
+cx fa01 fa02
+cx fa02 fa10
+cx fa10 fa11
+rz fa11 0.13999999999999999 0
+cx fa10 fa11
+cx fa02 fa10
+cx fa01 fa02
+h fa01
+phase fa01 1.5707963267948966 0
+h fa11
+phase fa11 1.5707963267948966 0
+h fa02
+h fa12
+cx fa02 fa10
+cx fa10 fa11
+cx fa11 fa12
+rz fa12 0.13999999999999999 0
+cx fa11 fa12
+cx fa10 fa11
+cx fa02 fa10
+h fa02
+h fa12
+phase fa02 -1.5707963267948966 0
+h fa02
+phase fa12 -1.5707963267948966 0
+h fa12
+cx fa02 fa10
+cx fa10 fa11
+cx fa11 fa12
+rz fa12 0.13999999999999999 0
+cx fa11 fa12
+cx fa10 fa11
+cx fa02 fa10
+h fa02
+phase fa02 1.5707963267948966 0
+h fa12
+phase fa12 1.5707963267948966 0
+sum q_0 p_0 2
+e23 fa12 p_0 1 2
+z3 p_0 2
+e23 fa12 p_0 1 2
+z3 p_0 1
+sum q_0 p_0 2
+e23 fa11 p_0 1 2
+z3 p_0 2
+e23 fa11 p_0 1 2
+z3 p_0 1
+sum q_0 p_0 2
+e23 fa10 p_0 1 2
+z3 p_0 2
+e23 fa10 p_0 1 2
+z3 p_0 1
+e32 r_0 0 a2x0
+x a2x0
+e32 r_0 2 a2x1
+h fa11
+ccx a2x1 fa10 fa11
+h fa11
+cx fa11 fa10
+ccx a2x1 fa10 fa11
+cx fa11 fa10
+h fa12
+ccx a2x0 fa11 fa12
+h fa12
+cx fa12 fa11
+ccx a2x0 fa11 fa12
+cx fa12 fa11
+cx a2x1 a2x0
+h fa11
+ccx a2x0 fa10 fa11
+h fa11
+cx fa11 fa10
+ccx a2x0 fa10 fa11
+cx fa11 fa10
+cx a2x1 a2x0
+e32 r_0 2 a2x1
+x a2x0
+e32 r_0 0 a2x0
+e32 r_1 0 a2x0
+x a2x0
+e32 r_1 2 a2x1
+cx a2x1 a2x0
+cx fa11 fa10
+ccx a2x0 fa10 fa11
+cx fa11 fa10
+h fa11
+ccx a2x0 fa10 fa11
+h fa11
+cx a2x1 a2x0
+cx fa12 fa11
+ccx a2x0 fa11 fa12
+cx fa12 fa11
+h fa12
+ccx a2x0 fa11 fa12
+h fa12
+cx fa11 fa10
+ccx a2x1 fa10 fa11
+cx fa11 fa10
+h fa11
+ccx a2x1 fa10 fa11
+h fa11
+e32 r_1 2 a2x1
+x a2x0
+e32 r_1 0 a2x0
+z3 p_1 2
+e23 fa10 p_1 1 2
+z3 p_1 1
+e23 fa10 p_1 1 2
+sum q_1 p_1 1
+z3 p_1 2
+e23 fa11 p_1 1 2
+z3 p_1 1
+e23 fa11 p_1 1 2
+sum q_1 p_1 1
+z3 p_1 2
+e23 fa12 p_1 1 2
+z3 p_1 1
+e23 fa12 p_1 1 2
+sum q_1 p_1 1
+h fa00
+h fa10
+cx fa00 fa01
+cx fa01 fa02
+cx fa02 fa10
+rz fa10 0.13999999999999999 0
+cx fa02 fa10
+cx fa01 fa02
+cx fa00 fa01
+h fa00
+h fa10
+phase fa00 -1.5707963267948966 0
+h fa00
+phase fa10 -1.5707963267948966 0
+h fa10
+cx fa00 fa01
+cx fa01 fa02
+cx fa02 fa10
+rz fa10 0.13999999999999999 0
+cx fa02 fa10
+cx fa01 fa02
+cx fa00 fa01
+h fa00
+phase fa00 1.5707963267948966 0
+h fa10
+phase fa10 1.5707963267948966 0
+h fa01
+h fa11
+cx fa01 fa02
+cx fa02 fa10
+cx fa10 fa11
+rz fa11 0.13999999999999999 0
+cx fa10 fa11
+cx fa02 fa10
+cx fa01 fa02
+h fa01
+h fa11
+phase fa01 -1.5707963267948966 0
+h fa01
+phase fa11 -1.5707963267948966 0
+h fa11
+cx fa01 fa02
+cx fa02 fa10
+cx fa10 fa11
+rz fa11 0.13999999999999999 0
+cx fa10 fa11
+cx fa02 fa10
+cx fa01 fa02
+h fa01
+phase fa01 1.5707963267948966 0
+h fa11
+phase fa11 1.5707963267948966 0
+h fa02
+h fa12
+cx fa02 fa10
+cx fa10 fa11
+cx fa11 fa12
+rz fa12 0.13999999999999999 0
+cx fa11 fa12
+cx fa10 fa11
+cx fa02 fa10
+h fa02
+h fa12
+phase fa02 -1.5707963267948966 0
+h fa02
+phase fa12 -1.5707963267948966 0
+h fa12
+cx fa02 fa10
+cx fa10 fa11
+cx fa11 fa12
+rz fa12 0.13999999999999999 0
+cx fa11 fa12
+cx fa10 fa11
+cx fa02 fa10
+h fa02
+phase fa02 1.5707963267948966 0
+h fa12
+phase fa12 1.5707963267948966 0
+sum q_1 p_1 2
+e23 fa12 p_1 1 2
+z3 p_1 2
+e23 fa12 p_1 1 2
+z3 p_1 1
+sum q_1 p_1 2
+e23 fa11 p_1 1 2
+z3 p_1 2
+e23 fa11 p_1 1 2
+z3 p_1 1
+sum q_1 p_1 2
+e23 fa10 p_1 1 2
+z3 p_1 2
+e23 fa10 p_1 1 2
+z3 p_1 1
+e32 r_1 0 a2x0
+x a2x0
+e32 r_1 2 a2x1
+h fa11
+ccx a2x1 fa10 fa11
+h fa11
+cx fa11 fa10
+ccx a2x1 fa10 fa11
+cx fa11 fa10
+h fa12
+ccx a2x0 fa11 fa12
+h fa12
+cx fa12 fa11
+ccx a2x0 fa11 fa12
+cx fa12 fa11
+cx a2x1 a2x0
+h fa11
+ccx a2x0 fa10 fa11
+h fa11
+cx fa11 fa10
+ccx a2x0 fa10 fa11
+cx fa11 fa10
+cx a2x1 a2x0
+e32 r_1 2 a2x1
+x a2x0
+e32 r_1 0 a2x0
+phase fa00 -0.080000000000000016 0
+phase fa01 -0.080000000000000016 0
+phase fa02 -0.080000000000000016 0
+phase fa10 0.080000000000000016 0
+phase fa11 0.080000000000000016 0
+phase fa12 0.080000000000000016 0

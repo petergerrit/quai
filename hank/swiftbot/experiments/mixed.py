@@ -364,12 +364,15 @@ def pack(C, n):
     """mode bits n -> qutrits k = particle number mod 3 and c, bits 0; entanglers only. c: colour for one particle, minus the missing colour for two, 0 or 1 for none or three"""
     def plus(b, w): C.e23(b, w, 1, 2); C.e23(b, w, 0, 1)
     C.e23(n[0], "k", 0, 1); plus(n[1], "k"); plus(n[2], "k")
+    f = "Kf" if "Kf" in C.at else C.new("Kf")
+    C.e32("k", 1, f)                                                              # [k = 1], used five times
     C.e23(n[1], "c", 0, 1)                                                        # c = n1 - (n0 xor n1 xor [k = 1])
-    C.cx(n[1], n[0]); C.e32("k", 1, n[0])
+    C.cx(n[1], n[0]); C.cx(f, n[0])
     C.e23(n[0], "c", 0, 1); C.e23(n[0], "c", 1, 2)
-    C.e32("k", 1, n[0]); C.cx(n[1], n[0])
+    C.cx(f, n[0]); C.cx(n[1], n[0])
     for m, v in zip(n, (0, 2, 1)):                                                # n_i = 1 xor [k = 1] xor [c + v k = 0]
-        C.sum("k", "c", v); C.x(m); C.e32("k", 1, m); C.e32("c", 0, m); C.sum("k", "c", -v)
+        C.sum("k", "c", v); C.x(m); C.cx(f, m); C.e32("c", 0, m); C.sum("k", "c", -v)
+    C.e32("k", 1, f)
 
 
 def packed_element(C, name, n):
@@ -505,8 +508,8 @@ def strides(C):
     return out
 
 
-def run(gates, C, idx, amp):
-    """gates on the state sum amp |idx>; idx in mixed radix, last wire fastest"""
+def run(gates, C, idx, amp, see=None):
+    """gates on the state sum amp |idx>; idx in mixed radix, last wire fastest. see(get) is called before every gate and at the end"""
     st, dim = strides(C), C.dim
     get = lambda w: idx // st[w] % dim[w]
 
@@ -523,6 +526,7 @@ def run(gates, C, idx, amp):
         keep = abs(amp) > 1e-14
         idx, amp = new[keep], amp[keep]
     for g in gates:
+        if see: see(get)
         op, a = g[0], g[1]
         if op in ("x", "cx", "ccx"):
             on = np.ones(len(idx), bool)
@@ -541,6 +545,7 @@ def run(gates, C, idx, amp):
             idx = np.where(get(a) == 1, put(g[2], np.where(x == i, j, np.where(x == j, i, x))), idx)
         elif op == "e32": idx = np.where(get(a) == g[2], put(g[3], 1 - get(g[3])), idx)
         else: raise ValueError(op)
+    if see: see(get)
     o = np.argsort(idx)
     return idx[o], amp[o]
 

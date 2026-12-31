@@ -1,5 +1,5 @@
 # Sigma(72x3) hopping: exp(-i theta (psi1^dag U(g) psi2 + h.c.)); fa = psi1, fb = psi2, Jordan-Wigner in wire order
-# 26 T_(3), 28 T (Toffoli = 7 T), 6 rotations, 84 mixed entanglers
+# 26 T_(3), 28 T (Toffoli = 7 T), 6 rotations, 72 mixed entanglers
 parameter theta
 wire p 3 data
 wire q 3 data
@@ -15,6 +15,7 @@ wire fb1 2 data
 wire fb2 2 data
 wire k 3 ancilla
 wire c 3 ancilla
+wire Kf 2 ancilla
 wire m1 3 ancilla
 wire m2 3 ancilla
 wire m3 3 ancilla
@@ -44,28 +45,30 @@ e23 fb1 k 1 2
 e23 fb1 k 0 1
 e23 fb2 k 1 2
 e23 fb2 k 0 1
+e32 k 1 Kf
 e23 fb1 c 0 1
 cx fb1 fb0
-e32 k 1 fb0
+cx Kf fb0
 e23 fb0 c 0 1
 e23 fb0 c 1 2
-e32 k 1 fb0
+cx Kf fb0
 cx fb1 fb0
 sum k c 0
 x fb0
-e32 k 1 fb0
+cx Kf fb0
 e32 c 0 fb0
 sum k c 0
 sum k c 2
 x fb1
-e32 k 1 fb1
+cx Kf fb1
 e32 c 0 fb1
 sum k c 1
 sum k c 1
 x fb2
-e32 k 1 fb2
+cx Kf fb2
 e32 c 0 fb2
 sum k c 2
+e32 k 1 Kf
 sum k m1 1
 e23 t m1 1 2
 sum k m1 2
@@ -137,28 +140,30 @@ f3 c -1
 f3 k 1
 sum p k 2
 f3 k -1
+e32 k 1 Kf
 sum k c 1
 e32 c 0 fb2
-e32 k 1 fb2
+cx Kf fb2
 x fb2
 sum k c 2
 sum k c 2
 e32 c 0 fb1
-e32 k 1 fb1
+cx Kf fb1
 x fb1
 sum k c 1
 sum k c 0
 e32 c 0 fb0
-e32 k 1 fb0
+cx Kf fb0
 x fb0
 sum k c 0
 cx fb1 fb0
-e32 k 1 fb0
+cx Kf fb0
 e23 fb0 c 1 2
 e23 fb0 c 0 1
-e32 k 1 fb0
+cx Kf fb0
 cx fb1 fb0
 e23 fb1 c 0 1
+e32 k 1 Kf
 e23 fb2 k 0 1
 e23 fb2 k 1 2
 e23 fb1 k 0 1
@@ -273,28 +278,30 @@ e23 fb1 k 1 2
 e23 fb1 k 0 1
 e23 fb2 k 1 2
 e23 fb2 k 0 1
+e32 k 1 Kf
 e23 fb1 c 0 1
 cx fb1 fb0
-e32 k 1 fb0
+cx Kf fb0
 e23 fb0 c 0 1
 e23 fb0 c 1 2
-e32 k 1 fb0
+cx Kf fb0
 cx fb1 fb0
 sum k c 0
 x fb0
-e32 k 1 fb0
+cx Kf fb0
 e32 c 0 fb0
 sum k c 0
 sum k c 2
 x fb1
-e32 k 1 fb1
+cx Kf fb1
 e32 c 0 fb1
 sum k c 1
 sum k c 1
 x fb2
-e32 k 1 fb2
+cx Kf fb2
 e32 c 0 fb2
 sum k c 2
+e32 k 1 Kf
 f3 k 1
 sum p k 1
 f3 k -1
@@ -366,28 +373,30 @@ sum k m2 2
 sum k m1 1
 e23 t m1 1 2
 sum k m1 2
+e32 k 1 Kf
 sum k c 1
 e32 c 0 fb2
-e32 k 1 fb2
+cx Kf fb2
 x fb2
 sum k c 2
 sum k c 2
 e32 c 0 fb1
-e32 k 1 fb1
+cx Kf fb1
 x fb1
 sum k c 1
 sum k c 0
 e32 c 0 fb0
-e32 k 1 fb0
+cx Kf fb0
 x fb0
 sum k c 0
 cx fb1 fb0
-e32 k 1 fb0
+cx Kf fb0
 e23 fb0 c 1 2
 e23 fb0 c 0 1
-e32 k 1 fb0
+cx Kf fb0
 cx fb1 fb0
 e23 fb1 c 0 1
+e32 k 1 Kf
 e23 fb2 k 0 1
 e23 fb2 k 1 2
 e23 fb1 k 0 1

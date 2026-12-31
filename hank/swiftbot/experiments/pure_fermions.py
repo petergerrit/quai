@@ -131,7 +131,7 @@ def one_body(U, t, k):
     return (v * np.exp(-1j * t * w)) @ v.conj().T
 
 
-def run(C, digits, amp, limit=400000):
+def run(C, digits, amp, limit=400000, see=None):
     """state as rows of digits (one column per wire); equal rows are found through a random 64-bit linear hash"""
     at, x = C.at, np.asfortranarray(digits.astype(np.int8))
     R = np.random.default_rng(0).integers(1, 2**63, len(at), dtype=np.uint64) | np.uint64(1)
@@ -142,7 +142,9 @@ def run(C, digits, amp, limit=400000):
     def put(w, new):
         nonlocal key
         key += (new.astype(np.int64) - x[:, w]).astype(np.uint64) * R[w]; x[:, w] = new
+    get = lambda w: x[:, at[w]]
     for g in C.g:
+        if see: see(get)
         op, a = g[0], at[g[1]]
         v = x[:, a]
         if op == "sum": b = at[g[2]]; put(b, (x[:, b] + g[3] * v) % 3)
@@ -165,6 +167,7 @@ def run(C, digits, amp, limit=400000):
             x, key, amp = np.asfortranarray(x[src[keep]]), u[keep], z[keep]
             x[:, a] = lev[keep]
             assert len(x) < limit
+    if see: see(get)
     return x, amp
 
 
