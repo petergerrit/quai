@@ -15,6 +15,7 @@ import math
 from swiftbot.experiments import hopping, kinetic, multiply, phase_gate, phase_gate_more, trace_gate
 
 D, SITES, STEPS, EPS = 3, 1000, 50, 1e-8
+SIDE = round(SITES**(1 / D))                                                  # sites along one direction
 LINKS = D * SITES * STEPS
 SLOPE, CONST = 1.15, 9.2
 # group: N, then (A, B) for multiplication, inversion, trace, Fourier transform, kinetic phase, staggered hopping
@@ -168,7 +169,8 @@ def pure_gates(name):
 
 
 def per_link_pure(name, matter):
-    """the same counts per link and step; matter None, 'S', 'W1' or 'I'. Mass term: two modes at a time through the free sum a + b: 2 diagonal gates per site, Wilson 6."""
+    """the same counts per link and step; matter None, 'S', 'W1' or 'I'. Mass term: two modes at a time through the free sum a + b: 2 diagonal gates per site, Wilson 6.
+    With fermions also the strings through other sites (strings.py), which are not Clifford for mode qutrits."""
     g = pure_gates(name)
     c = [g["kinetic"][i] + (D - 1) / 2 * g["trace"][i] + 3 * (D - 1) * g["multiply"][i] for i in range(4)]
     if matter == "I": c = [x + (D - 1) * (g["trace"][i] + 10 * g["multiply"][i]) + g["kinetic"][i] + 2 * g["multiply"][i] for i, x in enumerate(c)]
@@ -176,6 +178,10 @@ def per_link_pure(name, matter):
     if matter == "W1":
         from swiftbot.experiments import pure_fermions
         c = [x + y + z / D for x, y, z in zip(c, pure_fermions.gates(name, True), (0, 6, 0, 0))]
+    if matter in ("S", "W1"):
+        from swiftbot.experiments import strings
+        t3, r = strings.extra(12 if matter == "W1" else 3, matter == "W1", SIDE, erase=True)
+        c = [c[0] + t3, c[1], c[2], c[3] + r]
     return c
 
 

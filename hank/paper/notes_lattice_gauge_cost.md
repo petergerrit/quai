@@ -84,7 +84,7 @@ Why it works:
 - Trace: x is conjugated to V^f Z^s or D0^[y] Z^s first; then the trace depends on one trit.
 - Hopping (first version, replaced by the shorter one below): a site's eight colour states fit in two qutrits, and the link acts on them by the same exact circuit as in the kinetic step: no synthesis for the group element (22 qubit rotations before), 3 for the hop.
 
-Total non-Clifford gates, pure gauge / staggered (staggered mixed and pure qutrit values are from the first version; current ones under "Shorter fermion circuits"):
+Total non-Clifford gates, pure gauge / staggered (staggered mixed and pure qutrit values are from the first version; current ones under "Shorter fermion circuits", strings included):
 
 | | qubit | mixed (entanglers extra) | pure qutrit, U_S | pure qutrit, T_(3) only | pure qutrit, R by known algorithm |
 |---|---|---|---|---|---|
@@ -132,11 +132,25 @@ Totals, non-Clifford gates:
 
 | | staggered: qubit | mixed | U_S | T_(3) only | R | Wilson r = 1: qubit | mixed | U_S | T_(3) only | R |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Delta(27) | 3.8e8 | 1.3e8 | 8.3e7 | 1.7e8 | 5.9e8 | 5.7e8 | 2.4e8 | 2.9e8 | 8.4e8 | 3.0e9 |
-| Delta(54) | 4.6e8 | 1.7e8 | 1.6e8 | 3.0e8 | 1.0e9 | 6.7e8 | 2.8e8 | 3.7e8 | 9.8e8 | 3.4e9 |
-| Sigma(36x3) | 6.6e8 | 1.8e8 | 2.1e8 | 3.8e8 | 1.4e9 | 9.5e8 | 2.8e8 | 4.3e8 | 1.1e9 | 3.8e9 |
-| Sigma(72x3) | 1.0e9 | 2.1e8 | 2.4e8 | 4.1e8 | 1.4e9 | 1.4e9 | 3.2e8 | 4.6e8 | 1.1e9 | 3.8e9 |
-| Sigma(216x3) | 1.7e9 | 4.8e8 | 3.8e8 | 6.5e8 | 2.1e9 | 2.2e9 | 5.9e8 | 6.1e8 | 1.3e9 | 4.5e9 |
+| Delta(27) | 3.8e8 | 1.3e8 | 8.8e7 | 1.8e8 | 5.9e8 | 5.7e8 | 2.4e8 | 3.0e8 | 8.6e8 | 3.0e9 |
+| Delta(54) | 4.6e8 | 1.7e8 | 1.6e8 | 3.0e8 | 1.0e9 | 6.7e8 | 2.8e8 | 3.8e8 | 9.9e8 | 3.5e9 |
+| Sigma(36x3) | 6.6e8 | 1.8e8 | 2.2e8 | 3.8e8 | 1.4e9 | 9.5e8 | 2.8e8 | 4.4e8 | 1.1e9 | 3.8e9 |
+| Sigma(72x3) | 1.0e9 | 2.1e8 | 2.5e8 | 4.2e8 | 1.4e9 | 1.4e9 | 3.2e8 | 4.8e8 | 1.1e9 | 3.8e9 |
+| Sigma(216x3) | 1.7e9 | 4.8e8 | 3.9e8 | 6.6e8 | 2.1e9 | 2.2e9 | 5.9e8 | 6.2e8 | 1.4e9 | 4.5e9 |
+
+Pure qutrit columns corrected on 2026-12-31: they now contain the Jordan-Wigner strings (next section), which raises them by 1-6%. Ratios quoted in the bullets above are from before that.
+
+### Jordan-Wigner strings with mode qutrits (2026-12-31, `experiments/strings.py`)
+
+Until now all columns took the strings through other sites as free. That holds for mode qubits (qubit and mixed circuits), where a parity is Clifford. It does not hold for mode qutrits: the sum mod 3 is free, the parity is not.
+
+- Remedy: change the mode order between the directions, so that the links of the current direction join neighbours. The change of order is the sign (-1)^(sum of p p' over exchanged pairs of sites), p = parity of a site, and
+  running parities give it with a constant number of gates per site, independent of the lattice size. Three changes bring back the first order: one per link and step.
+- Cost per link, upper bound: staggered 15 T_(3) + 1.6 R, Wilson 42 T_(3) + 2.2 R (10 sites per direction, periodic; the link that closes a line needs the parity of the line). a xor b = 3 T_(3), erased by measurement.
+- The sign of the exchange is checked as a circuit against a count over all pairs, on grids up to 4 x 3 with 3 modes and 2 x 3 with 12 modes per site.
+- Not counted: extra helper qutrits (up to 3 per site and the ones for the parity of a site) and depth; the running parities are sequential along rows and columns unless they are done as trees.
+- **The trick is known, cite it:** Jiang et al., arXiv:1711.05395, Sec. V: a diagonal unitary Gamma with eigenvalues +-1 supplies the parities of the vertical hops on a square lattice of qubits, O(N) gates and O(sqrt N) depth
+  (passage read). General reorderings: arXiv:2605.26041, arXiv:2510.05099 (abstract level only). Ours is only the qutrit version and its T_(3) and R count; whether that has been written down before was not searched in depth.
 
 ## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)
 
@@ -406,7 +420,28 @@ All parts in one circuit with shared helper wires: kinetic steps, loop (multipli
 - Random states over all links at half filling. The circuits are read back from the files. The error halves with the step, so the pieces add up to the intended H, with consistent signs and link directions.
 - The counts of the assembled circuits equal the sum of the parts used in the cost model.
 - "Compact": kinetic step and trace gate from `circuits/compact`. The standard circuits of Sigma(216x3) need too many wires for the simulator (69 qubits; 87 bits of index for the mixed one).
-- All five SU(3) groups are covered on qubits and on qutrits with qubits. Not covered as a whole step: Wilson fermions, pure qutrits, BT and BO (their parts are checked one by one).
+- All five SU(3) groups are covered on all three architectures. Not covered as a whole step: BT and BO (their parts are checked one by one), Wilson fermions for Sigma(216x3).
+
+Pure qutrits and Wilson fermions (r = 1). "Triangle": 3 sites, links 0->1, 1->2, 0->2, so one string passes a site. "Circle": 2 sites, links 0->1 and 1->0 in the same direction k, which share the spin rotations of both sites; the
+second link closes the line and has a string over 12 modes. "Ring": the two links have directions 1 and 2, no sharing.
+
+| Case, particles | Amplitudes | Error, qubits / mixed / pure qutrits | Gauge | Error of 1, 2, 4, 8 steps, t = 0.2 | Wires in use: qubits / qubits + qutrits / qutrits |
+|---|---|---|---|---|---|
+| Delta(27) ring, staggered, 3 | 14580 | above / above / 3e-14 | 3e-15 | as above | - / - / 20 |
+| Delta(54) ring, staggered, 3 | 58320 | above / above / 5e-14 | 3e-15 | as above | - / - / 28 |
+| Sigma(36x3) ring, staggered, 3 | 233280 | above / above / 6e-14 | 3e-15 | as above | - / - / 31 |
+| Sigma(72x3) ring, staggered, 3 | 933120 | above / above / 8e-14 | 4e-15 | as above | - / - / 34 |
+| Sigma(216x3) ring, staggered, 3 | 8398080 | above / above / 1e-13 | 4e-15 | as above | - / - / 49 |
+| Delta(27) triangle, staggered, 2 | 708588 | 2e-14 / 2e-14 / 4e-14 | 4e-15 | 0.0392, 0.0195, 0.0098, 0.0049 | 32 / 14+10 / 26 |
+| Delta(27) ring, Wilson, 2 | 201204 | 6e-14 / 6e-14 / 6e-14 | 4e-15 | 0.0274, 0.0137, 0.0068, 0.0034 | 41 / 29+7 / 38 |
+| Delta(27) circle, Wilson, k = 1, 2, 3, 2 | 201204 | 4e-14 / 4e-14 / 5e-14 | 4e-15 | 0.0259, 0.0129, 0.0064, 0.0032 | 41 / 29+7 / 41 |
+| Delta(54) ring, Wilson, 1 | 69984 | 7e-14 / 7e-14 / 8e-14 | 3e-15 | 0.0192, 0.0096, 0.0048, 0.0024 | 43 / 33+7 / 46 |
+| Sigma(36x3) ring, Wilson, 1 | 279936 | 9e-14 / 5e-14 (compact) / 1e-13 | 3e-15 | 0.0179, 0.0089, 0.0045, 0.0022 | 57 / 33+9 / 49 |
+| Sigma(72x3) ring, Wilson, 1 | 1119744 | 1e-13 / 5e-14 (compact) / 1e-13 | 4e-15 | 0.0269, 0.0134, 0.0067, 0.0034 | 62 / 38+14 / 52 |
+
+- With 1 or 2 particles, or pure qutrits, the plain gate counts are compared with the parts, because which gates only erase depends on the occupations that occur. They agree in every case, for pure qutrits after adding the strings.
+- So checked as assembled circuits: the two-component Wilson hop, the sharing of spin rotations between the two links of a site, 2 T per spin rotation on qubits, signs between and across sites. Wilson steps were run with few
+  particles (1 for the larger groups); the hopping terms themselves were checked with up to 22 particles before (pure qutrits) or on all occupations of one component (qubits, mixed).
 
 ## Fewer helper wires, and wires against depth (2026-12-31, `experiments/schedule.py`, files in `circuits/compact`)
 

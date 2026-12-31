@@ -1,0 +1,2937 @@
+# one Trotter step, Delta(27) Wilson ring mixed, directions of the links (1, 2): A = 0.13, B = 0.9, K = 0.7, M = 0.4, dt = 0.2; global phase left out: -1.2480000000000002; see swiftbot/experiments/trotter.py
+parameter -
+wire p_0 3 data
+wire q_0 3 data
+wire r_0 3 data
+wire p_1 3 data
+wire q_1 3 data
+wire r_1 3 data
+wire fa020 2 data
+wire fa021 2 data
+wire fa022 2 data
+wire fa030 2 data
+wire fa031 2 data
+wire fa032 2 data
+wire fa010 2 data
+wire fa011 2 data
+wire fa012 2 data
+wire fa000 2 data
+wire fa001 2 data
+wire fa002 2 data
+wire fa120 2 data
+wire fa121 2 data
+wire fa122 2 data
+wire fa130 2 data
+wire fa131 2 data
+wire fa132 2 data
+wire fa110 2 data
+wire fa111 2 data
+wire fa112 2 data
+wire fa100 2 data
+wire fa101 2 data
+wire fa102 2 data
+wire a2x0 2 ancilla
+wire a2x1 2 ancilla
+wire a2x2 2 ancilla
+wire a2x3 2 ancilla
+wire a2x4 2 ancilla
+f3 p_0 1
+f3 q_0 1
+f3 r_0 1
+sum p_0 r_0 1
+sum q_0 r_0 1
+t3 r_0 -1
+sum q_0 r_0 1
+t3 r_0 1
+sum p_0 r_0 1
+t3 r_0 -1
+sum q_0 r_0 2
+t3 r_0 1
+sum p_0 r_0 1
+sum q_0 r_0 2
+f3 r_0 -1
+e32 p_0 0 a2x0
+x a2x0
+f3 r_0 1
+e32 q_0 0 a2x1
+e32 r_0 0 a2x2
+ccx a2x1 a2x2 a2x3
+x a2x0
+ccx a2x0 a2x3 a2x4
+x a2x0
+x a2x0
+phase a2x0 -0.078000000000000014 0
+phase a2x4 0.70200000000000007 0
+x a2x0
+x a2x0
+ccx a2x0 a2x3 a2x4
+x a2x0
+ccx a2x1 a2x2 a2x3
+e32 r_0 0 a2x2
+e32 q_0 0 a2x1
+f3 r_0 -1
+x a2x0
+e32 p_0 0 a2x0
+f3 r_0 1
+sum q_0 r_0 1
+sum p_0 r_0 2
+t3 r_0 -1
+sum q_0 r_0 1
+t3 r_0 1
+sum p_0 r_0 2
+t3 r_0 -1
+sum q_0 r_0 2
+t3 r_0 1
+sum q_0 r_0 2
+sum p_0 r_0 2
+f3 r_0 -1
+f3 q_0 -1
+f3 p_0 -1
+f3 p_1 1
+f3 q_1 1
+f3 r_1 1
+sum p_1 r_1 1
+sum q_1 r_1 1
+t3 r_1 -1
+sum q_1 r_1 1
+t3 r_1 1
+sum p_1 r_1 1
+t3 r_1 -1
+sum q_1 r_1 2
+t3 r_1 1
+sum p_1 r_1 1
+sum q_1 r_1 2
+f3 r_1 -1
+e32 p_1 0 a2x0
+x a2x0
+f3 r_1 1
+e32 q_1 0 a2x1
+e32 r_1 0 a2x2
+ccx a2x1 a2x2 a2x3
+x a2x0
+ccx a2x0 a2x3 a2x4
+x a2x0
+x a2x0
+phase a2x0 -0.078000000000000014 0
+phase a2x4 0.70200000000000007 0
+x a2x0
+x a2x0
+ccx a2x0 a2x3 a2x4
+x a2x0
+ccx a2x1 a2x2 a2x3
+e32 r_1 0 a2x2
+e32 q_1 0 a2x1
+f3 r_1 -1
+x a2x0
+e32 p_1 0 a2x0
+f3 r_1 1
+sum q_1 r_1 1
+sum p_1 r_1 2
+t3 r_1 -1
+sum q_1 r_1 1
+t3 r_1 1
+sum p_1 r_1 2
+t3 r_1 -1
+sum q_1 r_1 2
+t3 r_1 1
+sum q_1 r_1 2
+sum p_1 r_1 2
+f3 r_1 -1
+f3 q_1 -1
+f3 p_1 -1
+sum p_1 p_0 2
+sum q_1 q_0 2
+sum r_1 r_0 2
+f3 p_0 1
+sum q_0 p_0 1
+sum r_1 p_0 2
+t3 p_0 -1
+sum q_0 p_0 1
+t3 p_0 1
+sum r_1 p_0 2
+t3 p_0 -1
+sum q_0 p_0 2
+t3 p_0 1
+sum q_0 p_0 2
+sum r_1 p_0 2
+f3 p_0 -1
+e32 q_0 0 a2x0
+e32 r_0 0 a2x1
+ccx a2x0 a2x1 a2x2
+e32 p_0 0 a2x3
+ccx a2x2 a2x3 a2x4
+phase a2x2 -0.27000000000000002 0
+phase a2x4 0.81000000000000005 0
+ccx a2x2 a2x3 a2x4
+e32 p_0 0 a2x3
+ccx a2x0 a2x1 a2x2
+e32 r_0 0 a2x1
+e32 q_0 0 a2x0
+f3 p_0 1
+sum r_1 p_0 1
+sum q_0 p_0 1
+t3 p_0 -1
+sum q_0 p_0 1
+t3 p_0 1
+sum r_1 p_0 1
+t3 p_0 -1
+sum q_0 p_0 2
+t3 p_0 1
+sum r_1 p_0 1
+sum q_0 p_0 2
+f3 p_0 -1
+sum r_1 r_0 1
+sum q_1 q_0 1
+sum p_1 p_0 1
+phase fa030 -1.5707963267948966 0
+phase fa030 -1.5707963267948966 0
+h fa030
+h fa000
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+rz fa000 0.78539816339744828 0
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+h fa030
+phase fa030 1.5707963267948966 0
+h fa000
+h fa030
+phase fa000 -1.5707963267948966 0
+h fa000
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+rz fa000 -0.78539816339744828 0
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+h fa030
+h fa000
+phase fa000 1.5707963267948966 0
+phase fa030 1.5707963267948966 0
+phase fa031 -1.5707963267948966 0
+phase fa031 -1.5707963267948966 0
+h fa031
+h fa001
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+rz fa001 0.78539816339744828 0
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+h fa031
+phase fa031 1.5707963267948966 0
+h fa001
+h fa031
+phase fa001 -1.5707963267948966 0
+h fa001
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+rz fa001 -0.78539816339744828 0
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+h fa031
+h fa001
+phase fa001 1.5707963267948966 0
+phase fa031 1.5707963267948966 0
+phase fa032 -1.5707963267948966 0
+phase fa032 -1.5707963267948966 0
+h fa032
+h fa002
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+rz fa002 0.78539816339744828 0
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+h fa032
+phase fa032 1.5707963267948966 0
+h fa002
+h fa032
+phase fa002 -1.5707963267948966 0
+h fa002
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+rz fa002 -0.78539816339744828 0
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+h fa032
+h fa002
+phase fa002 1.5707963267948966 0
+phase fa032 1.5707963267948966 0
+phase fa020 -1.5707963267948966 0
+phase fa020 -1.5707963267948966 0
+h fa020
+h fa010
+cx fa020 fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+rz fa010 0.78539816339744828 0
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+cx fa020 fa021
+h fa020
+phase fa020 1.5707963267948966 0
+h fa010
+h fa020
+phase fa010 -1.5707963267948966 0
+h fa010
+cx fa020 fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+rz fa010 -0.78539816339744828 0
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+cx fa020 fa021
+h fa020
+h fa010
+phase fa010 1.5707963267948966 0
+phase fa020 1.5707963267948966 0
+phase fa021 -1.5707963267948966 0
+phase fa021 -1.5707963267948966 0
+h fa021
+h fa011
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+rz fa011 0.78539816339744828 0
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+h fa021
+phase fa021 1.5707963267948966 0
+h fa011
+h fa021
+phase fa011 -1.5707963267948966 0
+h fa011
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+rz fa011 -0.78539816339744828 0
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+h fa021
+h fa011
+phase fa011 1.5707963267948966 0
+phase fa021 1.5707963267948966 0
+phase fa022 -1.5707963267948966 0
+phase fa022 -1.5707963267948966 0
+h fa022
+h fa012
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+rz fa012 0.78539816339744828 0
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+h fa022
+phase fa022 1.5707963267948966 0
+h fa012
+h fa022
+phase fa012 -1.5707963267948966 0
+h fa012
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+rz fa012 -0.78539816339744828 0
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+h fa022
+h fa012
+phase fa012 1.5707963267948966 0
+phase fa022 1.5707963267948966 0
+phase fa130 -1.5707963267948966 0
+phase fa130 -1.5707963267948966 0
+h fa130
+h fa100
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+rz fa100 0.78539816339744828 0
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+h fa130
+phase fa130 1.5707963267948966 0
+h fa100
+h fa130
+phase fa100 -1.5707963267948966 0
+h fa100
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+rz fa100 -0.78539816339744828 0
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+h fa130
+h fa100
+phase fa100 1.5707963267948966 0
+phase fa130 1.5707963267948966 0
+phase fa131 -1.5707963267948966 0
+phase fa131 -1.5707963267948966 0
+h fa131
+h fa101
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+rz fa101 0.78539816339744828 0
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+h fa131
+phase fa131 1.5707963267948966 0
+h fa101
+h fa131
+phase fa101 -1.5707963267948966 0
+h fa101
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+rz fa101 -0.78539816339744828 0
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+h fa131
+h fa101
+phase fa101 1.5707963267948966 0
+phase fa131 1.5707963267948966 0
+phase fa132 -1.5707963267948966 0
+phase fa132 -1.5707963267948966 0
+h fa132
+h fa102
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+cx fa101 fa102
+rz fa102 0.78539816339744828 0
+cx fa101 fa102
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+h fa132
+phase fa132 1.5707963267948966 0
+h fa102
+h fa132
+phase fa102 -1.5707963267948966 0
+h fa102
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+cx fa101 fa102
+rz fa102 -0.78539816339744828 0
+cx fa101 fa102
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+h fa132
+h fa102
+phase fa102 1.5707963267948966 0
+phase fa132 1.5707963267948966 0
+phase fa120 -1.5707963267948966 0
+phase fa120 -1.5707963267948966 0
+h fa120
+h fa110
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+rz fa110 0.78539816339744828 0
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+h fa120
+phase fa120 1.5707963267948966 0
+h fa110
+h fa120
+phase fa110 -1.5707963267948966 0
+h fa110
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+rz fa110 -0.78539816339744828 0
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+h fa120
+h fa110
+phase fa110 1.5707963267948966 0
+phase fa120 1.5707963267948966 0
+phase fa121 -1.5707963267948966 0
+phase fa121 -1.5707963267948966 0
+h fa121
+h fa111
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+rz fa111 0.78539816339744828 0
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+h fa121
+phase fa121 1.5707963267948966 0
+h fa111
+h fa121
+phase fa111 -1.5707963267948966 0
+h fa111
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+rz fa111 -0.78539816339744828 0
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+h fa121
+h fa111
+phase fa111 1.5707963267948966 0
+phase fa121 1.5707963267948966 0
+phase fa122 -1.5707963267948966 0
+phase fa122 -1.5707963267948966 0
+h fa122
+h fa112
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+rz fa112 0.78539816339744828 0
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+h fa122
+phase fa122 1.5707963267948966 0
+h fa112
+h fa122
+phase fa112 -1.5707963267948966 0
+h fa112
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+rz fa112 -0.78539816339744828 0
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+h fa122
+h fa112
+phase fa112 1.5707963267948966 0
+phase fa122 1.5707963267948966 0
+e32 r_0 0 a2x0
+x a2x0
+e32 r_0 2 a2x1
+cx a2x1 a2x0
+cx fa131 fa130
+ccx a2x0 fa130 fa131
+cx fa131 fa130
+h fa131
+ccx a2x0 fa130 fa131
+h fa131
+cx a2x1 a2x0
+cx fa132 fa131
+ccx a2x0 fa131 fa132
+cx fa132 fa131
+h fa132
+ccx a2x0 fa131 fa132
+h fa132
+cx fa131 fa130
+ccx a2x1 fa130 fa131
+cx fa131 fa130
+h fa131
+ccx a2x1 fa130 fa131
+h fa131
+e32 r_0 2 a2x1
+x a2x0
+e32 r_0 0 a2x0
+z3 p_0 2
+e23 fa130 p_0 1 2
+z3 p_0 1
+e23 fa130 p_0 1 2
+sum q_0 p_0 1
+z3 p_0 2
+e23 fa131 p_0 1 2
+z3 p_0 1
+e23 fa131 p_0 1 2
+sum q_0 p_0 1
+z3 p_0 2
+e23 fa132 p_0 1 2
+z3 p_0 1
+e23 fa132 p_0 1 2
+sum q_0 p_0 1
+phase fa130 1.5707963267948966 0
+phase fa131 1.5707963267948966 0
+phase fa132 1.5707963267948966 0
+h fa000
+h fa130
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+rz fa130 0.13999999999999999 0
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+h fa000
+h fa130
+phase fa000 -1.5707963267948966 0
+h fa000
+phase fa130 -1.5707963267948966 0
+h fa130
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+rz fa130 0.13999999999999999 0
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+h fa000
+phase fa000 1.5707963267948966 0
+h fa130
+phase fa130 1.5707963267948966 0
+h fa001
+h fa131
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+rz fa131 0.13999999999999999 0
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+h fa001
+h fa131
+phase fa001 -1.5707963267948966 0
+h fa001
+phase fa131 -1.5707963267948966 0
+h fa131
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+rz fa131 0.13999999999999999 0
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+h fa001
+phase fa001 1.5707963267948966 0
+h fa131
+phase fa131 1.5707963267948966 0
+h fa002
+h fa132
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+rz fa132 0.13999999999999999 0
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+h fa002
+h fa132
+phase fa002 -1.5707963267948966 0
+h fa002
+phase fa132 -1.5707963267948966 0
+h fa132
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+rz fa132 0.13999999999999999 0
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+h fa002
+phase fa002 1.5707963267948966 0
+h fa132
+phase fa132 1.5707963267948966 0
+phase fa132 -1.5707963267948966 0
+phase fa131 -1.5707963267948966 0
+phase fa130 -1.5707963267948966 0
+sum q_0 p_0 2
+e23 fa132 p_0 1 2
+z3 p_0 2
+e23 fa132 p_0 1 2
+z3 p_0 1
+sum q_0 p_0 2
+e23 fa131 p_0 1 2
+z3 p_0 2
+e23 fa131 p_0 1 2
+z3 p_0 1
+sum q_0 p_0 2
+e23 fa130 p_0 1 2
+z3 p_0 2
+e23 fa130 p_0 1 2
+z3 p_0 1
+e32 r_0 0 a2x0
+x a2x0
+e32 r_0 2 a2x1
+h fa131
+ccx a2x1 fa130 fa131
+h fa131
+cx fa131 fa130
+ccx a2x1 fa130 fa131
+cx fa131 fa130
+h fa132
+ccx a2x0 fa131 fa132
+h fa132
+cx fa132 fa131
+ccx a2x0 fa131 fa132
+cx fa132 fa131
+cx a2x1 a2x0
+h fa131
+ccx a2x0 fa130 fa131
+h fa131
+cx fa131 fa130
+ccx a2x0 fa130 fa131
+cx fa131 fa130
+cx a2x1 a2x0
+e32 r_0 2 a2x1
+x a2x0
+e32 r_0 0 a2x0
+e32 r_0 0 a2x0
+x a2x0
+e32 r_0 2 a2x1
+cx a2x1 a2x0
+cx fa121 fa120
+ccx a2x0 fa120 fa121
+cx fa121 fa120
+h fa121
+ccx a2x0 fa120 fa121
+h fa121
+cx a2x1 a2x0
+cx fa122 fa121
+ccx a2x0 fa121 fa122
+cx fa122 fa121
+h fa122
+ccx a2x0 fa121 fa122
+h fa122
+cx fa121 fa120
+ccx a2x1 fa120 fa121
+cx fa121 fa120
+h fa121
+ccx a2x1 fa120 fa121
+h fa121
+e32 r_0 2 a2x1
+x a2x0
+e32 r_0 0 a2x0
+z3 p_0 2
+e23 fa120 p_0 1 2
+z3 p_0 1
+e23 fa120 p_0 1 2
+sum q_0 p_0 1
+z3 p_0 2
+e23 fa121 p_0 1 2
+z3 p_0 1
+e23 fa121 p_0 1 2
+sum q_0 p_0 1
+z3 p_0 2
+e23 fa122 p_0 1 2
+z3 p_0 1
+e23 fa122 p_0 1 2
+sum q_0 p_0 1
+phase fa120 1.5707963267948966 0
+phase fa121 1.5707963267948966 0
+phase fa122 1.5707963267948966 0
+h fa010
+h fa120
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+rz fa120 0.13999999999999999 0
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+h fa010
+h fa120
+phase fa010 -1.5707963267948966 0
+h fa010
+phase fa120 -1.5707963267948966 0
+h fa120
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+rz fa120 0.13999999999999999 0
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+h fa010
+phase fa010 1.5707963267948966 0
+h fa120
+phase fa120 1.5707963267948966 0
+h fa011
+h fa121
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+rz fa121 0.13999999999999999 0
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+h fa011
+h fa121
+phase fa011 -1.5707963267948966 0
+h fa011
+phase fa121 -1.5707963267948966 0
+h fa121
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+rz fa121 0.13999999999999999 0
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+h fa011
+phase fa011 1.5707963267948966 0
+h fa121
+phase fa121 1.5707963267948966 0
+h fa012
+h fa122
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+rz fa122 0.13999999999999999 0
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+h fa012
+h fa122
+phase fa012 -1.5707963267948966 0
+h fa012
+phase fa122 -1.5707963267948966 0
+h fa122
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+rz fa122 0.13999999999999999 0
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+h fa012
+phase fa012 1.5707963267948966 0
+h fa122
+phase fa122 1.5707963267948966 0
+phase fa122 -1.5707963267948966 0
+phase fa121 -1.5707963267948966 0
+phase fa120 -1.5707963267948966 0
+sum q_0 p_0 2
+e23 fa122 p_0 1 2
+z3 p_0 2
+e23 fa122 p_0 1 2
+z3 p_0 1
+sum q_0 p_0 2
+e23 fa121 p_0 1 2
+z3 p_0 2
+e23 fa121 p_0 1 2
+z3 p_0 1
+sum q_0 p_0 2
+e23 fa120 p_0 1 2
+z3 p_0 2
+e23 fa120 p_0 1 2
+z3 p_0 1
+e32 r_0 0 a2x0
+x a2x0
+e32 r_0 2 a2x1
+h fa121
+ccx a2x1 fa120 fa121
+h fa121
+cx fa121 fa120
+ccx a2x1 fa120 fa121
+cx fa121 fa120
+h fa122
+ccx a2x0 fa121 fa122
+h fa122
+cx fa122 fa121
+ccx a2x0 fa121 fa122
+cx fa122 fa121
+cx a2x1 a2x0
+h fa121
+ccx a2x0 fa120 fa121
+h fa121
+cx fa121 fa120
+ccx a2x0 fa120 fa121
+cx fa121 fa120
+cx a2x1 a2x0
+e32 r_0 2 a2x1
+x a2x0
+e32 r_0 0 a2x0
+phase fa122 -1.5707963267948966 0
+phase fa112 -1.5707963267948966 0
+h fa112
+h fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+rz fa112 0.78539816339744828 0
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+h fa112
+phase fa112 1.5707963267948966 0
+h fa122
+h fa112
+phase fa122 -1.5707963267948966 0
+h fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+rz fa112 -0.78539816339744828 0
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+h fa112
+h fa122
+phase fa122 1.5707963267948966 0
+phase fa122 1.5707963267948966 0
+phase fa121 -1.5707963267948966 0
+phase fa111 -1.5707963267948966 0
+h fa111
+h fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+rz fa111 0.78539816339744828 0
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+h fa111
+phase fa111 1.5707963267948966 0
+h fa121
+h fa111
+phase fa121 -1.5707963267948966 0
+h fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+rz fa111 -0.78539816339744828 0
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+h fa111
+h fa121
+phase fa121 1.5707963267948966 0
+phase fa121 1.5707963267948966 0
+phase fa120 -1.5707963267948966 0
+phase fa110 -1.5707963267948966 0
+h fa110
+h fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+rz fa110 0.78539816339744828 0
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+h fa110
+phase fa110 1.5707963267948966 0
+h fa120
+h fa110
+phase fa120 -1.5707963267948966 0
+h fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+rz fa110 -0.78539816339744828 0
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+h fa110
+h fa120
+phase fa120 1.5707963267948966 0
+phase fa120 1.5707963267948966 0
+phase fa132 -1.5707963267948966 0
+phase fa102 -1.5707963267948966 0
+h fa102
+h fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+cx fa101 fa102
+rz fa102 0.78539816339744828 0
+cx fa101 fa102
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+h fa102
+phase fa102 1.5707963267948966 0
+h fa132
+h fa102
+phase fa132 -1.5707963267948966 0
+h fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+cx fa101 fa102
+rz fa102 -0.78539816339744828 0
+cx fa101 fa102
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+h fa102
+h fa132
+phase fa132 1.5707963267948966 0
+phase fa132 1.5707963267948966 0
+phase fa131 -1.5707963267948966 0
+phase fa101 -1.5707963267948966 0
+h fa101
+h fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+rz fa101 0.78539816339744828 0
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+h fa101
+phase fa101 1.5707963267948966 0
+h fa131
+h fa101
+phase fa131 -1.5707963267948966 0
+h fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+rz fa101 -0.78539816339744828 0
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+h fa101
+h fa131
+phase fa131 1.5707963267948966 0
+phase fa131 1.5707963267948966 0
+phase fa130 -1.5707963267948966 0
+phase fa100 -1.5707963267948966 0
+h fa100
+h fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+rz fa100 0.78539816339744828 0
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+h fa100
+phase fa100 1.5707963267948966 0
+h fa130
+h fa100
+phase fa130 -1.5707963267948966 0
+h fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+rz fa100 -0.78539816339744828 0
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+h fa100
+h fa130
+phase fa130 1.5707963267948966 0
+phase fa130 1.5707963267948966 0
+phase fa022 -1.5707963267948966 0
+phase fa012 -1.5707963267948966 0
+h fa012
+h fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+rz fa012 0.78539816339744828 0
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+h fa012
+phase fa012 1.5707963267948966 0
+h fa022
+h fa012
+phase fa022 -1.5707963267948966 0
+h fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+rz fa012 -0.78539816339744828 0
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+h fa012
+h fa022
+phase fa022 1.5707963267948966 0
+phase fa022 1.5707963267948966 0
+phase fa021 -1.5707963267948966 0
+phase fa011 -1.5707963267948966 0
+h fa011
+h fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+rz fa011 0.78539816339744828 0
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+h fa011
+phase fa011 1.5707963267948966 0
+h fa021
+h fa011
+phase fa021 -1.5707963267948966 0
+h fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+rz fa011 -0.78539816339744828 0
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+h fa011
+h fa021
+phase fa021 1.5707963267948966 0
+phase fa021 1.5707963267948966 0
+phase fa020 -1.5707963267948966 0
+phase fa010 -1.5707963267948966 0
+h fa010
+h fa020
+cx fa020 fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+rz fa010 0.78539816339744828 0
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+cx fa020 fa021
+h fa010
+phase fa010 1.5707963267948966 0
+h fa020
+h fa010
+phase fa020 -1.5707963267948966 0
+h fa020
+cx fa020 fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+rz fa010 -0.78539816339744828 0
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+cx fa020 fa021
+h fa010
+h fa020
+phase fa020 1.5707963267948966 0
+phase fa020 1.5707963267948966 0
+phase fa032 -1.5707963267948966 0
+phase fa002 -1.5707963267948966 0
+h fa002
+h fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+rz fa002 0.78539816339744828 0
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+h fa002
+phase fa002 1.5707963267948966 0
+h fa032
+h fa002
+phase fa032 -1.5707963267948966 0
+h fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+rz fa002 -0.78539816339744828 0
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+h fa002
+h fa032
+phase fa032 1.5707963267948966 0
+phase fa032 1.5707963267948966 0
+phase fa031 -1.5707963267948966 0
+phase fa001 -1.5707963267948966 0
+h fa001
+h fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+rz fa001 0.78539816339744828 0
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+h fa001
+phase fa001 1.5707963267948966 0
+h fa031
+h fa001
+phase fa031 -1.5707963267948966 0
+h fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+rz fa001 -0.78539816339744828 0
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+h fa001
+h fa031
+phase fa031 1.5707963267948966 0
+phase fa031 1.5707963267948966 0
+phase fa030 -1.5707963267948966 0
+phase fa000 -1.5707963267948966 0
+h fa000
+h fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+rz fa000 0.78539816339744828 0
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+h fa000
+phase fa000 1.5707963267948966 0
+h fa030
+h fa000
+phase fa030 -1.5707963267948966 0
+h fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+rz fa000 -0.78539816339744828 0
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+h fa000
+h fa030
+phase fa030 1.5707963267948966 0
+phase fa030 1.5707963267948966 0
+phase fa030 -3.1415926535897931 0
+phase fa030 -1.5707963267948966 0
+h fa030
+h fa000
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+rz fa000 0.78539816339744828 0
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+h fa030
+phase fa030 1.5707963267948966 0
+h fa000
+h fa030
+phase fa000 -1.5707963267948966 0
+h fa000
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+rz fa000 -0.78539816339744828 0
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+h fa030
+h fa000
+phase fa000 1.5707963267948966 0
+phase fa030 3.1415926535897931 0
+phase fa031 -3.1415926535897931 0
+phase fa031 -1.5707963267948966 0
+h fa031
+h fa001
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+rz fa001 0.78539816339744828 0
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+h fa031
+phase fa031 1.5707963267948966 0
+h fa001
+h fa031
+phase fa001 -1.5707963267948966 0
+h fa001
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+rz fa001 -0.78539816339744828 0
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+h fa031
+h fa001
+phase fa001 1.5707963267948966 0
+phase fa031 3.1415926535897931 0
+phase fa032 -3.1415926535897931 0
+phase fa032 -1.5707963267948966 0
+h fa032
+h fa002
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+rz fa002 0.78539816339744828 0
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+h fa032
+phase fa032 1.5707963267948966 0
+h fa002
+h fa032
+phase fa002 -1.5707963267948966 0
+h fa002
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+rz fa002 -0.78539816339744828 0
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+h fa032
+h fa002
+phase fa002 1.5707963267948966 0
+phase fa032 3.1415926535897931 0
+phase fa020 0 0
+phase fa020 -1.5707963267948966 0
+h fa020
+h fa010
+cx fa020 fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+rz fa010 0.78539816339744828 0
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+cx fa020 fa021
+h fa020
+phase fa020 1.5707963267948966 0
+h fa010
+h fa020
+phase fa010 -1.5707963267948966 0
+h fa010
+cx fa020 fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+rz fa010 -0.78539816339744828 0
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+cx fa020 fa021
+h fa020
+h fa010
+phase fa010 1.5707963267948966 0
+phase fa020 -0 0
+phase fa021 0 0
+phase fa021 -1.5707963267948966 0
+h fa021
+h fa011
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+rz fa011 0.78539816339744828 0
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+h fa021
+phase fa021 1.5707963267948966 0
+h fa011
+h fa021
+phase fa011 -1.5707963267948966 0
+h fa011
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+rz fa011 -0.78539816339744828 0
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+h fa021
+h fa011
+phase fa011 1.5707963267948966 0
+phase fa021 -0 0
+phase fa022 0 0
+phase fa022 -1.5707963267948966 0
+h fa022
+h fa012
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+rz fa012 0.78539816339744828 0
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+h fa022
+phase fa022 1.5707963267948966 0
+h fa012
+h fa022
+phase fa012 -1.5707963267948966 0
+h fa012
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+rz fa012 -0.78539816339744828 0
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+h fa022
+h fa012
+phase fa012 1.5707963267948966 0
+phase fa022 -0 0
+phase fa130 -3.1415926535897931 0
+phase fa130 -1.5707963267948966 0
+h fa130
+h fa100
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+rz fa100 0.78539816339744828 0
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+h fa130
+phase fa130 1.5707963267948966 0
+h fa100
+h fa130
+phase fa100 -1.5707963267948966 0
+h fa100
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+rz fa100 -0.78539816339744828 0
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+h fa130
+h fa100
+phase fa100 1.5707963267948966 0
+phase fa130 3.1415926535897931 0
+phase fa131 -3.1415926535897931 0
+phase fa131 -1.5707963267948966 0
+h fa131
+h fa101
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+rz fa101 0.78539816339744828 0
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+h fa131
+phase fa131 1.5707963267948966 0
+h fa101
+h fa131
+phase fa101 -1.5707963267948966 0
+h fa101
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+rz fa101 -0.78539816339744828 0
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+h fa131
+h fa101
+phase fa101 1.5707963267948966 0
+phase fa131 3.1415926535897931 0
+phase fa132 -3.1415926535897931 0
+phase fa132 -1.5707963267948966 0
+h fa132
+h fa102
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+cx fa101 fa102
+rz fa102 0.78539816339744828 0
+cx fa101 fa102
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+h fa132
+phase fa132 1.5707963267948966 0
+h fa102
+h fa132
+phase fa102 -1.5707963267948966 0
+h fa102
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+cx fa101 fa102
+rz fa102 -0.78539816339744828 0
+cx fa101 fa102
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+h fa132
+h fa102
+phase fa102 1.5707963267948966 0
+phase fa132 3.1415926535897931 0
+phase fa120 0 0
+phase fa120 -1.5707963267948966 0
+h fa120
+h fa110
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+rz fa110 0.78539816339744828 0
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+h fa120
+phase fa120 1.5707963267948966 0
+h fa110
+h fa120
+phase fa110 -1.5707963267948966 0
+h fa110
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+rz fa110 -0.78539816339744828 0
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+h fa120
+h fa110
+phase fa110 1.5707963267948966 0
+phase fa120 -0 0
+phase fa121 0 0
+phase fa121 -1.5707963267948966 0
+h fa121
+h fa111
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+rz fa111 0.78539816339744828 0
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+h fa121
+phase fa121 1.5707963267948966 0
+h fa111
+h fa121
+phase fa111 -1.5707963267948966 0
+h fa111
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+rz fa111 -0.78539816339744828 0
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+h fa121
+h fa111
+phase fa111 1.5707963267948966 0
+phase fa121 -0 0
+phase fa122 0 0
+phase fa122 -1.5707963267948966 0
+h fa122
+h fa112
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+rz fa112 0.78539816339744828 0
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+h fa122
+phase fa122 1.5707963267948966 0
+h fa112
+h fa122
+phase fa112 -1.5707963267948966 0
+h fa112
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+rz fa112 -0.78539816339744828 0
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+h fa122
+h fa112
+phase fa112 1.5707963267948966 0
+phase fa122 -0 0
+e32 r_1 0 a2x0
+x a2x0
+e32 r_1 2 a2x1
+cx a2x1 a2x0
+cx fa131 fa130
+ccx a2x0 fa130 fa131
+cx fa131 fa130
+h fa131
+ccx a2x0 fa130 fa131
+h fa131
+cx a2x1 a2x0
+cx fa132 fa131
+ccx a2x0 fa131 fa132
+cx fa132 fa131
+h fa132
+ccx a2x0 fa131 fa132
+h fa132
+cx fa131 fa130
+ccx a2x1 fa130 fa131
+cx fa131 fa130
+h fa131
+ccx a2x1 fa130 fa131
+h fa131
+e32 r_1 2 a2x1
+x a2x0
+e32 r_1 0 a2x0
+z3 p_1 2
+e23 fa130 p_1 1 2
+z3 p_1 1
+e23 fa130 p_1 1 2
+sum q_1 p_1 1
+z3 p_1 2
+e23 fa131 p_1 1 2
+z3 p_1 1
+e23 fa131 p_1 1 2
+sum q_1 p_1 1
+z3 p_1 2
+e23 fa132 p_1 1 2
+z3 p_1 1
+e23 fa132 p_1 1 2
+sum q_1 p_1 1
+phase fa130 0 0
+phase fa131 0 0
+phase fa132 0 0
+h fa000
+h fa130
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+rz fa130 0.13999999999999999 0
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+h fa000
+h fa130
+phase fa000 -1.5707963267948966 0
+h fa000
+phase fa130 -1.5707963267948966 0
+h fa130
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+rz fa130 0.13999999999999999 0
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+h fa000
+phase fa000 1.5707963267948966 0
+h fa130
+phase fa130 1.5707963267948966 0
+h fa001
+h fa131
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+rz fa131 0.13999999999999999 0
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+h fa001
+h fa131
+phase fa001 -1.5707963267948966 0
+h fa001
+phase fa131 -1.5707963267948966 0
+h fa131
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+rz fa131 0.13999999999999999 0
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+h fa001
+phase fa001 1.5707963267948966 0
+h fa131
+phase fa131 1.5707963267948966 0
+h fa002
+h fa132
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+rz fa132 0.13999999999999999 0
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+h fa002
+h fa132
+phase fa002 -1.5707963267948966 0
+h fa002
+phase fa132 -1.5707963267948966 0
+h fa132
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+rz fa132 0.13999999999999999 0
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+h fa002
+phase fa002 1.5707963267948966 0
+h fa132
+phase fa132 1.5707963267948966 0
+phase fa132 -0 0
+phase fa131 -0 0
+phase fa130 -0 0
+sum q_1 p_1 2
+e23 fa132 p_1 1 2
+z3 p_1 2
+e23 fa132 p_1 1 2
+z3 p_1 1
+sum q_1 p_1 2
+e23 fa131 p_1 1 2
+z3 p_1 2
+e23 fa131 p_1 1 2
+z3 p_1 1
+sum q_1 p_1 2
+e23 fa130 p_1 1 2
+z3 p_1 2
+e23 fa130 p_1 1 2
+z3 p_1 1
+e32 r_1 0 a2x0
+x a2x0
+e32 r_1 2 a2x1
+h fa131
+ccx a2x1 fa130 fa131
+h fa131
+cx fa131 fa130
+ccx a2x1 fa130 fa131
+cx fa131 fa130
+h fa132
+ccx a2x0 fa131 fa132
+h fa132
+cx fa132 fa131
+ccx a2x0 fa131 fa132
+cx fa132 fa131
+cx a2x1 a2x0
+h fa131
+ccx a2x0 fa130 fa131
+h fa131
+cx fa131 fa130
+ccx a2x0 fa130 fa131
+cx fa131 fa130
+cx a2x1 a2x0
+e32 r_1 2 a2x1
+x a2x0
+e32 r_1 0 a2x0
+e32 r_1 0 a2x0
+x a2x0
+e32 r_1 2 a2x1
+cx a2x1 a2x0
+cx fa121 fa120
+ccx a2x0 fa120 fa121
+cx fa121 fa120
+h fa121
+ccx a2x0 fa120 fa121
+h fa121
+cx a2x1 a2x0
+cx fa122 fa121
+ccx a2x0 fa121 fa122
+cx fa122 fa121
+h fa122
+ccx a2x0 fa121 fa122
+h fa122
+cx fa121 fa120
+ccx a2x1 fa120 fa121
+cx fa121 fa120
+h fa121
+ccx a2x1 fa120 fa121
+h fa121
+e32 r_1 2 a2x1
+x a2x0
+e32 r_1 0 a2x0
+z3 p_1 2
+e23 fa120 p_1 1 2
+z3 p_1 1
+e23 fa120 p_1 1 2
+sum q_1 p_1 1
+z3 p_1 2
+e23 fa121 p_1 1 2
+z3 p_1 1
+e23 fa121 p_1 1 2
+sum q_1 p_1 1
+z3 p_1 2
+e23 fa122 p_1 1 2
+z3 p_1 1
+e23 fa122 p_1 1 2
+sum q_1 p_1 1
+phase fa120 -3.1415926535897931 0
+phase fa121 -3.1415926535897931 0
+phase fa122 -3.1415926535897931 0
+h fa010
+h fa120
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+rz fa120 0.13999999999999999 0
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+h fa010
+h fa120
+phase fa010 -1.5707963267948966 0
+h fa010
+phase fa120 -1.5707963267948966 0
+h fa120
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+rz fa120 0.13999999999999999 0
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+h fa010
+phase fa010 1.5707963267948966 0
+h fa120
+phase fa120 1.5707963267948966 0
+h fa011
+h fa121
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+rz fa121 0.13999999999999999 0
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+h fa011
+h fa121
+phase fa011 -1.5707963267948966 0
+h fa011
+phase fa121 -1.5707963267948966 0
+h fa121
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+rz fa121 0.13999999999999999 0
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+h fa011
+phase fa011 1.5707963267948966 0
+h fa121
+phase fa121 1.5707963267948966 0
+h fa012
+h fa122
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+rz fa122 0.13999999999999999 0
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+h fa012
+h fa122
+phase fa012 -1.5707963267948966 0
+h fa012
+phase fa122 -1.5707963267948966 0
+h fa122
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+cx fa002 fa120
+cx fa120 fa121
+cx fa121 fa122
+rz fa122 0.13999999999999999 0
+cx fa121 fa122
+cx fa120 fa121
+cx fa002 fa120
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+h fa012
+phase fa012 1.5707963267948966 0
+h fa122
+phase fa122 1.5707963267948966 0
+phase fa122 3.1415926535897931 0
+phase fa121 3.1415926535897931 0
+phase fa120 3.1415926535897931 0
+sum q_1 p_1 2
+e23 fa122 p_1 1 2
+z3 p_1 2
+e23 fa122 p_1 1 2
+z3 p_1 1
+sum q_1 p_1 2
+e23 fa121 p_1 1 2
+z3 p_1 2
+e23 fa121 p_1 1 2
+z3 p_1 1
+sum q_1 p_1 2
+e23 fa120 p_1 1 2
+z3 p_1 2
+e23 fa120 p_1 1 2
+z3 p_1 1
+e32 r_1 0 a2x0
+x a2x0
+e32 r_1 2 a2x1
+h fa121
+ccx a2x1 fa120 fa121
+h fa121
+cx fa121 fa120
+ccx a2x1 fa120 fa121
+cx fa121 fa120
+h fa122
+ccx a2x0 fa121 fa122
+h fa122
+cx fa122 fa121
+ccx a2x0 fa121 fa122
+cx fa122 fa121
+cx a2x1 a2x0
+h fa121
+ccx a2x0 fa120 fa121
+h fa121
+cx fa121 fa120
+ccx a2x0 fa120 fa121
+cx fa121 fa120
+cx a2x1 a2x0
+e32 r_1 2 a2x1
+x a2x0
+e32 r_1 0 a2x0
+phase fa122 0 0
+phase fa112 -1.5707963267948966 0
+h fa112
+h fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+rz fa112 0.78539816339744828 0
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+h fa112
+phase fa112 1.5707963267948966 0
+h fa122
+h fa112
+phase fa122 -1.5707963267948966 0
+h fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+rz fa112 -0.78539816339744828 0
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+h fa112
+h fa122
+phase fa122 1.5707963267948966 0
+phase fa122 -0 0
+phase fa121 0 0
+phase fa111 -1.5707963267948966 0
+h fa111
+h fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+rz fa111 0.78539816339744828 0
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+h fa111
+phase fa111 1.5707963267948966 0
+h fa121
+h fa111
+phase fa121 -1.5707963267948966 0
+h fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+rz fa111 -0.78539816339744828 0
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+h fa111
+h fa121
+phase fa121 1.5707963267948966 0
+phase fa121 -0 0
+phase fa120 0 0
+phase fa110 -1.5707963267948966 0
+h fa110
+h fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+rz fa110 0.78539816339744828 0
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+h fa110
+phase fa110 1.5707963267948966 0
+h fa120
+h fa110
+phase fa120 -1.5707963267948966 0
+h fa120
+cx fa120 fa121
+cx fa121 fa122
+cx fa122 fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+rz fa110 -0.78539816339744828 0
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+cx fa122 fa130
+cx fa121 fa122
+cx fa120 fa121
+h fa110
+h fa120
+phase fa120 1.5707963267948966 0
+phase fa120 -0 0
+phase fa132 -3.1415926535897931 0
+phase fa102 -1.5707963267948966 0
+h fa102
+h fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+cx fa101 fa102
+rz fa102 0.78539816339744828 0
+cx fa101 fa102
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+h fa102
+phase fa102 1.5707963267948966 0
+h fa132
+h fa102
+phase fa132 -1.5707963267948966 0
+h fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+cx fa101 fa102
+rz fa102 -0.78539816339744828 0
+cx fa101 fa102
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+h fa102
+h fa132
+phase fa132 1.5707963267948966 0
+phase fa132 3.1415926535897931 0
+phase fa131 -3.1415926535897931 0
+phase fa101 -1.5707963267948966 0
+h fa101
+h fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+rz fa101 0.78539816339744828 0
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+h fa101
+phase fa101 1.5707963267948966 0
+h fa131
+h fa101
+phase fa131 -1.5707963267948966 0
+h fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+cx fa100 fa101
+rz fa101 -0.78539816339744828 0
+cx fa100 fa101
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+h fa101
+h fa131
+phase fa131 1.5707963267948966 0
+phase fa131 3.1415926535897931 0
+phase fa130 -3.1415926535897931 0
+phase fa100 -1.5707963267948966 0
+h fa100
+h fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+rz fa100 0.78539816339744828 0
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+h fa100
+phase fa100 1.5707963267948966 0
+h fa130
+h fa100
+phase fa130 -1.5707963267948966 0
+h fa130
+cx fa130 fa131
+cx fa131 fa132
+cx fa132 fa110
+cx fa110 fa111
+cx fa111 fa112
+cx fa112 fa100
+rz fa100 -0.78539816339744828 0
+cx fa112 fa100
+cx fa111 fa112
+cx fa110 fa111
+cx fa132 fa110
+cx fa131 fa132
+cx fa130 fa131
+h fa100
+h fa130
+phase fa130 1.5707963267948966 0
+phase fa130 3.1415926535897931 0
+phase fa022 0 0
+phase fa012 -1.5707963267948966 0
+h fa012
+h fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+rz fa012 0.78539816339744828 0
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+h fa012
+phase fa012 1.5707963267948966 0
+h fa022
+h fa012
+phase fa022 -1.5707963267948966 0
+h fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+rz fa012 -0.78539816339744828 0
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+h fa012
+h fa022
+phase fa022 1.5707963267948966 0
+phase fa022 -0 0
+phase fa021 0 0
+phase fa011 -1.5707963267948966 0
+h fa011
+h fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+rz fa011 0.78539816339744828 0
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+h fa011
+phase fa011 1.5707963267948966 0
+h fa021
+h fa011
+phase fa021 -1.5707963267948966 0
+h fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+rz fa011 -0.78539816339744828 0
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+h fa011
+h fa021
+phase fa021 1.5707963267948966 0
+phase fa021 -0 0
+phase fa020 0 0
+phase fa010 -1.5707963267948966 0
+h fa010
+h fa020
+cx fa020 fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+rz fa010 0.78539816339744828 0
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+cx fa020 fa021
+h fa010
+phase fa010 1.5707963267948966 0
+h fa020
+h fa010
+phase fa020 -1.5707963267948966 0
+h fa020
+cx fa020 fa021
+cx fa021 fa022
+cx fa022 fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+rz fa010 -0.78539816339744828 0
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+cx fa022 fa030
+cx fa021 fa022
+cx fa020 fa021
+h fa010
+h fa020
+phase fa020 1.5707963267948966 0
+phase fa020 -0 0
+phase fa032 -3.1415926535897931 0
+phase fa002 -1.5707963267948966 0
+h fa002
+h fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+rz fa002 0.78539816339744828 0
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+h fa002
+phase fa002 1.5707963267948966 0
+h fa032
+h fa002
+phase fa032 -1.5707963267948966 0
+h fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+cx fa001 fa002
+rz fa002 -0.78539816339744828 0
+cx fa001 fa002
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+h fa002
+h fa032
+phase fa032 1.5707963267948966 0
+phase fa032 3.1415926535897931 0
+phase fa031 -3.1415926535897931 0
+phase fa001 -1.5707963267948966 0
+h fa001
+h fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+rz fa001 0.78539816339744828 0
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+h fa001
+phase fa001 1.5707963267948966 0
+h fa031
+h fa001
+phase fa031 -1.5707963267948966 0
+h fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+cx fa000 fa001
+rz fa001 -0.78539816339744828 0
+cx fa000 fa001
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+h fa001
+h fa031
+phase fa031 1.5707963267948966 0
+phase fa031 3.1415926535897931 0
+phase fa030 -3.1415926535897931 0
+phase fa000 -1.5707963267948966 0
+h fa000
+h fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+rz fa000 0.78539816339744828 0
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+h fa000
+phase fa000 1.5707963267948966 0
+h fa030
+h fa000
+phase fa030 -1.5707963267948966 0
+h fa030
+cx fa030 fa031
+cx fa031 fa032
+cx fa032 fa010
+cx fa010 fa011
+cx fa011 fa012
+cx fa012 fa000
+rz fa000 -0.78539816339744828 0
+cx fa012 fa000
+cx fa011 fa012
+cx fa010 fa011
+cx fa032 fa010
+cx fa031 fa032
+cx fa030 fa031
+h fa000
+h fa030
+phase fa030 1.5707963267948966 0
+phase fa030 3.1415926535897931 0
+phase fa020 0.080000000000000016 0
+phase fa021 0.080000000000000016 0
+phase fa022 0.080000000000000016 0
+phase fa030 0.080000000000000016 0
+phase fa031 0.080000000000000016 0
+phase fa032 0.080000000000000016 0
+phase fa010 -0.080000000000000016 0
+phase fa011 -0.080000000000000016 0
+phase fa012 -0.080000000000000016 0
+phase fa000 -0.080000000000000016 0
+phase fa001 -0.080000000000000016 0
+phase fa002 -0.080000000000000016 0
+phase fa120 0.080000000000000016 0
+phase fa121 0.080000000000000016 0
+phase fa122 0.080000000000000016 0
+phase fa130 0.080000000000000016 0
+phase fa131 0.080000000000000016 0
+phase fa132 0.080000000000000016 0
+phase fa110 -0.080000000000000016 0
+phase fa111 -0.080000000000000016 0
+phase fa112 -0.080000000000000016 0
+phase fa100 -0.080000000000000016 0
+phase fa101 -0.080000000000000016 0
+phase fa102 -0.080000000000000016 0

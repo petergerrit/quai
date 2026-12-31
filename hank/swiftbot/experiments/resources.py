@@ -220,6 +220,11 @@ def per_link(what, name, matter, which="n"):
     if matter == "W1" and what == "pure":
         parts += [(1 / 3, f(f"wilson{k}")) for k in (1, 2, 3)] + [(-2 / 3, f(f"spin{k}")) for k in (1, 2, 3)] + [(1 / D, {"diag": 6})]
     elif matter == "W1": parts += [(2, f("hopping")), (8 * n, {"T": 1}), (4 * n / D, {"rot": 1})]
+    if what == "pure" and matter in ("S", "W1"):                                  # strings through other sites
+        from swiftbot.experiments import strings
+        from swiftbot.experiments.lgt_cost import SIDE
+        t3, r = strings.extra(12 if matter == "W1" else 3, matter == "W1", SIDE, erase=which == "old")
+        parts.append((1, {"T3": t3, "R": r}))
     return combine(parts)
 
 

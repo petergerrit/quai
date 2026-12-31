@@ -55,9 +55,9 @@ def test_old_counts_agree(name):
         assert np.isclose(rs.total("pure", name, matter, which="old"), lc.total_pure(name, matter, "U_S"))
 
 
-@pytest.mark.parametrize("case", ["Delta(27) ring qubit", "Delta(27) ring mixed", "Delta(27) ring qubit compact", "Delta(27) ring mixed compact", "Delta(54) ring mixed"])
+@pytest.mark.parametrize("case", ["Delta(27) ring qubit", "Delta(27) ring mixed", "Delta(27) ring qubit compact", "Delta(27) ring mixed compact", "Delta(54) ring mixed", "Delta(27) ring pure"])
 def test_whole_step(case):
     err, cov, r, add, ex, psi, _ = tr.check(case)
-    assert max(err, cov) < 1e-12 and r["n"] == add
+    assert max(err, cov) < 1e-12 and r["compare"] == add
     e = tr.convergence(ex, psi)
     assert all(1.9 < a / b < 2.1 for a, b in zip(e, e[1:]))
