@@ -1,0 +1,90 @@
+# Delta(54) kinetic: exp(-i tau H_E), H_E = sum over gamma in Gamma of (1 - R(gamma)), up to a global phase
+# 8 T_(3), 42 T (Toffoli = 7 T), 3 rotations, 12 mixed entanglers
+parameter tau
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 2 data
+wire h0 2 ancilla
+wire h1 2 ancilla
+wire h2 2 ancilla
+wire h3 2 ancilla
+f3 p 1
+f3 q 1
+f3 r 1
+sum p r 1
+sum q r 1
+t3 r -1
+sum q r 1
+t3 r 1
+sum p r 1
+t3 r -1
+sum q r 2
+t3 r 1
+sum p r 1
+sum q r 2
+f3 r -1
+h s
+e32 p 0 h0
+x h0
+cx h0 s
+x h0
+h s
+e23 s r 1 2
+f3 r 1
+h s
+e32 q 0 h1
+e32 r 0 h2
+ccx h1 h2 h3
+e32 q 0 h1
+ccx h0 h3 h1
+e32 r 0 h2
+cx h1 h0
+x h0
+ccx h0 s h2
+x h0
+cx h1 h0
+cx h2 h0
+x h0
+phase h0 0 3
+x h0
+cx h2 h0
+phase h2 0 -21
+cx h2 h1
+phase h1 0 18
+cx h2 h1
+cx h1 h0
+x h0
+ccx h0 s h2
+x h0
+cx h1 h0
+ccx h0 h3 h1
+e32 q 0 h1
+e32 r 0 h2
+ccx h1 h2 h3
+e32 q 0 h1
+e32 r 0 h2
+h s
+f3 r -1
+e23 s r 1 2
+h s
+x h0
+cx h0 s
+x h0
+e32 p 0 h0
+h s
+f3 r 1
+sum q r 1
+sum p r 2
+t3 r -1
+sum q r 1
+t3 r 1
+sum p r 2
+t3 r -1
+sum q r 2
+t3 r 1
+sum q r 2
+sum p r 2
+f3 r -1
+f3 q -1
+f3 p -1

@@ -1,0 +1,165 @@
+# Sigma(36x3) trace: exp(-i theta Re tr U(g))
+# 8 T_(3), 140 T (Toffoli = 7 T), 4 rotations, 16 mixed entanglers
+parameter theta
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 2 data
+wire t 2 data
+wire h0 2 ancilla
+wire h1 2 ancilla
+wire h2 2 ancilla
+wire h3 2 ancilla
+wire h4 2 ancilla
+f3 p 1
+sum q p 1
+sum r p 1
+t3 p -1
+sum r p 1
+t3 p 1
+sum q p 1
+t3 p -1
+sum r p 2
+t3 p 1
+sum q p 1
+sum r p 2
+f3 p -1
+e32 q 0 h0
+e32 r 0 h1
+x h0
+x h1
+ccx h0 h1 h2
+x h1
+x h0
+ccx t h2 h3
+cx s h3
+x h3
+e23 h3 p 1 2
+x h3
+cx s h3
+cx h1 h0
+cx h2 h0
+ccx t h0 h4
+cx h2 h0
+cx h1 h0
+e23 h4 p 1 2
+e23 h4 p 0 1
+cx s h3
+x h3
+e23 h3 p 1 2
+x h3
+cx s h3
+ccx t h2 h3
+x t
+ccx t s h3
+x t
+cx h1 h0
+cx h2 h0
+ccx t h0 h4
+cx h2 h0
+cx h1 h0
+cx t h3
+x h3
+cx h1 h0
+cx h2 h0
+x h0
+ccx h3 h0 h4
+x h0
+cx h2 h0
+cx h1 h0
+x h3
+cx t h3
+x h0
+x h1
+ccx h0 h1 h2
+x h1
+x h0
+e32 p 0 h2
+e32 q 0 h0
+ccx h4 h2 h0
+cx h4 h0
+cx t h0
+phase h0 0 0.5
+cx t h0
+cx h4 h0
+cx h3 h0
+cx h4 h0
+phase h0 0 1
+cx h4 h0
+cx h3 h0
+phase h0 0 -3
+ccx h4 h2 h0
+cx t h3
+ccx h3 h2 h0
+cx t h3
+cx h3 h0
+phase h0 0 -1.5
+cx h3 h0
+cx t h3
+ccx h3 h2 h0
+cx t h3
+e32 p 0 h2
+e32 q 0 h2
+x h2
+x h1
+ccx h2 h1 h0
+x h1
+x h2
+cx t h3
+x h3
+cx h1 h0
+cx h2 h0
+x h0
+ccx h3 h0 h4
+x h0
+cx h2 h0
+cx h1 h0
+x h3
+cx t h3
+x t
+ccx t s h3
+x t
+ccx t h0 h3
+cx s h3
+x h3
+e23 h3 p 1 2
+x h3
+cx s h3
+cx h1 h0
+cx h2 h0
+ccx t h0 h4
+cx h2 h0
+cx h1 h0
+e23 h4 p 0 1
+e23 h4 p 1 2
+cx h1 h0
+cx h2 h0
+ccx t h0 h4
+cx h2 h0
+cx h1 h0
+cx s h3
+x h3
+e23 h3 p 1 2
+x h3
+cx s h3
+ccx t h0 h3
+x h2
+x h1
+ccx h2 h1 h0
+x h1
+x h2
+e32 q 0 h2
+e32 r 0 h1
+f3 p 1
+sum r p 1
+sum q p 2
+t3 p -1
+sum r p 1
+t3 p 1
+sum q p 2
+t3 p -1
+sum r p 2
+t3 p 1
+sum r p 2
+sum q p 2
+f3 p -1

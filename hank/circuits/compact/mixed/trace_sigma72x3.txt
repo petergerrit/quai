@@ -1,0 +1,259 @@
+# Sigma(72x3) trace: exp(-i theta Re tr U(g))
+# 8 T_(3), 196 T (Toffoli = 7 T), 4 rotations, 22 mixed entanglers
+parameter theta
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 2 data
+wire t 2 data
+wire u 2 data
+wire h0 2 ancilla
+wire h1 2 ancilla
+wire h2 2 ancilla
+wire h3 2 ancilla
+wire h4 2 ancilla
+wire h5 2 ancilla
+wire h6 2 ancilla
+wire h7 2 ancilla
+f3 p 1
+sum q p 1
+sum r p 1
+t3 p -1
+sum r p 1
+t3 p 1
+sum q p 1
+t3 p -1
+sum r p 2
+t3 p 1
+sum q p 1
+sum r p 2
+f3 p -1
+e32 q 0 h0
+e32 q 2 h1
+e32 r 0 h2
+e32 r 2 h3
+x h0
+x h2
+ccx h0 h2 h4
+x h2
+x h0
+cx h3 h1
+ccx h4 h1 h5
+cx h3 h1
+ccx t u h6
+cx h4 h0
+cx h5 h0
+ccx u h0 h7
+cx h5 h0
+cx h4 h0
+cx h3 h1
+ccx h4 h1 h5
+cx h3 h1
+ccx t h4 h5
+cx h6 h5
+cx h7 h5
+cx s h5
+x h5
+e23 h5 p 1 2
+x h5
+cx s h5
+cx h7 h5
+cx h6 h5
+e32 q 2 h1
+cx t h6
+cx u h6
+cx h2 h0
+cx h4 h0
+ccx h6 h0 h1
+cx h4 h0
+cx h2 h0
+cx u h6
+cx t h6
+e23 h1 p 1 2
+e23 h1 p 0 1
+cx h6 h5
+cx h7 h5
+cx s h5
+x h5
+e23 h5 p 1 2
+x h5
+cx s h5
+cx h7 h5
+cx h6 h5
+ccx t h4 h5
+cx t h6
+cx u h6
+x h6
+ccx h6 s h5
+x h6
+cx u h6
+cx t h6
+cx t h6
+cx u h6
+cx h2 h0
+cx h4 h0
+ccx h6 h0 h1
+cx h4 h0
+cx h2 h0
+cx u h6
+cx t h6
+cx h6 h5
+cx t h5
+cx u h5
+x h5
+cx h2 h0
+cx h4 h0
+x h0
+ccx h5 h0 h1
+x h0
+cx h4 h0
+cx h2 h0
+x h5
+cx u h5
+cx t h5
+cx h6 h5
+x h0
+x h2
+ccx h0 h2 h4
+x h2
+x h0
+e32 p 0 h4
+e32 r 2 h3
+ccx h1 h4 h3
+cx h3 h1
+cx h6 h1
+cx t h1
+cx u h1
+phase h1 0 0.5
+cx u h1
+cx t h1
+cx h6 h1
+cx h3 h1
+cx h3 h1
+cx h5 h1
+phase h1 0 1
+cx h5 h1
+cx h3 h1
+phase h3 0 -3
+ccx h1 h4 h3
+cx h6 h5
+cx t h5
+cx u h5
+ccx h5 h4 h3
+cx u h5
+cx t h5
+cx h6 h5
+cx h5 h3
+phase h3 0 -1.5
+cx h5 h3
+cx h6 h5
+cx t h5
+cx u h5
+ccx h5 h4 h3
+cx u h5
+cx t h5
+cx h6 h5
+e32 p 0 h4
+x h0
+x h2
+ccx h0 h2 h4
+x h2
+x h0
+cx h6 h5
+cx t h5
+cx u h5
+x h5
+cx h2 h0
+cx h4 h0
+x h0
+ccx h5 h0 h1
+x h0
+cx h4 h0
+cx h2 h0
+x h5
+cx u h5
+cx t h5
+cx h6 h5
+cx t h6
+cx u h6
+x h6
+ccx h6 s h5
+x h6
+cx u h6
+cx t h6
+ccx t h4 h5
+cx h6 h5
+cx h7 h5
+cx s h5
+x h5
+e23 h5 p 1 2
+x h5
+cx s h5
+cx h7 h5
+cx h6 h5
+cx t h6
+cx u h6
+cx h2 h0
+cx h4 h0
+ccx h6 h0 h1
+cx h4 h0
+cx h2 h0
+cx u h6
+cx t h6
+e23 h1 p 0 1
+e23 h1 p 1 2
+cx t h6
+cx u h6
+cx h2 h0
+cx h4 h0
+ccx h6 h0 h1
+cx h4 h0
+cx h2 h0
+cx u h6
+cx t h6
+cx h6 h5
+cx h7 h5
+cx s h5
+x h5
+e23 h5 p 1 2
+x h5
+cx s h5
+cx h7 h5
+cx h6 h5
+ccx t u h6
+ccx t h4 h5
+e32 q 2 h5
+e32 r 2 h6
+cx h6 h5
+ccx h4 h5 h1
+cx h6 h5
+cx h1 h0
+cx h4 h0
+ccx u h0 h7
+cx h4 h0
+cx h1 h0
+cx h6 h5
+ccx h4 h5 h1
+cx h6 h5
+e32 q 2 h5
+e32 r 2 h6
+x h0
+x h2
+ccx h0 h2 h4
+x h2
+x h0
+e32 q 0 h0
+e32 r 0 h2
+f3 p 1
+sum r p 1
+sum q p 2
+t3 p -1
+sum r p 1
+t3 p 1
+sum q p 2
+t3 p -1
+sum r p 2
+t3 p 1
+sum r p 2
+sum q p 2
+f3 p -1

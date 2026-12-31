@@ -1,0 +1,49 @@
+import json
+
+import pytest
+
+from swiftbot.experiments import mixed as mx
+from swiftbot.experiments import resources as rs
+from swiftbot.experiments import schedule as sc
+
+FILES = [(what, *key) for what in sc.CHOSEN for key in sc.CHOSEN[what]]
+
+
+@pytest.mark.parametrize("what,kind,name,cap", [("qubit", "trace", "Q8", 2), ("qubit", "trace", "BT", 3), ("qubit", "trace", "Delta(54)", 4), ("qubit", "kinetic", "Sigma(36x3)", 6),
+                                                ("mixed", "kinetic", "Delta(27)", 3), ("mixed", "trace", "Sigma(36x3)", 5)])
+def test_new_schedule_is_exact(what, kind, name, cap):
+    """another angle than the one used for the files; the limit holds up to two wires for sums of flags"""
+    C, _ = sc.build(what, kind, name, cap, x=0.31)
+    err, r = rs.verify(what, kind, name, C, 0.31)
+    bits = sum(C.dim[w] == 2 for w in C.data)
+    assert err < 1e-12 and r["qubits"] <= bits + cap + 2
+
+
+def test_verify_sees_errors():
+    C, _ = sc.build("mixed", "trace", "Delta(27)", 4)
+    C.g.append(("z3", C.data[0], 1))
+    assert rs.verify("mixed", "trace", "Delta(27)", C)[0] > 0.1
+
+
+@pytest.mark.parametrize("what,kind,name", FILES)
+def test_files(what, kind, name):
+    path = sc.path_of(what, kind, name)
+    saved = json.loads(path.with_suffix(".json").read_text())
+    if what == "qubit":
+        pytest.importorskip("qiskit")
+        from swiftbot.experiments import qasm
+        err, (t, tof, rot), n = qasm.verify(path, kind, name, 0.7)
+        assert err < 1e-12 and (t, rot) == (saved["n"]["T"], saved["n"]["rot"]) and tof >= saved["n"]["AND"]
+    else:
+        err, r = rs.verify(what, kind, name, mx.read(path, 0.7))
+        assert err < 1e-12 and all(r[k] == saved[k] for k in saved)
+    old = getattr(rs, what)(kind, name)
+    assert saved["qubits"] + saved["qutrits"] < old["qubits"] + old["qutrits"]
+    assert sc.weight(saved["n"]) <= 1.1 * sc.weight(old["n"])
+
+
+def test_lattice():
+    a, b = rs.lattice("qubit", "Sigma(216x3)"), rs.lattice("qubit", "Sigma(216x3)", other=sc.compact("qubit", "Sigma(216x3)"))
+    assert (a[2], b[2]) == ((102000, 0), (54000, 0))
+    c = rs.lattice("qubit", "Sigma(216x3)", batches={"kinetic": 2})
+    assert c[3][0] - a[3][0] == rs.qubit("kinetic", "Sigma(216x3)")["layers"]

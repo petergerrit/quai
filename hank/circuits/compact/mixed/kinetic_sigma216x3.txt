@@ -1,0 +1,755 @@
+# Sigma(216x3) kinetic: exp(-i tau H_E), H_E = sum over gamma in Gamma of (1 - R(gamma)), up to a global phase
+# 44 T_(3), 842 T (Toffoli = 7 T), 10 rotations, 44 mixed entanglers
+parameter tau
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 2 data
+wire t 2 data
+wire u 2 data
+wire y 3 data
+wire m1 3 ancilla
+wire m2 3 ancilla
+wire m3 3 ancilla
+wire m4 3 ancilla
+wire c1 3 ancilla
+wire c2 3 ancilla
+wire c3 3 ancilla
+wire h0 2 ancilla
+wire h1 2 ancilla
+wire h2 2 ancilla
+wire h3 2 ancilla
+wire h4 2 ancilla
+wire h5 2 ancilla
+wire h6 2 ancilla
+wire h7 2 ancilla
+wire h8 2 ancilla
+wire h9 2 ancilla
+f3 p 1
+f3 q 1
+f3 r 1
+sum p r 1
+sum q r 1
+t3 r -1
+sum q r 1
+t3 r 1
+sum p r 1
+t3 r -1
+sum q r 2
+t3 r 1
+sum p r 1
+sum q r 2
+f3 r -1
+ccx t u s
+e32 p 0 h0
+x h0
+ccx s h0 h1
+x h0
+phase h1 3.1415926535897931 0
+e23 h1 r 1 2
+x h0
+ccx s h0 h1
+x h0
+ccx t u s
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+sum p m2 1
+e23 u m2 1 2
+sum p m2 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+f3 m4 1
+sum p m4 1
+sum y m4 1
+t3 m4 -1
+sum y m4 1
+t3 m4 1
+sum p m4 1
+t3 m4 -1
+sum y m4 2
+t3 m4 1
+sum p m4 1
+sum y m4 2
+f3 m4 -1
+sum m1 c1 1
+sum m2 c1 2
+sum m1 c2 1
+sum m2 c2 1
+sum m3 c2 2
+sum m1 c3 1
+sum m3 c3 1
+sum m4 c3 1
+sum c1 r 1
+t3 r 1
+sum c1 r 1
+t3 r -1
+sum c1 r 1
+f3 r 1
+sum c2 r 1
+t3 r 1
+sum c2 r 1
+t3 r -1
+sum c2 r 1
+f3 r -1
+sum c3 r 1
+t3 r 1
+sum c3 r 1
+t3 r -1
+sum c3 r 1
+t3 c1 1
+z3 c1 2
+t3 c2 1
+z3 c2 2
+t3 c3 1
+z3 c3 2
+t3 m4 -1
+z3 m4 1
+sum m4 c3 2
+sum m3 c3 2
+sum m1 c3 2
+sum m3 c2 1
+sum m2 c2 2
+sum m1 c2 2
+sum m2 c1 1
+sum m1 c1 2
+f3 m4 1
+sum y m4 1
+sum p m4 2
+t3 m4 -1
+sum y m4 1
+t3 m4 1
+sum p m4 2
+t3 m4 -1
+sum y m4 2
+t3 m4 1
+sum y m4 2
+sum p m4 2
+f3 m4 -1
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum p m2 1
+e23 u m2 1 2
+sum p m2 2
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+f3 r 1
+cx u t
+e32 q 0 h1
+e32 r 0 h2
+e32 q 2 h3
+e32 r 2 h4
+x h1
+x h2
+ccx h1 h2 h5
+x h2
+x h1
+cx h4 h3
+x h3
+ccx h5 h3 h6
+x h3
+cx h4 h3
+ccx h5 h0 h7
+x h1
+x h2
+ccx h1 h2 h5
+x h2
+x h1
+ccx h7 t s
+cx u t
+cx h6 h1
+x h1
+ccx h1 h0 h5
+x h1
+cx h6 h1
+ccx h5 t s
+x h2
+ccx h2 h3 h8
+x h2
+cx h4 h3
+cx h8 h3
+ccx h3 h0 h9
+cx h8 h3
+cx h4 h3
+cx h9 s
+cx h4 h3
+cx h8 h3
+ccx h3 h0 h9
+cx h8 h3
+cx h4 h3
+ccx h1 h2 h9
+x h2
+ccx h2 h3 h8
+x h2
+cx h5 t
+x h1
+x h2
+ccx h1 h2 h8
+x h2
+x h1
+cx h6 h1
+x h1
+ccx h1 h0 h5
+x h1
+cx h6 h1
+cx h7 u
+cx u t
+e32 y 2 h5
+cx h4 h3
+x h3
+ccx h8 h3 h6
+x h3
+cx h4 h3
+e32 y 0 h6
+ccx h8 h0 h7
+ccx h5 t u
+cx u t
+x h6
+ccx h6 t s
+x h6
+x h6
+ccx h6 u t
+x h6
+x h6
+ccx h6 t u
+x h6
+cx u t
+ccx h5 t u
+cx u t
+h s
+phase s 0.78539816339744828 0
+phase t 0.78539816339744828 0
+cx s t
+phase t -0.78539816339744828 0
+cx s t
+h t
+h u
+cx t u
+h u
+h u
+cx s u
+h u
+cx t u
+x s
+phase u -1.5707963267948966 0
+h u
+rz u -0.78539816339744828 0
+h u
+phase u 1.5707963267948966 0
+h u
+cx s u
+h u
+phase u -1.5707963267948966 0
+ccx h0 h9 h7
+x h1
+x h2
+ccx h1 h2 h8
+x h2
+x h1
+x s
+cx h7 h0
+x h0
+ccx s h0 h8
+x h0
+cx h7 h0
+x s
+ccx h0 h9 h7
+ccx h8 h5 h7
+ccx h1 h2 h9
+h u
+rz u 0.78539816339744828 0
+h u
+phase u 1.5707963267948966 0
+x s
+phase h7 0.78539816339744828 0
+phase t 0.78539816339744828 0
+cx h7 t
+phase t -0.78539816339744828 0
+cx h7 t
+phase t -1.5707963267948966 0
+h t
+rz t -0.78539816339744828 0
+h t
+phase t 1.5707963267948966 0
+h t
+cx h6 h5
+x h5
+ccx h8 h5 h9
+x h5
+cx h6 h5
+cx h9 h7
+cx h7 t
+cx h9 h7
+h t
+phase t -1.5707963267948966 0
+h t
+rz t 0.78539816339744828 0
+h t
+phase t 1.5707963267948966 0
+phase h9 -0.78539816339744828 0
+phase t -0.78539816339744828 0
+cx h9 t
+phase t 0.78539816339744828 0
+cx h9 t
+phase h9 2.3561944901923448 0
+cx h6 h5
+x h5
+ccx h8 h5 h9
+x h5
+cx h6 h5
+phase h7 -2.3561944901923448 0
+ccx h8 h5 h7
+ccx h1 h2 h7
+ccx h0 h7 h9
+cx h9 h0
+x h0
+ccx s h0 h8
+x h0
+cx h9 h0
+x t
+x u
+ccx t u h8
+x u
+x t
+ccx h0 h7 h9
+x s
+ccx h8 s h9
+x s
+ccx h1 h2 h7
+cx s h9
+x h0
+ccx h9 h0 h7
+x h0
+cx s h9
+x s
+ccx h8 s h9
+x s
+e32 p 2 h9
+x t
+x u
+ccx t u h8
+x u
+x t
+e32 y 2 h5
+e32 y 0 h6
+f3 y 1
+e23 h9 y 1 2
+x t
+x u
+x t
+x u
+x s
+x s
+x s
+x s
+x u
+x t
+x u
+x t
+e32 y 1 h6
+ccx h7 h6 h5
+phase h5 0 -1.1847925309040945
+cx s h5
+phase h5 0 -3.5543775927122834
+cx s h5
+e32 y 2 h8
+ccx h7 h6 h5
+ccx h7 h8 h5
+phase h5 0 -2.2266815969056779
+cx s h5
+phase h5 0 -6.6800447907170337
+cx s h5
+e32 q 2 h3
+ccx h7 h6 h3
+cx h5 h3
+cx h7 h3
+phase h3 0 3.4114741278097727
+cx h7 h3
+cx h5 h3
+cx h5 h3
+cx h7 h3
+cx s h3
+phase h3 0 10.234422383429319
+cx s h3
+cx h7 h3
+cx h5 h3
+ccx h7 h6 h3
+e32 y 1 h6
+ccx h7 h8 h5
+x t
+x u
+ccx t u h5
+x u
+x t
+x s
+ccx h5 s h6
+x s
+cx s h6
+x h0
+ccx h6 h0 h7
+x h0
+cx s h6
+ccx h1 h2 h7
+ccx h0 h7 h3
+x s
+ccx h5 s h6
+x s
+e32 y 2 h8
+e32 y 0 h8
+ccx s h3 h6
+x t
+x u
+ccx t u h5
+x u
+x t
+ccx h1 h2 h7
+cx h3 h0
+ccx h0 h8 h7
+cx h3 h0
+cx h3 h0
+cx h7 h0
+phase h0 0 -3
+cx h7 h0
+cx h3 h0
+ccx h6 h8 h5
+cx h6 h5
+cx h7 h5
+phase h5 0 6
+cx h7 h5
+cx h6 h5
+ccx h6 h8 h5
+x t
+x u
+ccx t u h5
+x u
+x t
+ccx s h3 h6
+cx h3 h0
+ccx h0 h8 h7
+cx h3 h0
+x s
+ccx h5 s h7
+x s
+ccx h7 h3 h6
+x s
+ccx h5 s h7
+x s
+x t
+x u
+ccx t u h5
+x u
+x t
+ccx s h3 h5
+ccx h5 h8 h7
+ccx s h3 h5
+ccx h6 h8 h5
+phase h5 0 24
+cx h6 h5
+cx h7 h5
+phase h5 0 -12
+cx h7 h5
+cx h6 h5
+ccx h6 h8 h5
+ccx s h3 h5
+ccx h5 h8 h7
+e32 y 0 h8
+ccx s h3 h5
+x t
+x u
+ccx t u h5
+x u
+x t
+x s
+ccx h5 s h8
+x s
+ccx h8 h3 h6
+x s
+ccx h5 s h8
+x s
+x t
+x u
+ccx t u h5
+x u
+x t
+e23 h9 y 1 2
+e32 p 2 h9
+f3 y -1
+e32 y 2 h9
+cx h3 h0
+x h0
+ccx s h0 h5
+x h0
+cx h3 h0
+ccx h5 h9 h8
+phase h8 2.3561944901923448 0
+e32 y 0 h6
+cx h9 h6
+x h6
+ccx h5 h6 h7
+x h6
+cx h9 h6
+phase h7 -2.3561944901923448 0
+cx h7 t
+phase t -0.78539816339744828 0
+cx h7 t
+phase t 0.78539816339744828 0
+phase h7 0.78539816339744828 0
+phase t -1.5707963267948966 0
+h t
+rz t -0.78539816339744828 0
+h t
+phase t 1.5707963267948966 0
+h t
+cx h8 h7
+cx h7 t
+cx h8 h7
+cx h9 h6
+x h6
+ccx h5 h6 h7
+x h6
+cx h9 h6
+h t
+phase t -1.5707963267948966 0
+h t
+rz t 0.78539816339744828 0
+h t
+phase t 1.5707963267948966 0
+cx h8 t
+phase t 0.78539816339744828 0
+cx h8 t
+phase t -0.78539816339744828 0
+phase h8 -0.78539816339744828 0
+x s
+phase u -1.5707963267948966 0
+ccx h5 h9 h8
+x s
+cx h3 h0
+x h0
+ccx s h0 h5
+x h0
+cx h3 h0
+x s
+h u
+rz u -0.78539816339744828 0
+h u
+phase u 1.5707963267948966 0
+h u
+cx s u
+h u
+phase u -1.5707963267948966 0
+h u
+rz u 0.78539816339744828 0
+h u
+phase u 1.5707963267948966 0
+x s
+cx t u
+h u
+cx s u
+h u
+h u
+cx t u
+h u
+h t
+cx s t
+phase t 0.78539816339744828 0
+cx s t
+phase t -0.78539816339744828 0
+phase s -0.78539816339744828 0
+h s
+cx u t
+ccx h9 t u
+cx u t
+x h6
+ccx h6 t u
+x h6
+x h6
+ccx h6 u t
+x h6
+x h6
+ccx h6 t s
+x h6
+cx u t
+ccx h9 t u
+cx u t
+x h1
+x h2
+ccx h1 h2 h5
+x h2
+x h1
+ccx h5 h0 h8
+cx h8 u
+ccx h1 h2 h7
+ccx h5 h0 h8
+ccx h0 h7 h3
+ccx h1 h2 h7
+e32 y 2 h9
+e32 y 0 h6
+e32 q 2 h6
+cx h6 h4
+x h4
+ccx h5 h4 h9
+x h4
+cx h6 h4
+cx h9 h1
+x h1
+ccx h1 h0 h7
+x h1
+cx h9 h1
+cx h7 t
+x h2
+ccx h2 h6 h3
+x h2
+cx h4 h3
+cx h6 h3
+ccx h3 h0 h8
+cx h6 h3
+cx h4 h3
+cx h8 s
+cx h4 h3
+cx h6 h3
+ccx h3 h0 h8
+cx h6 h3
+cx h4 h3
+x h2
+ccx h2 h6 h3
+x h2
+ccx h7 t s
+cx u t
+cx h9 h1
+x h1
+ccx h1 h0 h7
+x h1
+cx h9 h1
+cx h6 h4
+x h4
+ccx h5 h4 h9
+x h4
+cx h6 h4
+e32 q 2 h6
+e32 r 2 h4
+ccx h5 h0 h4
+ccx h4 t s
+cx u t
+ccx h5 h0 h4
+x h1
+x h2
+ccx h1 h2 h5
+x h2
+x h1
+e32 q 0 h1
+e32 r 0 h2
+f3 r -1
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+sum p m2 1
+e23 u m2 1 2
+sum p m2 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+f3 m4 1
+sum p m4 1
+sum y m4 1
+t3 m4 -1
+sum y m4 1
+t3 m4 1
+sum p m4 1
+t3 m4 -1
+sum y m4 2
+t3 m4 1
+sum p m4 1
+sum y m4 2
+f3 m4 -1
+sum m1 c1 1
+sum m2 c1 2
+sum m1 c2 1
+sum m2 c2 1
+sum m3 c2 2
+sum m1 c3 1
+sum m3 c3 1
+sum m4 c3 1
+z3 m4 2
+t3 m4 1
+z3 c3 1
+t3 c3 -1
+z3 c2 1
+t3 c2 -1
+z3 c1 1
+t3 c1 -1
+sum c3 r 2
+t3 r 1
+sum c3 r 2
+t3 r -1
+sum c3 r 2
+f3 r 1
+sum c2 r 2
+t3 r 1
+sum c2 r 2
+t3 r -1
+sum c2 r 2
+f3 r -1
+sum c1 r 2
+t3 r 1
+sum c1 r 2
+t3 r -1
+sum c1 r 2
+sum m4 c3 2
+sum m3 c3 2
+sum m1 c3 2
+sum m3 c2 1
+sum m2 c2 2
+sum m1 c2 2
+sum m2 c1 1
+sum m1 c1 2
+f3 m4 1
+sum y m4 1
+sum p m4 2
+t3 m4 -1
+sum y m4 1
+t3 m4 1
+sum p m4 2
+t3 m4 -1
+sum y m4 2
+t3 m4 1
+sum y m4 2
+sum p m4 2
+f3 m4 -1
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum p m2 1
+e23 u m2 1 2
+sum p m2 2
+sum p m1 1
+e23 t m1 1 2
+sum p m1 2
+ccx t u s
+x h0
+ccx s h0 h2
+x h0
+e23 h2 r 1 2
+phase h2 -3.1415926535897931 0
+x h0
+ccx s h0 h2
+x h0
+e32 p 0 h0
+ccx t u s
+f3 r 1
+sum q r 1
+sum p r 2
+t3 r -1
+sum q r 1
+t3 r 1
+sum p r 2
+t3 r -1
+sum q r 2
+t3 r 1
+sum q r 2
+sum p r 2
+f3 r -1
+f3 q -1
+f3 p -1

@@ -186,6 +186,29 @@ def combine(parts):
     return {k: sum(f * n.get(k, 0) for f, n in parts) for k in KEYS}
 
 
+def verify(what, kind, name, C, x=0.7):
+    """(state error, classify) of a kinetic step or trace gate given as a circuit, up to a global phase, on a random state over all group elements"""
+    from swiftbot.experiments import qasm
+    if what == "qubit": i, v, want = qasm.exact(kind, name, len(C.at), x); data = qasm.kn.bits(name)
+    else:
+        els, lab = mx.elements(name)
+        i, data = mx.index(C, lab), [w for w in C.at if w in hp.SHAPE[name]]
+        v = random(len(i)); v /= np.linalg.norm(v)
+        if kind == "trace": want = v * np.exp(-1j * x * np.trace(els, axis1=1, axis2=2).real)
+        else:
+            e, B = np.linalg.eigh(mx.hamiltonian(name)); want = B @ (np.exp(-1j * x * e) * (B.conj().T @ v))
+    out = {}
+
+    def run(see): out["r"] = mx.run(C.g, C, i, v, see)
+    r = classify(C, run, set(data))
+    j, a = out["r"]
+    k, at = np.unique(np.concatenate([i, j]), return_inverse=True)
+    p, q = np.zeros(len(k), complex), np.zeros(len(k), complex)
+    p[at[:len(i)]], q[at[len(i):]] = want, a
+    z = np.vdot(q, p)
+    return np.linalg.norm(p - q * z / abs(z)), r
+
+
 def per_link(what, name, matter, which="n"):
     """counts per link and step; matter None, 'S' (staggered), 'W1' (Wilson, r = 1) or 'I' (pure gauge, improved)"""
     from swiftbot.experiments.lgt_cost import D
@@ -217,22 +240,24 @@ def even(name, matter):
     return (total("qubit", name, matter) - total("mixed", name, matter)) / LINKS / per_link("mixed", name, matter)["E"]
 
 
-def lattice(what, name, sites=1000):
+def lattice(what, name, sites=1000, other=None, batches=None):
     """One staggered step on a periodic d = 3 lattice of even size: wires that hold the state; (qubits, qutrits) with one gate at a time, and with everything that commutes and does not
-    overlap at once; layers and rotation layers of the parallel schedule: kinetic, 6 rounds of plaquettes (2 multiplications, trace, 2 multiplications), 6 rounds of hopping, mass."""
-    r = {k: globals()[what](k, name) for k in ("multiply", "kinetic", "trace", "hopping")}
-    keys = hp.SHAPE[name]
+    overlap at once; layers, rotation layers and T depth (a rotation is ROT deep) of the parallel schedule: kinetic, 6 rounds of plaquettes (2 multiplications, trace, 2 multiplications), 6 rounds of
+    hopping, mass. other: {kind: classify} of circuits to use instead; batches: {kind: b}, the gates of this kind that could run at once are done in b groups, one group after the other."""
+    r = {k: (other or {}).get(k) or globals()[what](k, name) for k in ("multiply", "kinetic", "trace", "hopping")}
+    keys, b = hp.SHAPE[name], {k: (batches or {}).get(k, 1) for k in r}
     trits = 0 if what == "qubit" else sum(hp.LEVELS[k] == 3 for k in keys)
     bits = sum(2 if hp.LEVELS[k] == 3 else 1 for k in keys) if what == "qubit" else len(keys) - trits
     n, links = 2 if name[0] in "QB" else 3, 3 * sites
     state = links * bits + n * sites, links * trits
     use = {"multiply": (2, 0), "kinetic": (1, 0), "trace": (1, 0), "hopping": (1, 2 * n)}
-    extra = {k: (r[k]["qubits"] - bits * a - b, r[k]["qutrits"] - trits * a) for k, (a, b) in use.items()}
+    extra = {k: (r[k]["qubits"] - bits * a - c, r[k]["qutrits"] - trits * a) for k, (a, c) in use.items()}
     # plaquettes of one round: half of one plane direction, sites / 2, two multiplications at a time in each; hopping: sites / 2 links
     at_once = {"multiply": sites, "kinetic": links, "trace": sites // 2, "hopping": sites // 2}
     one = tuple(state[i] + max(e[i] for e in extra.values()) for i in (0, 1))
-    par = tuple(state[i] + max(extra[k][i] * at_once[k] for k in use) for i in (0, 1))
-    depth = [r["kinetic"][k] + 6 * (4 * r["multiply"][k] + r["trace"][k]) + 6 * r["hopping"][k] + 1 for k in ("layers", "rot")]
+    par = tuple(state[i] + max(extra[k][i] * -(-at_once[k] // b[k]) for k in use) for i in (0, 1))
+    times = {"kinetic": 1, "multiply": 24, "trace": 6, "hopping": 6}
+    depth = [sum(m * b[k] * r[k][x] for k, m in times.items()) + y for x, y in (("layers", 1), ("rot", 1), ("time", ROT))]
     return state, one, par, depth
 
 

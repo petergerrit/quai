@@ -1,0 +1,24 @@
+# Delta(27) trace: exp(-i theta Re tr U(g))
+# 0 T_(3), 28 T (Toffoli = 7 T), 2 rotations, 8 mixed entanglers
+parameter theta
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire h0 2 ancilla
+wire h1 2 ancilla
+wire h2 2 ancilla
+wire h3 2 ancilla
+e32 q 0 h0
+e32 r 0 h1
+ccx h0 h1 h2
+phase h2 0 1.5
+e32 p 0 h3
+e32 q 0 h0
+ccx h2 h3 h0
+phase h0 0 -4.5
+ccx h2 h3 h0
+e32 p 0 h3
+e32 q 0 h3
+ccx h3 h1 h2
+e32 q 0 h3
+e32 r 0 h1

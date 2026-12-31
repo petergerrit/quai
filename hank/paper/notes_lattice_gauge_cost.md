@@ -270,7 +270,7 @@ generate SL(2,3) acting on q, r without extra phases, which shortens the Sigma(2
 
 - Multiplication checked on every pair of elements (419904 for Sigma(216x3)), trace on every element (error at most 4e-15).
 - For Q8 we need 2 Toffolis; the published 7 T correspond to one. We do not see how one is enough for our digits; not followed up. Multiplication plus inversion is 14 T either way.
-- The Sigma(216x3) trace uses 40 ancillas. No attempt was made to reduce them.
+- The Sigma(216x3) trace uses 40 ancillas here. With flags erased early and recomputed: 9 (section on fewer helper wires).
 
 ## No inversion gates (`experiments/loops.py`)
 
@@ -403,6 +403,46 @@ All parts in one circuit with shared helper wires: kinetic steps, loop (multipli
 - The counts of the assembled circuits equal the sum of the parts used in the cost model.
 - Not covered: Wilson fermions, pure qutrits, and the three groups Delta(54), Sigma(72x3), Sigma(216x3) as a whole step (their parts are checked one by one).
 
+## Fewer helper wires, and wires against depth (2026-12-31, `experiments/schedule.py`, files in `circuits/compact`)
+
+Flags are erased as soon as the room is needed and computed again later. The order is found by beam search with a limit on the number of flags held; not proved optimal. Rule for the saved circuits: fewest wires with at most 10% more
+gates (rotation 73 T, Toffoli 4, entangler 8 T). Every file is read back and compared with the exact operator on a random state over all group elements: error at most 3e-14, helpers return to 0.
+
+Sigma(216x3), wires in use including the register; T depth has a rotation as 73 layers:
+
+| | before | after | gates |
+|---|---|---|---|
+| kinetic, qubits | 33 qubits, 64 AND, T depth 2121 | 17 qubits, 72 AND, 2556 | +1% |
+| trace, qubits | 52 qubits, 39 AND, 99 | 20 qubits, 53 AND, 776 | +6% |
+| kinetic, mixed | 34 qubits + 11 qutrits, 47 AND, 29 entanglers, 404 | 13 + 11, 67 AND, 30 entanglers, 871 | +7% |
+| trace, mixed | 51 + 5, 24 AND, 21 entanglers, 122 | 17 + 5, 42 AND, 21 entanglers, 795 | +7% |
+
+One gate at a time, the helpers of a whole lattice step fall from 41 to 9 qubits, and from 48 qubits + 9 qutrits to 14 + 9. The other groups gain less, some nothing (json files in `circuits/compact`).
+
+Parallel step, 10^3 sites, staggered, Sigma(216x3) (`python -m swiftbot.experiments.schedule curve qubit "Sigma(216x3)"`). "Batches" = gates that could run at once are done in so many groups; costs no gates.
+Selected points of the curve; the state itself needs 36000 qubits, or 12000 qubits + 12000 qutrits:
+
+| qubits | T depth | gates | how |
+|---|---|---|---|
+| 102000 | 24376 | | as before |
+| 56500 | 24811 | +0.3% | compact kinetic step |
+| 46250 | 27961 | +0.3% | and kinetic in 2 batches, trace in 2 |
+| 41125 | 34261 | +0.3% | and kinetic in 4, trace in 4 |
+| 39000 | 46309 | +1.0% | compact trace too, kinetic in 6, trace in 2 |
+
+| mixed: qubits + qutrits | T depth | gates | how |
+|---|---|---|---|
+| 105000 + 33000 | 5253 | | as before |
+| 36000 + 17250 | 6465 | 0 | old circuits, kinetic in 4 batches |
+| 24000 + 16500 | 8813 | 0 | old circuits, kinetic in 8, trace in 2 |
+| 19500 + 17250 | 10529 | +2.3% | compact kinetic step, kinetic in 4, trace in 4 |
+| 15750 + 14625 | 24669 | +4.1% | both compact, kinetic in 8, all others in 2 |
+
+- The kinetic step sets the size of the parallel schedule, not the trace gate: 3000 kinetic steps can run at once, but only 500 trace gates.
+- Qubits: the compact kinetic step is nearly free. Mixed: batches alone do most of it, because the compact circuit loses its parallel rotations; it pays below about 50000 wires.
+- At comparable points the mixed circuits need fewer wires and 3 to 4 times less depth than qubits (40500 wires at 8813 against 41125 at 34261). One qutrit is counted as one wire, an entangler as one layer.
+- Logical wires only: no code distances, routing or factories.
+
 ## Not done
 
-Fewer ancillas for the Sigma(216x3) trace and kinetic step (qubit and qutrit versions; the qutrit files do not reuse ancillas); circuit optimiser runs.
+Fewer helper wires for the pure qutrit circuits; fewer helper qutrits in the mixed kinetic step (7 for Sigma(216x3), unchanged); circuit optimiser runs.

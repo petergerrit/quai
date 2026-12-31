@@ -452,9 +452,10 @@ STEPS = {"multiply": (lambda n, x: multiply(n), "", "|g>|h> -> |g>|g h>; reverse
          "hopping": (lambda n, x: hopping_step(n, x)[0], "theta", "exp(-i theta (psi1^dag U(g) psi2 + h.c.)); fa = psi1, fb = psi2, Jordan-Wigner in wire order")}
 
 
-def text(kind, name):
-    """Plain gate list; angles are 'fixed + slope * parameter' and stored as two numbers."""
-    build, par, what = STEPS[kind]
+def text(kind, name, build=None):
+    """Plain gate list; angles are 'fixed + slope * parameter' and stored as two numbers. build(name, parameter): another circuit for the same gate"""
+    own_build, par, what = STEPS[kind]
+    build = build or own_build
     A, B = build(name, 1.0), build(name, 2.0)
     own = set(A.data) | {w for w in A.at if w[:2] in ("fa", "fb")}
     n = A.tally()
