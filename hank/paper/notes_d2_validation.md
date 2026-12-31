@@ -23,7 +23,12 @@ Their definition of Q_T is the same as ours, with N = |C/Z(C)|. Their quoted val
   gate if the smallest bar is one count; it lies above their own floor. Gates within 0.0003 rad of T12 give 4.06-4.08
   at t=500 in the same units, and within 0.001 rad 4.25-4.32 (t > 120 sampled every tenth irrep, so slightly low).
   Their best is one sample very near T12, not a different result.
-- P(pi/4): 53.88 is 53.2 in their units, against "~52"; ours is 51.9 there for t = 150-386 and rises at t=387.
-  A small difference remains (2%).
+- **P(pi/4) resolved (2026-12-30): our value is confirmed, and the limit is exact.** Clifford + T acts on the tree with three branches per vertex, and one T moves a vertex to a neighbour, so on
+  Clifford-invariant functions the averaged gate is (adjacency operator)/3 with spectrum up to 2 sqrt(2)/3 = 0.942809. Hence Q_T -> 53.97 (53.24 with log 23).
+  - Calculation independent of the kernel (`experiments/clifford_t_limit.py`): all spins up to 500 lie below the limit; delta jumps at t = 34 (0.940617), 144 (0.941329) and 387 (0.942727), the kernel's values.
+  - With log 23, t = 144-386 gives 51.86 and t = 387-500 gives 53.16. The published "~52 for t = 500" equals the value before the last jump; whether they rounded coarsely or missed that jump cannot be seen
+    from the paper. Nothing is left to explain on our side. Quote 53.9 at t = 500 and 54.0 as the limit.
+  - Status: numerics to t = 500 are solid. That the limit is not exceeded at any t rests on the Ramanujan bound for this arithmetic group, and that it covers non-invariant vectors on a positivity
+    argument; find the exact citation (Parzanchevski and Sarnak, Super-Golden-Gates) before stating it as a theorem.
 - Both ensemble minima are the true best of our 1e4 samples: no gate outside the 100 taken to t=500 can beat them,
   because delta(t) never decreases. This is not guaranteed for the Haar row on Hurwitz.
