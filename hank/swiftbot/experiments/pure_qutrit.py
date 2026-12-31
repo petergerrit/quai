@@ -69,13 +69,14 @@ class Pure(mx.Mixed):
     def tally(self):
         us = [np.array(g[2]) for g in self.g if g[0] == "u"]
         d = sum(abs(m - np.diag(np.diag(m))).max() < 1e-12 for m in us)
-        return dict(T3=sum(g[0] == "t3" for g in self.g), diag=int(d), other=int(len(us) - d))
+        return dict(T3=sum(g[0] == "t3" for g in self.g), diag=int(d), other=int(len(us) - d), **({"R": n} if (n := sum(g[0] == "r" for g in self.g)) else {}))
 
 
 def dagger(gates):
     out = []
     for g in gates[::-1]:
         if g[0] == "add": out.append(("add", g[1], -g[2] % 3))
+        elif g[0] == "r": out.append(g)
         elif g[0] == "u": out.append(("u", g[1], tuple(map(tuple, np.array(g[2]).conj().T))))
         else: out += mx.dagger([g])
     return out
@@ -460,97 +461,6 @@ def sandwich(C, rot, t):
 
 # ---------------------------------------------------------------- hopping term
 
-def group_element(C, name, kb="kb", cb="cb"):
-    """R(g) on a site: k = particle number mod 3, c = colour (k = 1), missing colour (k = 2), or 0 empty and 1 full (k = 0). U acts on c for k = 1, U* for k = 2."""
-    if "s" in KEYS[name]: weil(C, kb, cb, False)
-    k = C.span(lambda: (C.sq(kb, "k2"), C.mul("k2", "r", "k2r")))
-    C.sum("k2r", cb, -1); mx_undo(C, k)                                         # E^r
-    C.abc("q", kb, cb, 1); C.f(kb); C.sum("p", kb, -1); C.f(kb, -1)     # C^q, omega^p
-
-
-def occupations(C, x):
-    """site (k, c) -> bits n0, n1, n2; the wires k, c are left in 0"""
-    k, c, n = "k" + x, "c" + x, [f"n{x}{i}" for i in range(3)]
-
-    def parts():
-        C.sq(c, "cc"); C.mul(k, c, "kc"); C.mul(k, "cc", "kcc"); C.lin("t1", kc=2, kcc=2); C.mul(k, "t1", "kk1"); C.sq(k, "kk")
-    s = C.span(parts)
-    for i, (a, b, d) in enumerate(((1, 0, -1), (0, 2, 2), (0, 1, 2))):            # [c = i] = a + b c + d c^2
-        C.lin(n[i], **{"kk": 2, k: 1 + a, "kc": b, "kcc": d, "cc": 2, c: 2, "kk1": -1})   # [k=2] + k [c=i] + [k=0][c=1]
-    mx_undo(C, s)
-    for i in range(3): C.lin("N", **{n[i]: 1})
-    s = C.span(lambda: (C.lin("dd", **{n[1]: 1, n[2]: 2}), C.sq("N", "NN"), C.lin("N1", one=1, NN=-1)))
-    C.mul("N", "dd", c, 2); C.both_bits("N1", n[0], c, 2); mx_undo(C, s)
-    C.sum("N", k, -1)
-    for i in range(3): C.lin("N", **{n[i]: -1})
-    clear(C, "N")
-    return n
-
-
-def kick(C, bit):
-    """(-1)^bit from the borrowed state chi = (|1> - |2>)/sqrt 2: chi -> (1 + bit) chi"""
-    C.mul(bit, "chi", "xc"); C.sum("xc", "chi"); C.mul(bit, "chi", "xc"); clear(C, "xc")   # xc = b chi + b (2 chi) = 0
-
-
-def signs(C, a, b):
-    """order of the fermion modes: a0 a1 a2 b0 b1 b2 -> a0 b0 a1 b1 a2 b2, and the cyclic order used for two particles"""
-    def xor(x, y, out): C.both_bits(x, y, out); C.lin(out, **{x: 1, y: 1})
-
-    def parity():
-        for x, n in (("a", a), ("b", b)):
-            C.lin("m" + x, one=1, **{n[1]: -1}); C.both_bits(n[0], n[2], "o" + x); C.both_bits("o" + x, "m" + x, "g" + x)
-        xor(a[1], a[2], "x1"); C.both_bits("x1", b[0], "x2"); C.both_bits(a[2], b[1], "x3")
-        xor("x2", "x3", "x4"); xor("ga", "gb", "x5"); xor("x4", "x5", "x6")
-    k = C.span(parity); kick(C, "x6"); mx_undo(C, k)
-
-
-def hopping_step(name, theta):
-    """exp(-i theta (psi_a^dag U(g) psi_b + h.c.)); wires chi (borrowed) and x0, x1, ... (ancillas)"""
-    C = Pure(name)
-    for w in ("ka", "ca", "kb", "cb", "chi"): C.new(w)
-    C.keep = list(C.at)
-    group_element(C, name)
-    compact(C)
-    R, C.g = C.g, []
-    pre = C.span(lambda: (occupations(C, "a"), occupations(C, "b"), signs(C, ["na0", "na1", "na2"], ["nb0", "nb1", "nb2"])))
-    k = C.span(lambda: [(C.sum(f"nb{i}", f"na{i}", 2), C.sq(f"na{i}", f"nb{i}"), C.sum(f"na{i}", f"nb{i}", 2)) for i in range(3)])   # nb -= [na = 2]
-    c, s = np.cos(theta), -1j * np.sin(theta)
-    for i in range(3): C.u(f"na{i}", [[1, 0, 0], [0, c, s], [0, s, c]])           # levels 1, 2: the particle on a or on b
-    mx_undo(C, k); mx_undo(C, pre)
-    n = set(C.at); compact(C)
-    for w in sorted(n - set(C.at)): C.new(w) if w[0] == "x" and w[1:].isdigit() else None
-    C.g = R + C.g + dagger(R)
-    return C
-
-
-def check_hopping(name, theta=0.37, C=None):
-    C = C or hopping_step(name, theta)
-    els, lab = elements(name)
-    if len(els) > 220: els, lab = (x[np.random.default_rng(2).choice(len(els), 220, replace=False)] for x in (els, lab))
-    a = [x.T for x in hp.fock(6)]                                                 # creation operators
-    vac = np.eye(64)[0]
-
-    def site(o, k, c):
-        ops = {0: [o[0], o[1], o[2]] if c else [], 1: [o[c]], 2: [o[(c + 1) % 3], o[(c + 2) % 3]]}[k]
-        return np.linalg.multi_dot([np.eye(64), np.eye(64)] + ops)
-    kc = [(k, c) for k in range(3) for c in range(3) if k or c < 2]
-    basis = np.array([site(a[:3], *x) @ site(a[3:], *y) @ vac for x in kc for y in kc])
-    st = mx.strides(C)
-    occ = np.array([x[0] * st["ka"] + x[1] * st["ca"] + y[0] * st["kb"] + y[1] * st["cb"] for x in kc for y in kc])
-    rng = np.random.default_rng(0)
-    v = rng.normal(size=(len(els), 64)) + 1j * rng.normal(size=(len(els), 64)); v /= np.linalg.norm(v)
-    pair = np.array([[basis @ (a[i] @ a[3 + j].T) @ basis.T for j in range(3)] for i in range(3)])
-    want = np.empty_like(v)
-    for n, U in enumerate(els):
-        H = np.einsum("ij,ijab->ab", U, pair)
-        w, e = np.linalg.eigh(H + H.conj().T)
-        want[n] = (e * np.exp(-1j * theta * w)) @ (e.conj().T @ v[n])
-    i = (mx.index(C, lab)[:, None] + occ[None]).reshape(-1)
-    two = lambda i, v: (np.concatenate([i + st["chi"], i + 2 * st["chi"]]), np.concatenate([v, -v]) / 2**0.5)
-    j, out = run(C.g, C, *two(i, v.reshape(-1)))
-    return kn.distance(j, out, *two(i, want.reshape(-1))), C
-
-
 def check_diagonal(name, what, tau=0.7, C=None):
     els, lab = elements(name)
     rng = np.random.default_rng(3)
@@ -571,16 +481,14 @@ def check_diagonal(name, what, tau=0.7, C=None):
 
 STEPS = {"multiply": (lambda n, x: multiply(n), *mx.STEPS["multiply"][1:]),
          "kinetic": (lambda n, x: sandwich(*kinetic(n), x), *mx.STEPS["kinetic"][1:]),
-         "trace": (lambda n, x: sandwich(*trace(n), x), *mx.STEPS["trace"][1:]),
-         "hopping": (hopping_step, "theta", "exp(-i theta (psi_a^dag U(g) psi_b + h.c.)); a site is (k, c), see README")}
-STATE = ("ka", "ca", "kb", "cb")
+         "trace": (lambda n, x: sandwich(*trace(n), x), *mx.STEPS["trace"][1:])}
 
 
 def text(kind, name, step=None):
     build, par, what = step or STEPS[kind]
     A, B = build(name, 1.0), build(name, 2.0)
-    n, role = A.tally(), lambda w: "data" if w in A.data or w in STATE or w[0] == "n" else "borrowed" if w == "chi" else "ancilla"
-    out = [f"# {name} {kind}: {what}", f"# {n['T3']} T_(3), {n['diag']} diagonal and {n['other']} other one-qutrit gates to synthesise", f"parameter {par or '-'}"]
+    n, role = A.tally(), lambda w: "data" if w in A.data or w[0] == "n" else "ancilla"
+    out = [f"# {name} {kind}: {what}", f"# {n['T3']} T_(3), {n['diag']} diagonal and {n['other']} other one-qutrit gates to synthesise" + (f", {n['R']} R" if "R" in n else ""), f"parameter {par or '-'}"]
     out += [f"wire {w} 3 {role(w)}" for w in A.at]
     for g, h in zip(A.g, B.g, strict=True):
         if g[0] != "u": assert g == h; out.append(" ".join(map(str, g))); continue
@@ -615,7 +523,7 @@ def read(path, x):
         if w[0] in ("#", "parameter"): continue
         if w[0] == "wire":
             C.new(w[1])
-            if w[3] == "data" and w[1] not in STATE: C.data.append(w[1])
+            if w[3] == "data": C.data.append(w[1])
         elif w[0] == "u": v = np.array(w[2:], float); C.u(w[1], (v[::2] + 1j * v[1::2]).reshape(3, 3))
         elif w[0] == "diag": diag(C, w[1], float(w[2]), float(w[3]), x)
         elif w[0] == "rot12":
@@ -634,7 +542,7 @@ def check(kind, name, C=None):
     if kind == "multiply":
         bad, n, C = check_multiply(name, C=C)
         return bad / n, C
-    return check_hopping(name, C=C) if kind == "hopping" else check_diagonal(name, kind, C=C)
+    return check_diagonal(name, kind, C=C)
 
 
 def main() -> None:
@@ -643,7 +551,7 @@ def main() -> None:
             path = path_of(kind, name)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text(kind, name))
-            err, C = check(kind, name, read(path, 0.37 if kind == "hopping" else 0.7))
+            err, C = check(kind, name, read(path, 0.7))
             print(f"{kind:8s} {name:13s} error {err:.0e}; {C.tally()}; {len(C.dim)} qutrits", flush=True)
 
 

@@ -35,7 +35,7 @@ COUNTS = {"T": (17.3, 27.5, 38.4), "sqrt(T)": (7.7, 13.2, 18.2), "P(2pi/9)": (7.
 
 
 def per_link(name, matter, grouped=False):
-    """(A, B) per link and step; matter is None, 'S', 'W' or 'W1' (Wilson with r = 1, see wilson_qutrit.py: two hopping components, spin rotations
+    """(A, B) per link and step; matter is None, 'S', 'W' or 'W1' (Wilson with r = 1, see pure_fermions.py: two hopping components, spin rotations
     shared by the two links of a site in one direction). The mass term is included per link. grouped: the new kinetic, trace and hopping circuits."""
     n, mul, inv, tr, ft, ph, hop = G[name]
     if grouped:
@@ -157,35 +157,40 @@ def per_link_mixed(name, matter):
 
 @functools.lru_cache(None)
 def pure_gates(name):
-    """counts (T_(3), diagonal, other synthesised one-qutrit gates) of the circuits of pure_qutrit.py"""
-    from swiftbot.experiments import pure_qutrit
+    """counts (T_(3), diagonal, other synthesised one-qutrit gates, R) of the circuits of pure_qutrit.py and pure_fermions.py"""
+    from swiftbot.experiments import pure_fermions, pure_qutrit
     out = {}
     for kind, (build, _, _) in pure_qutrit.STEPS.items():
         x = build(name, 0.7).tally()
-        out[kind] = (x["T3"], x["diag"], x["other"])
+        out[kind] = (x["T3"], x["diag"], x["other"], 0)
+    out["hopping"] = pure_fermions.gates(name, False)
     return out
 
 
 def per_link_pure(name, matter):
-    """the same counts per link and step; matter None, 'S', 'W1' or 'I'. Mass term: value m n on (k, c): 12 T_(3) and 2 diagonal gates per site;
-    Wilson: 12 modes, two at a time through the free sum a + b, 6 diagonal gates per site."""
+    """the same counts per link and step; matter None, 'S', 'W1' or 'I'. Mass term: two modes at a time through the free sum a + b: 2 diagonal gates per site, Wilson 6."""
     g = pure_gates(name)
-    c = [g["kinetic"][i] + (D - 1) / 2 * g["trace"][i] + 3 * (D - 1) * g["multiply"][i] for i in range(3)]
+    c = [g["kinetic"][i] + (D - 1) / 2 * g["trace"][i] + 3 * (D - 1) * g["multiply"][i] for i in range(4)]
     if matter == "I": c = [x + (D - 1) * (g["trace"][i] + 10 * g["multiply"][i]) + g["kinetic"][i] + 2 * g["multiply"][i] for i, x in enumerate(c)]
-    if matter == "S": c = [x + g["hopping"][i] + (12, 2, 0)[i] / D for i, x in enumerate(c)]
+    if matter == "S": c = [x + g["hopping"][i] + (0, 2, 0, 0)[i] / D for i, x in enumerate(c)]
     if matter == "W1":
-        from swiftbot.experiments import wilson_qutrit
-        c = [x + y + z / D for x, y, z in zip(c, wilson_qutrit.gates(name), (0, 6, 0))]
+        from swiftbot.experiments import pure_fermions
+        c = [x + y + z / D for x, y, z in zip(c, pure_fermions.gates(name, True), (0, 6, 0, 0))]
     return c
 
 
 FALL = {"T_(3)": 0.223, "U_S": math.log(62) / 8}                                  # ln(1/eps) gained per gate, optimal words (counting law)
 
 
+R_FROM_T3 = 14                                                                     # AND of the two modes 3, kick 8, undo 3
+
+
 def total_pure(name, matter, how):
     """All non-Clifford gates. how = 'U_S' or 'T_(3)': shortest words of that gate by the counting law, extrapolated, no algorithm known;
-    'R': synthesis with a known algorithm, 3.2 + 5.139 log3(1/eps) metaplectic R per two-level rotation, two for a diagonal gate and six for any other."""
-    t3, dia, oth = per_link_pure(name, matter)
+    'R': synthesis with a known algorithm, 3.2 + 5.139 log3(1/eps) metaplectic R per two-level rotation, two for a diagonal gate and six for any other.
+    The R gates of the fermion signs count as one gate each; with T_(3) only, as 14 T_(3) and a borrowed state (|1> - |2>)/sqrt 2."""
+    t3, dia, oth, r = per_link_pure(name, matter)
+    t3 += r * (R_FROM_T3 if how == "T_(3)" else 1)
     if how == "R":
         n = 2 * dia + 6 * oth
         return LINKS * (t3 + n * (3.2 + 5.139 * math.log(LINKS * n / EPS, 3)))
@@ -206,7 +211,7 @@ def compare_pure():
             c = per_link_pure(name, matter)
             q = total(*improved(name)) if matter == "I" else total(*per_link(name, matter, True))
             v = [total_pure(name, matter, h) for h in ("U_S", "T_(3)", "R")]
-            print(f"  {title:9s} {name:13s} per link {c[0]:.0f} T_(3), {c[1]:.1f} diagonal, {c[2]:.0f} other: U_S {v[0]:.2e}, T_(3) {v[1]:.2e}, R {v[2]:.2e} | "
+            print(f"  {title:9s} {name:13s} per link {c[0]:.0f} T_(3), {c[1]:.1f} diagonal, {c[2]:.0f} other, {c[3]:.0f} R: U_S {v[0]:.2e}, T_(3) {v[1]:.2e}, R {v[2]:.2e} | "
                   f"mixed {total_mixed(name, matter):.2e} | qubit {q:.2e} | qubit/U_S {q / v[0]:.2f}, qubit/T_(3) {q / v[1]:.2f}, qubit/R {q / v[2]:.2f}")
 
 

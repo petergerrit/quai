@@ -82,9 +82,9 @@ Why it works:
 - Bits a, b: a b = 2(a+b)^2 + (a+b), 3 T_(3). A CNOT is not free on bits stored in qutrits (6 T_(3)); a two-level Hadamard contains sqrt(1/2) and is never exact, so it is synthesised.
 - A synthesised diagonal gate has two free angles, so the eigenvalue classes need half as many gates as on qubits.
 - Trace: x is conjugated to V^f Z^s or D0^[y] Z^s first; then the trace depends on one trit.
-- Hopping: a site's eight colour states fit in two qutrits, and the link acts on them by the same exact circuit as in the kinetic step: no synthesis for the group element (22 qubit rotations before), 3 for the hop.
+- Hopping (first version, replaced by the shorter one below): a site's eight colour states fit in two qutrits, and the link acts on them by the same exact circuit as in the kinetic step: no synthesis for the group element (22 qubit rotations before), 3 for the hop.
 
-Total non-Clifford gates, pure gauge / staggered:
+Total non-Clifford gates, pure gauge / staggered (staggered pure qutrit values are from the first version; current ones under "Shorter fermion circuits"):
 
 | | qubit | mixed (entanglers extra) | pure qutrit, U_S | pure qutrit, T_(3) only | pure qutrit, R by known algorithm |
 |---|---|---|---|---|---|
@@ -101,7 +101,7 @@ Total non-Clifford gates, pure gauge / staggered:
 - So for qutrits a good generic gate matters: U_S instead of T_(3) saves 1.6x (Sigma(216x3)), and a synthesis algorithm for it is the missing piece.
 - All columns count T, T_(3), U_S and R as equal, which is an assumption.
 
-### Wilson fermions, r = 1 (`experiments/wilson_qutrit.py`, files in `circuits/pure_qutrit/wilson`)
+### Wilson fermions, r = 1 (`experiments/pure_fermions.py`, files in `circuits/pure_qutrit/wilson`)
 
 - M = gamma^0 (i gamma^k - 1) has rank 2, so two of the four spinor components hop. At one site the forward link uses u_a and the backward link v_a, all orthogonal: the same spin rotation serves both, all links of
   one direction commute (checked numerically) and each site is rotated once before and once after them. The published count uses four components and four rotations per link, which also covers r != 1.
@@ -112,18 +112,26 @@ Total non-Clifford gates, pure gauge / staggered:
   the spin rotation shared by the forward and backward link. The second follows in one line from the first, so present it as an observation. A search cannot exclude other sources.
 - Pure qutrit circuit: one mode per qutrit; three modes are packed into (k, c) for the group element, which is exact as before. The 45-degree spin rotations are free of synthesis for qubits (2 T each) but contain
   sqrt(1/2) on two levels, so qutrits must synthesise them: 12 of the 18 synthesised fermion gates per link.
-- Fermion part per link, mean of the directions: 1448 (Delta(27)) to 1656 (Sigma(216x3)) T_(3) and 18 synthesised gates, plus 2 diagonal gates for the mass.
 - Checked on random 1, 2, 3 and 22 particle states of the 24 modes with random group elements, against determinants of the one-body matrix; not on the whole Fock space.
-- Not optimised: two sign steps and one conversion per component could be merged.
 
-| r = 1 | qubit | mixed (entanglers extra) | pure qutrit, U_S | T_(3) only | R by known algorithm |
-|---|---|---|---|---|---|
-| Delta(27) | 5.7e8 | 2.4e8 | 4.4e8 | 7.3e8 | 3.1e9 |
-| Delta(54) | 6.7e8 | 2.8e8 | 5.2e8 | 8.6e8 | 3.6e9 |
-| Sigma(36x3) | 9.5e8 | 4.6e8 | 5.8e8 | 9.4e8 | 3.9e9 |
-| Sigma(72x3) | 1.4e9 | 6.6e8 | 6.2e8 | 9.8e8 | 4.0e9 |
-| Sigma(216x3) | 2.2e9 | 9.3e8 | 7.6e8 | 1.2e9 | 4.7e9 |
+### Shorter fermion circuits for pure qutrits (2026-12-30; replaces the staggered and Wilson fermion counts above)
 
+- Signs: (-1)^(a b) for two modes is one R = diag(1, 1, -1) on a + b, instead of 14 T_(3) and a borrowed state. R counts as one gate, like T, T_(3) and U_S (user, 2026-12-30: assume equal cost for now).
+- Packing three modes into (k, c): 19 T_(3) instead of 49, with c = minus the missing colour for two particles. C^q and omega^p act on the modes and are Clifford, E^r is one product.
+- Spinor order 2, 3, 1, 0 needs the fewest signs of the 48 orders tried.
+- Per link: staggered 102 to 206 T_(3) + 10 R + 3 synthesised (before: 386 to 490 + 3). Wilson 276 to 484 T_(3) + 140 R + 18 synthesised (before: 1448 to 1656 + 18). Mass: 2 and 6 diagonal gates per site, no T_(3).
+- With T_(3) only, an R costs 14 T_(3); then the first Wilson circuit (commit e925b75) is cheaper, 7.3e8 to 1.2e9.
+- The mixed and qubit fermion circuits were not reworked in this round. Signs are Clifford for qubits already; whether the cheaper packing helps the mixed ones was not looked at.
+
+Totals, non-Clifford gates:
+
+| | staggered: qubit | mixed | U_S | T_(3) only | R | Wilson r = 1: qubit | mixed | U_S | T_(3) only | R |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Delta(27) | 3.8e8 | 1.3e8 | 8.3e7 | 1.7e8 | 5.9e8 | 5.7e8 | 2.4e8 | 2.9e8 | 8.4e8 | 3.0e9 |
+| Delta(54) | 4.6e8 | 1.7e8 | 1.6e8 | 3.0e8 | 1.0e9 | 6.7e8 | 2.8e8 | 3.7e8 | 9.8e8 | 3.4e9 |
+| Sigma(36x3) | 6.6e8 | 2.7e8 | 2.1e8 | 3.8e8 | 1.4e9 | 9.5e8 | 4.6e8 | 4.3e8 | 1.1e9 | 3.8e9 |
+| Sigma(72x3) | 1.0e9 | 3.8e8 | 2.4e8 | 4.1e8 | 1.4e9 | 1.4e9 | 6.6e8 | 4.6e8 | 1.1e9 | 3.8e9 |
+| Sigma(216x3) | 1.7e9 | 6.5e8 | 3.8e8 | 6.5e8 | 2.1e9 | 2.2e9 | 9.3e8 | 6.1e8 | 1.3e9 | 4.5e9 |
 
 ## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)
 

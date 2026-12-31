@@ -66,8 +66,8 @@ def lattice_tables():
 
     rows, short = [], ("multiply", "kinetic", "trace", "hopping")
     for g in TEX:
-        if g[0] not in "QB": rows.append([TEX[g]] + [f"{lc.pure_gates(g)[k][0]} / {sum(lc.pure_gates(g)[k][1:])}" for k in short])
-    write("tab_lgt_circuits_pure.tex", "pure qutrit circuits: T_(3) / one-qutrit gates to synthesise", "lcccc",
+        if g[0] not in "QB": rows.append([TEX[g]] + [f"{lc.pure_gates(g)[k][0]} / {sum(lc.pure_gates(g)[k][1:3])}" + (f" / {lc.pure_gates(g)[k][3]}" if k == "hopping" else "") for k in short])
+    write("tab_lgt_circuits_pure.tex", "pure qutrit circuits: T_(3) / one-qutrit gates to synthesise / R (hopping only)", "lcccc",
           [r"Group & Multiplication & Kinetic step & Trace & Hopping \\"], rows)
     rows = []
     for g in TEX:
@@ -76,7 +76,7 @@ def lattice_tables():
         for m in (None, "S", "W1"):
             r += [num(lc.total(*lc.per_link(g, m, True))), num(lc.total_mixed(g, m))] + [num(lc.total_pure(g, m, h)) for h in ("U_S", "T_(3)", "R")]
         rows.append(r)
-    write("tab_lgt_qutrit.tex", "total non-Clifford gates, new circuits; pure qutrit by synthesis gate: U_S and T_(3) at the counting law (extrapolated, no algorithm), R with a known algorithm; mixed entanglers left out; Wilson r=1: two hopping components, spin rotations shared by the two links of a site",
+    write("tab_lgt_qutrit.tex", "total non-Clifford gates, new circuits; pure qutrit by synthesis gate: U_S and T_(3) at the counting law (extrapolated, no algorithm), R with a known algorithm; fermion signs: one R each, 14 T_(3) in the T_(3) column; mixed entanglers left out; Wilson r=1: two hopping components, spin rotations shared by the two links of a site",
           "l" + "ccccc" * 3, [" & " + " & ".join(rf"\multicolumn{{5}}{{c}}{{{x}}}" for x in ("Pure gauge", "Staggered", "Wilson, $r=1$")) + r" \\",
                               "Group" + r" & Qubit & Mixed & Qutrit, $U_S$ & Qutrit, $T_{(3)}$ & Qutrit, $R$" * 3 + r" \\"], rows)
 

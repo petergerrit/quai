@@ -4,17 +4,17 @@ import numpy as np
 import pytest
 
 from swiftbot.experiments import pure_qutrit as pq
-from swiftbot.experiments import wilson_qutrit as wq
+from swiftbot.experiments import pure_fermions as wq
 
 ROOT = pathlib.Path(__file__).parents[2]
 
 
 @pytest.mark.parametrize("name", pq.NAMES)
-@pytest.mark.parametrize("k", (1, 2, 3))
+@pytest.mark.parametrize("k", range(4))
 def test_files(name, k):
-    """what is read from the committed files is the right operator, with all signs between the 24 modes, and the counts are those of the current code"""
+    """what is read from the committed files is the right operator, with all signs between the modes, and the counts are those of the current code"""
     C = pq.read(ROOT / wq.path_of(name, k), 0.37)
-    for p, seed in ((1, 5), (2, 6), (2, 7), (3, 8), (3, 9), (22, 10)):
+    for p, seed in ((1, 5), (2, 6), (2, 7), (3, 8), (3, 9), (22 if k else 5, 10)):
         assert wq.check(name, 0.37, k, p, seed, C)[0] < 1e-10
     assert C.tally() == wq.step(name, 0.7, k).tally()
     assert set(C.dim.values()) == {3}
