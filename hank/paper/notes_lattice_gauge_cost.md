@@ -105,7 +105,11 @@ Total non-Clifford gates, pure gauge / staggered:
 
 - M = gamma^0 (i gamma^k - 1) has rank 2, so two of the four spinor components hop. At one site the forward link uses u_a and the backward link v_a, all orthogonal: the same spin rotation serves both, all links of
   one direction commute (checked numerically) and each site is rotated once before and once after them. The published count uses four components and four rotations per link, which also covers r != 1.
-- Both savings hold for every architecture and are applied to all columns below. For qubits they give 1.5-1.6x over the four-component count, with the same new circuits. Not checked whether this is in the literature.
+- Both savings hold for every architecture and are applied to all columns below. For qubits they give 1.5-1.6x over the four-component count, with the same new circuits. 
+- Literature (searched 2026-12-30): **the two-component hop is known, cite it, do not claim it.** Classical lattice QCD uses it as the "spin projection trick" (arXiv:2112.14640, App. A: 1 +- gamma has two-dimensional
+  eigenspaces). For quantum simulation, arXiv:1802.06704 (Sec. II C) uses r = 1 and a choice of gamma matrices in 1+1 dimensions to leave one of four hopping terms, and proposes the same strategy for higher dimensions. In
+  its Eq. (6) every mode is in one hopping term only, so in 1+1 dimensions the links commute by inspection, though the paper does not say so in that section. Not found: a digital gate count that uses rank 2 in 3+1 dimensions, or
+  the spin rotation shared by the forward and backward link. The second follows in one line from the first, so present it as an observation. A search cannot exclude other sources.
 - Pure qutrit circuit: one mode per qutrit; three modes are packed into (k, c) for the group element, which is exact as before. The 45-degree spin rotations are free of synthesis for qubits (2 T each) but contain
   sqrt(1/2) on two levels, so qutrits must synthesise them: 12 of the 18 synthesised fermion gates per link.
 - Fermion part per link, mean of the directions: 1448 (Delta(27)) to 1656 (Sigma(216x3)) T_(3) and 18 synthesised gates, plus 2 diagonal gates for the mass.
