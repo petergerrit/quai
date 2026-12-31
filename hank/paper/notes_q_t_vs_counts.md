@@ -148,14 +148,20 @@ units of 1/18 turn. Script `growth_d3_pairsD.py`.
 - Clifford: exact to 2-3 gates, then sampled. Sigma(360x3): exact for the first gate, sampled at the second, one aligned copy.
 - U_S alone on Sigma(360x3) (3.3) beats the best pair of D gates (3.1).
 
-## d=4 convergence in t (2026-12-29)
+## d=4 convergence in t (2026-12-31)
 
-All 18 groups are complete to t=7 (900 items). Going from t=6 to t=7 changes none
-of the 108 extensions on any group. This is not proof of convergence: odd t rarely
-adds anything at d=4 (t=5 moved 0-2 of the gates checked, t=7 none), while t=6 moved 6-50
-of 108 per group and raised Q_T by up to about 0.5 (best random) and 0.3 (median).
-Quote the d=4 values as lower bounds complete to t=7, and do not rank groups by the
-best random Q_T (3.0-3.5).
+All 18 groups are complete to t=8 (1260 items). From t=7 to t=8:
+
+- Best random Q_T: unchanged on 14 of 18 groups, at most +0.05 on the other four (2^4:A6 also gets a different best gate).
+- Median random Q_T: unchanged on 14 of 18, at most +0.04.
+- A single random gate can move by up to 0.84.
+- CS, sqrt(SWAP) or both move by 2.3 to 3.9 on each of the nine groups that contain the two-qubit Pauli group: 19.9 -> 23.8 on two-qubit
+  Clifford, 18.4 -> 22.0 on 2^4:A6. The other named gates do not move.
+
+Odd t rarely adds anything at d=4 (t=5 moved 0-2 of the gates checked, t=7 none), so "no change from t=6 to t=7" was
+not a sign of convergence. The step to t=6 raised Q_T by up to about 0.5 (best random) and 0.3 (median); t=8 adds ten times less.
+Quote the best and median as lower bounds complete to t=8, nearly settled. Quote CS and sqrt(SWAP) only as lower bounds that
+have not converged, and take their cost from the exact counts below. Do not rank groups by the best random Q_T (3.0-3.5).
 
 ## 11. Exact counts at d=3 and d=4 (2026-12-30)
 
