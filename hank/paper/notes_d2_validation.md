@@ -30,10 +30,10 @@ Their definition of Q_T is the same as ours, with N = |C/Z(C)|. Their quoted val
     from the paper. Nothing is left to explain on our side. Quote 53.9 at t = 500 and 54.0 as the limit.
   - Proof of the limit, from published results. (1) C24 is the unit group, modulo scalars, of the maximal order O of the Hamilton quaternions over Q(sqrt 2) (Parzanchevski and Sarnak, arXiv:1704.02106,
     Sec. 4.1.3), and Clifford + T is the S-arithmetic group at the prime sqrt(2) (Kliuchnikov, Maslov, Mosca, cited there as [KMM13b]). That prime has norm 2, so the tree has 3 branches. (2) T moves a vertex to a
-    neighbour and C24 permutes the three neighbours, so on C24-invariant functions the average of c T c^-1 is A/3. (3) Every infinite-dimensional representation at that prime in L^2(PU(2)) is tempered (Ramanujan,
-    Deligne; same argument as Sec. 5.1 there), so |A| <= 2 sqrt 2 on them. (4) Vectors that are not invariant: temperedness bounds the norm by that on l^2 of the group; the average commutes with C24 and has
+    neighbour and C24 permutes the three neighbours, so on C24-invariant functions the average of c T c^-1 is A/3. (3) Every infinite-dimensional representation at that prime in L^2(PU(2)) is tempered (Ramanujan;
+    Blasius 2006, Theorem 1, arXiv:math/0511007: Hilbert modular forms with weights at least 2 and congruent mod 2, all finite places; here Q(sqrt 2), weights (2j + 2, 2); same argument as Sec. 5.1 there), so |A| <= 2 sqrt 2 on them. (4) Vectors that are not invariant: temperedness bounds the norm by that on l^2 of the group; the average commutes with C24 and has
     nonnegative coefficients, so replacing f by its root mean square over C24 does not lower <Mf, f>. (5) The action on PU(2) is free almost everywhere, so the norm on l^2 is also a lower bound for the limit.
-  - Not in that paper: the number 2 sqrt(2)/3 itself, and the prime sqrt(2) is not one of its examples (its octahedral ones are 5 - sqrt 2 and 3 + sqrt 2). Our derivation, not refereed; for the paper cite it together with a reference for
-    Ramanujan over Q(sqrt 2) (Hilbert modular forms).
+  - Not in that paper: the number 2 sqrt(2)/3 itself, and the prime sqrt(2) is not one of its examples (its octahedral ones are 5 - sqrt 2 and 3 + sqrt 2). Our derivation, not refereed; all
+    references are now in references.bib (Blasius:2006, CowlingHaagerupHowe:1988 for step 4). The user should read it before it is called a theorem.
 - Both ensemble minima are the true best of our 1e4 samples: no gate outside the 100 taken to t=500 can beat them,
   because delta(t) never decreases. This is not guaranteed for the Haar row on Hurwitz.

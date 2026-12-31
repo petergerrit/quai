@@ -30,9 +30,9 @@ T_(3) = diag(1, zeta, zeta^-1), zeta = e^(2 pi i/9). Each file is read back, sim
 |---|---|---|---|---|
 | Delta(27) | 4 / 0 / 0 / 0 | 8 / 28 / 2 / 6 | 0 / 28 / 2 / 6 | 0 / 84 / 6 / 20 |
 | Delta(54) | 4 / 0 / 0 / 2 | 8 / 42 / 3 / 8 | 8 / 56 / 4 / 6 | 0 / 112 / 6 / 20 |
-| Sigma(36x3) | 8 / 7 / 0 / 3 | 20 / 70 / 3 / 12 | 8 / 98 / 4 / 18 | 0 / 104 / 14 / 20 |
-| Sigma(72x3) | 8 / 14 / 0 / 5 | 26 / 112 / 4 / 20 | 8 / 140 / 4 / 18 | 0 / 124 / 22 / 28 |
-| Sigma(216x3) | 24 / 49 / 0 / 9 | 44 / 562 / 10 / 42 | 8 / 336 / 10 / 30 | 6 / 124 / 22 / 40 |
+| Sigma(36x3) | 8 / 7 / 0 / 3 | 20 / 70 / 3 / 12 | 8 / 98 / 4 / 18 | 20 / 28 / 6 / 76 |
+| Sigma(72x3) | 8 / 14 / 0 / 5 | 26 / 112 / 4 / 20 | 8 / 140 / 4 / 18 | 26 / 28 / 6 / 84 |
+| Sigma(216x3) | 24 / 49 / 0 / 9 | 44 / 562 / 10 / 42 | 8 / 336 / 10 / 30 | 44 / 28 / 6 / 84 |
 
 Published for Sigma(216x3): multiplication 3169 T_(3), 200 entanglers, plus an inversion (636, 90); one Fourier transform 471 T_(3), 212 two-level rotations, 399 entanglers.
 
@@ -50,11 +50,11 @@ Total non-Clifford gates, all new circuits on both sides, T_(3) and T counted th
 |---|---|---|---|---|---|---|
 | Delta(27) | 5.0e7 / 2.0e8 (4.0x) | 1.3e8 / 3.8e8 (2.9x) | 3.8e8 / 9.1e8 (2.4x) | 1.4e8 / 6.7e8 (4.9x) | 1.8e6 | 84 T |
 | Delta(54) | 8.7e7 / 2.9e8 (3.3x) | 1.7e8 / 4.6e8 (2.7x) | 4.4e8 / 1.0e9 (2.3x) | 2.3e8 / 8.9e8 (3.8x) | 3.9e6 | 51 T |
-| Sigma(36x3) | 1.1e8 / 4.0e8 (3.7x) | 2.7e8 / 6.6e8 (2.4x) | 7.8e8 / 1.5e9 (1.9x) | 3.1e8 / 1.3e9 (4.2x) | 7.2e6 | 41 T |
-| Sigma(72x3) | 1.4e8 / 6.2e8 (4.5x) | 3.8e8 / 1.0e9 (2.6x) | 1.2e9 / 2.2e9 (1.9x) | 3.9e8 / 2.1e9 (5.4x) | 1.0e7 | 47 T |
-| Sigma(216x3) | 4.0e8 / 1.1e9 (2.8x) | 6.5e8 / 1.7e9 (2.5x) | 1.4e9 / 3.3e9 (2.3x) | 1.1e9 / 3.6e9 (3.1x) | 1.9e7 | 38 T |
+| Sigma(36x3) | 1.1e8 / 4.0e8 (3.7x) | 1.8e8 / 6.6e8 (3.6x) | 4.2e8 / 1.5e9 (3.5x) | 3.1e8 / 1.3e9 (4.2x) | 7.2e6 | 41 T |
+| Sigma(72x3) | 1.4e8 / 6.2e8 (4.5x) | 2.1e8 / 1.0e9 (4.8x) | 4.6e8 / 2.2e9 (4.8x) | 3.9e8 / 2.1e9 (5.4x) | 1.0e7 | 47 T |
+| Sigma(216x3) | 4.0e8 / 1.1e9 (2.8x) | 4.8e8 / 1.7e9 (3.4x) | 7.3e8 / 3.3e9 (4.5x) | 1.1e9 / 3.6e9 (3.1x) | 1.9e7 | 38 T |
 
-Break-even: the cost of one mixed entangler, in T, at which the qubit version is as cheap. Over all cases it is between 35 T and 119 T.
+Break-even: the cost of one mixed entangler, in T, at which the qubit version is as cheap (pure gauge).
 
 **What this means for the gate-set paper.**
 - Mixed qutrit-qubit for Sigma(216x3): 4.0e8; see the next section for pure qutrits. The old statement (T_(3) and U_S, 1.2e10, against 2.1e10 for qubits) described the published circuits and is replaced.
@@ -84,7 +84,7 @@ Why it works:
 - Trace: x is conjugated to V^f Z^s or D0^[y] Z^s first; then the trace depends on one trit.
 - Hopping (first version, replaced by the shorter one below): a site's eight colour states fit in two qutrits, and the link acts on them by the same exact circuit as in the kinetic step: no synthesis for the group element (22 qubit rotations before), 3 for the hop.
 
-Total non-Clifford gates, pure gauge / staggered (staggered pure qutrit values are from the first version; current ones under "Shorter fermion circuits"):
+Total non-Clifford gates, pure gauge / staggered (staggered mixed and pure qutrit values are from the first version; current ones under "Shorter fermion circuits"):
 
 | | qubit | mixed (entanglers extra) | pure qutrit, U_S | pure qutrit, T_(3) only | pure qutrit, R by known algorithm |
 |---|---|---|---|---|---|
@@ -121,7 +121,12 @@ Total non-Clifford gates, pure gauge / staggered (staggered pure qutrit values a
 - Spinor order 2, 3, 1, 0 needs the fewest signs of the 48 orders tried.
 - Per link: staggered 102 to 206 T_(3) + 10 R + 3 synthesised (before: 386 to 490 + 3). Wilson 276 to 484 T_(3) + 140 R + 18 synthesised (before: 1448 to 1656 + 18). Mass: 2 and 6 diagonal gates per site, no T_(3).
 - With T_(3) only, an R costs 14 T_(3); then the first Wilson circuit (commit e925b75) is cheaper, 7.3e8 to 1.2e9.
-- The mixed and qubit fermion circuits were not reworked in this round. Signs are Clifford for qubits already; whether the cheaper packing helps the mixed ones was not looked at.
+- **Mixed circuits, same idea** (`mixed.packed_element`, the three Sigma groups): the three mode bits are packed into qutrits (k, c) with 16 entanglers and no T, where V and X0 are products of quadratic phases, so the group
+  element needs no rotation (8 to 16 before). Hopping, T_(3) / T / rotations / entanglers: Sigma(36x3) 20 / 28 / 6 / 76 (before 0 / 104 / 14 / 20), Sigma(72x3) 26 / 28 / 6 / 84 (0 / 124 / 22 / 28), Sigma(216x3)
+  44 / 28 / 6 / 84 (6 / 124 / 22 / 40). Exact on all group elements and all occupations (error 7e-15). Worth it if an entangler costs less than 10, 20 and 25 T. For Delta(27) and Delta(54) the old circuit is kept: it has no such rotations.
+- **With both sides reworked, pure qutrits with U_S and mixed circuits are close: neither wins everywhere.** Staggered: qutrit/mixed 0.64, 0.91, 1.2, 1.2, 0.80 in the order of the table; Wilson 1.2, 1.3, 1.5, 1.4, 1.04.
+  Counting each mixed entangler as one gate adds at most 11% to the mixed totals and changes no conclusion. Mixed has the advantage that its rotations use a known algorithm; the U_S column does not.
+- Qubit fermion circuits were not reworked: signs are Clifford there already, and the packing uses qutrit arithmetic.
 
 Totals, non-Clifford gates:
 
@@ -129,9 +134,9 @@ Totals, non-Clifford gates:
 |---|---|---|---|---|---|---|---|---|---|---|
 | Delta(27) | 3.8e8 | 1.3e8 | 8.3e7 | 1.7e8 | 5.9e8 | 5.7e8 | 2.4e8 | 2.9e8 | 8.4e8 | 3.0e9 |
 | Delta(54) | 4.6e8 | 1.7e8 | 1.6e8 | 3.0e8 | 1.0e9 | 6.7e8 | 2.8e8 | 3.7e8 | 9.8e8 | 3.4e9 |
-| Sigma(36x3) | 6.6e8 | 2.7e8 | 2.1e8 | 3.8e8 | 1.4e9 | 9.5e8 | 4.6e8 | 4.3e8 | 1.1e9 | 3.8e9 |
-| Sigma(72x3) | 1.0e9 | 3.8e8 | 2.4e8 | 4.1e8 | 1.4e9 | 1.4e9 | 6.6e8 | 4.6e8 | 1.1e9 | 3.8e9 |
-| Sigma(216x3) | 1.7e9 | 6.5e8 | 3.8e8 | 6.5e8 | 2.1e9 | 2.2e9 | 9.3e8 | 6.1e8 | 1.3e9 | 4.5e9 |
+| Sigma(36x3) | 6.6e8 | 1.8e8 | 2.1e8 | 3.8e8 | 1.4e9 | 9.5e8 | 2.8e8 | 4.3e8 | 1.1e9 | 3.8e9 |
+| Sigma(72x3) | 1.0e9 | 2.1e8 | 2.4e8 | 4.1e8 | 1.4e9 | 1.4e9 | 3.2e8 | 4.6e8 | 1.1e9 | 3.8e9 |
+| Sigma(216x3) | 1.7e9 | 4.8e8 | 3.8e8 | 6.5e8 | 2.1e9 | 2.2e9 | 5.9e8 | 6.1e8 | 1.3e9 | 4.5e9 |
 
 ## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)
 

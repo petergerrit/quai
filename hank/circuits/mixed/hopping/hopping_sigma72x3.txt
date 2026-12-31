@@ -1,5 +1,5 @@
 # Sigma(72x3) hopping: exp(-i theta (psi1^dag U(g) psi2 + h.c.)); fa = psi1, fb = psi2, Jordan-Wigner in wire order
-# 0 T_(3), 124 T (Toffoli = 7 T), 22 rotations, 28 mixed entanglers
+# 26 T_(3), 28 T (Toffoli = 7 T), 6 rotations, 84 mixed entanglers
 parameter theta
 wire p 3 data
 wire q 3 data
@@ -13,235 +13,170 @@ wire fa2 2 data
 wire fb0 2 data
 wire fb1 2 data
 wire fb2 2 data
-wire one 3 ancilla
-wire Rl 2 ancilla
-wire Rh 2 ancilla
-f3 one 1
-z3 one 2
-f3 one -1
-z3 one 2
-e23 fb0 one 1 2
-z3 one 1
-e23 fb0 one 1 2
-phase fb1 -1.5707963267948966 0
-h fb1
+wire k 3 ancilla
+wire c 3 ancilla
+wire m1 3 ancilla
+wire m2 3 ancilla
+wire m3 3 ancilla
+wire c1 3 ancilla
+wire c2 3 ancilla
+wire c3 3 ancilla
+cx fb2 fb1
+ccx s fb1 fb2
+cx fb2 fb1
 h fb2
-cx fb1 fb2
-rz fb2 0.78539816339744828 0
-cx fb1 fb2
-h fb1
-phase fb1 1.5707963267948966 0
+ccx s fb1 fb2
 h fb2
-h fb1
-phase fb2 -1.5707963267948966 0
-h fb2
-cx fb1 fb2
-rz fb2 -0.78539816339744828 0
-cx fb1 fb2
-h fb1
-h fb2
-phase fb2 1.5707963267948966 0
-phase fb0 -1.5707963267948966 0
-h fb0
-h fb1
-cx fb0 fb1
-rz fb1 0.47765830906225459 0
-cx fb0 fb1
-h fb0
-phase fb0 1.5707963267948966 0
-h fb1
-h fb0
-phase fb1 -1.5707963267948966 0
-h fb1
-cx fb0 fb1
-rz fb1 -0.47765830906225459 0
-cx fb0 fb1
-h fb0
-h fb1
-phase fb1 1.5707963267948966 0
-phase u -0.78539816339744828 0
-phase fb0 -0.78539816339744828 0
-cx u fb0
-phase fb0 0.78539816339744828 0
-cx u fb0
-phase u 0.78539816339744828 0
-phase fb1 0.78539816339744828 0
-cx u fb1
-phase fb1 -0.78539816339744828 0
-cx u fb1
-phase fb0 -1.5707963267948966 0
-h fb0
-h fb1
-cx fb0 fb1
-rz fb1 -0.47765830906225459 0
-cx fb0 fb1
-h fb0
-phase fb0 1.5707963267948966 0
-h fb1
-h fb0
-phase fb1 -1.5707963267948966 0
-h fb1
-cx fb0 fb1
-rz fb1 0.47765830906225459 0
-cx fb0 fb1
-h fb0
-h fb1
-phase fb1 1.5707963267948966 0
-phase fb1 -1.5707963267948966 0
-h fb1
-h fb2
-cx fb1 fb2
-rz fb2 -0.78539816339744828 0
-cx fb1 fb2
-h fb1
-phase fb1 1.5707963267948966 0
-h fb2
-h fb1
-phase fb2 -1.5707963267948966 0
-h fb2
-cx fb1 fb2
-rz fb2 0.78539816339744828 0
-cx fb1 fb2
-h fb1
-h fb2
-phase fb2 1.5707963267948966 0
-neg one
-z3 one 2
-e23 fb0 one 1 2
-z3 one 1
-e23 fb0 one 1 2
-f3 one 1
-z3 one 2
-f3 one -1
-phase fb1 -1.5707963267948966 0
-h fb1
-h fb2
-cx fb1 fb2
-rz fb2 0.78539816339744828 0
-cx fb1 fb2
-h fb1
-phase fb1 1.5707963267948966 0
-h fb2
-h fb1
-phase fb2 -1.5707963267948966 0
-h fb2
-cx fb1 fb2
-rz fb2 -0.78539816339744828 0
-cx fb1 fb2
-h fb1
-h fb2
-phase fb2 1.5707963267948966 0
-phase fb0 -1.5707963267948966 0
-h fb0
-h fb1
-cx fb0 fb1
-rz fb1 0.47765830906225459 0
-cx fb0 fb1
-h fb0
-phase fb0 1.5707963267948966 0
-h fb1
-h fb0
-phase fb1 -1.5707963267948966 0
-h fb1
-cx fb0 fb1
-rz fb1 -0.47765830906225459 0
-cx fb0 fb1
-h fb0
-h fb1
-phase fb1 1.5707963267948966 0
-phase t -0.78539816339744828 0
-phase fb0 -0.78539816339744828 0
-cx t fb0
-phase fb0 0.78539816339744828 0
-cx t fb0
 h fb0
 cx s fb0
 h fb0
-phase t 0.78539816339744828 0
-phase fb1 0.78539816339744828 0
-cx t fb1
-phase fb1 -0.78539816339744828 0
-cx t fb1
 h fb1
 cx s fb1
 h fb1
-phase fb0 -1.5707963267948966 0
-h fb0
-h fb1
-cx fb0 fb1
-rz fb1 -0.47765830906225459 0
-cx fb0 fb1
-h fb0
-phase fb0 1.5707963267948966 0
-h fb1
-h fb0
-phase fb1 -1.5707963267948966 0
-h fb1
-cx fb0 fb1
-rz fb1 0.47765830906225459 0
-cx fb0 fb1
-h fb0
-h fb1
-phase fb1 1.5707963267948966 0
-phase fb1 -1.5707963267948966 0
-h fb1
 h fb2
-cx fb1 fb2
-rz fb2 -0.78539816339744828 0
-cx fb1 fb2
-h fb1
-phase fb1 1.5707963267948966 0
+cx s fb2
 h fb2
-h fb1
-phase fb2 -1.5707963267948966 0
 h fb2
-cx fb1 fb2
-rz fb2 0.78539816339744828 0
-cx fb1 fb2
-h fb1
+cx fb0 fb2
 h fb2
-phase fb2 1.5707963267948966 0
-e32 r 0 Rl
-x Rl
-e32 r 2 Rh
-cx Rh Rl
+e23 fb0 k 0 1
+e23 fb1 k 1 2
+e23 fb1 k 0 1
+e23 fb2 k 1 2
+e23 fb2 k 0 1
+e23 fb1 c 0 1
 cx fb1 fb0
-ccx Rl fb0 fb1
+e32 k 1 fb0
+e23 fb0 c 0 1
+e23 fb0 c 1 2
+e32 k 1 fb0
 cx fb1 fb0
-h fb1
-ccx Rl fb0 fb1
-h fb1
-cx Rh Rl
-cx fb2 fb1
-ccx Rl fb1 fb2
-cx fb2 fb1
+sum k c 0
+x fb0
+e32 k 1 fb0
+e32 c 0 fb0
+sum k c 0
+sum k c 2
+x fb1
+e32 k 1 fb1
+e32 c 0 fb1
+sum k c 1
+sum k c 1
+x fb2
+e32 k 1 fb2
+e32 c 0 fb2
+sum k c 2
+sum k m1 1
+e23 t m1 1 2
+sum k m1 2
+sum k m2 1
+e23 u m2 1 2
+sum k m2 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum m1 c1 1
+sum m3 c1 2
+sum m1 c2 1
+sum m2 c2 1
+sum m1 c3 1
+sum m2 c3 2
+sum m3 c3 1
+sum c1 c 1
+t3 c 1
+sum c1 c 1
+t3 c -1
+sum c1 c 1
+f3 c -1
+sum c2 c 1
+t3 c 1
+sum c2 c 1
+t3 c -1
+sum c2 c 1
+f3 c 1
+sum c3 c 1
+t3 c 1
+sum c3 c 1
+t3 c -1
+sum c3 c 1
+t3 c1 1
+z3 c1 2
+t3 c2 1
+z3 c2 2
+t3 c3 1
+z3 c3 2
+sum m3 c3 2
+sum m2 c3 1
+sum m1 c3 2
+sum m2 c2 2
+sum m1 c2 2
+sum m3 c1 1
+sum m1 c1 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum k m2 1
+e23 u m2 1 2
+sum k m2 2
+sum k m1 1
+e23 t m1 1 2
+sum k m1 2
+f3 c 1
+sum k c 1
+sum r c 1
+t3 c 1
+sum r c 1
+t3 c -1
+sum k c 1
+t3 c 1
+sum r c 2
+t3 c -1
+sum k c 1
+sum r c 2
+f3 c -1
+f3 k 1
+sum p k 2
+f3 k -1
+sum k c 1
+e32 c 0 fb2
+e32 k 1 fb2
+x fb2
+sum k c 2
+sum k c 2
+e32 c 0 fb1
+e32 k 1 fb1
+x fb1
+sum k c 1
+sum k c 0
+e32 c 0 fb0
+e32 k 1 fb0
+x fb0
+sum k c 0
+cx fb1 fb0
+e32 k 1 fb0
+e23 fb0 c 1 2
+e23 fb0 c 0 1
+e32 k 1 fb0
+cx fb1 fb0
+e23 fb1 c 0 1
+e23 fb2 k 0 1
+e23 fb2 k 1 2
+e23 fb1 k 0 1
+e23 fb1 k 1 2
+e23 fb0 k 0 1
 h fb2
-ccx Rl fb1 fb2
+cx fb0 fb2
 h fb2
-cx fb1 fb0
-ccx Rh fb0 fb1
-cx fb1 fb0
-h fb1
-ccx Rh fb0 fb1
-h fb1
-e32 r 2 Rh
-x Rl
-e32 r 0 Rl
-z3 p 2
-e23 fb0 p 1 2
-z3 p 1
-e23 fb0 p 1 2
-sum q p 1
-z3 p 2
-e23 fb1 p 1 2
-z3 p 1
-e23 fb1 p 1 2
-sum q p 1
-z3 p 2
-e23 fb2 p 1 2
-z3 p 1
-e23 fb2 p 1 2
-sum q p 1
+z3 q 2
+e23 fb1 q 1 2
+z3 q 1
+e23 fb1 q 1 2
+neg q
+z3 q 2
+e23 fb2 q 1 2
+z3 q 1
+e23 fb2 q 1 2
+neg q
 h fa0
 h fb0
 cx fa0 fa1
@@ -320,229 +255,159 @@ h fa2
 phase fa2 1.5707963267948966 0
 h fb2
 phase fb2 1.5707963267948966 0
-sum q p 2
-e23 fb2 p 1 2
-z3 p 2
-e23 fb2 p 1 2
-z3 p 1
-sum q p 2
-e23 fb1 p 1 2
-z3 p 2
-e23 fb1 p 1 2
-z3 p 1
-sum q p 2
-e23 fb0 p 1 2
-z3 p 2
-e23 fb0 p 1 2
-z3 p 1
-e32 r 0 Rl
-x Rl
-e32 r 2 Rh
-h fb1
-ccx Rh fb0 fb1
-h fb1
+neg q
+e23 fb2 q 1 2
+z3 q 2
+e23 fb2 q 1 2
+z3 q 1
+neg q
+e23 fb1 q 1 2
+z3 q 2
+e23 fb1 q 1 2
+z3 q 1
+h fb2
+cx fb0 fb2
+h fb2
+e23 fb0 k 0 1
+e23 fb1 k 1 2
+e23 fb1 k 0 1
+e23 fb2 k 1 2
+e23 fb2 k 0 1
+e23 fb1 c 0 1
 cx fb1 fb0
-ccx Rh fb0 fb1
+e32 k 1 fb0
+e23 fb0 c 0 1
+e23 fb0 c 1 2
+e32 k 1 fb0
 cx fb1 fb0
-h fb2
-ccx Rl fb1 fb2
-h fb2
-cx fb2 fb1
-ccx Rl fb1 fb2
-cx fb2 fb1
-cx Rh Rl
-h fb1
-ccx Rl fb0 fb1
-h fb1
+sum k c 0
+x fb0
+e32 k 1 fb0
+e32 c 0 fb0
+sum k c 0
+sum k c 2
+x fb1
+e32 k 1 fb1
+e32 c 0 fb1
+sum k c 1
+sum k c 1
+x fb2
+e32 k 1 fb2
+e32 c 0 fb2
+sum k c 2
+f3 k 1
+sum p k 1
+f3 k -1
+f3 c 1
+sum r c 1
+sum k c 2
+t3 c 1
+sum r c 1
+t3 c -1
+sum k c 2
+t3 c 1
+sum r c 2
+t3 c -1
+sum r c 2
+sum k c 2
+f3 c -1
+sum k m1 1
+e23 t m1 1 2
+sum k m1 2
+sum k m2 1
+e23 u m2 1 2
+sum k m2 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum m1 c1 1
+sum m3 c1 2
+sum m1 c2 1
+sum m2 c2 1
+sum m1 c3 1
+sum m2 c3 2
+sum m3 c3 1
+z3 c3 1
+t3 c3 -1
+z3 c2 1
+t3 c2 -1
+z3 c1 1
+t3 c1 -1
+sum c3 c 2
+t3 c 1
+sum c3 c 2
+t3 c -1
+sum c3 c 2
+f3 c -1
+sum c2 c 2
+t3 c 1
+sum c2 c 2
+t3 c -1
+sum c2 c 2
+f3 c 1
+sum c1 c 2
+t3 c 1
+sum c1 c 2
+t3 c -1
+sum c1 c 2
+sum m3 c3 2
+sum m2 c3 1
+sum m1 c3 2
+sum m2 c2 2
+sum m1 c2 2
+sum m3 c1 1
+sum m1 c1 2
+sum m1 m3 1
+e23 u m3 1 2
+sum m1 m3 2
+sum k m2 1
+e23 u m2 1 2
+sum k m2 2
+sum k m1 1
+e23 t m1 1 2
+sum k m1 2
+sum k c 1
+e32 c 0 fb2
+e32 k 1 fb2
+x fb2
+sum k c 2
+sum k c 2
+e32 c 0 fb1
+e32 k 1 fb1
+x fb1
+sum k c 1
+sum k c 0
+e32 c 0 fb0
+e32 k 1 fb0
+x fb0
+sum k c 0
 cx fb1 fb0
-ccx Rl fb0 fb1
+e32 k 1 fb0
+e23 fb0 c 1 2
+e23 fb0 c 0 1
+e32 k 1 fb0
 cx fb1 fb0
-cx Rh Rl
-e32 r 2 Rh
-x Rl
-e32 r 0 Rl
-phase fb2 -1.5707963267948966 0
+e23 fb1 c 0 1
+e23 fb2 k 0 1
+e23 fb2 k 1 2
+e23 fb1 k 0 1
+e23 fb1 k 1 2
+e23 fb0 k 0 1
 h fb2
-h fb1
-cx fb1 fb2
-rz fb2 -0.78539816339744828 0
-cx fb1 fb2
+cx fb0 fb2
 h fb2
-phase fb2 1.5707963267948966 0
-h fb1
 h fb2
-phase fb1 -1.5707963267948966 0
-h fb1
-cx fb1 fb2
-rz fb2 0.78539816339744828 0
-cx fb1 fb2
+cx s fb2
 h fb2
-h fb1
-phase fb1 1.5707963267948966 0
-phase fb1 -1.5707963267948966 0
-h fb1
-h fb0
-cx fb0 fb1
-rz fb1 -0.47765830906225459 0
-cx fb0 fb1
-h fb1
-phase fb1 1.5707963267948966 0
-h fb0
-h fb1
-phase fb0 -1.5707963267948966 0
-h fb0
-cx fb0 fb1
-rz fb1 0.47765830906225459 0
-cx fb0 fb1
-h fb1
-h fb0
-phase fb0 1.5707963267948966 0
 h fb1
 cx s fb1
 h fb1
-cx t fb1
-phase fb1 0.78539816339744828 0
-cx t fb1
-phase fb1 -0.78539816339744828 0
-phase t -0.78539816339744828 0
 h fb0
 cx s fb0
 h fb0
-cx t fb0
-phase fb0 -0.78539816339744828 0
-cx t fb0
-phase fb0 0.78539816339744828 0
-phase t 0.78539816339744828 0
-phase fb1 -1.5707963267948966 0
-h fb1
-h fb0
-cx fb0 fb1
-rz fb1 0.47765830906225459 0
-cx fb0 fb1
-h fb1
-phase fb1 1.5707963267948966 0
-h fb0
-h fb1
-phase fb0 -1.5707963267948966 0
-h fb0
-cx fb0 fb1
-rz fb1 -0.47765830906225459 0
-cx fb0 fb1
-h fb1
-h fb0
-phase fb0 1.5707963267948966 0
-phase fb2 -1.5707963267948966 0
 h fb2
-h fb1
-cx fb1 fb2
-rz fb2 0.78539816339744828 0
-cx fb1 fb2
+ccx s fb1 fb2
 h fb2
-phase fb2 1.5707963267948966 0
-h fb1
-h fb2
-phase fb1 -1.5707963267948966 0
-h fb1
-cx fb1 fb2
-rz fb2 -0.78539816339744828 0
-cx fb1 fb2
-h fb2
-h fb1
-phase fb1 1.5707963267948966 0
-f3 one 1
-z3 one 1
-f3 one -1
-e23 fb0 one 1 2
-z3 one 2
-e23 fb0 one 1 2
-z3 one 1
-neg one
-phase fb2 -1.5707963267948966 0
-h fb2
-h fb1
-cx fb1 fb2
-rz fb2 -0.78539816339744828 0
-cx fb1 fb2
-h fb2
-phase fb2 1.5707963267948966 0
-h fb1
-h fb2
-phase fb1 -1.5707963267948966 0
-h fb1
-cx fb1 fb2
-rz fb2 0.78539816339744828 0
-cx fb1 fb2
-h fb2
-h fb1
-phase fb1 1.5707963267948966 0
-phase fb1 -1.5707963267948966 0
-h fb1
-h fb0
-cx fb0 fb1
-rz fb1 -0.47765830906225459 0
-cx fb0 fb1
-h fb1
-phase fb1 1.5707963267948966 0
-h fb0
-h fb1
-phase fb0 -1.5707963267948966 0
-h fb0
-cx fb0 fb1
-rz fb1 0.47765830906225459 0
-cx fb0 fb1
-h fb1
-h fb0
-phase fb0 1.5707963267948966 0
-cx u fb1
-phase fb1 0.78539816339744828 0
-cx u fb1
-phase fb1 -0.78539816339744828 0
-phase u -0.78539816339744828 0
-cx u fb0
-phase fb0 -0.78539816339744828 0
-cx u fb0
-phase fb0 0.78539816339744828 0
-phase u 0.78539816339744828 0
-phase fb1 -1.5707963267948966 0
-h fb1
-h fb0
-cx fb0 fb1
-rz fb1 0.47765830906225459 0
-cx fb0 fb1
-h fb1
-phase fb1 1.5707963267948966 0
-h fb0
-h fb1
-phase fb0 -1.5707963267948966 0
-h fb0
-cx fb0 fb1
-rz fb1 -0.47765830906225459 0
-cx fb0 fb1
-h fb1
-h fb0
-phase fb0 1.5707963267948966 0
-phase fb2 -1.5707963267948966 0
-h fb2
-h fb1
-cx fb1 fb2
-rz fb2 0.78539816339744828 0
-cx fb1 fb2
-h fb2
-phase fb2 1.5707963267948966 0
-h fb1
-h fb2
-phase fb1 -1.5707963267948966 0
-h fb1
-cx fb1 fb2
-rz fb2 -0.78539816339744828 0
-cx fb1 fb2
-h fb2
-h fb1
-phase fb1 1.5707963267948966 0
-e23 fb0 one 1 2
-z3 one 2
-e23 fb0 one 1 2
-z3 one 1
-f3 one 1
-z3 one 1
-f3 one -1
+cx fb2 fb1
+ccx s fb1 fb2
+cx fb2 fb1

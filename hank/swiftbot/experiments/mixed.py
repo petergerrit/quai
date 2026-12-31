@@ -346,32 +346,9 @@ def linear(C, a, m):
 
 
 def group_element(C, name, n):
-    """R(g) on the colour modes n, rightmost factor first, as hopping_circuit.group_element"""
-    M, keys = hp.matrices(), hp.SHAPE[name]
-    Y = hp.eigenbasis(M["t"])
-    y = np.linalg.multi_dot([np.eye(3)] + [hp.one_body(x, 3) for x in Y])
-    lam = np.angle(np.diag(y.conj().T @ M["t"] @ y))
-
-    def basis(back):
-        for x in (hp.inverse(Y) if back else Y)[::-1]: C.givens(n[x[1]], n[x[2]], x[3])
-    for k in keys[::-1]:
-        if k == "y":                                                              # zeta^(2 [y] n) omega^(2 y n) on modes 1 and 2
-            for i, m in enumerate(n):
-                j = len(C.g); C.bitmul(m, "y", "b"); j = j, len(C.g)
-                C.lone("b", 2 + 6 * (i > 0)); C.undo(j)
-        elif k in "tu":
-            if k == "u":                                                          # X0 = D0 V D0^-1: a cube root of one on mode 0
-                if "one" not in C.at: C.new("one", 3)
-                C.f("one"); C.z3("one", 2); C.f("one", -1); linear(C, "one", n[0])
-            basis(True)
-            for m, v in zip(n, lam):
-                if abs(v) > 1e-9:
-                    C.cphase(k, m, v)
-                    if k == "t": C.cz("s", m)
-            basis(False)
-            if k == "u":
-                C.neg("one"); linear(C, "one", n[0]); C.f("one"); C.z3("one", 2); C.f("one", -1)
-        elif k == "s" and "t" not in keys:
+    """R(g) on the colour modes n, rightmost factor first, for Delta(27) and Delta(54): the mode bits stay qubits"""
+    for k in hp.SHAPE[name][::-1]:
+        if k == "s":
             C.cfswap("s", n[1], n[2])
             for m in n: C.cz("s", m)
         elif k == "r":
@@ -383,11 +360,59 @@ def group_element(C, name, n):
     C.sum("q", "p"); linear(C, "p", n[1]); C.sum("q", "p"); linear(C, "p", n[2]); C.sum("q", "p")
 
 
+def pack(C, n):
+    """mode bits n -> qutrits k = particle number mod 3 and c, bits 0; entanglers only. c: colour for one particle, minus the missing colour for two, 0 or 1 for none or three"""
+    def plus(b, w): C.e23(b, w, 1, 2); C.e23(b, w, 0, 1)
+    C.e23(n[0], "k", 0, 1); plus(n[1], "k"); plus(n[2], "k")
+    C.e23(n[1], "c", 0, 1)                                                        # c = n1 - (n0 xor n1 xor [k = 1])
+    C.cx(n[1], n[0]); C.e32("k", 1, n[0])
+    C.e23(n[0], "c", 0, 1); C.e23(n[0], "c", 1, 2)
+    C.e32("k", 1, n[0]); C.cx(n[1], n[0])
+    for m, v in zip(n, (0, 2, 1)):                                                # n_i = 1 xor [k = 1] xor [c + v k = 0]
+        C.sum("k", "c", v); C.x(m); C.e32("k", 1, m); C.e32("c", 0, m); C.sum("k", "c", -v)
+
+
+def packed_element(C, name, n):
+    """R(g) as group_element, for the groups with t: no rotation. The colour index is moved to a qutrit, where V and X0 are products of quadratic phases."""
+    keys = hp.SHAPE[name]
+    for w in "kc":
+        if w not in C.at: C.new(w, 3)
+    C.cfswap("s", n[1], n[2])                                                     # V^2
+    for m in n: C.cz("s", m)
+    C.cz(n[0], n[2])                                                              # order n + 1, n + 2 of two particles
+    j = len(C.g); pack(C, n); j = j, len(C.g)
+    i = len(C.g)
+    C.bitmul("t", "k", "m1")
+    if "u" in keys:
+        C.bitmul("u", "k", "m2"); C.bitmul("u", "m1", "m3")
+        if "y" in keys: C.mul("k", "y", "m4" if "m4" in C.at else C.new("m4", 3))
+        # half the coefficients of V^t X0^u, first applied first: V (1, 1, 1), X0 (0, 1, 2), V X0 (0, 2, 1); D0^[y] adds y to the first
+        for w, terms in (("c1", {"m1": 1, "m3": 2, "m4": 1}), ("c2", {"m1": 1, "m2": 1}), ("c3", {"m1": 1, "m2": 2, "m3": 1})):
+            if w not in C.at: C.new(w, 3)
+            for x, v in terms.items():
+                if x in C.at: C.sum(x, w, v)
+        co = ["c1", "c2", "c3"]
+    else:
+        co = ["m1"] * 3
+    i = i, len(C.g)
+    C.quad(co[0], "c"); C.f("c", -1); C.quad(co[1], "c"); C.f("c"); C.quad(co[2], "c")
+    if "u" in keys:
+        for w in co: C.lone(w, -2)
+    else: C.lone("m1", -6)
+    if "y" in keys: C.lone("m4", 2)
+    C.undo(i)
+    C.mul("k", "r", "c", 2)                                                       # E^r
+    C.f("k"); C.sum("p", "k", -1); C.f("k", -1)                                   # omega^(p N)
+    C.undo(j)
+    C.cz(n[0], n[2])
+    linear(C, "q", n[1]); C.neg("q"); linear(C, "q", n[2]); C.neg("q")            # C^q
+
+
 def hopping_step(name, theta):
     """exp(-i theta (psi1^dag U(g) psi2 + h.c.)), register and two sites"""
     C = Mixed(name)
     f1, f2 = [[C.new(x + str(i)) for i in range(3)] for x in ("fa", "fb")]
-    group_element(C, name, f2)
+    (packed_element if "t" in C.data else group_element)(C, name, f2)
     R = list(C.g)
     for i in range(3):
         for p in "XY":
