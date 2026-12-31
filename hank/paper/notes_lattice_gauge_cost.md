@@ -125,7 +125,7 @@ Total non-Clifford gates, pure gauge / staggered (staggered mixed and pure qutri
   element needs no rotation (8 to 16 before). Hopping, T_(3) / T / rotations / entanglers: Sigma(36x3) 20 / 28 / 6 / 76 (before 0 / 104 / 14 / 20), Sigma(72x3) 26 / 28 / 6 / 84 (0 / 124 / 22 / 28), Sigma(216x3)
   44 / 28 / 6 / 84 (6 / 124 / 22 / 40). Exact on all group elements and all occupations (error 7e-15). Worth it if an entangler costs less than 10, 20 and 25 T. For Delta(27) and Delta(54) the old circuit is kept: it has no such rotations.
 - **With both sides reworked, pure qutrits with U_S and mixed circuits are close: neither wins everywhere.** Staggered: qutrit/mixed 0.64, 0.91, 1.2, 1.2, 0.80 in the order of the table; Wilson 1.2, 1.3, 1.5, 1.4, 1.04.
-  Counting each mixed entangler as one gate adds at most 11% to the mixed totals and changes no conclusion. Mixed has the advantage that its rotations use a known algorithm; the U_S column does not.
+  Counting each mixed entangler as one gate adds at most about 11% to the mixed totals; it only tips the near tie for Sigma(216x3) Wilson (6.3e8 mixed, 6.1e8 qutrit). Mixed has the advantage that its rotations use a known algorithm; the U_S column does not.
 - Qubit fermion circuits were not reworked: signs are Clifford there already, and the packing uses qutrit arithmetic.
 
 Totals, non-Clifford gates:
