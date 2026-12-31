@@ -21,16 +21,19 @@ from swiftbot.experiments import mixed as mx
 from swiftbot.experiments import multiply as mu
 from swiftbot.experiments import qasm
 from swiftbot.experiments import resources as rs
+from swiftbot.experiments import schedule
 
 A, B, K, M = 0.13, 0.9, 0.7, 0.4
 LATTICE = {"plaquette": [(0, 1), (1, 2), (3, 2), (0, 3)], "ring": [(0, 1), (0, 1)]}
 LOOP = {"plaquette": ([(3, 2, 1), (0, 1, 1), (2, 1, -1)], 1), "ring": ([(1, 0, -1)], 0)}    # (control, target, direction), link the trace is taken on
 CASES = {"Q8 plaquette": ("qubit", "Q8", "plaquette"), "Delta(27) ring qubit": ("qubit", "Delta(27)", "ring"), "Delta(27) ring mixed": ("mixed", "Delta(27)", "ring"),
-         "Sigma(36x3) ring mixed": ("mixed", "Sigma(36x3)", "ring")}
+         **{f"{g} ring {w}": (w, g, "ring") for g in ("Delta(54)", "Sigma(36x3)", "Sigma(72x3)") for w in ("qubit", "mixed")},
+         **{f"{g} ring {w} compact": (w, g, "ring", True) for g in ("Delta(27)", "Sigma(216x3)") for w in ("qubit", "mixed")}}    # kinetic and trace from circuits/compact
 
 
 class Step(mx.Mixed):
-    def __init__(self, what, name, lattice):
+    def __init__(self, what, name, lattice, small=False):
+        self.small = small
         self.at, self.dim, self.g = {}, {}, []
         self.what, self.name, self.links = what, name, LATTICE[lattice]
         self.lattice, self.N = lattice, 2 if name[0] in "QB" else 3
@@ -55,12 +58,12 @@ class Step(mx.Mixed):
         return {pre + k: f"{k}_{l}" for k in self.keys}
 
     def multiply(self, a, b, sign):
-        C = parts(self.what, self.name)["multiply"]
+        C = parts(self.what, self.name, self.small)["multiply"]
         self.place(C, self.link(a, "1") | self.link(b), C.g if sign > 0 else mx.dagger(C.g))
 
     def hop(self, l, angle):
         x, y = self.links[l]
-        C, n = parts(self.what, self.name)["W"]
+        C, n = parts(self.what, self.name, self.small)["W"]
         fx, fy = ([f"fa{s}{c}" for c in range(self.N)] for s in (x, y))
         where = self.link(l) | dict(zip(n, fy))
         self.place(C, where)
@@ -71,7 +74,7 @@ class Step(mx.Mixed):
 
     def build(self, dt):
         """kinetic, loop, hopping link by link, mass; returns the global phase left out"""
-        p = parts(self.what, self.name)
+        p = parts(self.what, self.name, self.small)
         phase = 0
         for l in range(len(self.links)):
             C, const = p["kinetic"](A * dt); self.place(C, self.link(l)); phase += const * A * dt
@@ -85,7 +88,14 @@ class Step(mx.Mixed):
 
 
 @functools.lru_cache(None)
-def parts(what, name):
+def parts(what, name, small=False):
+    """circuits of the step; small: the ones with fewer helper wires where circuits/compact has them"""
+    if small:
+        p = dict(parts(what, name))
+        const = p["kinetic"](1.0)[1]                                              # does not depend on the angle
+        if ("kinetic", name) in schedule.CHOSEN[what]: p["kinetic"] = lambda t: (schedule.load(what, "kinetic", name, t), const)
+        if ("trace", name) in schedule.CHOSEN[what]: p["trace"] = lambda t: schedule.load(what, "trace", name, t)
+        return p
     n = ["fb0", "fb1", "fb2"][:2 if name[0] in "QB" else 3]
     if what == "mixed":
         W = mx.Mixed(name)
@@ -222,8 +232,8 @@ DT = 0.2
 
 
 def check(case, dt=DT):
-    what, name, lattice = CASES[case]
-    C = Step(what, name, lattice)
+    what, name, lattice, *small = CASES[case]
+    C = Step(what, name, lattice, *small)
     phase = C.build(dt)
     C.g = read(write(case, C, phase), C)
     ex = Exact(name, lattice)
@@ -246,8 +256,9 @@ def check(case, dt=DT):
     err = kn.distance(j, amp * np.exp(-1j * phase), idx.reshape(-1), want.reshape(-1))
     # sum of the parts
     L, muls = len(ex.links), 2 * len(LOOP[lattice][0])
-    f = getattr(rs, what)
-    add = rs.combine([(L, f("kinetic", name)["n"]), (1, f("trace", name)["n"]), (muls, f("multiply", name)["n"]), (L, f("hopping", name)["n"]), (1, {"rot": m})])
+    n = {k: getattr(rs, what)(k, name)["n"] for k in ("kinetic", "trace", "multiply", "hopping")}
+    if small: n |= {k: v["n"] for k, v in schedule.compact(what, name).items()}
+    add = rs.combine([(L, n["kinetic"]), (1, n["trace"]), (muls, n["multiply"]), (L, n["hopping"]), (1, {"rot": m})])
     om = np.random.default_rng(7).integers(1, ex.n, size=ex.sites)
     cov = np.linalg.norm(ex.step(ex.gauge(psi, om), dt) - ex.gauge(want, om))
     return err, cov, r, add, ex, psi, C

@@ -1,0 +1,3211 @@
+# one Trotter step, Sigma(216x3) ring mixed compact: A = 0.13, B = 0.9, K = 0.7, M = 0.4, dt = 0.2; global phase left out: -1.2480000000000002; see swiftbot/experiments/trotter.py
+parameter -
+wire p_0 3 data
+wire q_0 3 data
+wire r_0 3 data
+wire s_0 2 data
+wire t_0 2 data
+wire u_0 2 data
+wire y_0 3 data
+wire p_1 3 data
+wire q_1 3 data
+wire r_1 3 data
+wire s_1 2 data
+wire t_1 2 data
+wire u_1 2 data
+wire y_1 3 data
+wire fa00 2 data
+wire fa01 2 data
+wire fa02 2 data
+wire fa10 2 data
+wire fa11 2 data
+wire fa12 2 data
+wire a3x0 3 ancilla
+wire a3x1 3 ancilla
+wire a3x2 3 ancilla
+wire a3x3 3 ancilla
+wire a3x4 3 ancilla
+wire a3x5 3 ancilla
+wire a3x6 3 ancilla
+wire a2x0 2 ancilla
+wire a2x1 2 ancilla
+wire a2x2 2 ancilla
+wire a2x3 2 ancilla
+wire a2x4 2 ancilla
+wire a2x5 2 ancilla
+wire a2x6 2 ancilla
+wire a2x7 2 ancilla
+wire a2x8 2 ancilla
+wire a2x9 2 ancilla
+wire a2x10 2 ancilla
+wire a2x11 2 ancilla
+wire a2x12 2 ancilla
+wire a2x13 2 ancilla
+wire a3x7 3 ancilla
+wire a3x8 3 ancilla
+f3 p_0 1
+f3 q_0 1
+f3 r_0 1
+sum p_0 r_0 1
+sum q_0 r_0 1
+t3 r_0 -1
+sum q_0 r_0 1
+t3 r_0 1
+sum p_0 r_0 1
+t3 r_0 -1
+sum q_0 r_0 2
+t3 r_0 1
+sum p_0 r_0 1
+sum q_0 r_0 2
+f3 r_0 -1
+ccx t_0 u_0 s_0
+e32 p_0 0 a2x0
+x a2x0
+ccx s_0 a2x0 a2x1
+x a2x0
+phase a2x1 3.1415926535897931 0
+e23 a2x1 r_0 1 2
+x a2x0
+ccx s_0 a2x0 a2x1
+x a2x0
+ccx t_0 u_0 s_0
+sum p_0 a3x0 1
+e23 t_0 a3x0 1 2
+sum p_0 a3x0 2
+sum p_0 a3x1 1
+e23 u_0 a3x1 1 2
+sum p_0 a3x1 2
+sum a3x0 a3x2 1
+e23 u_0 a3x2 1 2
+sum a3x0 a3x2 2
+f3 a3x3 1
+sum p_0 a3x3 1
+sum y_0 a3x3 1
+t3 a3x3 -1
+sum y_0 a3x3 1
+t3 a3x3 1
+sum p_0 a3x3 1
+t3 a3x3 -1
+sum y_0 a3x3 2
+t3 a3x3 1
+sum p_0 a3x3 1
+sum y_0 a3x3 2
+f3 a3x3 -1
+sum a3x0 a3x4 1
+sum a3x1 a3x4 2
+sum a3x0 a3x5 1
+sum a3x1 a3x5 1
+sum a3x2 a3x5 2
+sum a3x0 a3x6 1
+sum a3x2 a3x6 1
+sum a3x3 a3x6 1
+sum a3x4 r_0 1
+t3 r_0 1
+sum a3x4 r_0 1
+t3 r_0 -1
+sum a3x4 r_0 1
+f3 r_0 1
+sum a3x5 r_0 1
+t3 r_0 1
+sum a3x5 r_0 1
+t3 r_0 -1
+sum a3x5 r_0 1
+f3 r_0 -1
+sum a3x6 r_0 1
+t3 r_0 1
+sum a3x6 r_0 1
+t3 r_0 -1
+sum a3x6 r_0 1
+t3 a3x4 1
+z3 a3x4 2
+t3 a3x5 1
+z3 a3x5 2
+t3 a3x6 1
+z3 a3x6 2
+t3 a3x3 -1
+z3 a3x3 1
+sum a3x3 a3x6 2
+sum a3x2 a3x6 2
+sum a3x0 a3x6 2
+sum a3x2 a3x5 1
+sum a3x1 a3x5 2
+sum a3x0 a3x5 2
+sum a3x1 a3x4 1
+sum a3x0 a3x4 2
+f3 a3x3 1
+sum y_0 a3x3 1
+sum p_0 a3x3 2
+t3 a3x3 -1
+sum y_0 a3x3 1
+t3 a3x3 1
+sum p_0 a3x3 2
+t3 a3x3 -1
+sum y_0 a3x3 2
+t3 a3x3 1
+sum y_0 a3x3 2
+sum p_0 a3x3 2
+f3 a3x3 -1
+sum a3x0 a3x2 1
+e23 u_0 a3x2 1 2
+sum a3x0 a3x2 2
+sum p_0 a3x1 1
+e23 u_0 a3x1 1 2
+sum p_0 a3x1 2
+sum p_0 a3x0 1
+e23 t_0 a3x0 1 2
+sum p_0 a3x0 2
+f3 r_0 1
+cx u_0 t_0
+e32 q_0 0 a2x1
+e32 r_0 0 a2x2
+e32 q_0 2 a2x3
+e32 r_0 2 a2x4
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x5
+x a2x2
+x a2x1
+cx a2x4 a2x3
+x a2x3
+ccx a2x5 a2x3 a2x6
+x a2x3
+cx a2x4 a2x3
+ccx a2x5 a2x0 a2x7
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x5
+x a2x2
+x a2x1
+ccx a2x7 t_0 s_0
+cx u_0 t_0
+cx a2x6 a2x1
+x a2x1
+ccx a2x1 a2x0 a2x5
+x a2x1
+cx a2x6 a2x1
+ccx a2x5 t_0 s_0
+x a2x2
+ccx a2x2 a2x3 a2x8
+x a2x2
+cx a2x4 a2x3
+cx a2x8 a2x3
+ccx a2x3 a2x0 a2x9
+cx a2x8 a2x3
+cx a2x4 a2x3
+cx a2x9 s_0
+cx a2x4 a2x3
+cx a2x8 a2x3
+ccx a2x3 a2x0 a2x9
+cx a2x8 a2x3
+cx a2x4 a2x3
+ccx a2x1 a2x2 a2x9
+x a2x2
+ccx a2x2 a2x3 a2x8
+x a2x2
+cx a2x5 t_0
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x8
+x a2x2
+x a2x1
+cx a2x6 a2x1
+x a2x1
+ccx a2x1 a2x0 a2x5
+x a2x1
+cx a2x6 a2x1
+cx a2x7 u_0
+cx u_0 t_0
+e32 y_0 2 a2x5
+cx a2x4 a2x3
+x a2x3
+ccx a2x8 a2x3 a2x6
+x a2x3
+cx a2x4 a2x3
+e32 y_0 0 a2x6
+ccx a2x8 a2x0 a2x7
+ccx a2x5 t_0 u_0
+cx u_0 t_0
+x a2x6
+ccx a2x6 t_0 s_0
+x a2x6
+x a2x6
+ccx a2x6 u_0 t_0
+x a2x6
+x a2x6
+ccx a2x6 t_0 u_0
+x a2x6
+cx u_0 t_0
+ccx a2x5 t_0 u_0
+cx u_0 t_0
+h s_0
+phase s_0 0.78539816339744828 0
+phase t_0 0.78539816339744828 0
+cx s_0 t_0
+phase t_0 -0.78539816339744828 0
+cx s_0 t_0
+h t_0
+h u_0
+cx t_0 u_0
+h u_0
+h u_0
+cx s_0 u_0
+h u_0
+cx t_0 u_0
+x s_0
+phase u_0 -1.5707963267948966 0
+h u_0
+rz u_0 -0.78539816339744828 0
+h u_0
+phase u_0 1.5707963267948966 0
+h u_0
+cx s_0 u_0
+h u_0
+phase u_0 -1.5707963267948966 0
+ccx a2x0 a2x9 a2x7
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x8
+x a2x2
+x a2x1
+x s_0
+cx a2x7 a2x0
+x a2x0
+ccx s_0 a2x0 a2x8
+x a2x0
+cx a2x7 a2x0
+x s_0
+ccx a2x0 a2x9 a2x7
+ccx a2x8 a2x5 a2x7
+ccx a2x1 a2x2 a2x9
+h u_0
+rz u_0 0.78539816339744828 0
+h u_0
+phase u_0 1.5707963267948966 0
+x s_0
+phase a2x7 0.78539816339744828 0
+phase t_0 0.78539816339744828 0
+cx a2x7 t_0
+phase t_0 -0.78539816339744828 0
+cx a2x7 t_0
+phase t_0 -1.5707963267948966 0
+h t_0
+rz t_0 -0.78539816339744828 0
+h t_0
+phase t_0 1.5707963267948966 0
+h t_0
+cx a2x6 a2x5
+x a2x5
+ccx a2x8 a2x5 a2x9
+x a2x5
+cx a2x6 a2x5
+cx a2x9 a2x7
+cx a2x7 t_0
+cx a2x9 a2x7
+h t_0
+phase t_0 -1.5707963267948966 0
+h t_0
+rz t_0 0.78539816339744828 0
+h t_0
+phase t_0 1.5707963267948966 0
+phase a2x9 -0.78539816339744828 0
+phase t_0 -0.78539816339744828 0
+cx a2x9 t_0
+phase t_0 0.78539816339744828 0
+cx a2x9 t_0
+phase a2x9 2.3561944901923448 0
+cx a2x6 a2x5
+x a2x5
+ccx a2x8 a2x5 a2x9
+x a2x5
+cx a2x6 a2x5
+phase a2x7 -2.3561944901923448 0
+ccx a2x8 a2x5 a2x7
+ccx a2x1 a2x2 a2x7
+ccx a2x0 a2x7 a2x9
+cx a2x9 a2x0
+x a2x0
+ccx s_0 a2x0 a2x8
+x a2x0
+cx a2x9 a2x0
+x t_0
+x u_0
+ccx t_0 u_0 a2x8
+x u_0
+x t_0
+ccx a2x0 a2x7 a2x9
+x s_0
+ccx a2x8 s_0 a2x9
+x s_0
+ccx a2x1 a2x2 a2x7
+cx s_0 a2x9
+x a2x0
+ccx a2x9 a2x0 a2x7
+x a2x0
+cx s_0 a2x9
+x s_0
+ccx a2x8 s_0 a2x9
+x s_0
+e32 p_0 2 a2x9
+x t_0
+x u_0
+ccx t_0 u_0 a2x8
+x u_0
+x t_0
+e32 y_0 2 a2x5
+e32 y_0 0 a2x6
+f3 y_0 1
+e23 a2x9 y_0 1 2
+x t_0
+x u_0
+x t_0
+x u_0
+x s_0
+x s_0
+x s_0
+x s_0
+x u_0
+x t_0
+x u_0
+x t_0
+e32 y_0 1 a2x6
+ccx a2x7 a2x6 a2x5
+phase a2x5 -0.030804605803506462 0
+cx s_0 a2x5
+phase a2x5 -0.092413817410519378 0
+cx s_0 a2x5
+e32 y_0 2 a2x8
+ccx a2x7 a2x6 a2x5
+ccx a2x7 a2x8 a2x5
+phase a2x5 -0.057893721519547629 0
+cx s_0 a2x5
+phase a2x5 -0.17368116455864288 0
+cx s_0 a2x5
+e32 q_0 2 a2x3
+ccx a2x7 a2x6 a2x3
+cx a2x5 a2x3
+cx a2x7 a2x3
+phase a2x3 0.088698327323054091 0
+cx a2x7 a2x3
+cx a2x5 a2x3
+cx a2x5 a2x3
+cx a2x7 a2x3
+cx s_0 a2x3
+phase a2x3 0.26609498196916231 0
+cx s_0 a2x3
+cx a2x7 a2x3
+cx a2x5 a2x3
+ccx a2x7 a2x6 a2x3
+e32 y_0 1 a2x6
+ccx a2x7 a2x8 a2x5
+x t_0
+x u_0
+ccx t_0 u_0 a2x5
+x u_0
+x t_0
+x s_0
+ccx a2x5 s_0 a2x6
+x s_0
+cx s_0 a2x6
+x a2x0
+ccx a2x6 a2x0 a2x7
+x a2x0
+cx s_0 a2x6
+ccx a2x1 a2x2 a2x7
+ccx a2x0 a2x7 a2x3
+x s_0
+ccx a2x5 s_0 a2x6
+x s_0
+e32 y_0 2 a2x8
+e32 y_0 0 a2x8
+ccx s_0 a2x3 a2x6
+x t_0
+x u_0
+ccx t_0 u_0 a2x5
+x u_0
+x t_0
+ccx a2x1 a2x2 a2x7
+cx a2x3 a2x0
+ccx a2x0 a2x8 a2x7
+cx a2x3 a2x0
+cx a2x3 a2x0
+cx a2x7 a2x0
+phase a2x0 -0.078000000000000014 0
+cx a2x7 a2x0
+cx a2x3 a2x0
+ccx a2x6 a2x8 a2x5
+cx a2x6 a2x5
+cx a2x7 a2x5
+phase a2x5 0.15600000000000003 0
+cx a2x7 a2x5
+cx a2x6 a2x5
+ccx a2x6 a2x8 a2x5
+x t_0
+x u_0
+ccx t_0 u_0 a2x5
+x u_0
+x t_0
+ccx s_0 a2x3 a2x6
+cx a2x3 a2x0
+ccx a2x0 a2x8 a2x7
+cx a2x3 a2x0
+x s_0
+ccx a2x5 s_0 a2x7
+x s_0
+ccx a2x7 a2x3 a2x6
+x s_0
+ccx a2x5 s_0 a2x7
+x s_0
+x t_0
+x u_0
+ccx t_0 u_0 a2x5
+x u_0
+x t_0
+ccx s_0 a2x3 a2x5
+ccx a2x5 a2x8 a2x7
+ccx s_0 a2x3 a2x5
+ccx a2x6 a2x8 a2x5
+phase a2x5 0.62400000000000011 0
+cx a2x6 a2x5
+cx a2x7 a2x5
+phase a2x5 -0.31200000000000006 0
+cx a2x7 a2x5
+cx a2x6 a2x5
+ccx a2x6 a2x8 a2x5
+ccx s_0 a2x3 a2x5
+ccx a2x5 a2x8 a2x7
+e32 y_0 0 a2x8
+ccx s_0 a2x3 a2x5
+x t_0
+x u_0
+ccx t_0 u_0 a2x5
+x u_0
+x t_0
+x s_0
+ccx a2x5 s_0 a2x8
+x s_0
+ccx a2x8 a2x3 a2x6
+x s_0
+ccx a2x5 s_0 a2x8
+x s_0
+x t_0
+x u_0
+ccx t_0 u_0 a2x5
+x u_0
+x t_0
+e23 a2x9 y_0 1 2
+e32 p_0 2 a2x9
+f3 y_0 -1
+e32 y_0 2 a2x9
+cx a2x3 a2x0
+x a2x0
+ccx s_0 a2x0 a2x5
+x a2x0
+cx a2x3 a2x0
+ccx a2x5 a2x9 a2x8
+phase a2x8 2.3561944901923448 0
+e32 y_0 0 a2x6
+cx a2x9 a2x6
+x a2x6
+ccx a2x5 a2x6 a2x7
+x a2x6
+cx a2x9 a2x6
+phase a2x7 -2.3561944901923448 0
+cx a2x7 t_0
+phase t_0 -0.78539816339744828 0
+cx a2x7 t_0
+phase t_0 0.78539816339744828 0
+phase a2x7 0.78539816339744828 0
+phase t_0 -1.5707963267948966 0
+h t_0
+rz t_0 -0.78539816339744828 0
+h t_0
+phase t_0 1.5707963267948966 0
+h t_0
+cx a2x8 a2x7
+cx a2x7 t_0
+cx a2x8 a2x7
+cx a2x9 a2x6
+x a2x6
+ccx a2x5 a2x6 a2x7
+x a2x6
+cx a2x9 a2x6
+h t_0
+phase t_0 -1.5707963267948966 0
+h t_0
+rz t_0 0.78539816339744828 0
+h t_0
+phase t_0 1.5707963267948966 0
+cx a2x8 t_0
+phase t_0 0.78539816339744828 0
+cx a2x8 t_0
+phase t_0 -0.78539816339744828 0
+phase a2x8 -0.78539816339744828 0
+x s_0
+phase u_0 -1.5707963267948966 0
+ccx a2x5 a2x9 a2x8
+x s_0
+cx a2x3 a2x0
+x a2x0
+ccx s_0 a2x0 a2x5
+x a2x0
+cx a2x3 a2x0
+x s_0
+h u_0
+rz u_0 -0.78539816339744828 0
+h u_0
+phase u_0 1.5707963267948966 0
+h u_0
+cx s_0 u_0
+h u_0
+phase u_0 -1.5707963267948966 0
+h u_0
+rz u_0 0.78539816339744828 0
+h u_0
+phase u_0 1.5707963267948966 0
+x s_0
+cx t_0 u_0
+h u_0
+cx s_0 u_0
+h u_0
+h u_0
+cx t_0 u_0
+h u_0
+h t_0
+cx s_0 t_0
+phase t_0 0.78539816339744828 0
+cx s_0 t_0
+phase t_0 -0.78539816339744828 0
+phase s_0 -0.78539816339744828 0
+h s_0
+cx u_0 t_0
+ccx a2x9 t_0 u_0
+cx u_0 t_0
+x a2x6
+ccx a2x6 t_0 u_0
+x a2x6
+x a2x6
+ccx a2x6 u_0 t_0
+x a2x6
+x a2x6
+ccx a2x6 t_0 s_0
+x a2x6
+cx u_0 t_0
+ccx a2x9 t_0 u_0
+cx u_0 t_0
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x5
+x a2x2
+x a2x1
+ccx a2x5 a2x0 a2x8
+cx a2x8 u_0
+ccx a2x1 a2x2 a2x7
+ccx a2x5 a2x0 a2x8
+ccx a2x0 a2x7 a2x3
+ccx a2x1 a2x2 a2x7
+e32 y_0 2 a2x9
+e32 y_0 0 a2x6
+e32 q_0 2 a2x6
+cx a2x6 a2x4
+x a2x4
+ccx a2x5 a2x4 a2x9
+x a2x4
+cx a2x6 a2x4
+cx a2x9 a2x1
+x a2x1
+ccx a2x1 a2x0 a2x7
+x a2x1
+cx a2x9 a2x1
+cx a2x7 t_0
+x a2x2
+ccx a2x2 a2x6 a2x3
+x a2x2
+cx a2x4 a2x3
+cx a2x6 a2x3
+ccx a2x3 a2x0 a2x8
+cx a2x6 a2x3
+cx a2x4 a2x3
+cx a2x8 s_0
+cx a2x4 a2x3
+cx a2x6 a2x3
+ccx a2x3 a2x0 a2x8
+cx a2x6 a2x3
+cx a2x4 a2x3
+x a2x2
+ccx a2x2 a2x6 a2x3
+x a2x2
+ccx a2x7 t_0 s_0
+cx u_0 t_0
+cx a2x9 a2x1
+x a2x1
+ccx a2x1 a2x0 a2x7
+x a2x1
+cx a2x9 a2x1
+cx a2x6 a2x4
+x a2x4
+ccx a2x5 a2x4 a2x9
+x a2x4
+cx a2x6 a2x4
+e32 q_0 2 a2x6
+e32 r_0 2 a2x4
+ccx a2x5 a2x0 a2x4
+ccx a2x4 t_0 s_0
+cx u_0 t_0
+ccx a2x5 a2x0 a2x4
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x5
+x a2x2
+x a2x1
+e32 q_0 0 a2x1
+e32 r_0 0 a2x2
+f3 r_0 -1
+sum p_0 a3x0 1
+e23 t_0 a3x0 1 2
+sum p_0 a3x0 2
+sum p_0 a3x1 1
+e23 u_0 a3x1 1 2
+sum p_0 a3x1 2
+sum a3x0 a3x2 1
+e23 u_0 a3x2 1 2
+sum a3x0 a3x2 2
+f3 a3x3 1
+sum p_0 a3x3 1
+sum y_0 a3x3 1
+t3 a3x3 -1
+sum y_0 a3x3 1
+t3 a3x3 1
+sum p_0 a3x3 1
+t3 a3x3 -1
+sum y_0 a3x3 2
+t3 a3x3 1
+sum p_0 a3x3 1
+sum y_0 a3x3 2
+f3 a3x3 -1
+sum a3x0 a3x4 1
+sum a3x1 a3x4 2
+sum a3x0 a3x5 1
+sum a3x1 a3x5 1
+sum a3x2 a3x5 2
+sum a3x0 a3x6 1
+sum a3x2 a3x6 1
+sum a3x3 a3x6 1
+z3 a3x3 2
+t3 a3x3 1
+z3 a3x6 1
+t3 a3x6 -1
+z3 a3x5 1
+t3 a3x5 -1
+z3 a3x4 1
+t3 a3x4 -1
+sum a3x6 r_0 2
+t3 r_0 1
+sum a3x6 r_0 2
+t3 r_0 -1
+sum a3x6 r_0 2
+f3 r_0 1
+sum a3x5 r_0 2
+t3 r_0 1
+sum a3x5 r_0 2
+t3 r_0 -1
+sum a3x5 r_0 2
+f3 r_0 -1
+sum a3x4 r_0 2
+t3 r_0 1
+sum a3x4 r_0 2
+t3 r_0 -1
+sum a3x4 r_0 2
+sum a3x3 a3x6 2
+sum a3x2 a3x6 2
+sum a3x0 a3x6 2
+sum a3x2 a3x5 1
+sum a3x1 a3x5 2
+sum a3x0 a3x5 2
+sum a3x1 a3x4 1
+sum a3x0 a3x4 2
+f3 a3x3 1
+sum y_0 a3x3 1
+sum p_0 a3x3 2
+t3 a3x3 -1
+sum y_0 a3x3 1
+t3 a3x3 1
+sum p_0 a3x3 2
+t3 a3x3 -1
+sum y_0 a3x3 2
+t3 a3x3 1
+sum y_0 a3x3 2
+sum p_0 a3x3 2
+f3 a3x3 -1
+sum a3x0 a3x2 1
+e23 u_0 a3x2 1 2
+sum a3x0 a3x2 2
+sum p_0 a3x1 1
+e23 u_0 a3x1 1 2
+sum p_0 a3x1 2
+sum p_0 a3x0 1
+e23 t_0 a3x0 1 2
+sum p_0 a3x0 2
+ccx t_0 u_0 s_0
+x a2x0
+ccx s_0 a2x0 a2x2
+x a2x0
+e23 a2x2 r_0 1 2
+phase a2x2 -3.1415926535897931 0
+x a2x0
+ccx s_0 a2x0 a2x2
+x a2x0
+e32 p_0 0 a2x0
+ccx t_0 u_0 s_0
+f3 r_0 1
+sum q_0 r_0 1
+sum p_0 r_0 2
+t3 r_0 -1
+sum q_0 r_0 1
+t3 r_0 1
+sum p_0 r_0 2
+t3 r_0 -1
+sum q_0 r_0 2
+t3 r_0 1
+sum q_0 r_0 2
+sum p_0 r_0 2
+f3 r_0 -1
+f3 q_0 -1
+f3 p_0 -1
+f3 p_1 1
+f3 q_1 1
+f3 r_1 1
+sum p_1 r_1 1
+sum q_1 r_1 1
+t3 r_1 -1
+sum q_1 r_1 1
+t3 r_1 1
+sum p_1 r_1 1
+t3 r_1 -1
+sum q_1 r_1 2
+t3 r_1 1
+sum p_1 r_1 1
+sum q_1 r_1 2
+f3 r_1 -1
+ccx t_1 u_1 s_1
+e32 p_1 0 a2x0
+x a2x0
+ccx s_1 a2x0 a2x1
+x a2x0
+phase a2x1 3.1415926535897931 0
+e23 a2x1 r_1 1 2
+x a2x0
+ccx s_1 a2x0 a2x1
+x a2x0
+ccx t_1 u_1 s_1
+sum p_1 a3x0 1
+e23 t_1 a3x0 1 2
+sum p_1 a3x0 2
+sum p_1 a3x1 1
+e23 u_1 a3x1 1 2
+sum p_1 a3x1 2
+sum a3x0 a3x2 1
+e23 u_1 a3x2 1 2
+sum a3x0 a3x2 2
+f3 a3x3 1
+sum p_1 a3x3 1
+sum y_1 a3x3 1
+t3 a3x3 -1
+sum y_1 a3x3 1
+t3 a3x3 1
+sum p_1 a3x3 1
+t3 a3x3 -1
+sum y_1 a3x3 2
+t3 a3x3 1
+sum p_1 a3x3 1
+sum y_1 a3x3 2
+f3 a3x3 -1
+sum a3x0 a3x4 1
+sum a3x1 a3x4 2
+sum a3x0 a3x5 1
+sum a3x1 a3x5 1
+sum a3x2 a3x5 2
+sum a3x0 a3x6 1
+sum a3x2 a3x6 1
+sum a3x3 a3x6 1
+sum a3x4 r_1 1
+t3 r_1 1
+sum a3x4 r_1 1
+t3 r_1 -1
+sum a3x4 r_1 1
+f3 r_1 1
+sum a3x5 r_1 1
+t3 r_1 1
+sum a3x5 r_1 1
+t3 r_1 -1
+sum a3x5 r_1 1
+f3 r_1 -1
+sum a3x6 r_1 1
+t3 r_1 1
+sum a3x6 r_1 1
+t3 r_1 -1
+sum a3x6 r_1 1
+t3 a3x4 1
+z3 a3x4 2
+t3 a3x5 1
+z3 a3x5 2
+t3 a3x6 1
+z3 a3x6 2
+t3 a3x3 -1
+z3 a3x3 1
+sum a3x3 a3x6 2
+sum a3x2 a3x6 2
+sum a3x0 a3x6 2
+sum a3x2 a3x5 1
+sum a3x1 a3x5 2
+sum a3x0 a3x5 2
+sum a3x1 a3x4 1
+sum a3x0 a3x4 2
+f3 a3x3 1
+sum y_1 a3x3 1
+sum p_1 a3x3 2
+t3 a3x3 -1
+sum y_1 a3x3 1
+t3 a3x3 1
+sum p_1 a3x3 2
+t3 a3x3 -1
+sum y_1 a3x3 2
+t3 a3x3 1
+sum y_1 a3x3 2
+sum p_1 a3x3 2
+f3 a3x3 -1
+sum a3x0 a3x2 1
+e23 u_1 a3x2 1 2
+sum a3x0 a3x2 2
+sum p_1 a3x1 1
+e23 u_1 a3x1 1 2
+sum p_1 a3x1 2
+sum p_1 a3x0 1
+e23 t_1 a3x0 1 2
+sum p_1 a3x0 2
+f3 r_1 1
+cx u_1 t_1
+e32 q_1 0 a2x1
+e32 r_1 0 a2x2
+e32 q_1 2 a2x3
+e32 r_1 2 a2x4
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x5
+x a2x2
+x a2x1
+cx a2x4 a2x3
+x a2x3
+ccx a2x5 a2x3 a2x6
+x a2x3
+cx a2x4 a2x3
+ccx a2x5 a2x0 a2x7
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x5
+x a2x2
+x a2x1
+ccx a2x7 t_1 s_1
+cx u_1 t_1
+cx a2x6 a2x1
+x a2x1
+ccx a2x1 a2x0 a2x5
+x a2x1
+cx a2x6 a2x1
+ccx a2x5 t_1 s_1
+x a2x2
+ccx a2x2 a2x3 a2x8
+x a2x2
+cx a2x4 a2x3
+cx a2x8 a2x3
+ccx a2x3 a2x0 a2x9
+cx a2x8 a2x3
+cx a2x4 a2x3
+cx a2x9 s_1
+cx a2x4 a2x3
+cx a2x8 a2x3
+ccx a2x3 a2x0 a2x9
+cx a2x8 a2x3
+cx a2x4 a2x3
+ccx a2x1 a2x2 a2x9
+x a2x2
+ccx a2x2 a2x3 a2x8
+x a2x2
+cx a2x5 t_1
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x8
+x a2x2
+x a2x1
+cx a2x6 a2x1
+x a2x1
+ccx a2x1 a2x0 a2x5
+x a2x1
+cx a2x6 a2x1
+cx a2x7 u_1
+cx u_1 t_1
+e32 y_1 2 a2x5
+cx a2x4 a2x3
+x a2x3
+ccx a2x8 a2x3 a2x6
+x a2x3
+cx a2x4 a2x3
+e32 y_1 0 a2x6
+ccx a2x8 a2x0 a2x7
+ccx a2x5 t_1 u_1
+cx u_1 t_1
+x a2x6
+ccx a2x6 t_1 s_1
+x a2x6
+x a2x6
+ccx a2x6 u_1 t_1
+x a2x6
+x a2x6
+ccx a2x6 t_1 u_1
+x a2x6
+cx u_1 t_1
+ccx a2x5 t_1 u_1
+cx u_1 t_1
+h s_1
+phase s_1 0.78539816339744828 0
+phase t_1 0.78539816339744828 0
+cx s_1 t_1
+phase t_1 -0.78539816339744828 0
+cx s_1 t_1
+h t_1
+h u_1
+cx t_1 u_1
+h u_1
+h u_1
+cx s_1 u_1
+h u_1
+cx t_1 u_1
+x s_1
+phase u_1 -1.5707963267948966 0
+h u_1
+rz u_1 -0.78539816339744828 0
+h u_1
+phase u_1 1.5707963267948966 0
+h u_1
+cx s_1 u_1
+h u_1
+phase u_1 -1.5707963267948966 0
+ccx a2x0 a2x9 a2x7
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x8
+x a2x2
+x a2x1
+x s_1
+cx a2x7 a2x0
+x a2x0
+ccx s_1 a2x0 a2x8
+x a2x0
+cx a2x7 a2x0
+x s_1
+ccx a2x0 a2x9 a2x7
+ccx a2x8 a2x5 a2x7
+ccx a2x1 a2x2 a2x9
+h u_1
+rz u_1 0.78539816339744828 0
+h u_1
+phase u_1 1.5707963267948966 0
+x s_1
+phase a2x7 0.78539816339744828 0
+phase t_1 0.78539816339744828 0
+cx a2x7 t_1
+phase t_1 -0.78539816339744828 0
+cx a2x7 t_1
+phase t_1 -1.5707963267948966 0
+h t_1
+rz t_1 -0.78539816339744828 0
+h t_1
+phase t_1 1.5707963267948966 0
+h t_1
+cx a2x6 a2x5
+x a2x5
+ccx a2x8 a2x5 a2x9
+x a2x5
+cx a2x6 a2x5
+cx a2x9 a2x7
+cx a2x7 t_1
+cx a2x9 a2x7
+h t_1
+phase t_1 -1.5707963267948966 0
+h t_1
+rz t_1 0.78539816339744828 0
+h t_1
+phase t_1 1.5707963267948966 0
+phase a2x9 -0.78539816339744828 0
+phase t_1 -0.78539816339744828 0
+cx a2x9 t_1
+phase t_1 0.78539816339744828 0
+cx a2x9 t_1
+phase a2x9 2.3561944901923448 0
+cx a2x6 a2x5
+x a2x5
+ccx a2x8 a2x5 a2x9
+x a2x5
+cx a2x6 a2x5
+phase a2x7 -2.3561944901923448 0
+ccx a2x8 a2x5 a2x7
+ccx a2x1 a2x2 a2x7
+ccx a2x0 a2x7 a2x9
+cx a2x9 a2x0
+x a2x0
+ccx s_1 a2x0 a2x8
+x a2x0
+cx a2x9 a2x0
+x t_1
+x u_1
+ccx t_1 u_1 a2x8
+x u_1
+x t_1
+ccx a2x0 a2x7 a2x9
+x s_1
+ccx a2x8 s_1 a2x9
+x s_1
+ccx a2x1 a2x2 a2x7
+cx s_1 a2x9
+x a2x0
+ccx a2x9 a2x0 a2x7
+x a2x0
+cx s_1 a2x9
+x s_1
+ccx a2x8 s_1 a2x9
+x s_1
+e32 p_1 2 a2x9
+x t_1
+x u_1
+ccx t_1 u_1 a2x8
+x u_1
+x t_1
+e32 y_1 2 a2x5
+e32 y_1 0 a2x6
+f3 y_1 1
+e23 a2x9 y_1 1 2
+x t_1
+x u_1
+x t_1
+x u_1
+x s_1
+x s_1
+x s_1
+x s_1
+x u_1
+x t_1
+x u_1
+x t_1
+e32 y_1 1 a2x6
+ccx a2x7 a2x6 a2x5
+phase a2x5 -0.030804605803506462 0
+cx s_1 a2x5
+phase a2x5 -0.092413817410519378 0
+cx s_1 a2x5
+e32 y_1 2 a2x8
+ccx a2x7 a2x6 a2x5
+ccx a2x7 a2x8 a2x5
+phase a2x5 -0.057893721519547629 0
+cx s_1 a2x5
+phase a2x5 -0.17368116455864288 0
+cx s_1 a2x5
+e32 q_1 2 a2x3
+ccx a2x7 a2x6 a2x3
+cx a2x5 a2x3
+cx a2x7 a2x3
+phase a2x3 0.088698327323054091 0
+cx a2x7 a2x3
+cx a2x5 a2x3
+cx a2x5 a2x3
+cx a2x7 a2x3
+cx s_1 a2x3
+phase a2x3 0.26609498196916231 0
+cx s_1 a2x3
+cx a2x7 a2x3
+cx a2x5 a2x3
+ccx a2x7 a2x6 a2x3
+e32 y_1 1 a2x6
+ccx a2x7 a2x8 a2x5
+x t_1
+x u_1
+ccx t_1 u_1 a2x5
+x u_1
+x t_1
+x s_1
+ccx a2x5 s_1 a2x6
+x s_1
+cx s_1 a2x6
+x a2x0
+ccx a2x6 a2x0 a2x7
+x a2x0
+cx s_1 a2x6
+ccx a2x1 a2x2 a2x7
+ccx a2x0 a2x7 a2x3
+x s_1
+ccx a2x5 s_1 a2x6
+x s_1
+e32 y_1 2 a2x8
+e32 y_1 0 a2x8
+ccx s_1 a2x3 a2x6
+x t_1
+x u_1
+ccx t_1 u_1 a2x5
+x u_1
+x t_1
+ccx a2x1 a2x2 a2x7
+cx a2x3 a2x0
+ccx a2x0 a2x8 a2x7
+cx a2x3 a2x0
+cx a2x3 a2x0
+cx a2x7 a2x0
+phase a2x0 -0.078000000000000014 0
+cx a2x7 a2x0
+cx a2x3 a2x0
+ccx a2x6 a2x8 a2x5
+cx a2x6 a2x5
+cx a2x7 a2x5
+phase a2x5 0.15600000000000003 0
+cx a2x7 a2x5
+cx a2x6 a2x5
+ccx a2x6 a2x8 a2x5
+x t_1
+x u_1
+ccx t_1 u_1 a2x5
+x u_1
+x t_1
+ccx s_1 a2x3 a2x6
+cx a2x3 a2x0
+ccx a2x0 a2x8 a2x7
+cx a2x3 a2x0
+x s_1
+ccx a2x5 s_1 a2x7
+x s_1
+ccx a2x7 a2x3 a2x6
+x s_1
+ccx a2x5 s_1 a2x7
+x s_1
+x t_1
+x u_1
+ccx t_1 u_1 a2x5
+x u_1
+x t_1
+ccx s_1 a2x3 a2x5
+ccx a2x5 a2x8 a2x7
+ccx s_1 a2x3 a2x5
+ccx a2x6 a2x8 a2x5
+phase a2x5 0.62400000000000011 0
+cx a2x6 a2x5
+cx a2x7 a2x5
+phase a2x5 -0.31200000000000006 0
+cx a2x7 a2x5
+cx a2x6 a2x5
+ccx a2x6 a2x8 a2x5
+ccx s_1 a2x3 a2x5
+ccx a2x5 a2x8 a2x7
+e32 y_1 0 a2x8
+ccx s_1 a2x3 a2x5
+x t_1
+x u_1
+ccx t_1 u_1 a2x5
+x u_1
+x t_1
+x s_1
+ccx a2x5 s_1 a2x8
+x s_1
+ccx a2x8 a2x3 a2x6
+x s_1
+ccx a2x5 s_1 a2x8
+x s_1
+x t_1
+x u_1
+ccx t_1 u_1 a2x5
+x u_1
+x t_1
+e23 a2x9 y_1 1 2
+e32 p_1 2 a2x9
+f3 y_1 -1
+e32 y_1 2 a2x9
+cx a2x3 a2x0
+x a2x0
+ccx s_1 a2x0 a2x5
+x a2x0
+cx a2x3 a2x0
+ccx a2x5 a2x9 a2x8
+phase a2x8 2.3561944901923448 0
+e32 y_1 0 a2x6
+cx a2x9 a2x6
+x a2x6
+ccx a2x5 a2x6 a2x7
+x a2x6
+cx a2x9 a2x6
+phase a2x7 -2.3561944901923448 0
+cx a2x7 t_1
+phase t_1 -0.78539816339744828 0
+cx a2x7 t_1
+phase t_1 0.78539816339744828 0
+phase a2x7 0.78539816339744828 0
+phase t_1 -1.5707963267948966 0
+h t_1
+rz t_1 -0.78539816339744828 0
+h t_1
+phase t_1 1.5707963267948966 0
+h t_1
+cx a2x8 a2x7
+cx a2x7 t_1
+cx a2x8 a2x7
+cx a2x9 a2x6
+x a2x6
+ccx a2x5 a2x6 a2x7
+x a2x6
+cx a2x9 a2x6
+h t_1
+phase t_1 -1.5707963267948966 0
+h t_1
+rz t_1 0.78539816339744828 0
+h t_1
+phase t_1 1.5707963267948966 0
+cx a2x8 t_1
+phase t_1 0.78539816339744828 0
+cx a2x8 t_1
+phase t_1 -0.78539816339744828 0
+phase a2x8 -0.78539816339744828 0
+x s_1
+phase u_1 -1.5707963267948966 0
+ccx a2x5 a2x9 a2x8
+x s_1
+cx a2x3 a2x0
+x a2x0
+ccx s_1 a2x0 a2x5
+x a2x0
+cx a2x3 a2x0
+x s_1
+h u_1
+rz u_1 -0.78539816339744828 0
+h u_1
+phase u_1 1.5707963267948966 0
+h u_1
+cx s_1 u_1
+h u_1
+phase u_1 -1.5707963267948966 0
+h u_1
+rz u_1 0.78539816339744828 0
+h u_1
+phase u_1 1.5707963267948966 0
+x s_1
+cx t_1 u_1
+h u_1
+cx s_1 u_1
+h u_1
+h u_1
+cx t_1 u_1
+h u_1
+h t_1
+cx s_1 t_1
+phase t_1 0.78539816339744828 0
+cx s_1 t_1
+phase t_1 -0.78539816339744828 0
+phase s_1 -0.78539816339744828 0
+h s_1
+cx u_1 t_1
+ccx a2x9 t_1 u_1
+cx u_1 t_1
+x a2x6
+ccx a2x6 t_1 u_1
+x a2x6
+x a2x6
+ccx a2x6 u_1 t_1
+x a2x6
+x a2x6
+ccx a2x6 t_1 s_1
+x a2x6
+cx u_1 t_1
+ccx a2x9 t_1 u_1
+cx u_1 t_1
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x5
+x a2x2
+x a2x1
+ccx a2x5 a2x0 a2x8
+cx a2x8 u_1
+ccx a2x1 a2x2 a2x7
+ccx a2x5 a2x0 a2x8
+ccx a2x0 a2x7 a2x3
+ccx a2x1 a2x2 a2x7
+e32 y_1 2 a2x9
+e32 y_1 0 a2x6
+e32 q_1 2 a2x6
+cx a2x6 a2x4
+x a2x4
+ccx a2x5 a2x4 a2x9
+x a2x4
+cx a2x6 a2x4
+cx a2x9 a2x1
+x a2x1
+ccx a2x1 a2x0 a2x7
+x a2x1
+cx a2x9 a2x1
+cx a2x7 t_1
+x a2x2
+ccx a2x2 a2x6 a2x3
+x a2x2
+cx a2x4 a2x3
+cx a2x6 a2x3
+ccx a2x3 a2x0 a2x8
+cx a2x6 a2x3
+cx a2x4 a2x3
+cx a2x8 s_1
+cx a2x4 a2x3
+cx a2x6 a2x3
+ccx a2x3 a2x0 a2x8
+cx a2x6 a2x3
+cx a2x4 a2x3
+x a2x2
+ccx a2x2 a2x6 a2x3
+x a2x2
+ccx a2x7 t_1 s_1
+cx u_1 t_1
+cx a2x9 a2x1
+x a2x1
+ccx a2x1 a2x0 a2x7
+x a2x1
+cx a2x9 a2x1
+cx a2x6 a2x4
+x a2x4
+ccx a2x5 a2x4 a2x9
+x a2x4
+cx a2x6 a2x4
+e32 q_1 2 a2x6
+e32 r_1 2 a2x4
+ccx a2x5 a2x0 a2x4
+ccx a2x4 t_1 s_1
+cx u_1 t_1
+ccx a2x5 a2x0 a2x4
+x a2x1
+x a2x2
+ccx a2x1 a2x2 a2x5
+x a2x2
+x a2x1
+e32 q_1 0 a2x1
+e32 r_1 0 a2x2
+f3 r_1 -1
+sum p_1 a3x0 1
+e23 t_1 a3x0 1 2
+sum p_1 a3x0 2
+sum p_1 a3x1 1
+e23 u_1 a3x1 1 2
+sum p_1 a3x1 2
+sum a3x0 a3x2 1
+e23 u_1 a3x2 1 2
+sum a3x0 a3x2 2
+f3 a3x3 1
+sum p_1 a3x3 1
+sum y_1 a3x3 1
+t3 a3x3 -1
+sum y_1 a3x3 1
+t3 a3x3 1
+sum p_1 a3x3 1
+t3 a3x3 -1
+sum y_1 a3x3 2
+t3 a3x3 1
+sum p_1 a3x3 1
+sum y_1 a3x3 2
+f3 a3x3 -1
+sum a3x0 a3x4 1
+sum a3x1 a3x4 2
+sum a3x0 a3x5 1
+sum a3x1 a3x5 1
+sum a3x2 a3x5 2
+sum a3x0 a3x6 1
+sum a3x2 a3x6 1
+sum a3x3 a3x6 1
+z3 a3x3 2
+t3 a3x3 1
+z3 a3x6 1
+t3 a3x6 -1
+z3 a3x5 1
+t3 a3x5 -1
+z3 a3x4 1
+t3 a3x4 -1
+sum a3x6 r_1 2
+t3 r_1 1
+sum a3x6 r_1 2
+t3 r_1 -1
+sum a3x6 r_1 2
+f3 r_1 1
+sum a3x5 r_1 2
+t3 r_1 1
+sum a3x5 r_1 2
+t3 r_1 -1
+sum a3x5 r_1 2
+f3 r_1 -1
+sum a3x4 r_1 2
+t3 r_1 1
+sum a3x4 r_1 2
+t3 r_1 -1
+sum a3x4 r_1 2
+sum a3x3 a3x6 2
+sum a3x2 a3x6 2
+sum a3x0 a3x6 2
+sum a3x2 a3x5 1
+sum a3x1 a3x5 2
+sum a3x0 a3x5 2
+sum a3x1 a3x4 1
+sum a3x0 a3x4 2
+f3 a3x3 1
+sum y_1 a3x3 1
+sum p_1 a3x3 2
+t3 a3x3 -1
+sum y_1 a3x3 1
+t3 a3x3 1
+sum p_1 a3x3 2
+t3 a3x3 -1
+sum y_1 a3x3 2
+t3 a3x3 1
+sum y_1 a3x3 2
+sum p_1 a3x3 2
+f3 a3x3 -1
+sum a3x0 a3x2 1
+e23 u_1 a3x2 1 2
+sum a3x0 a3x2 2
+sum p_1 a3x1 1
+e23 u_1 a3x1 1 2
+sum p_1 a3x1 2
+sum p_1 a3x0 1
+e23 t_1 a3x0 1 2
+sum p_1 a3x0 2
+ccx t_1 u_1 s_1
+x a2x0
+ccx s_1 a2x0 a2x2
+x a2x0
+e23 a2x2 r_1 1 2
+phase a2x2 -3.1415926535897931 0
+x a2x0
+ccx s_1 a2x0 a2x2
+x a2x0
+e32 p_1 0 a2x0
+ccx t_1 u_1 s_1
+f3 r_1 1
+sum q_1 r_1 1
+sum p_1 r_1 2
+t3 r_1 -1
+sum q_1 r_1 1
+t3 r_1 1
+sum p_1 r_1 2
+t3 r_1 -1
+sum q_1 r_1 2
+t3 r_1 1
+sum q_1 r_1 2
+sum p_1 r_1 2
+f3 r_1 -1
+f3 q_1 -1
+f3 p_1 -1
+sum p_1 p_0 2
+sum q_1 q_0 2
+sum r_1 r_0 2
+sum r_0 r_1 2
+f3 p_0 1
+sum q_0 p_0 1
+sum r_1 p_0 2
+t3 p_0 -1
+sum q_0 p_0 1
+t3 p_0 1
+sum r_1 p_0 2
+t3 p_0 -1
+sum q_0 p_0 2
+t3 p_0 1
+sum q_0 p_0 2
+sum r_1 p_0 2
+f3 p_0 -1
+sum r_0 r_1 1
+cx t_1 t_0
+ccx t_1 t_0 s_0
+cx s_1 s_0
+sum r_0 q_0 2
+neg r_0
+sum q_0 r_0 1
+e23 t_1 q_0 1 2
+sum q_0 r_0 2
+neg r_0
+sum r_0 q_0 1
+cx s_1 t_1
+e23 t_1 r_0 1 2
+cx s_1 t_1
+e23 s_1 q_0 1 2
+cx u_1 u_0
+cx t_0 u_0
+ccx u_1 u_0 s_0
+cx t_0 u_0
+sum r_0 q_0 1
+sum r_0 q_0 2
+neg r_0
+sum q_0 r_0 1
+e23 u_1 q_0 1 2
+sum q_0 r_0 2
+neg r_0
+sum r_0 q_0 1
+e23 u_1 r_0 1 2
+sum r_0 q_0 2
+sum y_1 y_0 2
+f3 a3x0 1
+sum y_1 a3x0 1
+sum y_0 a3x0 1
+t3 a3x0 -1
+sum y_0 a3x0 1
+t3 a3x0 1
+sum y_1 a3x0 1
+t3 a3x0 -1
+sum y_0 a3x0 2
+t3 a3x0 1
+sum y_1 a3x0 1
+sum y_0 a3x0 2
+f3 a3x0 -1
+sum y_1 y_0 1
+f3 p_0 1
+sum y_0 p_0 1
+sum a3x0 p_0 2
+t3 p_0 -1
+sum y_0 p_0 1
+t3 p_0 1
+sum a3x0 p_0 2
+t3 p_0 -1
+sum y_0 p_0 2
+t3 p_0 1
+sum y_0 p_0 2
+sum a3x0 p_0 2
+f3 p_0 -1
+sum y_1 y_0 2
+f3 a3x0 1
+sum y_0 a3x0 1
+sum y_1 a3x0 2
+t3 a3x0 -1
+sum y_0 a3x0 1
+t3 a3x0 1
+sum y_1 a3x0 2
+t3 a3x0 -1
+sum y_0 a3x0 2
+t3 a3x0 1
+sum y_0 a3x0 2
+sum y_1 a3x0 2
+f3 a3x0 -1
+e32 y_1 2 a2x0
+e32 y_1 0 a2x1
+x a2x1
+x a2x0
+cx u_0 t_0
+ccx a2x0 t_0 u_0
+cx u_0 t_0
+ccx a2x1 t_0 u_0
+ccx a2x1 u_0 t_0
+ccx a2x1 t_0 s_0
+cx u_0 t_0
+ccx a2x0 t_0 u_0
+cx u_0 t_0
+x a2x0
+x a2x1
+e32 y_1 0 a2x1
+e32 y_1 2 a2x0
+f3 q_0 1
+sum r_0 q_0 1
+sum y_1 q_0 2
+t3 q_0 1
+sum r_0 q_0 1
+t3 q_0 -1
+sum y_1 q_0 2
+t3 q_0 1
+sum r_0 q_0 2
+t3 q_0 -1
+sum r_0 q_0 2
+sum y_1 q_0 2
+f3 q_0 -1
+f3 p_0 1
+sum r_0 p_0 1
+sum q_0 p_0 2
+t3 p_0 -1
+sum r_0 p_0 1
+t3 p_0 1
+sum q_0 p_0 2
+t3 p_0 -1
+sum r_0 p_0 2
+t3 p_0 1
+sum r_0 p_0 2
+sum q_0 p_0 2
+f3 p_0 -1
+f3 p_0 1
+sum q_0 p_0 1
+sum r_0 p_0 1
+t3 p_0 -1
+sum r_0 p_0 1
+t3 p_0 1
+sum q_0 p_0 1
+t3 p_0 -1
+sum r_0 p_0 2
+t3 p_0 1
+sum q_0 p_0 1
+sum r_0 p_0 2
+f3 p_0 -1
+e32 q_0 0 a2x0
+e32 q_0 2 a2x1
+e32 r_0 0 a2x2
+e32 r_0 2 a2x3
+x a2x0
+x a2x2
+ccx a2x0 a2x2 a2x4
+x a2x2
+x a2x0
+cx a2x3 a2x1
+ccx a2x4 a2x1 a2x5
+cx a2x3 a2x1
+ccx t_0 u_0 a2x6
+ccx t_0 a2x4 a2x7
+cx a2x4 a2x0
+cx a2x5 a2x0
+ccx u_0 a2x0 a2x8
+cx a2x5 a2x0
+cx a2x4 a2x0
+e32 y_0 2 a2x9
+e32 y_0 0 a2x10
+cx t_0 a2x6
+cx u_0 a2x6
+ccx a2x9 a2x6 a2x11
+cx u_0 a2x6
+cx t_0 a2x6
+x a2x10
+cx a2x7 a2x11
+cx a2x8 a2x11
+cx a2x9 a2x11
+x a2x11
+ccx a2x10 a2x11 a2x12
+x a2x11
+cx a2x9 a2x11
+cx a2x8 a2x11
+cx a2x7 a2x11
+x a2x10
+cx a2x6 a2x12
+cx a2x7 a2x12
+cx a2x8 a2x12
+cx s_0 a2x12
+x a2x12
+e23 a2x12 p_0 1 2
+x a2x12
+cx s_0 a2x12
+cx a2x8 a2x12
+cx a2x7 a2x12
+cx a2x6 a2x12
+ccx a2x9 t_0 a2x13
+ccx t_0 a2x4 a2x7
+ccx a2x9 u_0 a2x7
+cx a2x4 a2x0
+cx a2x5 a2x0
+ccx u_0 a2x0 a2x8
+cx a2x5 a2x0
+cx a2x4 a2x0
+cx a2x13 a2x0
+cx a2x4 a2x0
+cx a2x5 a2x0
+cx u_0 a2x0
+x a2x0
+cx a2x7 a2x4
+cx t_0 a2x4
+cx u_0 a2x4
+x a2x4
+ccx a2x0 a2x4 a2x8
+x a2x4
+cx u_0 a2x4
+cx t_0 a2x4
+cx a2x7 a2x4
+x a2x0
+cx u_0 a2x0
+cx a2x5 a2x0
+cx a2x4 a2x0
+cx a2x13 a2x0
+ccx a2x9 t_0 a2x13
+x a2x10
+cx a2x8 a2x11
+cx s_0 a2x11
+cx t_0 a2x11
+cx u_0 a2x11
+ccx a2x10 a2x11 a2x13
+cx u_0 a2x11
+cx t_0 a2x11
+cx s_0 a2x11
+cx a2x8 a2x11
+x a2x10
+ccx a2x9 u_0 a2x7
+cx a2x6 a2x13
+cx t_0 a2x13
+cx u_0 a2x13
+cx a2x2 a2x0
+cx a2x4 a2x0
+ccx a2x13 a2x0 a2x7
+cx a2x4 a2x0
+cx a2x2 a2x0
+cx u_0 a2x13
+cx t_0 a2x13
+cx a2x6 a2x13
+e23 a2x7 p_0 1 2
+e23 a2x7 p_0 0 1
+x a2x10
+cx a2x8 a2x11
+cx s_0 a2x11
+cx t_0 a2x11
+cx u_0 a2x11
+ccx a2x10 a2x11 a2x13
+cx u_0 a2x11
+cx t_0 a2x11
+cx s_0 a2x11
+cx a2x8 a2x11
+x a2x10
+cx a2x4 a2x0
+cx a2x5 a2x0
+ccx u_0 a2x0 a2x13
+cx a2x5 a2x0
+cx a2x4 a2x0
+cx a2x3 a2x1
+ccx a2x4 a2x1 a2x5
+cx a2x3 a2x1
+ccx t_0 a2x4 a2x5
+cx a2x13 a2x12
+cx a2x5 a2x12
+cx a2x6 a2x12
+cx s_0 a2x12
+x a2x12
+e23 a2x12 p_0 1 2
+x a2x12
+cx s_0 a2x12
+cx a2x6 a2x12
+cx a2x5 a2x12
+cx a2x13 a2x12
+e23 a2x9 p_0 1 2
+cx a2x6 a2x11
+cx s_0 a2x11
+e23 a2x11 p_0 0 1
+cx s_0 a2x11
+cx a2x6 a2x11
+x a2x0
+x a2x2
+ccx a2x0 a2x2 a2x4
+x a2x2
+x a2x0
+e32 p_0 1 a2x4
+x a2x10
+cx a2x13 a2x11
+cx a2x5 a2x11
+cx a2x9 a2x11
+x a2x11
+ccx a2x10 a2x11 a2x12
+x a2x11
+cx a2x9 a2x11
+cx a2x5 a2x11
+cx a2x13 a2x11
+x a2x10
+x a2x10
+cx a2x6 a2x11
+cx s_0 a2x11
+ccx a2x10 a2x11 a2x12
+cx s_0 a2x11
+cx a2x6 a2x11
+x a2x10
+cx t_0 a2x6
+cx u_0 a2x6
+ccx a2x9 a2x6 a2x11
+cx u_0 a2x6
+cx t_0 a2x6
+ccx a2x12 a2x4 a2x11
+phase a2x11 -0.031256671980047467 0
+ccx t_0 u_0 a2x6
+x a2x0
+x a2x2
+ccx a2x0 a2x2 a2x6
+x a2x2
+x a2x0
+ccx t_0 a2x6 a2x5
+cx a2x3 a2x1
+ccx a2x6 a2x1 a2x5
+cx a2x3 a2x1
+cx a2x5 a2x0
+cx a2x6 a2x0
+ccx u_0 a2x0 a2x13
+cx a2x6 a2x0
+cx a2x5 a2x0
+e32 p_0 2 a2x13
+cx a2x3 a2x1
+ccx a2x6 a2x1 a2x5
+cx a2x3 a2x1
+ccx a2x12 a2x13 a2x5
+cx a2x12 a2x11
+cx a2x5 a2x11
+phase a2x11 0.16914467174146353 0
+cx a2x5 a2x11
+cx a2x12 a2x11
+phase a2x5 -0.13788799976141605 0
+ccx a2x12 a2x4 a2x11
+ccx a2x12 a2x13 a2x5
+cx a2x2 a2x0
+cx a2x6 a2x0
+x a2x8
+ccx a2x0 a2x8 a2x5
+x a2x8
+cx a2x6 a2x0
+cx a2x2 a2x0
+cx a2x12 a2x10
+x a2x10
+x a2x5
+ccx a2x10 a2x5 a2x11
+x a2x5
+x a2x10
+cx a2x12 a2x10
+cx a2x2 a2x0
+cx a2x6 a2x0
+x a2x8
+ccx a2x0 a2x8 a2x5
+x a2x8
+cx a2x6 a2x0
+cx a2x2 a2x0
+ccx a2x11 a2x4 a2x5
+phase a2x5 -0.1066313277813688 0
+x a2x0
+x a2x2
+ccx a2x0 a2x2 a2x6
+x a2x2
+x a2x0
+ccx a2x11 a2x13 a2x6
+cx a2x5 a2x11
+cx a2x6 a2x11
+phase a2x11 0.30703267150287955 0
+cx a2x6 a2x11
+cx a2x5 a2x11
+phase a2x6 -0.200401343721511 0
+ccx a2x11 a2x4 a2x5
+e32 p_0 1 a2x4
+ccx a2x11 a2x13 a2x6
+e32 p_0 2 a2x13
+x a2x0
+x a2x2
+ccx a2x0 a2x2 a2x13
+x a2x2
+x a2x0
+cx a2x13 a2x0
+cx a2x2 a2x0
+x a2x8
+ccx a2x0 a2x8 a2x6
+x a2x8
+cx a2x2 a2x0
+cx a2x13 a2x0
+cx a2x12 a2x10
+x a2x10
+x a2x6
+ccx a2x10 a2x6 a2x11
+x a2x6
+x a2x10
+cx a2x12 a2x10
+cx a2x13 a2x0
+cx a2x2 a2x0
+x a2x8
+ccx a2x0 a2x8 a2x6
+x a2x8
+cx a2x2 a2x0
+cx a2x13 a2x0
+ccx t_0 u_0 a2x6
+cx t_0 a2x6
+cx u_0 a2x6
+ccx a2x9 a2x6 a2x11
+cx u_0 a2x6
+cx t_0 a2x6
+x a2x10
+cx a2x6 a2x11
+cx s_0 a2x11
+ccx a2x10 a2x11 a2x12
+cx s_0 a2x11
+cx a2x6 a2x11
+x a2x10
+cx a2x6 a2x11
+cx s_0 a2x11
+e23 a2x11 p_0 0 1
+cx s_0 a2x11
+cx a2x6 a2x11
+e23 a2x9 p_0 1 2
+e32 p_0 0 a2x12
+cx t_0 a2x6
+cx u_0 a2x6
+x a2x6
+ccx a2x6 a2x10 a2x4
+x a2x6
+cx u_0 a2x6
+cx t_0 a2x6
+ccx a2x4 s_0 a2x5
+cx t_0 a2x6
+cx u_0 a2x6
+ccx a2x9 a2x6 a2x11
+cx u_0 a2x6
+cx t_0 a2x6
+cx a2x4 a2x10
+cx a2x5 a2x10
+ccx a2x10 a2x12 a2x11
+cx a2x5 a2x10
+cx a2x4 a2x10
+cx a2x5 a2x11
+phase a2x11 0.27000000000000002 0
+cx a2x5 a2x11
+cx a2x4 a2x10
+cx a2x5 a2x10
+ccx a2x10 a2x12 a2x11
+cx a2x5 a2x10
+cx a2x4 a2x10
+cx a2x5 a2x4
+cx a2x13 a2x0
+cx a2x2 a2x0
+x a2x0
+ccx a2x4 a2x0 a2x11
+x a2x0
+cx a2x2 a2x0
+cx a2x13 a2x0
+cx a2x5 a2x4
+ccx t_0 u_0 a2x6
+ccx a2x11 a2x12 a2x6
+cx a2x11 a2x10
+cx a2x4 a2x10
+cx a2x6 a2x10
+phase a2x10 -0.090000000000000011 0
+cx a2x6 a2x10
+cx a2x4 a2x10
+cx a2x11 a2x10
+cx a2x5 a2x11
+cx a2x6 a2x11
+phase a2x11 -0.18000000000000002 0
+cx a2x6 a2x11
+cx a2x5 a2x11
+phase a2x6 0.54000000000000004 0
+ccx a2x11 a2x12 a2x6
+e32 p_0 0 a2x12
+cx a2x5 a2x4
+cx a2x13 a2x0
+cx a2x2 a2x0
+x a2x0
+ccx a2x4 a2x0 a2x11
+x a2x0
+cx a2x2 a2x0
+cx a2x13 a2x0
+cx a2x5 a2x4
+ccx a2x4 s_0 a2x5
+ccx t_0 u_0 a2x5
+cx t_0 a2x5
+cx u_0 a2x5
+x a2x5
+ccx a2x5 a2x10 a2x4
+x a2x5
+cx u_0 a2x5
+cx t_0 a2x5
+cx a2x3 a2x1
+ccx a2x13 a2x1 a2x4
+cx a2x3 a2x1
+ccx t_0 a2x13 a2x11
+cx a2x13 a2x0
+cx a2x4 a2x0
+ccx u_0 a2x0 a2x12
+cx a2x4 a2x0
+cx a2x13 a2x0
+cx t_0 a2x5
+cx u_0 a2x5
+ccx a2x9 a2x5 a2x6
+cx u_0 a2x5
+cx t_0 a2x5
+cx a2x3 a2x1
+ccx a2x13 a2x1 a2x4
+cx a2x3 a2x1
+x a2x10
+cx a2x12 a2x11
+cx a2x6 a2x11
+cx a2x9 a2x11
+x a2x11
+ccx a2x10 a2x11 a2x4
+x a2x11
+cx a2x9 a2x11
+cx a2x6 a2x11
+cx a2x12 a2x11
+x a2x10
+cx a2x12 a2x11
+cx a2x4 a2x11
+cx a2x5 a2x11
+cx s_0 a2x11
+x a2x11
+e23 a2x11 p_0 1 2
+x a2x11
+cx s_0 a2x11
+cx a2x5 a2x11
+cx a2x4 a2x11
+cx a2x12 a2x11
+e23 a2x7 p_0 0 1
+e23 a2x7 p_0 1 2
+cx a2x12 a2x11
+cx a2x4 a2x11
+cx a2x5 a2x11
+cx s_0 a2x11
+x a2x11
+e23 a2x11 p_0 1 2
+x a2x11
+cx s_0 a2x11
+cx a2x5 a2x11
+cx a2x4 a2x11
+cx a2x12 a2x11
+x a2x10
+cx a2x12 a2x11
+cx a2x6 a2x11
+cx a2x9 a2x11
+x a2x11
+ccx a2x10 a2x11 a2x4
+x a2x11
+cx a2x9 a2x11
+cx a2x6 a2x11
+cx a2x12 a2x11
+x a2x10
+ccx t_0 a2x13 a2x11
+x a2x10
+cx a2x8 a2x6
+cx s_0 a2x6
+cx t_0 a2x6
+cx u_0 a2x6
+ccx a2x10 a2x6 a2x11
+cx u_0 a2x6
+cx t_0 a2x6
+cx s_0 a2x6
+cx a2x8 a2x6
+x a2x10
+cx a2x5 a2x11
+cx t_0 a2x11
+cx u_0 a2x11
+cx a2x13 a2x0
+cx a2x2 a2x0
+ccx a2x11 a2x0 a2x7
+cx a2x2 a2x0
+cx a2x13 a2x0
+cx u_0 a2x11
+cx t_0 a2x11
+cx a2x5 a2x11
+x a2x10
+cx a2x8 a2x6
+cx s_0 a2x6
+cx t_0 a2x6
+cx u_0 a2x6
+ccx a2x10 a2x6 a2x11
+cx u_0 a2x6
+cx t_0 a2x6
+cx s_0 a2x6
+cx a2x8 a2x6
+x a2x10
+e32 y_0 0 a2x10
+cx t_0 a2x5
+cx u_0 a2x5
+ccx a2x9 a2x5 a2x6
+cx u_0 a2x5
+cx t_0 a2x5
+ccx t_0 u_0 a2x5
+cx a2x3 a2x1
+ccx a2x13 a2x1 a2x5
+cx a2x3 a2x1
+cx a2x13 a2x0
+cx a2x5 a2x0
+ccx u_0 a2x0 a2x12
+cx a2x5 a2x0
+cx a2x13 a2x0
+ccx a2x9 t_0 a2x12
+ccx a2x9 u_0 a2x6
+cx a2x12 a2x0
+cx a2x13 a2x0
+cx a2x5 a2x0
+cx u_0 a2x0
+x a2x0
+cx a2x6 a2x13
+cx t_0 a2x13
+cx u_0 a2x13
+x a2x13
+ccx a2x0 a2x13 a2x8
+x a2x13
+cx u_0 a2x13
+cx t_0 a2x13
+cx a2x6 a2x13
+x a2x0
+cx u_0 a2x0
+cx a2x5 a2x0
+cx a2x13 a2x0
+cx a2x12 a2x0
+cx a2x3 a2x1
+ccx a2x13 a2x1 a2x5
+cx a2x3 a2x1
+e32 q_0 2 a2x1
+e32 r_0 2 a2x3
+x a2x0
+x a2x2
+ccx a2x0 a2x2 a2x13
+x a2x2
+x a2x0
+e32 q_0 0 a2x0
+e32 r_0 0 a2x2
+ccx a2x9 t_0 a2x12
+ccx a2x9 u_0 a2x6
+e32 y_0 2 a2x9
+f3 p_0 1
+sum r_0 p_0 1
+sum q_0 p_0 2
+t3 p_0 -1
+sum r_0 p_0 1
+t3 p_0 1
+sum q_0 p_0 2
+t3 p_0 -1
+sum r_0 p_0 2
+t3 p_0 1
+sum r_0 p_0 2
+sum q_0 p_0 2
+f3 p_0 -1
+f3 p_0 1
+sum q_0 p_0 1
+sum r_0 p_0 1
+t3 p_0 -1
+sum r_0 p_0 1
+t3 p_0 1
+sum q_0 p_0 1
+t3 p_0 -1
+sum r_0 p_0 2
+t3 p_0 1
+sum q_0 p_0 1
+sum r_0 p_0 2
+f3 p_0 -1
+f3 q_0 1
+sum y_1 q_0 1
+sum r_0 q_0 1
+t3 q_0 1
+sum r_0 q_0 1
+t3 q_0 -1
+sum y_1 q_0 1
+t3 q_0 1
+sum r_0 q_0 2
+t3 q_0 -1
+sum y_1 q_0 1
+sum r_0 q_0 2
+f3 q_0 -1
+e32 y_1 2 a2x0
+e32 y_1 0 a2x1
+x a2x1
+x a2x0
+cx u_0 t_0
+ccx a2x0 t_0 u_0
+cx u_0 t_0
+ccx a2x1 t_0 s_0
+ccx a2x1 u_0 t_0
+ccx a2x1 t_0 u_0
+cx u_0 t_0
+ccx a2x0 t_0 u_0
+cx u_0 t_0
+x a2x0
+x a2x1
+e32 y_1 0 a2x1
+e32 y_1 2 a2x0
+f3 a3x0 1
+sum y_1 a3x0 1
+sum y_0 a3x0 1
+t3 a3x0 -1
+sum y_0 a3x0 1
+t3 a3x0 1
+sum y_1 a3x0 1
+t3 a3x0 -1
+sum y_0 a3x0 2
+t3 a3x0 1
+sum y_1 a3x0 1
+sum y_0 a3x0 2
+f3 a3x0 -1
+sum y_1 y_0 1
+f3 p_0 1
+sum a3x0 p_0 1
+sum y_0 p_0 1
+t3 p_0 -1
+sum y_0 p_0 1
+t3 p_0 1
+sum a3x0 p_0 1
+t3 p_0 -1
+sum y_0 p_0 2
+t3 p_0 1
+sum a3x0 p_0 1
+sum y_0 p_0 2
+f3 p_0 -1
+sum y_1 y_0 2
+f3 a3x0 1
+sum y_0 a3x0 1
+sum y_1 a3x0 2
+t3 a3x0 -1
+sum y_0 a3x0 1
+t3 a3x0 1
+sum y_1 a3x0 2
+t3 a3x0 -1
+sum y_0 a3x0 2
+t3 a3x0 1
+sum y_0 a3x0 2
+sum y_1 a3x0 2
+f3 a3x0 -1
+sum y_1 y_0 1
+sum r_0 q_0 1
+e23 u_1 r_0 1 2
+sum r_0 q_0 2
+neg r_0
+sum q_0 r_0 1
+e23 u_1 q_0 1 2
+sum q_0 r_0 2
+neg r_0
+sum r_0 q_0 1
+sum r_0 q_0 2
+cx t_0 u_0
+ccx u_1 u_0 s_0
+cx t_0 u_0
+cx u_1 u_0
+e23 s_1 q_0 1 2
+cx s_1 t_1
+e23 t_1 r_0 1 2
+cx s_1 t_1
+sum r_0 q_0 2
+neg r_0
+sum q_0 r_0 1
+e23 t_1 q_0 1 2
+sum q_0 r_0 2
+neg r_0
+sum r_0 q_0 1
+cx s_1 s_0
+ccx t_1 t_0 s_0
+cx t_1 t_0
+sum r_0 r_1 2
+f3 p_0 1
+sum r_1 p_0 1
+sum q_0 p_0 1
+t3 p_0 -1
+sum q_0 p_0 1
+t3 p_0 1
+sum r_1 p_0 1
+t3 p_0 -1
+sum q_0 p_0 2
+t3 p_0 1
+sum r_1 p_0 1
+sum q_0 p_0 2
+f3 p_0 -1
+sum r_0 r_1 1
+sum r_1 r_0 1
+sum q_1 q_0 1
+sum p_1 p_0 1
+cx fa12 fa11
+ccx s_0 fa11 fa12
+cx fa12 fa11
+h fa12
+ccx s_0 fa11 fa12
+h fa12
+h fa10
+cx s_0 fa10
+h fa10
+h fa11
+cx s_0 fa11
+h fa11
+h fa12
+cx s_0 fa12
+h fa12
+h fa12
+cx fa10 fa12
+h fa12
+e23 fa10 a3x0 0 1
+e23 fa11 a3x0 1 2
+e23 fa11 a3x0 0 1
+e23 fa12 a3x0 1 2
+e23 fa12 a3x0 0 1
+e32 a3x0 1 a2x0
+e23 fa11 a3x1 0 1
+cx fa11 fa10
+cx a2x0 fa10
+e23 fa10 a3x1 0 1
+e23 fa10 a3x1 1 2
+cx a2x0 fa10
+cx fa11 fa10
+sum a3x0 a3x1 0
+x fa10
+cx a2x0 fa10
+e32 a3x1 0 fa10
+sum a3x0 a3x1 0
+sum a3x0 a3x1 2
+x fa11
+cx a2x0 fa11
+e32 a3x1 0 fa11
+sum a3x0 a3x1 1
+sum a3x0 a3x1 1
+x fa12
+cx a2x0 fa12
+e32 a3x1 0 fa12
+sum a3x0 a3x1 2
+e32 a3x0 1 a2x0
+sum a3x0 a3x2 1
+e23 t_0 a3x2 1 2
+sum a3x0 a3x2 2
+sum a3x0 a3x3 1
+e23 u_0 a3x3 1 2
+sum a3x0 a3x3 2
+sum a3x2 a3x4 1
+e23 u_0 a3x4 1 2
+sum a3x2 a3x4 2
+f3 a3x5 1
+sum a3x0 a3x5 1
+sum y_0 a3x5 1
+t3 a3x5 -1
+sum y_0 a3x5 1
+t3 a3x5 1
+sum a3x0 a3x5 1
+t3 a3x5 -1
+sum y_0 a3x5 2
+t3 a3x5 1
+sum a3x0 a3x5 1
+sum y_0 a3x5 2
+f3 a3x5 -1
+sum a3x2 a3x6 1
+sum a3x4 a3x6 2
+sum a3x5 a3x6 1
+sum a3x2 a3x7 1
+sum a3x3 a3x7 1
+sum a3x2 a3x8 1
+sum a3x3 a3x8 2
+sum a3x4 a3x8 1
+sum a3x6 a3x1 1
+t3 a3x1 1
+sum a3x6 a3x1 1
+t3 a3x1 -1
+sum a3x6 a3x1 1
+f3 a3x1 -1
+sum a3x7 a3x1 1
+t3 a3x1 1
+sum a3x7 a3x1 1
+t3 a3x1 -1
+sum a3x7 a3x1 1
+f3 a3x1 1
+sum a3x8 a3x1 1
+t3 a3x1 1
+sum a3x8 a3x1 1
+t3 a3x1 -1
+sum a3x8 a3x1 1
+t3 a3x6 1
+z3 a3x6 2
+t3 a3x7 1
+z3 a3x7 2
+t3 a3x8 1
+z3 a3x8 2
+t3 a3x5 -1
+z3 a3x5 1
+sum a3x4 a3x8 2
+sum a3x3 a3x8 1
+sum a3x2 a3x8 2
+sum a3x3 a3x7 2
+sum a3x2 a3x7 2
+sum a3x5 a3x6 2
+sum a3x4 a3x6 1
+sum a3x2 a3x6 2
+f3 a3x5 1
+sum y_0 a3x5 1
+sum a3x0 a3x5 2
+t3 a3x5 -1
+sum y_0 a3x5 1
+t3 a3x5 1
+sum a3x0 a3x5 2
+t3 a3x5 -1
+sum y_0 a3x5 2
+t3 a3x5 1
+sum y_0 a3x5 2
+sum a3x0 a3x5 2
+f3 a3x5 -1
+sum a3x2 a3x4 1
+e23 u_0 a3x4 1 2
+sum a3x2 a3x4 2
+sum a3x0 a3x3 1
+e23 u_0 a3x3 1 2
+sum a3x0 a3x3 2
+sum a3x0 a3x2 1
+e23 t_0 a3x2 1 2
+sum a3x0 a3x2 2
+f3 a3x1 1
+sum a3x0 a3x1 1
+sum r_0 a3x1 1
+t3 a3x1 1
+sum r_0 a3x1 1
+t3 a3x1 -1
+sum a3x0 a3x1 1
+t3 a3x1 1
+sum r_0 a3x1 2
+t3 a3x1 -1
+sum a3x0 a3x1 1
+sum r_0 a3x1 2
+f3 a3x1 -1
+f3 a3x0 1
+sum p_0 a3x0 2
+f3 a3x0 -1
+e32 a3x0 1 a2x0
+sum a3x0 a3x1 1
+e32 a3x1 0 fa12
+cx a2x0 fa12
+x fa12
+sum a3x0 a3x1 2
+sum a3x0 a3x1 2
+e32 a3x1 0 fa11
+cx a2x0 fa11
+x fa11
+sum a3x0 a3x1 1
+sum a3x0 a3x1 0
+e32 a3x1 0 fa10
+cx a2x0 fa10
+x fa10
+sum a3x0 a3x1 0
+cx fa11 fa10
+cx a2x0 fa10
+e23 fa10 a3x1 1 2
+e23 fa10 a3x1 0 1
+cx a2x0 fa10
+cx fa11 fa10
+e23 fa11 a3x1 0 1
+e32 a3x0 1 a2x0
+e23 fa12 a3x0 0 1
+e23 fa12 a3x0 1 2
+e23 fa11 a3x0 0 1
+e23 fa11 a3x0 1 2
+e23 fa10 a3x0 0 1
+h fa12
+cx fa10 fa12
+h fa12
+z3 q_0 2
+e23 fa11 q_0 1 2
+z3 q_0 1
+e23 fa11 q_0 1 2
+neg q_0
+z3 q_0 2
+e23 fa12 q_0 1 2
+z3 q_0 1
+e23 fa12 q_0 1 2
+neg q_0
+h fa00
+h fa10
+cx fa00 fa01
+cx fa01 fa02
+cx fa02 fa10
+rz fa10 0.13999999999999999 0
+cx fa02 fa10
+cx fa01 fa02
+cx fa00 fa01
+h fa00
+h fa10
+phase fa00 -1.5707963267948966 0
+h fa00
+phase fa10 -1.5707963267948966 0
+h fa10
+cx fa00 fa01
+cx fa01 fa02
+cx fa02 fa10
+rz fa10 0.13999999999999999 0
+cx fa02 fa10
+cx fa01 fa02
+cx fa00 fa01
+h fa00
+phase fa00 1.5707963267948966 0
+h fa10
+phase fa10 1.5707963267948966 0
+h fa01
+h fa11
+cx fa01 fa02
+cx fa02 fa10
+cx fa10 fa11
+rz fa11 0.13999999999999999 0
+cx fa10 fa11
+cx fa02 fa10
+cx fa01 fa02
+h fa01
+h fa11
+phase fa01 -1.5707963267948966 0
+h fa01
+phase fa11 -1.5707963267948966 0
+h fa11
+cx fa01 fa02
+cx fa02 fa10
+cx fa10 fa11
+rz fa11 0.13999999999999999 0
+cx fa10 fa11
+cx fa02 fa10
+cx fa01 fa02
+h fa01
+phase fa01 1.5707963267948966 0
+h fa11
+phase fa11 1.5707963267948966 0
+h fa02
+h fa12
+cx fa02 fa10
+cx fa10 fa11
+cx fa11 fa12
+rz fa12 0.13999999999999999 0
+cx fa11 fa12
+cx fa10 fa11
+cx fa02 fa10
+h fa02
+h fa12
+phase fa02 -1.5707963267948966 0
+h fa02
+phase fa12 -1.5707963267948966 0
+h fa12
+cx fa02 fa10
+cx fa10 fa11
+cx fa11 fa12
+rz fa12 0.13999999999999999 0
+cx fa11 fa12
+cx fa10 fa11
+cx fa02 fa10
+h fa02
+phase fa02 1.5707963267948966 0
+h fa12
+phase fa12 1.5707963267948966 0
+neg q_0
+e23 fa12 q_0 1 2
+z3 q_0 2
+e23 fa12 q_0 1 2
+z3 q_0 1
+neg q_0
+e23 fa11 q_0 1 2
+z3 q_0 2
+e23 fa11 q_0 1 2
+z3 q_0 1
+h fa12
+cx fa10 fa12
+h fa12
+e23 fa10 a3x0 0 1
+e23 fa11 a3x0 1 2
+e23 fa11 a3x0 0 1
+e23 fa12 a3x0 1 2
+e23 fa12 a3x0 0 1
+e32 a3x0 1 a2x0
+e23 fa11 a3x1 0 1
+cx fa11 fa10
+cx a2x0 fa10
+e23 fa10 a3x1 0 1
+e23 fa10 a3x1 1 2
+cx a2x0 fa10
+cx fa11 fa10
+sum a3x0 a3x1 0
+x fa10
+cx a2x0 fa10
+e32 a3x1 0 fa10
+sum a3x0 a3x1 0
+sum a3x0 a3x1 2
+x fa11
+cx a2x0 fa11
+e32 a3x1 0 fa11
+sum a3x0 a3x1 1
+sum a3x0 a3x1 1
+x fa12
+cx a2x0 fa12
+e32 a3x1 0 fa12
+sum a3x0 a3x1 2
+e32 a3x0 1 a2x0
+f3 a3x0 1
+sum p_0 a3x0 1
+f3 a3x0 -1
+f3 a3x1 1
+sum r_0 a3x1 1
+sum a3x0 a3x1 2
+t3 a3x1 1
+sum r_0 a3x1 1
+t3 a3x1 -1
+sum a3x0 a3x1 2
+t3 a3x1 1
+sum r_0 a3x1 2
+t3 a3x1 -1
+sum r_0 a3x1 2
+sum a3x0 a3x1 2
+f3 a3x1 -1
+sum a3x0 a3x2 1
+e23 t_0 a3x2 1 2
+sum a3x0 a3x2 2
+sum a3x0 a3x3 1
+e23 u_0 a3x3 1 2
+sum a3x0 a3x3 2
+sum a3x2 a3x4 1
+e23 u_0 a3x4 1 2
+sum a3x2 a3x4 2
+f3 a3x5 1
+sum a3x0 a3x5 1
+sum y_0 a3x5 1
+t3 a3x5 -1
+sum y_0 a3x5 1
+t3 a3x5 1
+sum a3x0 a3x5 1
+t3 a3x5 -1
+sum y_0 a3x5 2
+t3 a3x5 1
+sum a3x0 a3x5 1
+sum y_0 a3x5 2
+f3 a3x5 -1
+sum a3x2 a3x6 1
+sum a3x4 a3x6 2
+sum a3x5 a3x6 1
+sum a3x2 a3x7 1
+sum a3x3 a3x7 1
+sum a3x2 a3x8 1
+sum a3x3 a3x8 2
+sum a3x4 a3x8 1
+z3 a3x5 2
+t3 a3x5 1
+z3 a3x8 1
+t3 a3x8 -1
+z3 a3x7 1
+t3 a3x7 -1
+z3 a3x6 1
+t3 a3x6 -1
+sum a3x8 a3x1 2
+t3 a3x1 1
+sum a3x8 a3x1 2
+t3 a3x1 -1
+sum a3x8 a3x1 2
+f3 a3x1 -1
+sum a3x7 a3x1 2
+t3 a3x1 1
+sum a3x7 a3x1 2
+t3 a3x1 -1
+sum a3x7 a3x1 2
+f3 a3x1 1
+sum a3x6 a3x1 2
+t3 a3x1 1
+sum a3x6 a3x1 2
+t3 a3x1 -1
+sum a3x6 a3x1 2
+sum a3x4 a3x8 2
+sum a3x3 a3x8 1
+sum a3x2 a3x8 2
+sum a3x3 a3x7 2
+sum a3x2 a3x7 2
+sum a3x5 a3x6 2
+sum a3x4 a3x6 1
+sum a3x2 a3x6 2
+f3 a3x5 1
+sum y_0 a3x5 1
+sum a3x0 a3x5 2
+t3 a3x5 -1
+sum y_0 a3x5 1
+t3 a3x5 1
+sum a3x0 a3x5 2
+t3 a3x5 -1
+sum y_0 a3x5 2
+t3 a3x5 1
+sum y_0 a3x5 2
+sum a3x0 a3x5 2
+f3 a3x5 -1
+sum a3x2 a3x4 1
+e23 u_0 a3x4 1 2
+sum a3x2 a3x4 2
+sum a3x0 a3x3 1
+e23 u_0 a3x3 1 2
+sum a3x0 a3x3 2
+sum a3x0 a3x2 1
+e23 t_0 a3x2 1 2
+sum a3x0 a3x2 2
+e32 a3x0 1 a2x0
+sum a3x0 a3x1 1
+e32 a3x1 0 fa12
+cx a2x0 fa12
+x fa12
+sum a3x0 a3x1 2
+sum a3x0 a3x1 2
+e32 a3x1 0 fa11
+cx a2x0 fa11
+x fa11
+sum a3x0 a3x1 1
+sum a3x0 a3x1 0
+e32 a3x1 0 fa10
+cx a2x0 fa10
+x fa10
+sum a3x0 a3x1 0
+cx fa11 fa10
+cx a2x0 fa10
+e23 fa10 a3x1 1 2
+e23 fa10 a3x1 0 1
+cx a2x0 fa10
+cx fa11 fa10
+e23 fa11 a3x1 0 1
+e32 a3x0 1 a2x0
+e23 fa12 a3x0 0 1
+e23 fa12 a3x0 1 2
+e23 fa11 a3x0 0 1
+e23 fa11 a3x0 1 2
+e23 fa10 a3x0 0 1
+h fa12
+cx fa10 fa12
+h fa12
+h fa12
+cx s_0 fa12
+h fa12
+h fa11
+cx s_0 fa11
+h fa11
+h fa10
+cx s_0 fa10
+h fa10
+h fa12
+ccx s_0 fa11 fa12
+h fa12
+cx fa12 fa11
+ccx s_0 fa11 fa12
+cx fa12 fa11
+cx fa12 fa11
+ccx s_1 fa11 fa12
+cx fa12 fa11
+h fa12
+ccx s_1 fa11 fa12
+h fa12
+h fa10
+cx s_1 fa10
+h fa10
+h fa11
+cx s_1 fa11
+h fa11
+h fa12
+cx s_1 fa12
+h fa12
+h fa12
+cx fa10 fa12
+h fa12
+e23 fa10 a3x0 0 1
+e23 fa11 a3x0 1 2
+e23 fa11 a3x0 0 1
+e23 fa12 a3x0 1 2
+e23 fa12 a3x0 0 1
+e32 a3x0 1 a2x0
+e23 fa11 a3x1 0 1
+cx fa11 fa10
+cx a2x0 fa10
+e23 fa10 a3x1 0 1
+e23 fa10 a3x1 1 2
+cx a2x0 fa10
+cx fa11 fa10
+sum a3x0 a3x1 0
+x fa10
+cx a2x0 fa10
+e32 a3x1 0 fa10
+sum a3x0 a3x1 0
+sum a3x0 a3x1 2
+x fa11
+cx a2x0 fa11
+e32 a3x1 0 fa11
+sum a3x0 a3x1 1
+sum a3x0 a3x1 1
+x fa12
+cx a2x0 fa12
+e32 a3x1 0 fa12
+sum a3x0 a3x1 2
+e32 a3x0 1 a2x0
+sum a3x0 a3x2 1
+e23 t_1 a3x2 1 2
+sum a3x0 a3x2 2
+sum a3x0 a3x3 1
+e23 u_1 a3x3 1 2
+sum a3x0 a3x3 2
+sum a3x2 a3x4 1
+e23 u_1 a3x4 1 2
+sum a3x2 a3x4 2
+f3 a3x5 1
+sum a3x0 a3x5 1
+sum y_1 a3x5 1
+t3 a3x5 -1
+sum y_1 a3x5 1
+t3 a3x5 1
+sum a3x0 a3x5 1
+t3 a3x5 -1
+sum y_1 a3x5 2
+t3 a3x5 1
+sum a3x0 a3x5 1
+sum y_1 a3x5 2
+f3 a3x5 -1
+sum a3x2 a3x6 1
+sum a3x4 a3x6 2
+sum a3x5 a3x6 1
+sum a3x2 a3x7 1
+sum a3x3 a3x7 1
+sum a3x2 a3x8 1
+sum a3x3 a3x8 2
+sum a3x4 a3x8 1
+sum a3x6 a3x1 1
+t3 a3x1 1
+sum a3x6 a3x1 1
+t3 a3x1 -1
+sum a3x6 a3x1 1
+f3 a3x1 -1
+sum a3x7 a3x1 1
+t3 a3x1 1
+sum a3x7 a3x1 1
+t3 a3x1 -1
+sum a3x7 a3x1 1
+f3 a3x1 1
+sum a3x8 a3x1 1
+t3 a3x1 1
+sum a3x8 a3x1 1
+t3 a3x1 -1
+sum a3x8 a3x1 1
+t3 a3x6 1
+z3 a3x6 2
+t3 a3x7 1
+z3 a3x7 2
+t3 a3x8 1
+z3 a3x8 2
+t3 a3x5 -1
+z3 a3x5 1
+sum a3x4 a3x8 2
+sum a3x3 a3x8 1
+sum a3x2 a3x8 2
+sum a3x3 a3x7 2
+sum a3x2 a3x7 2
+sum a3x5 a3x6 2
+sum a3x4 a3x6 1
+sum a3x2 a3x6 2
+f3 a3x5 1
+sum y_1 a3x5 1
+sum a3x0 a3x5 2
+t3 a3x5 -1
+sum y_1 a3x5 1
+t3 a3x5 1
+sum a3x0 a3x5 2
+t3 a3x5 -1
+sum y_1 a3x5 2
+t3 a3x5 1
+sum y_1 a3x5 2
+sum a3x0 a3x5 2
+f3 a3x5 -1
+sum a3x2 a3x4 1
+e23 u_1 a3x4 1 2
+sum a3x2 a3x4 2
+sum a3x0 a3x3 1
+e23 u_1 a3x3 1 2
+sum a3x0 a3x3 2
+sum a3x0 a3x2 1
+e23 t_1 a3x2 1 2
+sum a3x0 a3x2 2
+f3 a3x1 1
+sum a3x0 a3x1 1
+sum r_1 a3x1 1
+t3 a3x1 1
+sum r_1 a3x1 1
+t3 a3x1 -1
+sum a3x0 a3x1 1
+t3 a3x1 1
+sum r_1 a3x1 2
+t3 a3x1 -1
+sum a3x0 a3x1 1
+sum r_1 a3x1 2
+f3 a3x1 -1
+f3 a3x0 1
+sum p_1 a3x0 2
+f3 a3x0 -1
+e32 a3x0 1 a2x0
+sum a3x0 a3x1 1
+e32 a3x1 0 fa12
+cx a2x0 fa12
+x fa12
+sum a3x0 a3x1 2
+sum a3x0 a3x1 2
+e32 a3x1 0 fa11
+cx a2x0 fa11
+x fa11
+sum a3x0 a3x1 1
+sum a3x0 a3x1 0
+e32 a3x1 0 fa10
+cx a2x0 fa10
+x fa10
+sum a3x0 a3x1 0
+cx fa11 fa10
+cx a2x0 fa10
+e23 fa10 a3x1 1 2
+e23 fa10 a3x1 0 1
+cx a2x0 fa10
+cx fa11 fa10
+e23 fa11 a3x1 0 1
+e32 a3x0 1 a2x0
+e23 fa12 a3x0 0 1
+e23 fa12 a3x0 1 2
+e23 fa11 a3x0 0 1
+e23 fa11 a3x0 1 2
+e23 fa10 a3x0 0 1
+h fa12
+cx fa10 fa12
+h fa12
+z3 q_1 2
+e23 fa11 q_1 1 2
+z3 q_1 1
+e23 fa11 q_1 1 2
+neg q_1
+z3 q_1 2
+e23 fa12 q_1 1 2
+z3 q_1 1
+e23 fa12 q_1 1 2
+neg q_1
+h fa00
+h fa10
+cx fa00 fa01
+cx fa01 fa02
+cx fa02 fa10
+rz fa10 0.13999999999999999 0
+cx fa02 fa10
+cx fa01 fa02
+cx fa00 fa01
+h fa00
+h fa10
+phase fa00 -1.5707963267948966 0
+h fa00
+phase fa10 -1.5707963267948966 0
+h fa10
+cx fa00 fa01
+cx fa01 fa02
+cx fa02 fa10
+rz fa10 0.13999999999999999 0
+cx fa02 fa10
+cx fa01 fa02
+cx fa00 fa01
+h fa00
+phase fa00 1.5707963267948966 0
+h fa10
+phase fa10 1.5707963267948966 0
+h fa01
+h fa11
+cx fa01 fa02
+cx fa02 fa10
+cx fa10 fa11
+rz fa11 0.13999999999999999 0
+cx fa10 fa11
+cx fa02 fa10
+cx fa01 fa02
+h fa01
+h fa11
+phase fa01 -1.5707963267948966 0
+h fa01
+phase fa11 -1.5707963267948966 0
+h fa11
+cx fa01 fa02
+cx fa02 fa10
+cx fa10 fa11
+rz fa11 0.13999999999999999 0
+cx fa10 fa11
+cx fa02 fa10
+cx fa01 fa02
+h fa01
+phase fa01 1.5707963267948966 0
+h fa11
+phase fa11 1.5707963267948966 0
+h fa02
+h fa12
+cx fa02 fa10
+cx fa10 fa11
+cx fa11 fa12
+rz fa12 0.13999999999999999 0
+cx fa11 fa12
+cx fa10 fa11
+cx fa02 fa10
+h fa02
+h fa12
+phase fa02 -1.5707963267948966 0
+h fa02
+phase fa12 -1.5707963267948966 0
+h fa12
+cx fa02 fa10
+cx fa10 fa11
+cx fa11 fa12
+rz fa12 0.13999999999999999 0
+cx fa11 fa12
+cx fa10 fa11
+cx fa02 fa10
+h fa02
+phase fa02 1.5707963267948966 0
+h fa12
+phase fa12 1.5707963267948966 0
+neg q_1
+e23 fa12 q_1 1 2
+z3 q_1 2
+e23 fa12 q_1 1 2
+z3 q_1 1
+neg q_1
+e23 fa11 q_1 1 2
+z3 q_1 2
+e23 fa11 q_1 1 2
+z3 q_1 1
+h fa12
+cx fa10 fa12
+h fa12
+e23 fa10 a3x0 0 1
+e23 fa11 a3x0 1 2
+e23 fa11 a3x0 0 1
+e23 fa12 a3x0 1 2
+e23 fa12 a3x0 0 1
+e32 a3x0 1 a2x0
+e23 fa11 a3x1 0 1
+cx fa11 fa10
+cx a2x0 fa10
+e23 fa10 a3x1 0 1
+e23 fa10 a3x1 1 2
+cx a2x0 fa10
+cx fa11 fa10
+sum a3x0 a3x1 0
+x fa10
+cx a2x0 fa10
+e32 a3x1 0 fa10
+sum a3x0 a3x1 0
+sum a3x0 a3x1 2
+x fa11
+cx a2x0 fa11
+e32 a3x1 0 fa11
+sum a3x0 a3x1 1
+sum a3x0 a3x1 1
+x fa12
+cx a2x0 fa12
+e32 a3x1 0 fa12
+sum a3x0 a3x1 2
+e32 a3x0 1 a2x0
+f3 a3x0 1
+sum p_1 a3x0 1
+f3 a3x0 -1
+f3 a3x1 1
+sum r_1 a3x1 1
+sum a3x0 a3x1 2
+t3 a3x1 1
+sum r_1 a3x1 1
+t3 a3x1 -1
+sum a3x0 a3x1 2
+t3 a3x1 1
+sum r_1 a3x1 2
+t3 a3x1 -1
+sum r_1 a3x1 2
+sum a3x0 a3x1 2
+f3 a3x1 -1
+sum a3x0 a3x2 1
+e23 t_1 a3x2 1 2
+sum a3x0 a3x2 2
+sum a3x0 a3x3 1
+e23 u_1 a3x3 1 2
+sum a3x0 a3x3 2
+sum a3x2 a3x4 1
+e23 u_1 a3x4 1 2
+sum a3x2 a3x4 2
+f3 a3x5 1
+sum a3x0 a3x5 1
+sum y_1 a3x5 1
+t3 a3x5 -1
+sum y_1 a3x5 1
+t3 a3x5 1
+sum a3x0 a3x5 1
+t3 a3x5 -1
+sum y_1 a3x5 2
+t3 a3x5 1
+sum a3x0 a3x5 1
+sum y_1 a3x5 2
+f3 a3x5 -1
+sum a3x2 a3x6 1
+sum a3x4 a3x6 2
+sum a3x5 a3x6 1
+sum a3x2 a3x7 1
+sum a3x3 a3x7 1
+sum a3x2 a3x8 1
+sum a3x3 a3x8 2
+sum a3x4 a3x8 1
+z3 a3x5 2
+t3 a3x5 1
+z3 a3x8 1
+t3 a3x8 -1
+z3 a3x7 1
+t3 a3x7 -1
+z3 a3x6 1
+t3 a3x6 -1
+sum a3x8 a3x1 2
+t3 a3x1 1
+sum a3x8 a3x1 2
+t3 a3x1 -1
+sum a3x8 a3x1 2
+f3 a3x1 -1
+sum a3x7 a3x1 2
+t3 a3x1 1
+sum a3x7 a3x1 2
+t3 a3x1 -1
+sum a3x7 a3x1 2
+f3 a3x1 1
+sum a3x6 a3x1 2
+t3 a3x1 1
+sum a3x6 a3x1 2
+t3 a3x1 -1
+sum a3x6 a3x1 2
+sum a3x4 a3x8 2
+sum a3x3 a3x8 1
+sum a3x2 a3x8 2
+sum a3x3 a3x7 2
+sum a3x2 a3x7 2
+sum a3x5 a3x6 2
+sum a3x4 a3x6 1
+sum a3x2 a3x6 2
+f3 a3x5 1
+sum y_1 a3x5 1
+sum a3x0 a3x5 2
+t3 a3x5 -1
+sum y_1 a3x5 1
+t3 a3x5 1
+sum a3x0 a3x5 2
+t3 a3x5 -1
+sum y_1 a3x5 2
+t3 a3x5 1
+sum y_1 a3x5 2
+sum a3x0 a3x5 2
+f3 a3x5 -1
+sum a3x2 a3x4 1
+e23 u_1 a3x4 1 2
+sum a3x2 a3x4 2
+sum a3x0 a3x3 1
+e23 u_1 a3x3 1 2
+sum a3x0 a3x3 2
+sum a3x0 a3x2 1
+e23 t_1 a3x2 1 2
+sum a3x0 a3x2 2
+e32 a3x0 1 a2x0
+sum a3x0 a3x1 1
+e32 a3x1 0 fa12
+cx a2x0 fa12
+x fa12
+sum a3x0 a3x1 2
+sum a3x0 a3x1 2
+e32 a3x1 0 fa11
+cx a2x0 fa11
+x fa11
+sum a3x0 a3x1 1
+sum a3x0 a3x1 0
+e32 a3x1 0 fa10
+cx a2x0 fa10
+x fa10
+sum a3x0 a3x1 0
+cx fa11 fa10
+cx a2x0 fa10
+e23 fa10 a3x1 1 2
+e23 fa10 a3x1 0 1
+cx a2x0 fa10
+cx fa11 fa10
+e23 fa11 a3x1 0 1
+e32 a3x0 1 a2x0
+e23 fa12 a3x0 0 1
+e23 fa12 a3x0 1 2
+e23 fa11 a3x0 0 1
+e23 fa11 a3x0 1 2
+e23 fa10 a3x0 0 1
+h fa12
+cx fa10 fa12
+h fa12
+h fa12
+cx s_1 fa12
+h fa12
+h fa11
+cx s_1 fa11
+h fa11
+h fa10
+cx s_1 fa10
+h fa10
+h fa12
+ccx s_1 fa11 fa12
+h fa12
+cx fa12 fa11
+ccx s_1 fa11 fa12
+cx fa12 fa11
+phase fa00 -0.080000000000000016 0
+phase fa01 -0.080000000000000016 0
+phase fa02 -0.080000000000000016 0
+phase fa10 0.080000000000000016 0
+phase fa11 0.080000000000000016 0
+phase fa12 0.080000000000000016 0

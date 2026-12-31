@@ -47,3 +47,10 @@ def test_lattice():
     assert (a[2], b[2]) == ((102000, 0), (54000, 0))
     c = rs.lattice("qubit", "Sigma(216x3)", batches={"kinetic": 2})
     assert c[3][0] - a[3][0] == rs.qubit("kinetic", "Sigma(216x3)")["layers"]
+
+
+@pytest.mark.parametrize("kind,name", list(sc.CHOSEN["qubit"]))
+def test_load(kind, name):
+    """the small reader for the QASM files, at an angle that is not the one of the check"""
+    C = sc.load("qubit", kind, name, 0.31)
+    assert rs.verify("qubit", kind, name, C, 0.31)[0] < 1e-12

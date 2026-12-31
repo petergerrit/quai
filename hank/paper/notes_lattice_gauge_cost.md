@@ -397,11 +397,16 @@ All parts in one circuit with shared helper wires: kinetic steps, loop (multipli
 | Q8, open plaquette, 4 sites, qubits | 286720 | 1e-14 | 2e-15 | 0.0379, 0.0189, 0.0094, 0.0047 |
 | Delta(27), 2 sites, 2 links, qubits | 14580 | 1e-14 | 3e-15 | 0.0398, 0.0199, 0.0099, 0.0050 |
 | Delta(27), the same, mixed | 14580 | 1e-14 | 3e-15 | the same |
-| Sigma(36x3), 2 sites, 2 links, mixed | 233280 | 8e-15 | 3e-15 | 0.0346, 0.0173, 0.0086, 0.0043 |
+| Delta(27), compact circuits, qubits and mixed | 14580 | 1e-14 | 3e-15 | the same |
+| Delta(54), 2 sites, 2 links, qubits / mixed | 58320 | 3e-14 / 1e-14 | 3e-15 | 0.0361, 0.0180, 0.0090, 0.0045 |
+| Sigma(36x3), the same, qubits / mixed | 233280 | 4e-14 / 8e-15 | 3e-15 | 0.0346, 0.0173, 0.0086, 0.0043 |
+| Sigma(72x3), the same, qubits / mixed | 933120 | 6e-14 / 1e-14 | 4e-15 | 0.0447, 0.0223, 0.0111, 0.0056 |
+| Sigma(216x3), compact circuits, qubits / mixed | 8398080 | 7e-14 / 1e-14 | 4e-15 | 0.0338, 0.0169, 0.0084, 0.0042 |
 
 - Random states over all links at half filling. The circuits are read back from the files. The error halves with the step, so the pieces add up to the intended H, with consistent signs and link directions.
 - The counts of the assembled circuits equal the sum of the parts used in the cost model.
-- Not covered: Wilson fermions, pure qutrits, and the three groups Delta(54), Sigma(72x3), Sigma(216x3) as a whole step (their parts are checked one by one).
+- "Compact": kinetic step and trace gate from `circuits/compact`. The standard circuits of Sigma(216x3) need too many wires for the simulator (69 qubits; 87 bits of index for the mixed one).
+- All five SU(3) groups are covered on qubits and on qutrits with qubits. Not covered as a whole step: Wilson fermions, pure qutrits, BT and BO (their parts are checked one by one).
 
 ## Fewer helper wires, and wires against depth (2026-12-31, `experiments/schedule.py`, files in `circuits/compact`)
 

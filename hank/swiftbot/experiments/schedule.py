@@ -12,6 +12,7 @@ time to erase. The new circuit is written out in gates and goes through the same
 import heapq
 import itertools
 import json
+import math
 import pathlib
 import sys
 
@@ -374,6 +375,29 @@ def write(what, kind, name):
 def compact(what, name):
     """{kind: resources} of the circuits in circuits/compact"""
     return {kind: json.loads(path_of(what, kind, g).with_suffix(".json").read_text()) for kind, g in CHOSEN[what] if g == name}
+
+
+def load(what, kind, name, x):
+    """the circuit of a file in circuits/compact with its parameter set to x"""
+    path = path_of(what, kind, name)
+    if what == "mixed": return mx.read(path, x)
+    from swiftbot.experiments.qasm import PHASE
+    lines = [w.strip().rstrip(";") for w in path.read_text().splitlines()]
+    start = lines.index("{")
+    wires = [w.removeprefix("anc_") for w in lines[start - 1].split()[-1].split(",")]
+    C = hc.Circuit(wires); C.data, C.dim = kn.bits(name), dict.fromkeys(wires, 2)
+
+    def number(t):                                                                # a*pi/b, slope*parameter or a plain number
+        a, _, b = t.partition("*")
+        if not b: return float(a)
+        return float(a) * math.pi / float(b[3:]) if b[:3] == "pi/" else float(a) * x
+    for line in lines[start + 1:lines.index("}")]:
+        op, args = line.split()
+        ws = [w.removeprefix("anc_") for w in args.split(",")]
+        if op in PHASE: C.g.append(("phase", ws[0], PHASE[op]))
+        elif "(" in op: C.g.append(("rz" if op[:2] == "rz" else "phase", ws[0], number(op[op.index("(") + 1:-1])))
+        else: C.g.append((op, *ws))
+    return C
 
 
 def weight(n, price=8):
