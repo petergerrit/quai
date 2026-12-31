@@ -2,6 +2,7 @@
 
     python -m swiftbot.experiments.switch_blowup FILE.npz      (end and goal of switch_path)
     python -m swiftbot.experiments.switch_blowup FILE.npz start (the Sigma(168) end, also singular: 107 flat directions)
+    python -m swiftbot.experiments.switch_blowup FILE.npz first [TOP] (the same end, from the point the walk itself reached in its first step; TOP = its largest step, 0.05 for the fine walks)
     python -m swiftbot.experiments.switch_blowup test [SEED]   (random direction, outward)
 
 Write x = goal + s d. The residual is exactly quadratic, r = s J0 d + s^2 Q(d), so pure codes at
@@ -70,13 +71,23 @@ def main() -> None:
         # the logical phase must make T covariant exactly, as in switch_path after alignment
         goal = S.coords(T)
     else:
-        z, start = np.load(sys.argv[1]), sys.argv[-1] == "start"
+        z, first_step = np.load(sys.argv[1]), len(sys.argv) > 2 and sys.argv[2] == "first"
+        start = first_step or sys.argv[-1] == "start"
         T = z["start" if start else "goal"]
         goal = S.coords(T)
         if start:                                             # first step of the walk, made short
             goal, _, Q0, _ = correct(S, goal)
             far = Q0 @ (Q0.T @ (S.coords(z["goal"]) - goal))
-            near, e, Q1, _ = correct(S, goal + 0.03 * far / np.linalg.norm(far), 30)
+            if first_step:                                    # same rule as in switch_path.main
+                h, move, to = min(0.1, float(sys.argv[3]) if len(sys.argv) > 3 else 0.05), np.linalg.norm(far), S.coords(z["goal"])
+                while True:
+                    near, e, Q1, _ = correct(S, goal + far * min(h / move, 1))
+                    if e < 1e-11 and np.linalg.norm(near - goal) < 3 * h and np.linalg.norm(to - near) < np.linalg.norm(to - goal):
+                        break
+                    h /= 2
+                print(f"first step of the walk repeated, step length {h:.4f}")
+            else:
+                near, e, Q1, _ = correct(S, goal + 0.03 * far / np.linalg.norm(far), 30)
             print(f"start: {Q0.shape[1]} flat; point at {np.linalg.norm(near - goal):.4f}: {Q1.shape[1]} flat, error {e:.0e}")
     print(f"goal lies in the symmetric space to {np.abs(S.full(goal) - T).max():.0e}, purity {np.abs(residual(S.full(goal))).max():.0e}")
     B = Blowup(S, goal)

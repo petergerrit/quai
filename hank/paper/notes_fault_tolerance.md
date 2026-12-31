@@ -200,8 +200,9 @@ mix, `switch_path.py`; g covariance checked for X, Z, F, S).
   Four walks (seeds 0, 5, 6, 7) repeated with steps of at most 0.05 instead of 0.3 (LQ 1454428) end at the same place, 0.026-0.028 from the CSS code, and are carried to s = 0 as well: errors at most 5e-13, 86 flat
   directions throughout. The largest correction (0.17-0.40 of the step) is always on the first step, where the walk leaves the singular start; the tangent cosine is lowest there too (0.77-0.88), except for seed 5
   (0.84 near the end). No sign of a jump between branches. The blow-up test at the start passes for all four
-  alignments: from a pure code 0.025-0.029 away, reached by a short step in the direction of the walk, down to s = 0 with errors at most 9e-13 and 86 flat directions throughout (107 at the start itself). Not checked: that this
-  point lies on the same branch as the walk's own first step. Floating-point evidence, not a proof.
+  alignments: from a pure code 0.025-0.029 away, reached by a short step in the direction of the walk, down to s = 0 with errors at most 9e-13 and 86 flat directions throughout (107 at the start itself). The point the
+  walk itself reached in its first step (recomputed with the same rule and step size, 0.041-0.048 away; the walk did not store it) goes down to s = 0 in the same way for all four (LQ 1457023, `switch_blowup.py FILE first`):
+  errors at most 9e-13, 86 flat directions at every one of 13 points, change of direction at most 0.015 per step. So the start, the walk and the CSS code are joined by one path, as far as steps of this size can show. Floating-point evidence, not a proof.
 - **2.A7 and Sigma(168x4)**: Sigma(168x4) is a subgroup of 2.A7 (explicit unitary, all 336 elements matched to 3e-14), so one code serves both.
   Two Steane blocks form a ((7,4,3))_4 code with transversal two-qubit Clifford group and block-to-block CNOT, pure, with conj(g) on all sites. Pure 2.A7 codes
   exist on the same 0+7 mix and on 4+3 (found within two starts each). The two groups share an A6 of order 360, which cuts the path problem to 422 real unknowns
