@@ -196,8 +196,10 @@ mix, `switch_path.py`; g covariance checked for X, Z, F, S).
   unitaries). So the code can be deformed; whether the family reaches the CSS code is being computed (LQ, eight alignments).
 - The walk (`switch_path.py`) comes within 0.03 of the CSS code and then slows down, because the CSS code is a singular point: 962 flat directions there against 86
   along the way. `switch_blowup.py` treats this: with x = goal + s d the equations for d stay regular at s = 0. Test: branches with
-  86 flat directions do leave the CSS code. All eight walks from Sigma(168) have been carried to s = 0 this way (errors below 3e-14, 86 flat directions throughout). The start is singular too (107 flat directions) and passes the same test (one alignment). Still running: four walks again with steps of
-  0.05 instead of 0.3 (LQ 1454428), to exclude a jump between branches.
+  86 flat directions do leave the CSS code. All eight walks from Sigma(168) have been carried to s = 0 this way (errors below 3e-14, 86 flat directions throughout). The start is singular too (107 flat directions) and passes the same test (one alignment).
+  Four walks (seeds 0, 5, 6, 7) repeated with steps of at most 0.05 instead of 0.3 (LQ 1454428) end at the same place, 0.026-0.028 from the CSS code, and are carried to s = 0 as well: errors at most 5e-13, 86 flat
+  directions throughout. The largest correction (0.17-0.40 of the step) is always on the first step, where the walk leaves the singular start; the tangent cosine is lowest there too (0.77-0.88), except for seed 5
+  (0.84 near the end). No sign of a jump between branches. The blow-up test at the start is being run for these four alignments. Floating-point evidence, not a proof.
 - **2.A7 and Sigma(168x4)**: Sigma(168x4) is a subgroup of 2.A7 (explicit unitary, all 336 elements matched to 3e-14), so one code serves both.
   Two Steane blocks form a ((7,4,3))_4 code with transversal two-qubit Clifford group and block-to-block CNOT, pure, with conj(g) on all sites. Pure 2.A7 codes
   exist on the same 0+7 mix and on 4+3 (found within two starts each). The two groups share an A6 of order 360, which cuts the path problem to 422 real unknowns
