@@ -46,7 +46,7 @@ def lattice_tables():
         if g[0] in "QB": continue
         m = lc.mixed_gates(g)
         rows.append([TEX[g]] + [" / ".join(map(str, m[k])) for k in ("multiply", "kinetic", "trace", "hopping")])
-    write("tab_lgt_circuits_qutrit.tex", "qutrit-qubit circuits: T_(3) / T with Toffoli = 7 / rotations / mixed entanglers", "lcccc",
+    write("tab_lgt_circuits_mixed.tex", "qutrit-qubit circuits: T_(3) / T with Toffoli = 7 / rotations / mixed entanglers", "lcccc",
           [r"Group & Multiplication & Kinetic step & Trace & Hopping \\"], rows)
     rows = []
     for g in lc.G:
@@ -59,9 +59,26 @@ def lattice_tables():
                 t3, t, rot, _ = lc.per_link_mixed(g, m)
                 r.append(num(lc.LINKS * (t3 + t) + lc.total(0, lc.SLOPE * rot) + lc.LINKS * rot * lc.CONST))
         rows.append(r)
-    write("tab_lgt_totals.tex", "non-Clifford gates, d=3, 10^3 sites, 50 steps, total synthesis error 1e-8; qutrit columns count T_(3) as T and leave out mixed entanglers",
+    write("tab_lgt_totals.tex", "non-Clifford gates, d=3, 10^3 sites, 50 steps, total synthesis error 1e-8; mixed = qutrits and qubits: T_(3) counted as T, mixed entanglers left out",
           "l" + "ccc" * 3, [" & " + " & ".join(rf"\multicolumn{{3}}{{c}}{{{x}}}" for x in ("Pure gauge", "Staggered", "Wilson")) + r" \\",
-                            "Group" + " & Published & Qubit & Qutrit" * 3 + r" \\"], rows)
+                            "Group" + " & Published & Qubit & Mixed" * 3 + r" \\"], rows)
+
+
+    rows, short = [], ("multiply", "kinetic", "trace", "hopping")
+    for g in TEX:
+        if g[0] not in "QB": rows.append([TEX[g]] + [f"{lc.pure_gates(g)[k][0]} / {sum(lc.pure_gates(g)[k][1:])}" for k in short])
+    write("tab_lgt_circuits_pure.tex", "pure qutrit circuits: T_(3) / one-qutrit gates to synthesise", "lcccc",
+          [r"Group & Multiplication & Kinetic step & Trace & Hopping \\"], rows)
+    rows = []
+    for g in TEX:
+        if g[0] in "QB": continue
+        r = [TEX[g]]
+        for m in (None, "S"):
+            r += [num(lc.total(*lc.per_link(g, m, True))), num(lc.total_mixed(g, m))] + [num(lc.total_pure(g, m, h)) for h in ("U_S", "T_(3)", "R")]
+        rows.append(r)
+    write("tab_lgt_qutrit.tex", "total non-Clifford gates, new circuits; pure qutrit by synthesis gate: U_S and T_(3) at the counting law (extrapolated, no algorithm), R with a known algorithm; mixed entanglers left out",
+          "l" + "ccccc" * 2, [" & " + " & ".join(rf"\multicolumn{{5}}{{c}}{{{x}}}" for x in ("Pure gauge", "Staggered")) + r" \\",
+                              "Group" + r" & Qubit & Mixed & Qutrit, $U_S$ & Qutrit, $T_{(3)}$ & Qutrit, $R$" * 2 + r" \\"], rows)
 
 
 def main() -> None:

@@ -559,7 +559,10 @@ def check_multiply(name, pairs=200000, C=None):
 
 
 def hamiltonian(name):
-    els, _ = elements(name)
+    return hamiltonian_of(elements(name)[0])
+
+
+def hamiltonian_of(els):
     tr = np.trace(els, axis1=1, axis2=2).real
     gamma = np.flatnonzero(abs(tr - max(tr[tr < 2.99])) < 1e-9)
     H = len(gamma) * np.eye(len(els))

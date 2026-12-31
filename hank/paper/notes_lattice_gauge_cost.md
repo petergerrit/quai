@@ -21,7 +21,7 @@ Total non-Clifford gates, published T-only over T plus one new gate (above 1 is 
   Hadamards. (The other 24 were not classified.) Trace, kinetic and hopping rotations have generic angles.
 - **The old claim that P(2pi/9) is the better gate for lattice gauge theory does not survive at this level.**
 
-## Qutrits: new circuits (`experiments/mixed.py`, files in `circuits/mixed`)
+## Mixed qutrit-qubit circuits (`experiments/mixed.py`, files in `circuits/mixed`)
 
 Registers with p, q, r, y on qutrits and s, t, u on qubits; all four gates for the five SU(3) groups. Cost model of arXiv:2611.08161: Clifford gates and the qutrit SUM are free,
 T_(3) = diag(1, zeta, zeta^-1), zeta = e^(2 pi i/9). Each file is read back, simulated and compared with the exact operator (error at most 3e-14); the multiplication on all pairs.
@@ -46,7 +46,7 @@ Why so short:
 
 Total non-Clifford gates, all new circuits on both sides, T_(3) and T counted the same, entanglers separate:
 
-| | pure: qutrit / qubit | staggered | Wilson | improved pure | entanglers, pure | break-even, pure |
+| | pure: mixed / qubit | staggered | Wilson | improved pure | entanglers, pure | break-even, pure |
 |---|---|---|---|---|---|---|
 | Delta(27) | 5.0e7 / 2.0e8 (4.0x) | 1.3e8 / 3.8e8 (2.9x) | 3.8e8 / 9.1e8 (2.4x) | 1.4e8 / 6.7e8 (4.9x) | 1.8e6 | 84 T |
 | Delta(54) | 8.7e7 / 2.9e8 (3.3x) | 1.7e8 / 4.6e8 (2.7x) | 4.4e8 / 1.0e9 (2.3x) | 2.3e8 / 8.9e8 (3.8x) | 3.9e6 | 51 T |
@@ -57,12 +57,49 @@ Total non-Clifford gates, all new circuits on both sides, T_(3) and T counted th
 Break-even: the cost of one mixed entangler, in T, at which the qubit version is as cheap. Over all cases it is between 35 T and 119 T.
 
 **What this means for the gate-set paper.**
-- The best Sigma(216x3) option is again qutrit-qubit, 4.0e8. The old statement (T_(3) and U_S, 1.2e10, against 2.1e10 for qubits) described the published circuits and is replaced.
-- **U_S no longer has a use here:** no two-level qutrit rotation is left. T_(3) is used exactly, for arithmetic. All remaining rotations are single-qubit ones with free angles, and a better qubit
+- Mixed qutrit-qubit for Sigma(216x3): 4.0e8; see the next section for pure qutrits. The old statement (T_(3) and U_S, 1.2e10, against 2.1e10 for qubits) described the published circuits and is replaced.
+- **U_S has no use in the mixed circuits:** no two-level qutrit rotation is left. T_(3) is used exactly, for arithmetic. All remaining rotations are single-qubit ones with free angles, and a better qubit
   gate for them (T24) gains 1.3 to 1.8 on top.
 - The application asks for exact arithmetic gates (T_(3), Toffoli) and one good gate for generic angles. Q_T describes only the second.
 - Open assumptions: T_(3) and T cost the same; the entanglers have an exact fault-tolerant implementation. Neither is settled in the literature we know.
 - T24 numbers continue counts measured at 1e-2..1e-4 to 1e-16, as before.
+
+## Pure qutrit circuits (`experiments/pure_qutrit.py`, files in `circuits/pure_qutrit`)
+
+Every wire is a qutrit, so there is one code and there are no mixed entanglers. All four gates, all five SU(3) groups; every file read back, simulated and compared with the exact operator (error at most 6e-12;
+the multiplication on all pairs). Entries: T_(3) / one-qutrit gates that must be synthesised.
+
+| | multiply | kinetic step | trace | hopping | qutrits (largest circuit) |
+|---|---|---|---|---|---|
+| Delta(27) | 4 / 0 | 38 / 1 | 30 / 1 | 386 / 3 | 27 |
+| Delta(54) | 26 / 0 | 82 / 4 | 50 / 2 | 418 / 3 | 28 |
+| Sigma(36x3) | 48 / 0 | 128 / 6 | 76 / 2 | 446 / 3 | 29 |
+| Sigma(72x3) | 70 / 0 | 178 / 6 | 84 / 2 | 472 / 3 | 30 |
+| Sigma(216x3) | 90 / 0 | 364 / 11 | 170 / 5 | 490 / 3 | 36 |
+
+Why it works:
+- Digits x = Z^s V_j^f D0^[y], V_j = D0^j V D0^-j: conjugation with D0 shifts j, and the coefficients of the shears are linear in j and F = (-1)^s f. A literal translation of the bits t, u would be much worse.
+- Bits a, b: a b = 2(a+b)^2 + (a+b), 3 T_(3). A CNOT is not free on bits stored in qutrits (6 T_(3)); a two-level Hadamard contains sqrt(1/2) and is never exact, so it is synthesised.
+- A synthesised diagonal gate has two free angles, so the eigenvalue classes need half as many gates as on qubits.
+- Trace: x is conjugated to V^f Z^s or D0^[y] Z^s first; then the trace depends on one trit.
+- Hopping: a site's eight colour states fit in two qutrits, and the link acts on them by the same exact circuit as in the kinetic step: no synthesis for the group element (22 qubit rotations before), 3 for the hop.
+
+Total non-Clifford gates, pure gauge / staggered:
+
+| | qubit | mixed (entanglers extra) | pure qutrit, U_S | pure qutrit, T_(3) only | pure qutrit, R by known algorithm |
+|---|---|---|---|---|---|
+| Delta(27) | 2.0e8 / 3.8e8 | 5.0e7 / 1.3e8 | 3.2e7 / 1.3e8 | 5.6e7 / 1.9e8 | 1.0e8 / 6.3e8 |
+| Delta(54) | 2.9e8 / 4.6e8 | 8.7e7 / 1.7e8 | 9.9e7 / 2.0e8 | 1.7e8 / 3.2e8 | 5.2e8 / 1.1e9 |
+| Sigma(36x3) | 4.0e8 / 6.6e8 | 1.1e8 / 2.7e8 | 1.5e8 / 2.5e8 | 2.5e8 / 4.0e8 | 8.5e8 / 1.4e9 |
+| Sigma(72x3) | 6.2e8 / 1.0e9 | 1.4e8 / 3.8e8 | 1.8e8 / 2.8e8 | 2.8e8 / 4.3e8 | 8.8e8 / 1.4e9 |
+| Sigma(216x3) | 1.1e9 / 1.7e9 | 4.0e8 / 6.5e8 | 3.2e8 / 4.3e8 | 5.2e8 / 6.8e8 | 1.5e9 / 2.1e9 |
+
+**The answer depends on synthesis.**
+- U_S and T_(3) columns: number of gates from the counting law, extrapolated to about 4e-15. No algorithm is known that finds such words at this precision. The qubit column uses a known method.
+- With a known algorithm (R, 3.2 + 5.139 log3(1/eps) per two-level rotation; two per diagonal gate, six per other gate, an upper bound), pure qutrits beat qubits only for Delta(27) pure gauge and are
+  0.5 to 0.8 times as good otherwise. Like for like at the counting-law level: qubits with T24 need 8.7e8 for Sigma(216x3) pure gauge, qutrits with U_S 3.2e8.
+- So for qutrits a good generic gate matters: U_S instead of T_(3) saves 1.6x (Sigma(216x3)), and a synthesis algorithm for it is the missing piece.
+- All columns count T, T_(3), U_S and R as equal, which is an assumption. The Wilson case was not done for pure qutrits (the spin components need their own encoding).
 
 ## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)
 

@@ -1,0 +1,1914 @@
+# Sigma(72x3) hopping: exp(-i theta (psi_a^dag U(g) psi_b + h.c.)); a site is (k, c), see README
+# 472 T_(3), 0 diagonal and 3 other one-qutrit gates to synthesise
+parameter theta
+wire p 3 data
+wire q 3 data
+wire r 3 data
+wire s 3 data
+wire f 3 data
+wire j 3 data
+wire ka 3 data
+wire ca 3 data
+wire kb 3 data
+wire cb 3 data
+wire chi 3 borrowed
+wire x0 3 ancilla
+wire x1 3 ancilla
+wire x2 3 ancilla
+wire x3 3 ancilla
+wire x4 3 ancilla
+wire x5 3 ancilla
+wire x6 3 ancilla
+wire x7 3 ancilla
+wire x8 3 ancilla
+wire x9 3 ancilla
+wire x10 3 ancilla
+wire x11 3 ancilla
+wire x12 3 ancilla
+wire x13 3 ancilla
+wire x14 3 ancilla
+wire x15 3 ancilla
+wire x16 3 ancilla
+wire x17 3 ancilla
+wire x18 3 ancilla
+sum s f 1
+f3 x0 1
+sum x0 f 1
+t3 f 1
+sum x0 f 1
+t3 f -1
+sum x0 f 1
+t3 x0 1
+z3 x0 2
+f3 x0 -1
+sum f x0 1
+sum s f 2
+sum f x1 1
+sum x0 x1 1
+sum s x2 1
+sum x0 x2 2
+f3 x3 1
+sum kb x3 1
+sum x1 x3 1
+t3 x3 -1
+sum x1 x3 1
+t3 x3 1
+sum kb x3 1
+t3 x3 -1
+sum x1 x3 2
+t3 x3 1
+sum kb x3 1
+sum x1 x3 2
+f3 x3 -1
+f3 x4 1
+sum kb x4 1
+sum j x4 1
+t3 x4 -1
+sum j x4 1
+t3 x4 1
+sum kb x4 1
+t3 x4 -1
+sum j x4 2
+t3 x4 1
+sum kb x4 1
+sum j x4 2
+f3 x4 -1
+f3 x5 1
+sum kb x5 1
+sum x2 x5 1
+t3 x5 -1
+sum x2 x5 1
+t3 x5 1
+sum kb x5 1
+t3 x5 -1
+sum x2 x5 2
+t3 x5 1
+sum kb x5 1
+sum x2 x5 2
+f3 x5 -1
+sum x3 x6 1
+sum x4 x6 2
+sum x5 x6 1
+sum x3 x7 1
+sum x5 x7 2
+sum x3 x8 1
+sum x4 x8 1
+sum x5 x8 1
+sum x6 cb 1
+t3 cb 1
+sum x6 cb 1
+t3 cb -1
+sum x6 cb 1
+f3 cb -1
+sum x7 cb 1
+t3 cb 1
+sum x7 cb 1
+t3 cb -1
+sum x7 cb 1
+f3 cb 1
+sum x8 cb 1
+t3 cb 1
+sum x8 cb 1
+t3 cb -1
+sum x8 cb 1
+f3 cb -1
+neg x5
+sum x5 cb 1
+t3 cb 1
+sum x5 cb 1
+t3 cb -1
+sum x5 cb 1
+neg x5
+f3 cb 1
+t3 x6 1
+z3 x6 2
+t3 x8 1
+z3 x8 2
+t3 x3 1
+z3 x3 2
+t3 x5 -1
+z3 x5 1
+t3 x5 -1
+z3 x5 1
+sum x5 x8 2
+sum x4 x8 2
+sum x3 x8 2
+sum x5 x7 1
+sum x3 x7 2
+sum x5 x6 2
+sum x4 x6 1
+sum x3 x6 2
+f3 x5 1
+sum x2 x5 1
+sum kb x5 2
+t3 x5 -1
+sum x2 x5 1
+t3 x5 1
+sum kb x5 2
+t3 x5 -1
+sum x2 x5 2
+t3 x5 1
+sum x2 x5 2
+sum kb x5 2
+f3 x5 -1
+f3 x4 1
+sum j x4 1
+sum kb x4 2
+t3 x4 -1
+sum j x4 1
+t3 x4 1
+sum kb x4 2
+t3 x4 -1
+sum j x4 2
+t3 x4 1
+sum j x4 2
+sum kb x4 2
+f3 x4 -1
+f3 x3 1
+sum x1 x3 1
+sum kb x3 2
+t3 x3 -1
+sum x1 x3 1
+t3 x3 1
+sum kb x3 2
+t3 x3 -1
+sum x1 x3 2
+t3 x3 1
+sum x1 x3 2
+sum kb x3 2
+f3 x3 -1
+sum x0 x2 1
+sum s x2 2
+sum x0 x1 2
+sum f x1 2
+sum s f 1
+sum f x0 2
+f3 x0 1
+z3 x0 1
+t3 x0 -1
+sum x0 f 2
+t3 f 1
+sum x0 f 2
+t3 f -1
+sum x0 f 2
+f3 x0 -1
+sum s f 2
+f3 x0 1
+sum x0 kb 2
+t3 kb 1
+sum x0 kb 2
+t3 kb -1
+sum x0 kb 2
+t3 x0 -1
+z3 x0 1
+f3 x0 -1
+f3 x1 1
+sum x0 x1 1
+sum r x1 1
+t3 x1 -1
+sum r x1 1
+t3 x1 1
+sum x0 x1 1
+t3 x1 -1
+sum r x1 2
+t3 x1 1
+sum x0 x1 1
+sum r x1 2
+f3 x1 -1
+sum x1 cb 2
+f3 x1 1
+sum r x1 1
+sum x0 x1 2
+t3 x1 -1
+sum r x1 1
+t3 x1 1
+sum x0 x1 2
+t3 x1 -1
+sum r x1 2
+t3 x1 1
+sum r x1 2
+sum x0 x1 2
+f3 x1 -1
+f3 x0 1
+z3 x0 2
+t3 x0 1
+sum x0 kb 1
+t3 kb 1
+sum x0 kb 1
+t3 kb -1
+sum x0 kb 1
+f3 x0 -1
+sum q cb 1
+sum kb cb 1
+t3 cb -1
+sum kb cb 1
+t3 cb 1
+sum q cb 1
+t3 cb -1
+sum kb cb 2
+t3 cb 1
+sum q cb 1
+sum kb cb 2
+f3 kb 1
+sum p kb 2
+f3 kb -1
+f3 x0 1
+sum x0 ca 2
+t3 ca 1
+sum x0 ca 2
+t3 ca -1
+sum x0 ca 2
+t3 x0 -1
+z3 x0 1
+f3 x0 -1
+f3 x1 1
+sum ka x1 1
+sum ca x1 1
+t3 x1 -1
+sum ca x1 1
+t3 x1 1
+sum ka x1 1
+t3 x1 -1
+sum ca x1 2
+t3 x1 1
+sum ka x1 1
+sum ca x1 2
+f3 x1 -1
+f3 x2 1
+sum ka x2 1
+sum x0 x2 1
+t3 x2 -1
+sum x0 x2 1
+t3 x2 1
+sum ka x2 1
+t3 x2 -1
+sum x0 x2 2
+t3 x2 1
+sum ka x2 1
+sum x0 x2 2
+f3 x2 -1
+sum x1 x3 2
+sum x2 x3 2
+f3 x4 1
+sum ka x4 1
+sum x3 x4 1
+t3 x4 -1
+sum x3 x4 1
+t3 x4 1
+sum ka x4 1
+t3 x4 -1
+sum x3 x4 2
+t3 x4 1
+sum ka x4 1
+sum x3 x4 2
+f3 x4 -1
+f3 x5 1
+sum x5 ka 2
+t3 ka 1
+sum x5 ka 2
+t3 ka -1
+sum x5 ka 2
+t3 x5 -1
+z3 x5 1
+f3 x5 -1
+sum x5 x6 2
+sum ka x6 2
+sum x1 x6 0
+sum x2 x6 2
+sum x0 x6 2
+sum ca x6 2
+sum x4 x6 2
+sum x5 x7 2
+sum ka x7 1
+sum x1 x7 2
+sum x2 x7 2
+sum x0 x7 2
+sum ca x7 2
+sum x4 x7 2
+sum x5 x8 2
+sum ka x8 1
+sum x1 x8 1
+sum x2 x8 2
+sum x0 x8 2
+sum ca x8 2
+sum x4 x8 2
+f3 x5 1
+z3 x5 2
+t3 x5 1
+sum x5 ka 1
+t3 ka 1
+sum x5 ka 1
+t3 ka -1
+sum x5 ka 1
+f3 x5 -1
+f3 x4 1
+sum x3 x4 1
+sum ka x4 2
+t3 x4 -1
+sum x3 x4 1
+t3 x4 1
+sum ka x4 2
+t3 x4 -1
+sum x3 x4 2
+t3 x4 1
+sum x3 x4 2
+sum ka x4 2
+f3 x4 -1
+sum x2 x3 1
+sum x1 x3 1
+f3 x2 1
+sum x0 x2 1
+sum ka x2 2
+t3 x2 -1
+sum x0 x2 1
+t3 x2 1
+sum ka x2 2
+t3 x2 -1
+sum x0 x2 2
+t3 x2 1
+sum x0 x2 2
+sum ka x2 2
+f3 x2 -1
+f3 x1 1
+sum ca x1 1
+sum ka x1 2
+t3 x1 -1
+sum ca x1 1
+t3 x1 1
+sum ka x1 2
+t3 x1 -1
+sum ca x1 2
+t3 x1 1
+sum ca x1 2
+sum ka x1 2
+f3 x1 -1
+f3 x0 1
+z3 x0 2
+t3 x0 1
+sum x0 ca 1
+t3 ca 1
+sum x0 ca 1
+t3 ca -1
+sum x0 ca 1
+f3 x0 -1
+sum x6 x0 1
+sum x7 x0 1
+sum x8 x0 1
+sum x7 x1 1
+sum x8 x1 2
+f3 x2 1
+sum x2 x0 2
+t3 x0 1
+sum x2 x0 2
+t3 x0 -1
+sum x2 x0 2
+t3 x2 -1
+z3 x2 1
+f3 x2 -1
+add x3 1
+sum x2 x3 2
+f3 ca 1
+sum x0 ca 1
+sum x1 ca 1
+t3 ca 1
+sum x1 ca 1
+t3 ca -1
+sum x0 ca 1
+t3 ca 1
+sum x1 ca 2
+t3 ca -1
+sum x0 ca 1
+sum x1 ca 2
+f3 ca -1
+sum x3 x6 1
+f3 ca 1
+sum ca x6 2
+t3 x6 1
+sum ca x6 2
+t3 x6 -1
+sum ca x6 2
+t3 ca -1
+z3 ca 1
+f3 ca -1
+sum x6 ca 2
+sum x3 x6 2
+sum x2 x3 1
+add x3 2
+f3 x2 1
+z3 x2 2
+t3 x2 1
+sum x2 x0 1
+t3 x0 1
+sum x2 x0 1
+t3 x0 -1
+sum x2 x0 1
+f3 x2 -1
+sum x8 x1 1
+sum x7 x1 2
+sum x0 ka 2
+sum x6 x0 2
+sum x7 x0 2
+sum x8 x0 2
+f3 x0 1
+sum x0 cb 2
+t3 cb 1
+sum x0 cb 2
+t3 cb -1
+sum x0 cb 2
+t3 x0 -1
+z3 x0 1
+f3 x0 -1
+f3 x1 1
+sum kb x1 1
+sum cb x1 1
+t3 x1 -1
+sum cb x1 1
+t3 x1 1
+sum kb x1 1
+t3 x1 -1
+sum cb x1 2
+t3 x1 1
+sum kb x1 1
+sum cb x1 2
+f3 x1 -1
+f3 x2 1
+sum kb x2 1
+sum x0 x2 1
+t3 x2 -1
+sum x0 x2 1
+t3 x2 1
+sum kb x2 1
+t3 x2 -1
+sum x0 x2 2
+t3 x2 1
+sum kb x2 1
+sum x0 x2 2
+f3 x2 -1
+sum x1 x3 2
+sum x2 x3 2
+f3 x4 1
+sum kb x4 1
+sum x3 x4 1
+t3 x4 -1
+sum x3 x4 1
+t3 x4 1
+sum kb x4 1
+t3 x4 -1
+sum x3 x4 2
+t3 x4 1
+sum kb x4 1
+sum x3 x4 2
+f3 x4 -1
+f3 x5 1
+sum x5 kb 2
+t3 kb 1
+sum x5 kb 2
+t3 kb -1
+sum x5 kb 2
+t3 x5 -1
+z3 x5 1
+f3 x5 -1
+sum x5 x9 2
+sum kb x9 2
+sum x1 x9 0
+sum x2 x9 2
+sum x0 x9 2
+sum cb x9 2
+sum x4 x9 2
+sum x5 x10 2
+sum kb x10 1
+sum x1 x10 2
+sum x2 x10 2
+sum x0 x10 2
+sum cb x10 2
+sum x4 x10 2
+sum x5 x11 2
+sum kb x11 1
+sum x1 x11 1
+sum x2 x11 2
+sum x0 x11 2
+sum cb x11 2
+sum x4 x11 2
+f3 x5 1
+z3 x5 2
+t3 x5 1
+sum x5 kb 1
+t3 kb 1
+sum x5 kb 1
+t3 kb -1
+sum x5 kb 1
+f3 x5 -1
+f3 x4 1
+sum x3 x4 1
+sum kb x4 2
+t3 x4 -1
+sum x3 x4 1
+t3 x4 1
+sum kb x4 2
+t3 x4 -1
+sum x3 x4 2
+t3 x4 1
+sum x3 x4 2
+sum kb x4 2
+f3 x4 -1
+sum x2 x3 1
+sum x1 x3 1
+f3 x2 1
+sum x0 x2 1
+sum kb x2 2
+t3 x2 -1
+sum x0 x2 1
+t3 x2 1
+sum kb x2 2
+t3 x2 -1
+sum x0 x2 2
+t3 x2 1
+sum x0 x2 2
+sum kb x2 2
+f3 x2 -1
+f3 x1 1
+sum cb x1 1
+sum kb x1 2
+t3 x1 -1
+sum cb x1 1
+t3 x1 1
+sum kb x1 2
+t3 x1 -1
+sum cb x1 2
+t3 x1 1
+sum cb x1 2
+sum kb x1 2
+f3 x1 -1
+f3 x0 1
+z3 x0 2
+t3 x0 1
+sum x0 cb 1
+t3 cb 1
+sum x0 cb 1
+t3 cb -1
+sum x0 cb 1
+f3 x0 -1
+sum x9 x0 1
+sum x10 x0 1
+sum x11 x0 1
+sum x10 x1 1
+sum x11 x1 2
+f3 x2 1
+sum x2 x0 2
+t3 x0 1
+sum x2 x0 2
+t3 x0 -1
+sum x2 x0 2
+t3 x2 -1
+z3 x2 1
+f3 x2 -1
+add x3 1
+sum x2 x3 2
+f3 cb 1
+sum x0 cb 1
+sum x1 cb 1
+t3 cb 1
+sum x1 cb 1
+t3 cb -1
+sum x0 cb 1
+t3 cb 1
+sum x1 cb 2
+t3 cb -1
+sum x0 cb 1
+sum x1 cb 2
+f3 cb -1
+sum x3 x9 1
+f3 cb 1
+sum cb x9 2
+t3 x9 1
+sum cb x9 2
+t3 x9 -1
+sum cb x9 2
+t3 cb -1
+z3 cb 1
+f3 cb -1
+sum x9 cb 2
+sum x3 x9 2
+sum x2 x3 1
+add x3 2
+f3 x2 1
+z3 x2 2
+t3 x2 1
+sum x2 x0 1
+t3 x0 1
+sum x2 x0 1
+t3 x0 -1
+sum x2 x0 1
+f3 x2 -1
+sum x11 x1 1
+sum x10 x1 2
+sum x0 kb 2
+sum x9 x0 2
+sum x10 x0 2
+sum x11 x0 2
+add x0 1
+sum x7 x0 2
+sum x6 x8 1
+f3 x1 1
+sum x1 x8 1
+t3 x8 1
+sum x1 x8 1
+t3 x8 -1
+sum x1 x8 1
+t3 x1 1
+z3 x1 2
+f3 x1 -1
+sum x8 x1 1
+sum x6 x8 2
+sum x1 x0 1
+f3 x2 1
+sum x2 x0 1
+t3 x0 1
+sum x2 x0 1
+t3 x0 -1
+sum x2 x0 1
+t3 x2 1
+z3 x2 2
+f3 x2 -1
+sum x0 x2 1
+sum x1 x0 2
+add x3 1
+sum x10 x3 2
+sum x9 x11 1
+f3 x4 1
+sum x4 x11 1
+t3 x11 1
+sum x4 x11 1
+t3 x11 -1
+sum x4 x11 1
+t3 x4 1
+z3 x4 2
+f3 x4 -1
+sum x11 x4 1
+sum x9 x11 2
+sum x4 x3 1
+f3 x5 1
+sum x5 x3 1
+t3 x3 1
+sum x5 x3 1
+t3 x3 -1
+sum x5 x3 1
+t3 x5 1
+z3 x5 2
+f3 x5 -1
+sum x3 x5 1
+sum x4 x3 2
+sum x7 x8 1
+f3 x12 1
+sum x12 x8 1
+t3 x8 1
+sum x12 x8 1
+t3 x8 -1
+sum x12 x8 1
+t3 x12 1
+z3 x12 2
+f3 x12 -1
+sum x8 x12 1
+sum x7 x8 2
+sum x7 x12 1
+sum x8 x12 1
+sum x12 x9 1
+f3 x13 1
+sum x13 x9 1
+t3 x9 1
+sum x13 x9 1
+t3 x9 -1
+sum x13 x9 1
+t3 x13 1
+z3 x13 2
+f3 x13 -1
+sum x9 x13 1
+sum x12 x9 2
+sum x8 x10 1
+f3 x14 1
+sum x14 x10 1
+t3 x10 1
+sum x14 x10 1
+t3 x10 -1
+sum x14 x10 1
+t3 x14 1
+z3 x14 2
+f3 x14 -1
+sum x10 x14 1
+sum x8 x10 2
+sum x13 x14 1
+f3 x15 1
+sum x15 x14 1
+t3 x14 1
+sum x15 x14 1
+t3 x14 -1
+sum x15 x14 1
+t3 x15 1
+z3 x15 2
+f3 x15 -1
+sum x14 x15 1
+sum x13 x14 2
+sum x13 x15 1
+sum x14 x15 1
+sum x2 x5 1
+f3 x16 1
+sum x16 x5 1
+t3 x5 1
+sum x16 x5 1
+t3 x5 -1
+sum x16 x5 1
+t3 x16 1
+z3 x16 2
+f3 x16 -1
+sum x5 x16 1
+sum x2 x5 2
+sum x2 x16 1
+sum x5 x16 1
+sum x15 x16 1
+f3 x17 1
+sum x17 x16 1
+t3 x16 1
+sum x17 x16 1
+t3 x16 -1
+sum x17 x16 1
+t3 x17 1
+z3 x17 2
+f3 x17 -1
+sum x16 x17 1
+sum x15 x16 2
+sum x15 x17 1
+sum x16 x17 1
+f3 x18 1
+sum x17 x18 1
+sum chi x18 1
+t3 x18 -1
+sum chi x18 1
+t3 x18 1
+sum x17 x18 1
+t3 x18 -1
+sum chi x18 2
+t3 x18 1
+sum x17 x18 1
+sum chi x18 2
+f3 x18 -1
+sum x18 chi 1
+f3 x18 1
+sum x17 x18 1
+sum chi x18 1
+t3 x18 -1
+sum chi x18 1
+t3 x18 1
+sum x17 x18 1
+t3 x18 -1
+sum chi x18 2
+t3 x18 1
+sum x17 x18 1
+sum chi x18 2
+f3 x18 -1
+sum x16 x17 2
+sum x15 x17 2
+sum x15 x16 1
+sum x16 x17 2
+f3 x17 1
+z3 x17 1
+t3 x17 -1
+sum x17 x16 2
+t3 x16 1
+sum x17 x16 2
+t3 x16 -1
+sum x17 x16 2
+f3 x17 -1
+sum x15 x16 2
+sum x5 x16 2
+sum x2 x16 2
+sum x2 x5 1
+sum x5 x16 2
+f3 x16 1
+z3 x16 1
+t3 x16 -1
+sum x16 x5 2
+t3 x5 1
+sum x16 x5 2
+t3 x5 -1
+sum x16 x5 2
+f3 x16 -1
+sum x2 x5 2
+sum x14 x15 2
+sum x13 x15 2
+sum x13 x14 1
+sum x14 x15 2
+f3 x15 1
+z3 x15 1
+t3 x15 -1
+sum x15 x14 2
+t3 x14 1
+sum x15 x14 2
+t3 x14 -1
+sum x15 x14 2
+f3 x15 -1
+sum x13 x14 2
+sum x8 x10 1
+sum x10 x14 2
+f3 x14 1
+z3 x14 1
+t3 x14 -1
+sum x14 x10 2
+t3 x10 1
+sum x14 x10 2
+t3 x10 -1
+sum x14 x10 2
+f3 x14 -1
+sum x8 x10 2
+sum x12 x9 1
+sum x9 x13 2
+f3 x13 1
+z3 x13 1
+t3 x13 -1
+sum x13 x9 2
+t3 x9 1
+sum x13 x9 2
+t3 x9 -1
+sum x13 x9 2
+f3 x13 -1
+sum x12 x9 2
+sum x8 x12 2
+sum x7 x12 2
+sum x7 x8 1
+sum x8 x12 2
+f3 x12 1
+z3 x12 1
+t3 x12 -1
+sum x12 x8 2
+t3 x8 1
+sum x12 x8 2
+t3 x8 -1
+sum x12 x8 2
+f3 x12 -1
+sum x7 x8 2
+sum x4 x3 1
+sum x3 x5 2
+f3 x5 1
+z3 x5 1
+t3 x5 -1
+sum x5 x3 2
+t3 x3 1
+sum x5 x3 2
+t3 x3 -1
+sum x5 x3 2
+f3 x5 -1
+sum x4 x3 2
+sum x9 x11 1
+sum x11 x4 2
+f3 x4 1
+z3 x4 1
+t3 x4 -1
+sum x4 x11 2
+t3 x11 1
+sum x4 x11 2
+t3 x11 -1
+sum x4 x11 2
+f3 x4 -1
+sum x9 x11 2
+sum x10 x3 1
+add x3 2
+sum x1 x0 1
+sum x0 x2 2
+f3 x2 1
+z3 x2 1
+t3 x2 -1
+sum x2 x0 2
+t3 x0 1
+sum x2 x0 2
+t3 x0 -1
+sum x2 x0 2
+f3 x2 -1
+sum x1 x0 2
+sum x6 x8 1
+sum x8 x1 2
+f3 x1 1
+z3 x1 1
+t3 x1 -1
+sum x1 x8 2
+t3 x8 1
+sum x1 x8 2
+t3 x8 -1
+sum x1 x8 2
+f3 x1 -1
+sum x6 x8 2
+sum x7 x0 1
+add x0 2
+sum x9 x6 2
+f3 x9 1
+sum x9 x6 2
+t3 x6 1
+sum x9 x6 2
+t3 x6 -1
+sum x9 x6 2
+t3 x9 -1
+z3 x9 1
+f3 x9 -1
+sum x6 x9 2
+sum x10 x7 2
+f3 x10 1
+sum x10 x7 2
+t3 x7 1
+sum x10 x7 2
+t3 x7 -1
+sum x10 x7 2
+t3 x10 -1
+z3 x10 1
+f3 x10 -1
+sum x7 x10 2
+sum x11 x8 2
+f3 x11 1
+sum x11 x8 2
+t3 x8 1
+sum x11 x8 2
+t3 x8 -1
+sum x11 x8 2
+t3 x11 -1
+z3 x11 1
+f3 x11 -1
+sum x8 x11 2
+rot12 x6
+rot12 x7
+rot12 x8
+sum x8 x11 1
+f3 x11 1
+z3 x11 2
+t3 x11 1
+sum x11 x8 1
+t3 x8 1
+sum x11 x8 1
+t3 x8 -1
+sum x11 x8 1
+f3 x11 -1
+sum x11 x8 1
+sum x7 x10 1
+f3 x10 1
+z3 x10 2
+t3 x10 1
+sum x10 x7 1
+t3 x7 1
+sum x10 x7 1
+t3 x7 -1
+sum x10 x7 1
+f3 x10 -1
+sum x10 x7 1
+sum x6 x9 1
+f3 x9 1
+z3 x9 2
+t3 x9 1
+sum x9 x6 1
+t3 x6 1
+sum x9 x6 1
+t3 x6 -1
+sum x9 x6 1
+f3 x9 -1
+sum x9 x6 1
+add x0 1
+sum x7 x0 2
+sum x6 x8 1
+f3 x1 1
+sum x1 x8 1
+t3 x8 1
+sum x1 x8 1
+t3 x8 -1
+sum x1 x8 1
+t3 x1 1
+z3 x1 2
+f3 x1 -1
+sum x8 x1 1
+sum x6 x8 2
+sum x1 x0 1
+f3 x2 1
+sum x2 x0 1
+t3 x0 1
+sum x2 x0 1
+t3 x0 -1
+sum x2 x0 1
+t3 x2 1
+z3 x2 2
+f3 x2 -1
+sum x0 x2 1
+sum x1 x0 2
+add x3 1
+sum x10 x3 2
+sum x9 x11 1
+f3 x4 1
+sum x4 x11 1
+t3 x11 1
+sum x4 x11 1
+t3 x11 -1
+sum x4 x11 1
+t3 x4 1
+z3 x4 2
+f3 x4 -1
+sum x11 x4 1
+sum x9 x11 2
+sum x4 x3 1
+f3 x5 1
+sum x5 x3 1
+t3 x3 1
+sum x5 x3 1
+t3 x3 -1
+sum x5 x3 1
+t3 x5 1
+z3 x5 2
+f3 x5 -1
+sum x3 x5 1
+sum x4 x3 2
+sum x7 x8 1
+f3 x12 1
+sum x12 x8 1
+t3 x8 1
+sum x12 x8 1
+t3 x8 -1
+sum x12 x8 1
+t3 x12 1
+z3 x12 2
+f3 x12 -1
+sum x8 x12 1
+sum x7 x8 2
+sum x7 x12 1
+sum x8 x12 1
+sum x12 x9 1
+f3 x13 1
+sum x13 x9 1
+t3 x9 1
+sum x13 x9 1
+t3 x9 -1
+sum x13 x9 1
+t3 x13 1
+z3 x13 2
+f3 x13 -1
+sum x9 x13 1
+sum x12 x9 2
+sum x8 x10 1
+f3 x14 1
+sum x14 x10 1
+t3 x10 1
+sum x14 x10 1
+t3 x10 -1
+sum x14 x10 1
+t3 x14 1
+z3 x14 2
+f3 x14 -1
+sum x10 x14 1
+sum x8 x10 2
+sum x13 x14 1
+f3 x15 1
+sum x15 x14 1
+t3 x14 1
+sum x15 x14 1
+t3 x14 -1
+sum x15 x14 1
+t3 x15 1
+z3 x15 2
+f3 x15 -1
+sum x14 x15 1
+sum x13 x14 2
+sum x13 x15 1
+sum x14 x15 1
+sum x2 x5 1
+f3 x16 1
+sum x16 x5 1
+t3 x5 1
+sum x16 x5 1
+t3 x5 -1
+sum x16 x5 1
+t3 x16 1
+z3 x16 2
+f3 x16 -1
+sum x5 x16 1
+sum x2 x5 2
+sum x2 x16 1
+sum x5 x16 1
+sum x15 x16 1
+f3 x17 1
+sum x17 x16 1
+t3 x16 1
+sum x17 x16 1
+t3 x16 -1
+sum x17 x16 1
+t3 x17 1
+z3 x17 2
+f3 x17 -1
+sum x16 x17 1
+sum x15 x16 2
+sum x15 x17 1
+sum x16 x17 1
+f3 x18 1
+sum chi x18 1
+sum x17 x18 2
+t3 x18 -1
+sum chi x18 1
+t3 x18 1
+sum x17 x18 2
+t3 x18 -1
+sum chi x18 2
+t3 x18 1
+sum chi x18 2
+sum x17 x18 2
+f3 x18 -1
+sum x18 chi 2
+f3 x18 1
+sum chi x18 1
+sum x17 x18 2
+t3 x18 -1
+sum chi x18 1
+t3 x18 1
+sum x17 x18 2
+t3 x18 -1
+sum chi x18 2
+t3 x18 1
+sum chi x18 2
+sum x17 x18 2
+f3 x18 -1
+sum x16 x17 2
+sum x15 x17 2
+sum x15 x16 1
+sum x16 x17 2
+f3 x17 1
+z3 x17 1
+t3 x17 -1
+sum x17 x16 2
+t3 x16 1
+sum x17 x16 2
+t3 x16 -1
+sum x17 x16 2
+f3 x17 -1
+sum x15 x16 2
+sum x5 x16 2
+sum x2 x16 2
+sum x2 x5 1
+sum x5 x16 2
+f3 x16 1
+z3 x16 1
+t3 x16 -1
+sum x16 x5 2
+t3 x5 1
+sum x16 x5 2
+t3 x5 -1
+sum x16 x5 2
+f3 x16 -1
+sum x2 x5 2
+sum x14 x15 2
+sum x13 x15 2
+sum x13 x14 1
+sum x14 x15 2
+f3 x15 1
+z3 x15 1
+t3 x15 -1
+sum x15 x14 2
+t3 x14 1
+sum x15 x14 2
+t3 x14 -1
+sum x15 x14 2
+f3 x15 -1
+sum x13 x14 2
+sum x8 x10 1
+sum x10 x14 2
+f3 x14 1
+z3 x14 1
+t3 x14 -1
+sum x14 x10 2
+t3 x10 1
+sum x14 x10 2
+t3 x10 -1
+sum x14 x10 2
+f3 x14 -1
+sum x8 x10 2
+sum x12 x9 1
+sum x9 x13 2
+f3 x13 1
+z3 x13 1
+t3 x13 -1
+sum x13 x9 2
+t3 x9 1
+sum x13 x9 2
+t3 x9 -1
+sum x13 x9 2
+f3 x13 -1
+sum x12 x9 2
+sum x8 x12 2
+sum x7 x12 2
+sum x7 x8 1
+sum x8 x12 2
+f3 x12 1
+z3 x12 1
+t3 x12 -1
+sum x12 x8 2
+t3 x8 1
+sum x12 x8 2
+t3 x8 -1
+sum x12 x8 2
+f3 x12 -1
+sum x7 x8 2
+sum x4 x3 1
+sum x3 x5 2
+f3 x5 1
+z3 x5 1
+t3 x5 -1
+sum x5 x3 2
+t3 x3 1
+sum x5 x3 2
+t3 x3 -1
+sum x5 x3 2
+f3 x5 -1
+sum x4 x3 2
+sum x9 x11 1
+sum x11 x4 2
+f3 x4 1
+z3 x4 1
+t3 x4 -1
+sum x4 x11 2
+t3 x11 1
+sum x4 x11 2
+t3 x11 -1
+sum x4 x11 2
+f3 x4 -1
+sum x9 x11 2
+sum x10 x3 1
+add x3 2
+sum x1 x0 1
+sum x0 x2 2
+f3 x2 1
+z3 x2 1
+t3 x2 -1
+sum x2 x0 2
+t3 x0 1
+sum x2 x0 2
+t3 x0 -1
+sum x2 x0 2
+f3 x2 -1
+sum x1 x0 2
+sum x6 x8 1
+sum x8 x1 2
+f3 x1 1
+z3 x1 1
+t3 x1 -1
+sum x1 x8 2
+t3 x8 1
+sum x1 x8 2
+t3 x8 -1
+sum x1 x8 2
+f3 x1 -1
+sum x6 x8 2
+sum x7 x0 1
+add x0 2
+sum x11 x0 1
+sum x10 x0 1
+sum x9 x0 1
+sum x0 kb 1
+sum x10 x1 1
+sum x11 x1 2
+f3 x2 1
+sum x2 x0 2
+t3 x0 1
+sum x2 x0 2
+t3 x0 -1
+sum x2 x0 2
+t3 x2 -1
+z3 x2 1
+f3 x2 -1
+add x3 1
+sum x2 x3 2
+sum x3 x9 1
+sum x9 cb 1
+f3 cb 1
+z3 cb 2
+t3 cb 1
+sum cb x9 1
+t3 x9 1
+sum cb x9 1
+t3 x9 -1
+sum cb x9 1
+f3 cb -1
+sum x3 x9 2
+f3 cb 1
+sum x1 cb 1
+sum x0 cb 2
+t3 cb 1
+sum x1 cb 1
+t3 cb -1
+sum x0 cb 2
+t3 cb 1
+sum x1 cb 2
+t3 cb -1
+sum x1 cb 2
+sum x0 cb 2
+f3 cb -1
+sum x2 x3 1
+add x3 2
+f3 x2 1
+z3 x2 2
+t3 x2 1
+sum x2 x0 1
+t3 x0 1
+sum x2 x0 1
+t3 x0 -1
+sum x2 x0 1
+f3 x2 -1
+sum x11 x1 1
+sum x10 x1 2
+sum x11 x0 2
+sum x10 x0 2
+sum x9 x0 2
+f3 x4 1
+sum x4 cb 2
+t3 cb 1
+sum x4 cb 2
+t3 cb -1
+sum x4 cb 2
+t3 x4 -1
+z3 x4 1
+f3 x4 -1
+f3 x5 1
+sum kb x5 1
+sum cb x5 1
+t3 x5 -1
+sum cb x5 1
+t3 x5 1
+sum kb x5 1
+t3 x5 -1
+sum cb x5 2
+t3 x5 1
+sum kb x5 1
+sum cb x5 2
+f3 x5 -1
+f3 x12 1
+sum kb x12 1
+sum x4 x12 1
+t3 x12 -1
+sum x4 x12 1
+t3 x12 1
+sum kb x12 1
+t3 x12 -1
+sum x4 x12 2
+t3 x12 1
+sum kb x12 1
+sum x4 x12 2
+f3 x12 -1
+sum x5 x13 2
+sum x12 x13 2
+f3 x14 1
+sum kb x14 1
+sum x13 x14 1
+t3 x14 -1
+sum x13 x14 1
+t3 x14 1
+sum kb x14 1
+t3 x14 -1
+sum x13 x14 2
+t3 x14 1
+sum kb x14 1
+sum x13 x14 2
+f3 x14 -1
+f3 x15 1
+sum x15 kb 2
+t3 kb 1
+sum x15 kb 2
+t3 kb -1
+sum x15 kb 2
+t3 x15 -1
+z3 x15 1
+f3 x15 -1
+sum x14 x11 1
+sum cb x11 1
+sum x4 x11 1
+sum x12 x11 1
+sum x5 x11 2
+sum kb x11 2
+sum x15 x11 1
+sum x14 x10 1
+sum cb x10 1
+sum x4 x10 1
+sum x12 x10 1
+sum x5 x10 1
+sum kb x10 2
+sum x15 x10 1
+sum x14 x9 1
+sum cb x9 1
+sum x4 x9 1
+sum x12 x9 1
+sum x5 x9 0
+sum kb x9 1
+sum x15 x9 1
+f3 x15 1
+z3 x15 2
+t3 x15 1
+sum x15 kb 1
+t3 kb 1
+sum x15 kb 1
+t3 kb -1
+sum x15 kb 1
+f3 x15 -1
+f3 x14 1
+sum x13 x14 1
+sum kb x14 2
+t3 x14 -1
+sum x13 x14 1
+t3 x14 1
+sum kb x14 2
+t3 x14 -1
+sum x13 x14 2
+t3 x14 1
+sum x13 x14 2
+sum kb x14 2
+f3 x14 -1
+sum x12 x13 1
+sum x5 x13 1
+f3 x12 1
+sum x4 x12 1
+sum kb x12 2
+t3 x12 -1
+sum x4 x12 1
+t3 x12 1
+sum kb x12 2
+t3 x12 -1
+sum x4 x12 2
+t3 x12 1
+sum x4 x12 2
+sum kb x12 2
+f3 x12 -1
+f3 x5 1
+sum cb x5 1
+sum kb x5 2
+t3 x5 -1
+sum cb x5 1
+t3 x5 1
+sum kb x5 2
+t3 x5 -1
+sum cb x5 2
+t3 x5 1
+sum cb x5 2
+sum kb x5 2
+f3 x5 -1
+f3 x4 1
+z3 x4 2
+t3 x4 1
+sum x4 cb 1
+t3 cb 1
+sum x4 cb 1
+t3 cb -1
+sum x4 cb 1
+f3 x4 -1
+sum x8 x0 1
+sum x7 x0 1
+sum x6 x0 1
+sum x0 ka 1
+sum x7 x1 1
+sum x8 x1 2
+f3 x2 1
+sum x2 x0 2
+t3 x0 1
+sum x2 x0 2
+t3 x0 -1
+sum x2 x0 2
+t3 x2 -1
+z3 x2 1
+f3 x2 -1
+add x3 1
+sum x2 x3 2
+sum x3 x6 1
+sum x6 ca 1
+f3 ca 1
+z3 ca 2
+t3 ca 1
+sum ca x6 1
+t3 x6 1
+sum ca x6 1
+t3 x6 -1
+sum ca x6 1
+f3 ca -1
+sum x3 x6 2
+f3 ca 1
+sum x1 ca 1
+sum x0 ca 2
+t3 ca 1
+sum x1 ca 1
+t3 ca -1
+sum x0 ca 2
+t3 ca 1
+sum x1 ca 2
+t3 ca -1
+sum x1 ca 2
+sum x0 ca 2
+f3 ca -1
+sum x2 x3 1
+add x3 2
+f3 x2 1
+z3 x2 2
+t3 x2 1
+sum x2 x0 1
+t3 x0 1
+sum x2 x0 1
+t3 x0 -1
+sum x2 x0 1
+f3 x2 -1
+sum x8 x1 1
+sum x7 x1 2
+sum x8 x0 2
+sum x7 x0 2
+sum x6 x0 2
+f3 x4 1
+sum x4 ca 2
+t3 ca 1
+sum x4 ca 2
+t3 ca -1
+sum x4 ca 2
+t3 x4 -1
+z3 x4 1
+f3 x4 -1
+f3 x5 1
+sum ka x5 1
+sum ca x5 1
+t3 x5 -1
+sum ca x5 1
+t3 x5 1
+sum ka x5 1
+t3 x5 -1
+sum ca x5 2
+t3 x5 1
+sum ka x5 1
+sum ca x5 2
+f3 x5 -1
+f3 x12 1
+sum ka x12 1
+sum x4 x12 1
+t3 x12 -1
+sum x4 x12 1
+t3 x12 1
+sum ka x12 1
+t3 x12 -1
+sum x4 x12 2
+t3 x12 1
+sum ka x12 1
+sum x4 x12 2
+f3 x12 -1
+sum x5 x13 2
+sum x12 x13 2
+f3 x14 1
+sum ka x14 1
+sum x13 x14 1
+t3 x14 -1
+sum x13 x14 1
+t3 x14 1
+sum ka x14 1
+t3 x14 -1
+sum x13 x14 2
+t3 x14 1
+sum ka x14 1
+sum x13 x14 2
+f3 x14 -1
+f3 x15 1
+sum x15 ka 2
+t3 ka 1
+sum x15 ka 2
+t3 ka -1
+sum x15 ka 2
+t3 x15 -1
+z3 x15 1
+f3 x15 -1
+sum x14 x8 1
+sum ca x8 1
+sum x4 x8 1
+sum x12 x8 1
+sum x5 x8 2
+sum ka x8 2
+sum x15 x8 1
+sum x14 x7 1
+sum ca x7 1
+sum x4 x7 1
+sum x12 x7 1
+sum x5 x7 1
+sum ka x7 2
+sum x15 x7 1
+sum x14 x6 1
+sum ca x6 1
+sum x4 x6 1
+sum x12 x6 1
+sum x5 x6 0
+sum ka x6 1
+sum x15 x6 1
+f3 x15 1
+z3 x15 2
+t3 x15 1
+sum x15 ka 1
+t3 ka 1
+sum x15 ka 1
+t3 ka -1
+sum x15 ka 1
+f3 x15 -1
+f3 x14 1
+sum x13 x14 1
+sum ka x14 2
+t3 x14 -1
+sum x13 x14 1
+t3 x14 1
+sum ka x14 2
+t3 x14 -1
+sum x13 x14 2
+t3 x14 1
+sum x13 x14 2
+sum ka x14 2
+f3 x14 -1
+sum x12 x13 1
+sum x5 x13 1
+f3 x12 1
+sum x4 x12 1
+sum ka x12 2
+t3 x12 -1
+sum x4 x12 1
+t3 x12 1
+sum ka x12 2
+t3 x12 -1
+sum x4 x12 2
+t3 x12 1
+sum x4 x12 2
+sum ka x12 2
+f3 x12 -1
+f3 x5 1
+sum ca x5 1
+sum ka x5 2
+t3 x5 -1
+sum ca x5 1
+t3 x5 1
+sum ka x5 2
+t3 x5 -1
+sum ca x5 2
+t3 x5 1
+sum ca x5 2
+sum ka x5 2
+f3 x5 -1
+f3 x4 1
+z3 x4 2
+t3 x4 1
+sum x4 ca 1
+t3 ca 1
+sum x4 ca 1
+t3 ca -1
+sum x4 ca 1
+f3 x4 -1
+f3 kb 1
+sum p kb 1
+f3 kb -1
+sum kb cb 1
+sum q cb 2
+t3 cb -1
+sum kb cb 1
+t3 cb 1
+sum q cb 2
+t3 cb -1
+sum kb cb 2
+t3 cb 1
+sum kb cb 2
+sum q cb 2
+f3 x0 1
+sum x0 kb 2
+t3 kb 1
+sum x0 kb 2
+t3 kb -1
+sum x0 kb 2
+t3 x0 -1
+z3 x0 1
+f3 x0 -1
+f3 x1 1
+sum x0 x1 1
+sum r x1 1
+t3 x1 -1
+sum r x1 1
+t3 x1 1
+sum x0 x1 1
+t3 x1 -1
+sum r x1 2
+t3 x1 1
+sum x0 x1 1
+sum r x1 2
+f3 x1 -1
+sum x1 cb 1
+f3 x1 1
+sum r x1 1
+sum x0 x1 2
+t3 x1 -1
+sum r x1 1
+t3 x1 1
+sum x0 x1 2
+t3 x1 -1
+sum r x1 2
+t3 x1 1
+sum r x1 2
+sum x0 x1 2
+f3 x1 -1
+f3 x0 1
+z3 x0 2
+t3 x0 1
+sum x0 kb 1
+t3 kb 1
+sum x0 kb 1
+t3 kb -1
+sum x0 kb 1
+f3 x0 -1
+sum s f 1
+f3 x0 1
+sum x0 f 1
+t3 f 1
+sum x0 f 1
+t3 f -1
+sum x0 f 1
+t3 x0 1
+z3 x0 2
+f3 x0 -1
+sum f x0 1
+sum s f 2
+sum f x1 1
+sum x0 x1 1
+sum s x2 1
+sum x0 x2 2
+f3 x3 1
+sum kb x3 1
+sum x1 x3 1
+t3 x3 -1
+sum x1 x3 1
+t3 x3 1
+sum kb x3 1
+t3 x3 -1
+sum x1 x3 2
+t3 x3 1
+sum kb x3 1
+sum x1 x3 2
+f3 x3 -1
+f3 x4 1
+sum kb x4 1
+sum j x4 1
+t3 x4 -1
+sum j x4 1
+t3 x4 1
+sum kb x4 1
+t3 x4 -1
+sum j x4 2
+t3 x4 1
+sum kb x4 1
+sum j x4 2
+f3 x4 -1
+f3 x5 1
+sum kb x5 1
+sum x2 x5 1
+t3 x5 -1
+sum x2 x5 1
+t3 x5 1
+sum kb x5 1
+t3 x5 -1
+sum x2 x5 2
+t3 x5 1
+sum kb x5 1
+sum x2 x5 2
+f3 x5 -1
+sum x3 x6 1
+sum x4 x6 2
+sum x5 x6 1
+sum x3 x7 1
+sum x5 x7 2
+sum x3 x8 1
+sum x4 x8 1
+sum x5 x8 1
+z3 x5 2
+t3 x5 1
+z3 x5 2
+t3 x5 1
+z3 x3 1
+t3 x3 -1
+z3 x8 1
+t3 x8 -1
+z3 x6 1
+t3 x6 -1
+f3 cb -1
+neg x5
+sum x5 cb 2
+t3 cb 1
+sum x5 cb 2
+t3 cb -1
+sum x5 cb 2
+neg x5
+f3 cb 1
+sum x8 cb 2
+t3 cb 1
+sum x8 cb 2
+t3 cb -1
+sum x8 cb 2
+f3 cb -1
+sum x7 cb 2
+t3 cb 1
+sum x7 cb 2
+t3 cb -1
+sum x7 cb 2
+f3 cb 1
+sum x6 cb 2
+t3 cb 1
+sum x6 cb 2
+t3 cb -1
+sum x6 cb 2
+sum x5 x8 2
+sum x4 x8 2
+sum x3 x8 2
+sum x5 x7 1
+sum x3 x7 2
+sum x5 x6 2
+sum x4 x6 1
+sum x3 x6 2
+f3 x5 1
+sum x2 x5 1
+sum kb x5 2
+t3 x5 -1
+sum x2 x5 1
+t3 x5 1
+sum kb x5 2
+t3 x5 -1
+sum x2 x5 2
+t3 x5 1
+sum x2 x5 2
+sum kb x5 2
+f3 x5 -1
+f3 x4 1
+sum j x4 1
+sum kb x4 2
+t3 x4 -1
+sum j x4 1
+t3 x4 1
+sum kb x4 2
+t3 x4 -1
+sum j x4 2
+t3 x4 1
+sum j x4 2
+sum kb x4 2
+f3 x4 -1
+f3 x3 1
+sum x1 x3 1
+sum kb x3 2
+t3 x3 -1
+sum x1 x3 1
+t3 x3 1
+sum kb x3 2
+t3 x3 -1
+sum x1 x3 2
+t3 x3 1
+sum x1 x3 2
+sum kb x3 2
+f3 x3 -1
+sum x0 x2 1
+sum s x2 2
+sum x0 x1 2
+sum f x1 2
+sum s f 1
+sum f x0 2
+f3 x0 1
+z3 x0 1
+t3 x0 -1
+sum x0 f 2
+t3 f 1
+sum x0 f 2
+t3 f -1
+sum x0 f 2
+f3 x0 -1
+sum s f 2

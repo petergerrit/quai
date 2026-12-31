@@ -151,6 +151,57 @@ def per_link_mixed(name, matter):
     return c
 
 
+@functools.lru_cache(None)
+def pure_gates(name):
+    """counts (T_(3), diagonal, other synthesised one-qutrit gates) of the circuits of pure_qutrit.py"""
+    from swiftbot.experiments import pure_qutrit
+    out = {}
+    for kind, (build, _, _) in pure_qutrit.STEPS.items():
+        x = build(name, 0.7).tally()
+        out[kind] = (x["T3"], x["diag"], x["other"])
+    return out
+
+
+def per_link_pure(name, matter):
+    """the same counts per link and step; matter None, 'S' or 'I'. Mass term: value m n on (k, c): 12 T_(3) and 2 diagonal gates per site."""
+    g = pure_gates(name)
+    c = [g["kinetic"][i] + (D - 1) / 2 * g["trace"][i] + 3 * (D - 1) * g["multiply"][i] for i in range(3)]
+    if matter == "I": c = [x + (D - 1) * (g["trace"][i] + 10 * g["multiply"][i]) + g["kinetic"][i] + 2 * g["multiply"][i] for i, x in enumerate(c)]
+    if matter == "S": c = [x + g["hopping"][i] + (12, 2, 0)[i] / D for i, x in enumerate(c)]
+    return c
+
+
+FALL = {"T_(3)": 0.223, "U_S": math.log(62) / 8}                                  # ln(1/eps) gained per gate, optimal words (counting law)
+
+
+def total_pure(name, matter, how):
+    """All non-Clifford gates. how = 'U_S' or 'T_(3)': shortest words of that gate by the counting law, extrapolated, no algorithm known;
+    'R': synthesis with a known algorithm, 3.2 + 5.139 log3(1/eps) metaplectic R per two-level rotation, two for a diagonal gate and six for any other."""
+    t3, dia, oth = per_link_pure(name, matter)
+    if how == "R":
+        n = 2 * dia + 6 * oth
+        return LINKS * (t3 + n * (3.2 + 5.139 * math.log(LINKS * n / EPS, 3)))
+    n = dia + oth
+    return LINKS * (t3 + n * math.log(LINKS * n / EPS) / FALL[how])
+
+
+def total_mixed(name, matter):
+    t3, t, rot, _ = per_link_mixed(name, matter)
+    return LINKS * (t3 + t + rot * (SLOPE * math.log2(LINKS * rot / EPS) + CONST))
+
+
+def compare_pure():
+    from swiftbot.experiments.pure_qutrit import NAMES
+    print("\nPure qutrit circuits (pure_qutrit.py): total non-Clifford gates; synthesis with U_S or T_(3) at the counting law, or with R by a known algorithm")
+    for matter, title in ((None, "pure"), ("S", "staggered"), ("I", "improved")):
+        for name in NAMES:
+            c = per_link_pure(name, matter)
+            q = total(*improved(name)) if matter == "I" else total(*per_link(name, matter, True))
+            v = [total_pure(name, matter, h) for h in ("U_S", "T_(3)", "R")]
+            print(f"  {title:9s} {name:13s} per link {c[0]:.0f} T_(3), {c[1]:.1f} diagonal, {c[2]:.0f} other: U_S {v[0]:.2e}, T_(3) {v[1]:.2e}, R {v[2]:.2e} | "
+                  f"mixed {total_mixed(name, matter):.2e} | qubit {q:.2e} | qubit/U_S {q / v[0]:.2f}, qubit/T_(3) {q / v[1]:.2f}, qubit/R {q / v[2]:.2f}")
+
+
 def compare_mixed():
     from swiftbot.experiments.mixed import NAMES
     print("\nQutrit-qubit circuits of mixed.py against the qubit circuits, both new. T_(3) and T count the same; 'even' = cost of one mixed entangler, in T, at "
@@ -207,6 +258,7 @@ def main() -> None:
         x, y = total(*per_link(name, None, True)), total(*improved(name))
         print(f"  {name:13s} {x:.1e} {y:.1e} ({y / x:.1f}x)")
     compare_mixed()
+    compare_pure()
 
 
 if __name__ == "__main__":
