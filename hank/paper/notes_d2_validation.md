@@ -28,7 +28,7 @@ Their definition of Q_T is the same as ours, with N = |C/Z(C)|. Their quoted val
   - Calculation independent of the kernel (`experiments/clifford_t_limit.py`): all spins up to 500 lie below the limit; delta jumps at t = 34 (0.940617), 144 (0.941329) and 387 (0.942727), the kernel's values.
   - With log 23, t = 144-386 gives 51.86 and t = 387-500 gives 53.16. The published "~52 for t = 500" equals the value before the last jump; whether they rounded coarsely or missed that jump cannot be seen
     from the paper. Nothing is left to explain on our side. Quote 53.9 at t = 500 and 54.0 as the limit.
-  - Proof: `notes_clifford_t_limit.md` (checked by AI referees, no error found; still to be read by the user). The upper bound on Clifford-invariant functions is known (arXiv:1704.02106, Eq. (3.10); arXiv:2609.37368, Sec. V): cite both. An earlier version here was wrong for the vectors that are not Clifford-invariant (it used weak containment in l^2 of the group, impossible for finite-dimensional
+  - Proof: `notes_clifford_t_limit.md` (checked by AI referees, no error found; still to be read by the user). The upper bound on Clifford-invariant functions is known (arXiv:1704.02106, Eq. (3.10); arXiv:2609.37368, Sec. V), and the framework for Clifford + T is in Sarnak's 2015 letter: cite all three. An earlier version here was wrong for the vectors that are not Clifford-invariant (it used weak containment in l^2 of the group, impossible for finite-dimensional
     representations of a non-amenable group); an elementary bound replaces that step.
 - Both ensemble minima are the true best of our 1e4 samples: no gate outside the 100 taken to t=500 can beat them,
   because delta(t) never decreases. This is not guaranteed for the Haar row on Hurwitz.

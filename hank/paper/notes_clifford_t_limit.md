@@ -4,7 +4,12 @@ Status: checked 2026-12-30 by four independent AI referees (algebra; automorphic
 in the text. Not yet read by a human. Numbers: `experiments/clifford_t_limit.py`.
 
 What is known and what is not. The bound of Step 3 is known: |a| <= (t + 1) N(P)^(t/2) in arXiv:1704.02106, Eq. (3.10), and explicitly for Clifford + T in arXiv:2609.37368, Sec. V, "Input (R)". Not found in the literature (a search,
-not a proof of absence): the bound on all of L^2_0(G), that is for the 24-element average, the value 2 sqrt(2)/3 as the limit of delta(t), and the limit 53.96 of Q_T. Sarnak's 2015 letter could not be downloaded, so it is not checked.
+not a proof of absence): the bound on all of L^2_0(G), that is for the 24-element average, the value 2 sqrt(2)/3 as the limit of delta(t), and the limit 53.96 of Q_T. 
+
+Sarnak's 2015 letter to Aaronson and Pollington (read in full 2026-12-31, version typeset 2022) has the framework for Clifford + T, example (iii), pp. 4-7: quaternions over Q(sqrt 2), the prime over 2, <H, T> = the arithmetic group,
+T moves the base vertex of the 3-regular tree to a neighbour, C fixes it, the group is transitive on the tree, and the Ramanujan conjectures "are known" for definite quaternion algebras over totally real fields. So Step 2 and the idea
+of Step 3 are his: cite him first. He uses them for the covering exponent, 4/3 <= K <= 2. The bound on eigenvalues, his Eq. (26), is written only for his example p = 5, with "similar" for the others. The letter does not
+contain the average over c T c^-1, its norm on functions that are not C-invariant, the number 2 sqrt(2)/3, or a limit of a t-dependent gap.
 
 ## Statement
 
@@ -38,7 +43,7 @@ All are below 2 sqrt(2)/3. For A1 the bound is 1, which says nothing.
 
 ## Step 2. The tree
 
-F = Q(sqrt 2), p = (sqrt 2), the only prime over 2, residue field F_2. D = Hamilton quaternions over F, ramified exactly at the two real places. O = the maximal order of arXiv:1704.02106, Sec. 4.1.3, with
+(Sarnak's 2015 letter, pp. 6-7, has this step.) F = Q(sqrt 2), p = (sqrt 2), the only prime over 2, residue field F_2. D = Hamilton quaternions over F, ramified exactly at the two real places. O = the maximal order of arXiv:1704.02106, Sec. 4.1.3, with
 O^x/O_F^x = C (there). D_p = M_2(F_p). X = the tree of PGL_2(F_p): every vertex has 3 neighbours. v0 = the vertex fixed by O_p^x.
 Gamma = (O[1/sqrt 2])^x / (O_F[1/sqrt 2])^x, embedded in G by one real place.
 (a) The stabiliser of v0 in Gamma is C: such an element is, after scaling by a power of sqrt 2, in O^x.
