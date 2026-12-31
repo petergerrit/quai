@@ -1,7 +1,7 @@
 # The limit of delta(t) for Clifford + P(pi/4) at d = 2
 
 Status: checked 2026-12-30 by four independent AI referees (algebra; automorphic forms; analysis; one who derived and tested the statement without seeing this note), each checked by a second one. No error found; their repairs are
-in the text. Not yet read by a human. Numbers: `experiments/clifford_t_limit.py`.
+in the text. Read and approved by the user on 2026-12-31. Numbers: `experiments/clifford_t_limit.py`.
 
 What is known and what is not. The bound of Step 3 is known: |a| <= (t + 1) N(P)^(t/2) in arXiv:1704.02106, Eq. (3.10), and explicitly for Clifford + T in arXiv:2609.37368, Sec. V, "Input (R)". Not found in the literature (a search,
 not a proof of absence): the bound on all of L^2_0(G), that is for the 24-element average, the value 2 sqrt(2)/3 as the limit of delta(t), and the limit 53.96 of Q_T. 
