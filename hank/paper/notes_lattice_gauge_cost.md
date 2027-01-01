@@ -150,7 +150,9 @@ Until now all columns took the strings through other sites as free. That holds f
 - The sign of the exchange is checked as a circuit against a count over all pairs, on random occupations: up to the full 100 x 10 grid of a 10^3 lattice with 3 modes per site, and 4 x 2 with 12. Files: `circuits/pure_qutrit/signs`.
 - Helper qutrits and depth: see "Pure qutrits" under "Fewer helper wires" below.
 - **The trick is known, cite it:** Jiang et al., arXiv:1711.05395, Sec. V: a diagonal unitary Gamma with eigenvalues +-1 supplies the parities of the vertical hops on a square lattice of qubits, O(N) gates and O(sqrt N) depth
-  (passage read). General reorderings: arXiv:2605.26041, arXiv:2510.05099 (abstract level only). Logarithmic depth is known too: arXiv:2509.08898, O(log N) with O(N) ancillas, measurement and feed-forward, as cited in arXiv:2510.05099 (abstract).
+  (passage read). General reorderings: arXiv:2605.26041, arXiv:2510.05099 (abstract level only). arXiv:2509.08898 (read 2027-01-01) has exactly our exchange of rows and columns, the "2D reflection" of Fig. 3c, in O(1) depth on qubits with O(N) gates and
+  ancillas, measurement and feed-forward, and any reordering in O(log N); arXiv:2510.05099: O(log^2 N) without ancillas. Neither treats qutrits or T counts. Cite 2509.08898 as the source of the exchange. Their constant depth rests on
+  parities being Clifford; on mode qutrits an xor costs 3 T_(3), so it does not carry over directly and our depth is logarithmic in the rows.
   Ours is only the qutrit version and its T_(3) and R count; whether that has been written down before was not searched in depth.
 
 ## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)

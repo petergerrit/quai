@@ -8,7 +8,8 @@ columns c. It is diagonal: the sign (-1)^(sum of p(r, c) p(r', c') over r < r', 
 node v, and for two halves u, w of a node
     (-1)^(sum over c of S(u, c) P(w, c)),   S(u, c) = P(u, c + 1) + S(u, c + 1)   (mod 2).
 Every pair of rows is in different halves of exactly one node. One xor per site for P, one for S, at most one R = diag(1, 1, -1) per site; depth of order log(rows) + columns. Running parities row by row cost the same with a depth
-of order rows. Logarithmic depth for reorderings on qubits is known: arXiv:2509.08898, arXiv:2510.05099.
+of order rows. Known for qubits: arXiv:2509.08898 does this very exchange ("2D reflection", Fig. 3c) in constant depth and any reordering in logarithmic depth, with ancillas, measurement and feed-forward; arXiv:2510.05099 in
+O(log^2) without. There parities are Clifford; here each xor costs T_(3) gates, so their constant depth does not carry over directly.
 Three exchanges bring back the first order, so one is needed per direction, i.e. per link. In the new order the links in the bulk have no other
 site in between; the link that closes a periodic line has the L - 2 other sites of the line: their parity once per line, then the sign on the hopping modes before and after.
 a xor b = a + b + a b on bits: 3 T_(3), erased by measurement. The erased parities are recomputed for every direction because the hopping changes them.
