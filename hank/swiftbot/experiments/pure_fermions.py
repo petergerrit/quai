@@ -20,7 +20,7 @@ import numpy as np
 
 from swiftbot.experiments import pure_qutrit as pq
 
-ORDER = (2, 3, 1, 0)                                                              # fewest signs of all 48 orders by component or by colour
+ORDER = (2, 3, 1, 0)                                                              # 140 R per link, tied with (3, 2, 0, 1); the other two orders with neighbouring hopping modes need 158
 SIGMA = {1: np.array([[0, 1], [1, 0]]), 2: np.array([[0, -1j], [1j, 0]]), 3: np.diag([1, -1])}
 
 

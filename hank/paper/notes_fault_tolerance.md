@@ -34,8 +34,9 @@ that none exists. Papers were searched and read in the relevant parts, not end t
 - All 18 Howard-Vala gates are a Clifford gate times HV(1,1,0) or its inverse, so they need the same magic
   state.
 - The qubit T gate has the same problem on the Hurwitz and icosahedral bases (it needs S).
-- P(2pi/9), P(pi/9), P(pi/18) and P(2pi/5) are in no level of the Clifford hierarchy: the correction is
-  P(2 theta), which never becomes Clifford.
+- The qubit gates P(2pi/9), P(pi/9), P(pi/18) and P(2pi/5) are in no level of the Clifford hierarchy: the correction is
+  P(2 theta), which never becomes Clifford. Of the qutrit gates of the same names in `tab_d3` (diag(e^{i theta}, 1, 1)), P(2pi/9) is in the fourth level, with a third-level diagonal correction of the Howard-Vala kind;
+  P(pi/9), P(pi/18), P(2pi/5) and P(pi/4) are in no level.
 - sqrt(SWAP) is CS up to Clifford gates (checked by enumerating the 11520 elements), so it uses the same state.
 - Injection also needs an entangling gate on the code. For the nonadditive codes see "Entangling gates" below.
 
@@ -56,12 +57,15 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
   usual gates give 9.5, against 21.7 on the qutrit Clifford group (both t=20). For real gate counts see
   `notes_q_t_vs_counts.md`.
 - d=2: z is a two-fold axis of the stored Hurwitz and icosahedral groups, and P(theta) values assume that.
-- Checked: no named gate in our d=2 and d=3 tables depends on which Clifford conjugate of the group is used
-  (apart from U_S on Sigma(360x3), above). T24 on the icosahedral group does (.384 or .494) and is not quoted.
+- Checked: no named gate in our d=2 and d=3 tables depends on which Clifford conjugate of the group is used,
+  apart from U_S on Sigma(360x3), above, and the Sigma(168) column (added 2026-12-30). Sigma(168) does not contain the Pauli group (the stored frame has X but not Z) and is tabulated in that one frame; there U_S and the
+  Howard-Vala rows (1,1,2) and (1,1,1) change between Clifford conjugates (t=10: HV(1,1,2) 0.456 stored, 0.388 and 0.205 on two conjugates; U_S 0.223 stored, 0.310 on another), while HV(1,1,0) and P(theta) did not change in the
+  conjugates tried. T24 on the icosahedral group does (.384 or .494) and is not quoted.
 - d=4: only the two-qubit Clifford group and 2^4:A6 give named gates a unique value. The other 2^4:H groups
   contain the Paulis but have 6 or 36 Clifford conjugates that disagree (for some, T(x)1 is universal on one copy
   and not on another), and the remaining groups lack the Paulis. `tab_d4_named.tex` keeps just those two groups;
-  for the rest, only random-gate results are quoted. The injection table lists 2^4:A5 and 2^4:S5 in one orientation.
+  for the rest, only random-gate results are quoted. The injection table lists 2^4:A5 and 2^4:S5 where some orientation contains the corrections: 2 of the 6 orientations for CS, 2 others for sqrt(SWAP), never both;
+  4 of 6 for T(x)1 and 2 of those for T(x)T (all 720 orientations enumerated, 2027-01-01).
 
 ## Sources
 
@@ -73,6 +77,17 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
 6. Kubischta, Teixeira, arXiv:2403.08999
 7. Qutrit T distillation: arXiv:2403.06228, arXiv:2510.10852. Direct CS cultivation: arXiv:2609.09993.
    Qubit icosahedral code: arXiv:2305.07023.
+
+## Two new papers on qutrit magic (read 2027-01-01)
+
+- **arXiv:2612.00419** (Prakash): asymptotically good qutrit CSS codes with transversal U = diag(1, zeta, zeta^-1), so distilling T_(3) costs a constant number of raw states per output however small the target error, given noiseless Clifford gates and a raw error below a threshold (its example: about 49.5).
+  The explicit codes have thousands of qutrits; at finite size short codes do better. Cite next to source 7 for T_(3). None of our numbers change.
+- **arXiv:2612.00424** (Prakash): a Singleton bound for CSS codes with a transversal diagonal gate of degree t (its Theorem 3.4). For t = 3, over any field: 2 K_tau + 3(d_Z - 1) <= N + 1 if K_tau >= 1 and d_Z >= 2, where
+  K_tau <= K counts the logical qudits on which the logical gate acts. K_tau = K for triorthogonal distillation codes; with K in place of K_tau the bound fails (its Example 2.4). So N >= 2 K_tau + 2: a round uses more than 2 raw
+  states per output. The published qutrit codes obey it, e.g. [[206,37,4]]_3 of arXiv:2510.10852: 83 <= 207.
+- Neither treats finite non-Clifford groups or nonadditive codes. 2612.00424 does cover transversal gates across t blocks of one CSS code (CZ-type for t = 2, CCZ-type for t = 3; its Sec. 2.3), and 2612.00419 cites CCZ across
+  three blocks as earlier work. Those blocks are stabiliser codes with many logical qudits and carry no catalogue group, so the hypotheses of `notes_no_transversal_entangling.md` are not met: no conflict with it or with the
+  numerical codes below.
 
 ## Numerical codes (2026-12-30)
 
@@ -97,8 +112,8 @@ The panel `s1080_aligned` uses the six bases that contain both. Values at t=20:
   without success: 2.A7 on 5 (all three mixes, distance 2 and 3), Sp(4,3) on 7 (7+0, 1+6, distance 2), Sigma(168x4) on 5 and
   Sigma(60) at d=3 on 5 (distance 3, 8 starts, not every mix). Sigma(360x3) on 7 also fails as 7+0 and 1+6 (25 starts).
 - **Shortest length for Sp(4,3).** Encoders in lam^a lam*^b exceed those of SU(4) first at n=7: 4+3 sites (25 against
-  24), and 1+6 and 7+0 (1 against 0; that single encoder detects no error). When they do not exceed, all encoders are SU(4)-covariant and Eastin-Knill forbids detecting any
-  single error. So n >= 7 for a ququart logical in the defining representation.
+  24), and 1+6 and 7+0 (1 against 0; that single encoder detects no error). When they do not exceed, all encoders are SU(4)-covariant and Eastin-Knill forbids detecting every
+  single-site error. So n >= 7 for a ququart logical in the defining representation.
 - 2.A7, Sp(4,3) and Sigma(720x4) contain 16 trace-orthogonal elements, enough for teleportation without the Paulis.
   Sigma(168x4): the search found only 8; Sigma(60x4): 4.
 - Still missing for all of them: decoding. Existence is numerical, except for the exact Sp(4,3) code below. Entangling gates: next section.
@@ -125,10 +140,11 @@ Qa the 20 in Sym^5 lam, Qb the 20 in its complement, X the real isometry between
 - Second pass with 300 starts per space (`sweep_runs/symmetric_codes_300starts/`): the same largest symmetries for 3+5, 1+6 and 4+3, and new codes on Sigma(168) 2+5 with
   order 12 and order 6 (11 encoders each; none found with 40 starts). All spaces were tried; nothing more symmetric was found. Residuals at most 2e-13, no exact forms.
 
-### Are the two distance-3 codes new? (literature search 2026-12-30)
+### Are the new distance-3 codes new? (literature search 2026-12-30)
 
-No earlier ((8,3,3))_3 with transversal Sigma(360x3), and no distance-3 code with transversal Sp(4,3), was found. Nor was any code
-that puts g on some sites and conj(g) on the others. Suggested wording: "to our knowledge".
+No earlier ((8,3,3))_3 with transversal Sigma(360x3), and no distance-3 code with transversal Sp(4,3), was found. Nor was any code whose transversal group is one of the catalogue groups outside the Clifford groups
+with g on some sites and conj(g) on the others. **The device itself is known, cite it:** on colour codes a diagonal gate is applied on one sublattice and its inverse, which is its complex conjugate, on the other (S in two
+dimensions, T in three; Kubica and Beverland, arXiv:1410.0069, and references there), and the Steane code carries the one-qubit Clifford group with g on 4 sites and conj(g) on 3. Suggested wording for the new codes: "to our knowledge".
 
 Full text downloaded and searched by keyword, relevant passages read:
 - 2402.01638, 2403.08999: Sigma(360x3) at distance 2 only; Sp(4,3) only as ((4,5,2))_4 with a five-dimensional logical space.
@@ -148,9 +164,9 @@ later (OpenAlex): no overlap. Not checked: anything not on arXiv.
 ## Entangling gates (2026-12-30)
 
 **No transversal entangling gate** between two blocks that both carry a catalogue group outside the
-Clifford groups, for exact codes that detect single errors and hold one logical qudit each: icosahedral, Sigma(60), Sigma(168), Sigma(360x3) at d=3, Sigma(120x4)_1, Sigma(168x4), Sigma(720x4), 2.A7 and Sp(4,3). Full
+Clifford groups, for exact codes that detect single errors and hold one logical qudit each, of the same dimension d on both blocks: icosahedral (d=2); Sigma(60), Sigma(168), Sigma(360x3) (d=3); Sigma(120x4)_1, Sigma(168x4), Sigma(720x4), 2.A7 and Sp(4,3) (d=4). Full
 argument in `notes_no_transversal_entangling.md`; checked against GAP's tables and by a round of AI referees
-(two gaps in the first proof found and repaired, claim unchanged), not yet by a person. The two groups may differ, and sites may be moved. Groups inside the
+(two gaps in the first proof found and repaired, claim unchanged), not yet by a person. The two groups may differ (at the same d; blocks of different d are not covered), and sites may be moved. Groups inside the
 Clifford group are not affected (Steane blocks have a transversal CNOT).
 
 **By measurement it works when G contains the Paulis.** `experiments/pauli_subgroups.py`: true for the icosahedral group,
@@ -162,7 +178,7 @@ Sigma(168x4), Sigma(60x4), Sigma(120x4)_1, Sigma(720x4).
 - So Sigma(360x3) and Sp(4,3) codes get every logical Clifford gate this way, and Howard-Vala injection on Sigma(360x3) can be
   completed, at the price of non-transversal Clifford corrections.
 - Sigma(720x4) and Sigma(120x4)_1 can use the ((9,4,3))_4 code, which has the full Sp(4,3).
-- 2.A7, Sigma(168x4) and Sigma(168): no transversal entangling gate between two blocks that both have one of these groups, and no Paulis for the
+- 2.A7 and Sigma(168x4) (d=4), and Sigma(168) (d=3): no transversal entangling gate between two blocks of the same d that both have one of these groups, and no Paulis for the
   measurement route. Code switching (below) is the remaining route.
 - Not done: a circuit-level fault analysis. Repeating the measurements needs error recovery between rounds, and no efficient recovery
   circuit is known for these nonadditive codes.
@@ -182,7 +198,8 @@ a three-qutrit code), logical entanglement infidelity. Not a circuit-level study
 
 **The gain of the last code is the extra qutrit, not the group.** Random stabiliser codes with distance 3 (`stabiliser_errors.py`, same Petz
 measure; it reproduces the [[5,1,3]]_3 value): n=8, 277 codes, best 5.65e-6, median 6.8e-6 at p=1e-3 and best 5.85e-4 at p=1e-2; n=7,
-535 codes, best 8.9e-6, median 9.3e-6 and 8.9e-4. So the new codes are as good as good stabiliser codes, not better.
+535 codes, best 8.9e-6, median 9.3e-6 and 8.9e-4. So the Sigma(360x3) code is as good as the best random stabiliser codes of its length (1 of 277 is better at p=1e-3, 4 at p=1e-2), not better. The
+Sigma(168) codes are 4-5% worse than the median stabiliser code on 7 qutrits and 9-10% worse than the best (92-96% of the 535 are better).
 A distance-3 code with the full qutrit Clifford group also exists on the 4+3 mix, the mix of one Sigma(168) code.
 
 ## Switching between a Sigma(168) code and a CSS code (2026-12-30)
@@ -197,7 +214,7 @@ mix, `switch_path.py`; g covariance checked for X, Z, F, S).
 - The walk (`switch_path.py`) comes within 0.03 of the CSS code and then slows down, because the CSS code is a singular point: 962 flat directions there against 86
   along the way. `switch_blowup.py` treats this: with x = goal + s d the equations for d stay regular at s = 0. Test: branches with
   86 flat directions do leave the CSS code. All eight walks from Sigma(168) have been carried to s = 0 this way (errors below 3e-14, 86 flat directions throughout). The start is singular too (107 flat directions) and passes the same test (one alignment).
-  Four walks (seeds 0, 5, 6, 7) repeated with steps of at most 0.05 instead of 0.3 (LQ 1454428) end at the same place, 0.026-0.028 from the CSS code, and are carried to s = 0 as well: errors at most 5e-13, 86 flat
+  Four walks (seeds 0, 5, 6, 7) repeated with steps of at most 0.05 instead of 0.3 (LQ 1454428) end at the same distance from the CSS code, 0.026-0.028, though at other points than the coarse walks (0.035-0.038 away, in nearly orthogonal directions seen from the CSS code; not a change of frame), and are carried to s = 0 as well: errors at most 5e-13, 86 flat
   directions throughout. The largest correction (0.17-0.40 of the step) is always on the first step, where the walk leaves the singular start; the tangent cosine is lowest there too (0.77-0.88), except for seed 5
   (0.84 near the end). No sign of a jump between branches. The blow-up test at the start passes for all four
   alignments: from a pure code 0.025-0.029 away, reached by a short step in the direction of the walk, down to s = 0 with errors at most 9e-13 and 86 flat directions throughout (107 at the start itself). The point the

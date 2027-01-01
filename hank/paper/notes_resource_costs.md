@@ -19,9 +19,9 @@ less than this many T states to win.
 | Random gate | 4.8 | none; benchmark only | not a proposal |
 | CS (two qubits) | ~0.9 (*) | direct cultivation: 0.61-0.79 of a three-T route in qubit-ticks, i.e. ~1.8-2.4 T; 0.98-1.28 of it in active locations, 1.08-1.46 with idle noise, i.e. up to ~4.4 T [4] | loses for general two-qubit unitaries |
 
-(*) From the growth in distinct operations per gate on two-qubit Clifford, 8.1 for CS against 9.8 for T(x)1
-(`notes_q_t_vs_counts.md`). An earlier version said 2.8, from Q_T, which does not rank real counts. This is an
-asymptotic estimate, not exact counts.
+(*) From the growth in distinct operations per gate on two-qubit Clifford at equal depth, 8.17 for CS against 9.68 for T(x)1 at the fifth gate
+(`notes_q_t_vs_counts.md`): 0.93. An earlier version said 2.8, from Q_T, which does not rank real counts. This is an
+asymptotic estimate. Exact counts (section 11 there) give a ratio of falls per gate of 0.96(2), with CS still ahead up to six gates (one CS = 1.06(2) T(x)1 at n = 6).
 
 **At eps = 1e-4** the break-evens barely move for general angles (sqrt(T) 2.1, P(2pi/9) 2.2,
 T24 4.2, random 5.1; T12 3.2, with one of 250 targets needing more than 13 gates). For the root
@@ -48,8 +48,8 @@ rotations (Clifford-hierarchy angles), which helps pi/8, pi/16, ... but not 2pi/
 - **Direct preparation of arbitrary rotations** [5] reports 1e2-1e4 lower overhead than synthesis
   for small, high-level dyadic angles. Its cost grows exponentially for large angles, so those
   factors must not be quoted for 2pi/9.
-- The sqrt(T) comparison counts sqrt(T) only. A set with both T and sqrt(T), costed separately,
-  would do better and has not been computed. Ref. [6] says sqrt(T) nearly halves the count.
+- The sqrt(T) comparison counts sqrt(T) only. With T and sqrt(T) at one gate each the mean count is 6.9, 11.1, 15.3 at eps = 1e-2, 1e-3, 1e-4, 2.5 times fewer than T (2.1 for sqrt(T) alone;
+  `sweep_runs/packed/gate_counts/P(pi_8)^k.npz`). With separate costs for the two it has not been computed. Ref. [6] says sqrt(T) nearly halves the count.
 - **d=3:** distillation of the qutrit T gate has yield exponent 1.51 with the [[20,7,2]]_3 code [7],
   against 2.46 for 15-to-1 on qubits. That is an asymptotic yield, not a spacetime cost. No
   qutrit spacetime cost was found.

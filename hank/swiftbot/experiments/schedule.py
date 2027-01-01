@@ -344,6 +344,8 @@ CHOSEN = {
               ("trace", "Sigma(36x3)"): (5, 1), ("kinetic", "Sigma(72x3)"): (5, 5), ("trace", "Sigma(72x3)"): (8, 1), ("kinetic", "Sigma(216x3)"): (10, 5), ("trace", "Sigma(216x3)"): (14, 1)},
     "pure": {("kinetic", "Delta(27)"): (4, None), ("kinetic", "Delta(54)"): (5, None), ("kinetic", "Sigma(36x3)"): (7, None), ("kinetic", "Sigma(72x3)"): (8, None), ("kinetic", "Sigma(216x3)"): (10, None),
              ("trace", "Delta(27)"): (5, None), ("trace", "Delta(54)"): (6, None), ("trace", "Sigma(36x3)"): (7, None), ("trace", "Sigma(72x3)"): (7, None), ("trace", "Sigma(216x3)"): (13, None)}}
+HELPERS = {"Sigma(72x3)": 1, "Sigma(216x3)": 1}                                   # helper qutrits in the mixed kinetic step instead of 6 and 7, see sign_sums.py
+FAST = {"Sigma(72x3)": 1, "Sigma(216x3)": 1}                                      # the same for the circuit that keeps its helper qubits and its parallel rotations: no more entanglers
 FOLDER = pathlib.Path(__file__).parents[2] / "circuits" / "compact"
 
 
@@ -366,10 +368,29 @@ def write(what, kind, name):
         r = rs.verify(what, kind, name, P.emit(moves, 0.7))
         err = max(err, r[0])
     else:
-        path.write_text(mx.text(kind, name, lambda _, x: P.emit(moves, x)))
+        few = HELPERS.get(name) if kind == "kinetic" else None
+        if few: from swiftbot.experiments import sign_sums
+        path.write_text(mx.text(kind, name, lambda _, x: sign_sums.replace(P.emit(moves, x), name, few) if few else P.emit(moves, x)))
         r = rs.verify(what, kind, name, mx.read(path, 0.7)); err = r[0]
     assert err < 1e-12, (what, kind, name, err)
     r = {k: r[1][k] for k in ("n", "qubits", "qutrits", "layers", "rot", "time")}
+    path.with_suffix(".json").write_text(json.dumps(r) + "\n")
+    return f"{path.relative_to(FOLDER)}: error {err:.0e}, {r}"
+
+
+def fast_path(name): return path_of("mixed", "kinetic", name).with_stem(path_of("mixed", "kinetic", name).stem + "_fast")
+
+
+def write_fast(name):
+    """the mixed kinetic step of circuits/mixed with the helper qutrits of FAST"""
+    from swiftbot.experiments import resources as rs
+
+    def step(_, x):
+        C, rot, _ = mx.build(name, FAST[name])
+        return mx.sandwich(C, rot, x)
+    path = fast_path(name); path.write_text(mx.text("kinetic", name, step))
+    err, r = rs.verify("mixed", "kinetic", name, mx.read(path, 0.7)); assert err < 1e-12, (name, err)
+    r = {k: r[k] for k in ("n", "qubits", "qutrits", "layers", "rot", "time")}
     path.with_suffix(".json").write_text(json.dumps(r) + "\n")
     return f"{path.relative_to(FOLDER)}: error {err:.0e}, {r}"
 
@@ -421,15 +442,18 @@ def curve(what, name, matter="S"):
     from swiftbot.experiments import resources as rs
     new, old = compact(what, name), {k: getattr(rs, what)(k, name) for k in ("multiply", "kinetic", "trace", "hopping")}
     times = {"kinetic": 1, "trace": 1, "multiply": 6, "hopping": 1}                # per link and step; same as resources.per_link
+    fast = what == "mixed" and name in FAST
     base = weight(rs.per_link(what, name, matter)) if matter == "W1" else sum(m * weight(old[k]["n"]) for k, m in times.items())
+    if fast: new["fast kinetic"] = json.loads(fast_path(name).with_suffix(".json").read_text()); times["fast kinetic"] = 1; old["fast kinetic"] = old["kinetic"]
     early = (0, 1, 2, 4) if matter == "W1" and what == "pure" else (0,)            # parities of the sites, see strings.schedule
     out = []
     for use in itertools.product(*([(), (k,)] for k in new)):
         use = sum(use, ())
+        if {"kinetic", "fast kinetic"} <= set(use): continue
         extra = sum(times[k] * (weight(new[k]["n"]) - weight(old[k]["n"])) for k in use) / base
         for bk, bt, bm, bs in itertools.product((1, 2, 3, 4, 6, 8, 12, 16), (1, 2, 4), (1, 2, 4), early):
             batch = {"kinetic": bk, "trace": bt, "multiply": bm, "hopping": bm} | ({"strings": bs} if bs else {})
-            _, _, par, d = rs.lattice(what, name, other={k: new[k] for k in use}, batches=batch, matter=matter)
+            _, _, par, d = rs.lattice(what, name, other={k.split()[-1]: new[k] for k in use}, batches=batch, matter=matter)
             out.append((sum(par), par, d[2], extra + (3 * (len(pf_modes()) // 2 - 2) / base if bs else 0), use, batch))
     front = []
     for p in sorted(out, key=lambda p: (p[0], p[2], p[3])):
@@ -442,6 +466,8 @@ def main() -> None:
         for what in ("qubit", "mixed"):                                           # pure qutrits: schedule3.py
             for kind, name in CHOSEN[what]:
                 if not sys.argv[2:] or name in sys.argv[2:]: print(write(what, kind, name), flush=True)
+        for name in FAST:
+            if not sys.argv[2:] or name in sys.argv[2:]: print(write_fast(name), flush=True)
         return
     if sys.argv[1] == "curve":
         from swiftbot.experiments import resources as rs

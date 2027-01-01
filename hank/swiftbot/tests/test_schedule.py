@@ -18,6 +18,23 @@ def test_new_schedule_is_exact(what, kind, name, cap):
     assert err < 1e-12 and r["qubits"] <= bits + cap + 2
 
 
+@pytest.mark.parametrize("name", list(sc.FAST))
+def test_few_helper_qutrits(name):
+    """no more entanglers and the same qubits as the first circuit; file exact"""
+    from swiftbot.experiments import sign_sums
+    err, r = rs.verify("mixed", "kinetic", name, sc.mx.read(sc.fast_path(name), 0.31), 0.31)
+    old, register = rs.mixed("kinetic", name), sum(d == 3 for d in sc.mx.build(name)[0].dim.values()) - (6 if name == "Sigma(72x3)" else 7)
+    assert err < 1e-12 and r["n"]["E"] == old["n"]["E"] and r["qubits"] == old["qubits"] and r["qutrits"] == register + sc.FAST[name]
+    assert sign_sums.plan(1, name == "Sigma(216x3)") is None                      # without a helper it is impossible
+
+
+def test_sign_sum_search():
+    """cost, entanglers and products of the cheapest plans; the sign of t + u saves an entangler with one helper"""
+    from swiftbot.experiments import sign_sums
+    count = lambda r: (r[0], sum(s[0] in sign_sums.SIGN for s in r[1]), sum(s[0] == "product" for s in r[1]))
+    assert count(sign_sums.plan(2, False)) == (48, 6, 0) and count(sign_sums.plan(2, True)) == (64, 6, 4) and count(sign_sums.plan(3, True)) == (56, 6, 2)
+
+
 def test_verify_sees_errors():
     C, _ = sc.build("mixed", "trace", "Delta(27)", 4)
     C.g.append(("z3", C.data[0], 1))

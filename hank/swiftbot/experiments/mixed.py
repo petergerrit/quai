@@ -155,8 +155,8 @@ def multiply(name):
 
 # ---------------------------------------------------------------- kinetic step
 
-def column(C, keys):
-    """p, q transformed; r = column index for p != 0, on which the rest acts as its 3x3 matrix; then r in the Fourier basis."""
+def column(C, keys, helpers=None):
+    """p, q transformed; r = column index for p != 0, on which the rest acts as its 3x3 matrix; then r in the Fourier basis. helpers: with u, that many helper qutrits instead of 6 or 7 (sign_sums.py)"""
     C.f("p"); C.f("q"); C.mul("p", "q", "r")
     C.flag("p", 0, "pl"); C.x("pl")
     if "s" in keys:                                                               # V^2 = -(1 <-> 2)
@@ -166,7 +166,10 @@ def column(C, keys):
         else:
             C.cz("s", "pl"); C.cneg("s", "r")
         if "u" in keys: C.ccx("t", "u", "s")
-    if "t" in keys:
+    if helpers and "u" in keys:
+        from swiftbot.experiments import sign_sums
+        sign_sums.column(C, helpers, "y" in keys)
+    elif "t" in keys:
         k = len(C.g)
         C.bitmul("t", "p", "m1")
         if "u" in keys:
@@ -240,10 +243,10 @@ def quotient(C):
 ORDER = (0, 1, 2)                                                                 # which character of y belongs to which a_i
 
 
-def build(name):
-    """(circuit of U, tau-dependent rotations, constant) as in kinetic.BUILD"""
+def build(name, helpers=None):
+    """(circuit of U, tau-dependent rotations, constant) as in kinetic.BUILD; helpers: see column"""
     C, keys = Mixed(name), hp.SHAPE[name]
-    column(C, keys); zero_flag(C)
+    column(C, keys, helpers); zero_flag(C)
     if name == "Delta(27)":
         C.x("pl")
         return C, [(3, ("pl",)), (-27, ("D",))], 24

@@ -44,16 +44,19 @@ The growth differs a lot (last column: gates needed relative to the same gate on
 | 2.A7 | CS | 385 | 2.8 |
 | 2.A7 | T(x)1 | 201 | 2.3 |
 
-- r is exact to two gates and sampled at the third (statistical error about 1-2%). It could still fall at later gates.
+- For Sp(4,3) and 2.A7, r is exact to two gates and sampled at the third (`coset_growth.py`, 400 samples, error about 1-2%; the exact second-gate ratios are 248.6, 477.9, 382.4, 200.2). For the Clifford rows it is exact to four
+  gates (CS) or three (T(x)1, T(x)T) and sampled at the next, error about 3%; the exact ratios at the fifth gate are 8.17 and 9.68. These values are recomputed, not stored: `sweep_runs/growth/d4_*.json` holds a second-gate sample.
+  r could still fall at later gates.
 - This is the best possible count, not one achieved by a synthesis algorithm. At d=2 the two agree well.
 - A subgroup's larger first step is not a gain: 2^4:A6 with T(x)1 starts at 30 and falls to 10, like Clifford.
 - Neither group is ready to use. 2.A7 has a distance-3 code but not all Paulis; Sp(4,3) has the Paulis and, since
-  2026-12-30, a numerical distance-3 code (`notes_fault_tolerance.md`). In both, the injection correction for these gates is generally outside the base group.
+  2026-12-30, an exact distance-3 code (`notes_fault_tolerance.md`). In both, the injection correction for these gates is generally outside the base group.
 
 ## 4. Correction to the cost note
 
-The CS break-even of 2.8 T there came from Q_T. By growth (8.1 against 9.8), CS needs slightly *more* gates than T,
-about 1.09 times, so its break-even is about 0.9 T, and the published CS costs (1.8-4.4 T) do not reach it.
+The CS break-even of 2.8 T there came from Q_T. By growth at equal depth (exact ratios at the fifth gate: 8.17 for CS, 9.68 for T(x)1;
+8.36 and 9.86 at the fourth) CS needs 1.08 times more gates than T, so its break-even is about 0.93 T asymptotically, and the published CS costs (1.8-4.4 T) do not reach it. The exact counts of section 11 give falls per gate
+.145(2) and .151(3), ratio 0.96(2). Up to six gates CS is still ahead: one CS = 1.06(2) T(x)1 at n = 6, down from 1.53 at n = 1. (Corrected 2027-01-01: the earlier 1.09 compared a fifth-gate sample with a fourth-gate one.)
 
 ## 5. d=3
 
@@ -110,7 +113,7 @@ classes. Non-diagonal third-level gates were not searched for.
 - Class B, "T4" = (0, 3, 12, 15)/16 of a turn. It equals S^-1 (x) P(3 pi/8), so read as two qubits it is **sqrt(T) on one qubit**
   up to Clifford gates (checked). It is universal with the ququart Clifford group as far as tested (delta(3) = .50).
 
-Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.5 after five gates).
+Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.68 at the fifth gate, exact; the table used a sample, 9.5, and no saving changes at the digits shown).
 
 | Base group | T4 growth | fewer gates |
 |---|---|---|
@@ -125,7 +128,7 @@ Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.5 after five
 
 - **Orientation (added 2026-12-30).** Sigma(60x4) is conjugate to a subgroup of the Clifford group; its 59 is for a copy turned away from
   it. Turning any group away from the gate's frame can only be ruled out by what fault tolerance needs, see section 12.
-- The other ten groups lie inside the two-qubit Clifford group; in that position they cannot beat 1.3 in the long run (estimate only; section 11 does not see the 1.3). Their first steps
+- The other eleven groups lie inside the two-qubit Clifford group; in that position they cannot beat 1.3 in the long run (estimate only; section 11 does not see the 1.3). Their first steps
   can look better and then fall (A5 goes from 60 to 41, Sigma(360x4) from 120 to 29 by the third gate).
 - Values outside the Clifford group are the best of up to 40 sampled copies (12 and 64 for Sp(4,3) and 2.A7), at two or
   three gates deep, so they are optimistic. Data `sweep_runs/growth/d4_*.json`.
@@ -138,7 +141,7 @@ units of 1/18 turn. Script `growth_d3_pairsD.py`.
 | Allowed at each step | Qutrit Clifford | saving | Sigma(360x3) | saving |
 |---|---|---|---|---|
 | best 1 D gate | (0,1,9), growth 19.7 | 1.7 | (0,1,5), 118 | 2.7 |
-| best 2 D gates | (0,2,9) + (0,1,2), 39 | 2.1 | (0,1,9) + (0,1,5), 236 | 3.1 |
+| best 2 D gates | (0,2,9) + (0,1,2), 39 | 2.05 | (0,1,9) + (0,1,5), 236 | 3.05 |
 | all D gates | 9 classes, 103 | 2.6 | 27 classes, about 2050 | 4.3 |
 
 - The leading choices are tied within the sampling error: three single gates and three pairs on the Clifford group; most
@@ -146,7 +149,7 @@ units of 1/18 turn. Script `growth_d3_pairsD.py`.
 - All 9 gates and 36 pairs were run on the Clifford group. On Sigma(360x3) 10 of 27 gates and 45 of 351 pairs were run; the
   rest reach too few operations in the first step to win.
 - Clifford: exact to 2-3 gates, then sampled. Sigma(360x3): exact for the first gate, sampled at the second, one aligned copy.
-- U_S alone on Sigma(360x3) (3.3) beats the best pair of D gates (3.1).
+- U_S alone on Sigma(360x3) (3.3) beats the best pair of D gates (3.05).
 
 ## d=4 convergence in t (2026-12-31)
 
@@ -158,7 +161,7 @@ All 18 groups are complete to t=8 (1260 items). From t=7 to t=8:
 - CS, sqrt(SWAP) or both move by 2.3 to 3.9 on each of the nine groups that contain the two-qubit Pauli group: 19.9 -> 23.8 on two-qubit
   Clifford, 18.4 -> 22.0 on 2^4:A6. The other named gates do not move.
 
-Odd t rarely adds anything at d=4 (t=5 moved 0-2 of the gates checked, t=7 none), so "no change from t=6 to t=7" was
+Odd t rarely adds anything at d=4 (t=5 moved 0-6 of the 108 gates of a group, 0-2 on 15 of the 18 groups and 26 of 1944 in all; t=7 none), so "no change from t=6 to t=7" was
 not a sign of convergence. The step to t=6 raised Q_T by up to about 0.5 (best random) and 0.3 (median); t=8 adds ten times less.
 Quote the best and median as lower bounds complete to t=8, nearly settled. Quote CS and sqrt(SWAP) only as lower bounds that
 have not converged, and take their cost from the exact counts below. Do not rank groups by the best random Q_T (3.0-3.5).
@@ -167,8 +170,8 @@ have not converged, and take their cost from the exact counts below. Do not rank
 
 `experiments/exact_counts.py` finds the closest n-gate circuit to each of 60 Haar-random targets by comparing with
 every product (up to 5e11 per target), so these are true minima, at coarse accuracy. Distance sqrt(2-2|tr|/d).
-`experiments/exact_ratios.py` rebuilds the numbers. Only g is used, not g^-1; for CS on Sp(4,3) and 2.A7 the inverse
-is a different coset, so allowing it could only help those two.
+`experiments/exact_ratios.py` rebuilds the numbers. Only g is used, not g^-1; for CS on Sp(4,3) and 2.A7, and for the random gate on Sigma(216x3), the inverse
+is a different coset, so allowing it could only help those (likewise the random gate and the generically oriented Howard-Vala on Sigma(168) in section 12).
 
 Reference gates matched per gate, from the mean log distance, at the largest n inside the reference range:
 
@@ -180,13 +183,14 @@ Reference gates matched per gate, from the mean log distance, at the largest n i
 | CS, Sp(4,3) | CS, two-qubit Clifford | 2.52(6), n=2 | 2.6 |
 | CS, 2.A7 | same | 2.20(5), n=2; n=3 is beyond the 7 reference gates, so > 2.33 | 2.8 |
 | T(x)1, 2.A7 | T(x)1, two-qubit Clifford | 2.04(4), n=3 (1.86(8) at n=2) | 2.3 |
-| T(x)1, Sp(4,3) | same | 3.07(7), n=2 | -- |
-| one random gate, Sigma(216x3) | HV, Sigma(216x3) | 2.91(4), n=3 | -- |
+| T(x)1, Sp(4,3) | same | 3.07(7), n=2 (3.37(14) at n=1); not settled at two gates | 2.7 |
+| one random gate, Sigma(216x3) | HV, Sigma(216x3) | 2.91(4), n=3 | 3.0 |
 
-- Ratios rise with n towards the estimate, because the first gate gives less than the later ones.
+- Ratios rise with n towards the estimate, because the first gate gives less than the later ones. Exception: T(x)1 on Sp(4,3) falls towards it and is still above it. The larger group starts closer to the target (worth 0.78
+  reference gates at n=0); per gate after that the ratio is 2.6 and 2.8.
 - **Counting law.** log distance falls by log(r)/(d^2-1) per gate. Measured/predicted: HV .223/.224, U_S on
-  Sigma(360x3) .742/.735, HV on Sigma(360x3) .581/.592, CS on Clifford .145/.140, T(x)1 .151/.148, CS on 2.A7
-  .396/.395, T(x)1 on 2.A7 .355/.353.
+  Sigma(360x3) .742/.735, HV on Sigma(360x3) .581/.592, CS on Clifford .145/.140, T(x)1 .151/.151 (law from the exact fifth-gate ratio; .148 from a sample), CS on 2.A7
+  .396/.395, T(x)1 on 2.A7 .355/.353. The short runs on Sp(4,3) lie above the law: CS .390(8)/.367 (n <= 3), T(x)1 .438(15)/.411 and T4 .561(17)/.490 (one step each).
 - **Exception: T4 (sqrt(T) type) on the two-qubit Clifford group**, .129 against .201. The fall is still speeding up
   (.107, .119, .136, .154), but up to n=5 it is worse than T(x)1. The estimated 1.3x gain is not seen at these
   accuracies; do not quote it as established. On 2.A7 the longer run (20 targets, n=3) gives .433(12) against .443, so

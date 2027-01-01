@@ -1,17 +1,16 @@
 # d=2 against arXiv:2505.00683
 
-Their definition of Q_T is the same as ours, with N = |C/Z(C)|. Their quoted values are for t=500.
+Their definition of Q_T is the same as ours, with N = |C/Z(C)|, but their plots and quoted values use log(N-1) (see below). Their quoted values are for t=500.
 
-| Case | Ours, t=50 | Ours, t=500 | Published |
-|---|---|---|---|
-| Clifford + P(pi/4) | 51.91 | 53.88 | ~52 |
-| Clifford, order-8 gates, best of 1e4 | 3.54 | 3.73 | ~3.7 |
-| Clifford, floor | | 3.47 | ~3.4 |
-| Hurwitz + T12 (equals the floor) | 4.17 | 4.19 | ~4 |
-| Hurwitz, pi rotations, best of 1e4 | 4.20 | 4.46 | ~4.1 |
+| Case | Ours, t=50 | Ours, t=500 | The same with log(N-1) | Published |
+|---|---|---|---|---|
+| Clifford + P(pi/4) | 51.91 | 53.88 | 53.16 | ~52 |
+| Clifford, order-8 gates, best of 1e4 | 3.54 | 3.73 | 3.68 | ~3.7 |
+| Clifford, floor | | 3.47 | 3.42 | ~3.4 |
+| Hurwitz + T12 (equals the floor) | 4.17 | 4.19 | 4.043 (floor 4.045) | ~4 |
+| Hurwitz, pi rotations, best of 1e4 | 4.20 | 4.46 | 4.30 | ~4.1 |
 
-- Order-8 agrees. T12 and the floors agree once their coarse rounding is allowed for: by their own formula
-  the Hurwitz floor is 4.19, which they write as ~4.
+- Order-8 agrees. T12 and the floors agree in their units: T12 is 4.04, on their floor 4.045, which they write as ~4.
 - **P(pi/4)** is 3.6% above the published value and matches it at t=50. The rise to delta = .942727 at t=387 was
   confirmed by brute force.
 - **Resolved (2026-12-30): the published plots use log(N-1), not log N, in the numerator.** Read off the vector
@@ -22,9 +21,10 @@ Their definition of Q_T is the same as ours, with N = |C/Z(C)|. Their quoted val
   bin 0.8 and 0.7, same for order 8). Their ~4.1 at t=500 is the lowest occupied bin edge, 4.137, a bin holding one
   gate if the smallest bar is one count; it lies above their own floor. Gates within 0.0003 rad of T12 give 4.06-4.08
   at t=500 in the same units, and within 0.001 rad 4.25-4.32 (t > 120 sampled every tenth irrep, so slightly low).
-  Their best is one sample very near T12, not a different result.
+  Their best is, as they write, obtained for gates close to T12 (in our runs a gate must lie within about 1e-3 rad of one of the 12 T12 axes to fall in that bin); it is one sample, not a different result.
+  Our own best, 4.30 in their units, is a different gate, 0.35 rad from every T12 axis; none of our 1e4 gates is closer to one than 0.0055 rad.
 - **P(pi/4) resolved (2026-12-30): our value is confirmed, and the limit is exact.** Clifford + T acts on the tree with three branches per vertex, and one T moves a vertex to a neighbour, so on
-  Clifford-invariant functions the averaged gate is (adjacency operator)/3 with spectrum up to 2 sqrt(2)/3 = 0.942809. Hence Q_T -> 53.97 (53.24 with log 23).
+  Clifford-invariant functions the averaged gate is (adjacency operator)/3 with spectrum up to 2 sqrt(2)/3 = 0.942809. Hence Q_T -> 53.96 (53.24 with log 23).
   - Calculation independent of the kernel (`experiments/clifford_t_limit.py`): all spins up to 500 lie below the limit; delta jumps at t = 34 (0.940617), 144 (0.941329) and 387 (0.942727), the kernel's values.
   - With log 23, t = 144-386 gives 51.86 and t = 387-500 gives 53.16. The published "~52 for t = 500" equals the value before the last jump; whether they rounded coarsely or missed that jump cannot be seen
     from the paper. Nothing is left to explain on our side. Quote 53.9 at t = 500 and 54.0 as the limit.
