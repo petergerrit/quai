@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from swiftbot.experiments import pure_fermions as pf
 from swiftbot.experiments import resources as rs
 from swiftbot.experiments import strings as st
 from swiftbot.experiments import trotter as tr
@@ -38,3 +39,28 @@ def test_missing_string_is_seen():
     C = tr.pure_hops(S, [2], 0.3)
     bare = [g for g in C.g if g[0] == "r"]
     assert len(bare) == rs.pure("hopping", "Delta(27)")["old"]["R"] + 6
+
+
+def test_depth():
+    """3 layers per row, so the 100 rows of a 10^3 lattice need not be built; helpers m + 1 per site"""
+    a = [st.layers(st.exchange(r, 4, 3)) for r in (4, 6, 12)]
+    assert a[1] - a[0] == 6 and a[2] - a[1] == 18
+    assert st.schedule(3, 10) == (4, 390)
+    C = st.exchange(4, 3, 3)
+    assert len(C.at) - len(C.data) <= 4 * 12
+
+
+def test_parities_of_a_site_erased_early():
+    """same sign; 3 (m - 2) T_(3) more per site"""
+    n = {}
+    for early in (False, True):
+        C = st.exchange(2, 3, 12, early)
+        x = np.zeros((200, len(C.at)), np.int8); x[:, :len(C.data)] = np.random.default_rng(0).integers(0, 2, (200, len(C.data)))
+        x = np.unique(x, axis=0)
+        y, amp = pf.run(C, x, np.ones(len(x), complex), 10**7)
+        p = x[:, :len(C.data)].reshape(len(x), 2, 3, 12).sum(3) % 2
+        want = np.prod([(-1.0)**(p[:, 0, c] * p[:, 1, d]) for c in range(3) for d in range(c)], axis=0)
+        a, b = np.lexsort(x.T), np.lexsort(y.T)
+        assert (x[a] == y[b]).all() and abs(amp[b] - want[a]).max() < 1e-12
+        n[early] = rs.classify(C, lambda see: pf.run(C, x, rs.random(len(x)), 10**7, see), set(C.data))["n"]["T3"] / 6
+    assert n[True] - n[False] == 30

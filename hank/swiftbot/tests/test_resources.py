@@ -41,7 +41,7 @@ def test_counts():
     n = rs.mixed("hopping", "Sigma(216x3)")["n"]
     assert (n["AND"], n["rot"], n["T3"], n["E"], n["R"]) == (4, 6, 66, 62, 5)
     r = rs.pure("kinetic", "Sigma(216x3)")
-    assert (r["n"]["T3"], r["old"]["T3"]) == (224, 364)
+    assert (r["n"]["T3"], r["old"]["T3"]) == (218, 364)
 
 
 @pytest.mark.parametrize("name", mx.NAMES)
@@ -55,9 +55,22 @@ def test_old_counts_agree(name):
         assert np.isclose(rs.total("pure", name, matter, which="old"), lc.total_pure(name, matter, "U_S"))
 
 
-@pytest.mark.parametrize("case", ["Delta(27) ring qubit", "Delta(27) ring mixed", "Delta(27) ring qubit compact", "Delta(27) ring mixed compact", "Delta(54) ring mixed", "Delta(27) ring pure"])
+@pytest.mark.parametrize("case", ["Delta(27) ring qubit", "Delta(27) ring mixed", "Delta(27) ring qubit compact", "Delta(27) ring mixed compact", "Delta(54) ring mixed", "Delta(27) ring pure", "Delta(27) ring pure compact"])
 def test_whole_step(case):
     err, cov, r, add, ex, psi, _ = tr.check(case)
     assert max(err, cov) < 1e-12 and r["compare"] == add
     e = tr.convergence(ex, psi)
     assert all(1.9 < a / b < 2.1 for a, b in zip(e, e[1:]))
+
+
+@pytest.mark.parametrize("name,k", [("Delta(27)", 1), ("Sigma(216x3)", 3)])
+def test_wilson_hop_is_core_and_four_spin_rotations(name, k):
+    a, b, c = (rs.pure(f"{x}{k}", name) for x in ("wilson", "core", "spin"))
+    for kind in ("n", "old"): assert all(a[kind][x] == b[kind][x] + 4 * c[kind][x] for x in rs.KEYS)
+
+
+def test_wilson_lattice():
+    """state: 12 modes per site; 4 N T per spin rotation on mode qubits"""
+    assert all(rs.spin(k, N)["n"]["T"] == 4 * N and rs.spin(k, N)["qubits"] == 4 * N for k in (1, 2, 3) for N in (2, 3))
+    s, w = (rs.lattice("qubit", "Delta(27)", matter=m) for m in ("S", "W1"))
+    assert w[0][0] - s[0][0] == 9000 and w[3][1] - s[3][1] == 6 * rs.qubit("hopping", "Delta(27)")["rot"]

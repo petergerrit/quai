@@ -148,7 +148,7 @@ Until now all columns took the strings through other sites as free. That holds f
   running parities give it with a constant number of gates per site, independent of the lattice size. Three changes bring back the first order: one per link and step.
 - Cost per link, upper bound: staggered 15 T_(3) + 1.6 R, Wilson 42 T_(3) + 2.2 R (10 sites per direction, periodic; the link that closes a line needs the parity of the line). a xor b = 3 T_(3), erased by measurement.
 - The sign of the exchange is checked as a circuit against a count over all pairs, on grids up to 4 x 3 with 3 modes and 2 x 3 with 12 modes per site.
-- Not counted: extra helper qutrits (up to 3 per site and the ones for the parity of a site) and depth; the running parities are sequential along rows and columns unless they are done as trees.
+- Helper qutrits and depth: see "Pure qutrits" under "Fewer helper wires" below.
 - **The trick is known, cite it:** Jiang et al., arXiv:1711.05395, Sec. V: a diagonal unitary Gamma with eigenvalues +-1 supplies the parities of the vertical hops on a square lattice of qubits, O(N) gates and O(sqrt N) depth
   (passage read). General reorderings: arXiv:2605.26041, arXiv:2510.05099 (abstract level only). Ours is only the qutrit version and its T_(3) and R count; whether that has been written down before was not searched in depth.
 
@@ -382,7 +382,7 @@ Totals (T, T_(3), R; `tab_lgt_resources.tex`), mixed without the entanglers, and
 | Sigma(72x3) | 4.4e8 | 1.1e8 | 36 | 8.1e8 | 1.9e8 | 34 | 1.2e9 | 3.0e8 | 33 |
 | Sigma(216x3) | 7.9e8 | 3.1e8 | 35 | 1.3e9 | 3.9e8 | 39 | 1.8e9 | 5.0e8 | 41 |
 
-- Measured uncomputation saves the qubit circuits 7-45% (least with Wilson fermions, most for the improved Hamiltonian), the pure qutrit circuits (U_S) 5-16%. The mixed circuits still gain 3-23% although each `e32` now carries its T_(3).
+- Measured uncomputation saves the qubit circuits 7-45% (least with Wilson fermions, most for the improved Hamiltonian), the pure qutrit circuits (U_S) 7-20%. The mixed circuits still gain 3-23% although each `e32` now carries its T_(3).
 - Including entanglers at 8 T each, Sigma(216x3): 4.2e8, 5.8e8, 7.6e8 (pure, staggered, Wilson), 1.9 to 2.4 times below qubits; at 20 T: 5.8e8, 8.5e8, 1.15e9, 1.4 to 1.6 times below.
 
 Lattice, 10^3 sites, staggered (`resources.lattice`). Layers: one step, everything that commutes and does not overlap at once; a layer is one non-Clifford gate deep, rotations count as one layer here but take about 73 T one after the
@@ -420,7 +420,7 @@ All parts in one circuit with shared helper wires: kinetic steps, loop (multipli
 - Random states over all links at half filling. The circuits are read back from the files. The error halves with the step, so the pieces add up to the intended H, with consistent signs and link directions.
 - The counts of the assembled circuits equal the sum of the parts used in the cost model.
 - "Compact": kinetic step and trace gate from `circuits/compact`. The standard circuits of Sigma(216x3) need too many wires for the simulator (69 qubits; 87 bits of index for the mixed one).
-- All five SU(3) groups are covered on all three architectures. Not covered as a whole step: BT and BO (their parts are checked one by one), Wilson fermions for Sigma(216x3).
+- All five SU(3) groups are covered on all three architectures. BT, BO and Wilson fermions: below.
 
 Pure qutrits and Wilson fermions (r = 1). "Triangle": 3 sites, links 0->1, 1->2, 0->2, so one string passes a site. "Circle": 2 sites, links 0->1 and 1->0 in the same direction k, which share the spin rotations of both sites; the
 second link closes the line and has a string over 12 modes. "Ring": the two links have directions 1 and 2, no sharing.
@@ -483,6 +483,86 @@ Selected points of the curve; the state itself needs 36000 qubits, or 12000 qubi
 - At comparable points the mixed circuits need fewer wires and 3 to 4 times less depth than qubits (40500 wires at 8813 against 41125 at 34261). One qutrit is counted as one wire, an entangler as one layer.
 - Logical wires only: no code distances, routing or factories.
 
+### Pure qutrits (`experiments/schedule3.py`, files in `circuits/compact/pure`)
+
+Same idea with sums mod 3. Every helper value is followed as a table over the register states that occur, so a value can be computed and erased in any way that gives the same table (also after the register has changed).
+One helper wire can collect several products k += a b; it is erased with ONE measurement of k and a Clifford correction omega^(m a b) per product, one after the other, each when its factors are there. Random search with a limit on the
+helper wires (up to about 25 minutes of processor time per limit), not proved optimal. Same rule: fewest wires with at most 10% more gates, a synthesised gate = 73. Errors after reading back the files: at most 5e-14, helpers return to 0.
+
+| qutrits in use, with the register; T_(3); T depth | kinetic before | after | gates | trace before | after | gates |
+|---|---|---|---|---|---|---|
+| Delta(27) | 11; 23; 90 | 7; 32; 98 | +9% | 10; 15; 85 | 8; 21; 85 | +7% |
+| Delta(54) | 18; 53; 257 | 9; 80; 347 | +8% | 15; 29; 99 | 10; 41; 178 | +7% |
+| Sigma(36x3) | 20; 76; 274 | 12; 115; 359 | +8% | 19; 46; 116 | 12; 61; 194 | +8% |
+| Sigma(72x3) | 22; 112; 299 | 14; 157; 397 | +8% | 20; 54; 124 | 13; 66; 203 | +6% |
+| Sigma(216x3) | 36; 218; 521 | 17; 316; 914 | +10% | 35; 105; 152 | 20; 148; 497 | +9% |
+
+Found but above the gate limit: Sigma(216x3) kinetic with 15 qutrits (+14%), 16 (+10.1%).
+
+Parallel step, 10^3 sites, staggered, Sigma(216x3), selected points; the state itself needs 24000 qutrits. The fermion signs through other sites are included (below):
+
+| qutrits | T depth | gates | how |
+|---|---|---|---|
+| 111000 | 5196 | | as before |
+| 54000 | 5589 | +4.3% | compact kinetic step |
+| 53000 | 6238 | 0 | old circuits, kinetic in 3 batches |
+| 39000 | 6503 | +4.3% | compact kinetic step in 2 batches |
+| 32000 | 9243 | +4.3% | compact, kinetic in 4, trace in 2 |
+
+- Batches alone do as well as the compact circuit down to about 53000 wires; below that the compact kinetic step is needed.
+- Against the mixed circuits at about the same number of wires: 38000 qutrits at depth 7417 and 19500 + 17250 wires at 10529. This counts a qutrit as one wire, T_(3) as one layer, and a synthesised qutrit gate as 73 layers like a qubit
+  rotation. For the U_S words that is an assumption: no algorithm finds them.
+- Fermion signs: m + 1 = 4 helper qutrits per site for staggered fermions, and at most 390 layers per direction (3 per row of the 100 rows), so 1170 of the 3900 layers of a step. They run while nothing else does and do not set the
+  number of wires. Parities as trees, or in two stages of 10 rows, would be less deep for more gates: not done. Wilson fermions: next section.
+- New in the counter (`resources.erasing`): erasing a sum is one measurement. It saves 3 to 6 T_(3) per multiplication for the four larger groups and 6 in the old Sigma(216x3) kinetic step. The totals table of the pure qutrit circuits
+  counts without measurements and does not change; qubit and mixed numbers do not change either.
+- Whole steps with these circuits: case "... ring pure compact" in `experiments/trotter.py`. Errors: Delta(27) 3e-14, Delta(54) 6e-14, Sigma(36x3) 7e-14, Sigma(72x3) 9e-14; 17, 20, 24, 27 qutrits at once instead of 20, 28, 31, 34; same Trotter errors. Sigma(216x3): 2e-13 on 8398080 amplitudes, 33 qutrits at once, 8681 gates, Trotter errors 0.0338, 0.0169, 0.0084, 0.0042.
+
+### Wilson fermions, wires against depth (2026-12-31, `resources.lattice(..., matter="W1")`, `schedule curve ... W1`)
+
+r = 1, 10^3 sites. Per direction: spin rotations of all sites, 2 rounds of links, spin rotations back. On mode qubits the two hopping components of a link run one after the other; on pure qutrits both are in one circuit (spin rotation: 4 N T per
+site on qubits; 36 T_(3), 42 R, 6 synthesised gates on qutrits). Sigma(216x3), selected points; the state needs 45000 qubits, 21000 qubits + 12000 qutrits, or 33000 qutrits:
+
+| | wires | T depth | gates | how |
+|---|---|---|---|---|
+| qubits | 111000 | 44884 | | old circuits, all at once |
+| | 65500 | 45319 | +0.2% | compact kinetic step |
+| | 54000 | 49657 | +0.2% | and kinetic in 2 batches, trace in 4 |
+| | 48000 | 66817 | +0.7% | both compact, kinetic in 6, trace in 2 |
+| mixed | 114000 + 33000 | 8625 | | old circuits, all at once |
+| | 45000 + 17250 | 9837 | 0 | old circuits, kinetic in 4 |
+| | 33000 + 16500 | 12185 | 0 | old circuits, kinetic in 8, trace in 2 |
+| | 28500 + 17250 | 13901 | +1.7% | compact kinetic step, kinetic in 4, trace in 4 |
+| pure qutrits | 120000 | 6564 | | old circuits, all at once |
+| | 63000 | 6957 | +2.5% | compact kinetic step |
+| | 48000 | 7871 | +2.5% | and kinetic in 2 |
+| | 41000 | 10908 | +3.3% | kinetic in 4, trace in 2, parities inside the sites in 2 groups |
+
+- At 48000 wires: qubits 66817 deep, pure qutrits 7871; mixed 12185 at 49500. Same caveats as above: one qutrit counts as one wire, synthesised qutrit gates are taken as deep as qubit rotations, an entangler is one layer.
+- The qubit depth is set by rotations one after the other (587 rotation layers; 83 mixed, 24 pure qutrits).
+- Parities for the signs on pure qutrits: 13 helpers per site (12 modes) if all are kept. Erasing those inside a site early costs 30 T_(3) per site and direction (+0.8% gates) and needs 1 + 10/b helpers per site (at least 3) with b groups.
+  Checked as a circuit (`tests/test_strings.py`).
+- Measured counts of the pure qutrit Wilson hops now use larger samples (100 to 200 states instead of 24, which missed up to 4 T_(3) per circuit, below 0.1% of the totals). They are then exactly core + 4 spin rotations.
+
+### More whole steps (2026-12-31)
+
+| Case, particles | Amplitudes | Error | Gauge | Error of 1, 2, 4, 8 steps, t = 0.2 |
+|---|---|---|---|---|
+| Q8 ring, staggered, 2, qubits | 384 | 6e-15 | 1e-15 | 0.0304, 0.0152, 0.0076, 0.0038 |
+| BT ring, staggered, 2, qubits | 3456 | 2e-14 | 2e-15 | 0.0292, 0.0146, 0.0073, 0.0037 |
+| BO ring, staggered, 2, qubits | 13824 | 3e-14 | 3e-15 | 0.0279, 0.0140, 0.0070, 0.0035 |
+| BT triangle, staggered, 3, qubits | 276480 | 3e-14 | 3e-15 | 0.0294, 0.0147, 0.0073, 0.0037 |
+| Q8 ring, Wilson, 2, qubits | 7680 | 4e-14 | 3e-15 | 0.0207, 0.0103, 0.0052, 0.0026 |
+| BT ring, Wilson, 2, qubits | 69120 | 6e-14 | 3e-15 | 0.0190, 0.0095, 0.0047, 0.0024 |
+| BO ring, Wilson, 2, qubits | 276480 | 7e-14 | 4e-15 | 0.0170, 0.0085, 0.0042, 0.0021 |
+| Sigma(216x3) ring, Wilson, 2, qubits (compact) | 10077696 | 1e-13 | 4e-15 | 0.0170, 0.0085, 0.0043, 0.0021 |
+| Sigma(216x3) ring, Wilson, 2, mixed (compact) | 10077696 | 4e-14 | 4e-15 | 0.0170, 0.0085, 0.0043, 0.0021 |
+| Sigma(216x3) ring, Wilson, 2, pure qutrits (compact) | 10077696 | 2e-13 | 4e-15 | 0.0170, 0.0085, 0.0043, 0.0021 |
+
+Sigma(216x3) Wilson ring, wires at once: 55 qubits; 44 qubits + 17 qutrits; 51 qutrits.
+
+Counts equal the sum of the parts in every case.
+
 ## Not done
 
-Fewer helper wires for the pure qutrit circuits; fewer helper qutrits in the mixed kinetic step (7 for Sigma(216x3), unchanged); circuit optimiser runs.
+Fewer helper qutrits in the mixed kinetic step (7 for Sigma(216x3), unchanged); circuit optimiser runs.

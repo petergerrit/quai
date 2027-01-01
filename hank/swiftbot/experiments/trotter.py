@@ -38,10 +38,13 @@ SU3 = ("Delta(27)", "Delta(54)", "Sigma(36x3)", "Sigma(72x3)", "Sigma(216x3)")
 CASES = {"Q8 plaquette": ("qubit", "Q8", "plaquette", {}), "Delta(27) ring qubit": ("qubit", "Delta(27)", "ring", {}), "Delta(27) ring mixed": ("mixed", "Delta(27)", "ring", {}),
          **{f"{g} ring {w}": (w, g, "ring", {}) for g in SU3[1:4] for w in ("qubit", "mixed")},
          **{f"{g} ring {w} compact": (w, g, "ring", {"small": True}) for g in (SU3[0], SU3[4]) for w in ("qubit", "mixed")},
-         **{f"{g} ring pure": ("pure", g, "ring", {}) for g in SU3},
+         **{f"{g} ring pure": ("pure", g, "ring", {}) for g in SU3}, **{f"{g} ring pure compact": ("pure", g, "ring", {"small": True}) for g in SU3},
          **{f"Delta(27) triangle {w}": (w, "Delta(27)", "triangle", {"n": 2}) for w in ("qubit", "mixed", "pure")},
          **{f"{g} Wilson ring {w}": (w, g, "ring", {"dirs": (1, 2), "n": 2 if g == SU3[0] else 1}) for g in SU3[:4] for w in ("qubit", "mixed", "pure") if w != "mixed" or g in SU3[:2]},
          **{f"{g} Wilson ring mixed compact": ("mixed", g, "ring", {"dirs": (1, 2), "n": 1, "small": True}) for g in SU3[2:4]},
+         **{f"{g} ring qubit": ("qubit", g, "ring", {}) for g in ("Q8", "BT", "BO")}, **{f"{g} triangle qubit": ("qubit", g, "triangle", {}) for g in ("BT",)},
+         **{f"{g} Wilson ring qubit": ("qubit", g, "ring", {"dirs": (1, 2), "n": 2}) for g in ("Q8", "BT", "BO")},
+         **{f"{SU3[4]} Wilson ring {w} compact": (w, SU3[4], "ring", {"dirs": (1, 2), "n": 1, "small": True}) for w in ("qubit", "mixed", "pure")},
          **{f"Delta(27) Wilson circle {k} {w}": (w, "Delta(27)", "circle", {"dirs": (k, k), "n": 2}) for k in (1, 2, 3) for w in ("qubit", "mixed", "pure")}}
 
 
@@ -416,7 +419,7 @@ def simulate(C, start, amp, see):
     for w in C.data:
         if w not in base: base[w] = s; s *= C.dim[w]
     assert s < 2**63
-    if C.what == "pure":
+    if C.what == "pure" or sum(np.log2(C.dim[w]) for w in C.at) > 62:
         x = np.zeros((amp.size, len(C.at)), np.int8)
         for w, v in start.items(): x[:, C.at[w]] = v.reshape(-1)
         x, out = pf.run(C, x, amp.reshape(-1), 10**9, see)

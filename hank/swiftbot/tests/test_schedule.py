@@ -2,7 +2,6 @@ import json
 
 import pytest
 
-from swiftbot.experiments import mixed as mx
 from swiftbot.experiments import resources as rs
 from swiftbot.experiments import schedule as sc
 
@@ -35,7 +34,7 @@ def test_files(what, kind, name):
         err, (t, tof, rot), n = qasm.verify(path, kind, name, 0.7)
         assert err < 1e-12 and (t, rot) == (saved["n"]["T"], saved["n"]["rot"]) and tof >= saved["n"]["AND"]
     else:
-        err, r = rs.verify(what, kind, name, mx.read(path, 0.7))
+        err, r = rs.verify(what, kind, name, sc.load(what, kind, name, 0.7))
         assert err < 1e-12 and all(r[k] == saved[k] for k in saved)
     old = getattr(rs, what)(kind, name)
     assert saved["qubits"] + saved["qutrits"] < old["qubits"] + old["qutrits"]

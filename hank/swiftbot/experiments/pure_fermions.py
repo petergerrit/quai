@@ -24,6 +24,9 @@ ORDER = (2, 3, 1, 0)                                                            
 SIGMA = {1: np.array([[0, 1], [1, 0]]), 2: np.array([[0, -1j], [1j, 0]]), 3: np.diag([1, -1])}
 
 
+HADAMARD = np.array([[1, 1], [1, -1]]) / 2**0.5
+
+
 def triple(site, a):
     return [f"n{site}{a}{c}" for c in range(3)]
 
@@ -98,13 +101,14 @@ def colour(C, name, n):
         C.f(w, -1)
 
 
-def step(name, x, k=3):
+def step(name, x, k=3, spins=True):
+    """spins: with the spin rotations of both sites"""
     C = pq.Pure(name)
     for w in modes(k): C.new(w)
     C.keep = list(C.at)
     X, Y = [triple("x", a) for a in ((0, 1) if k else (0,))], [triple("y", partner(k, a) if k else 0) for a in ((0, 1) if k else (0,))]
     cyc = frozenset((n[0], n[2]) for n in Y)                                      # order of two particles: n + 1, n + 2 after the missing colour n
-    if k: spin(C, "x", k); spin(C, "y", k)
+    if k and spins: spin(C, "x", k); spin(C, "y", k)
     signs(C, cyc)
     for n in Y: colour(C, name, n)
     pq.compact(C); wires = set(C.at)
@@ -132,7 +136,7 @@ def one_body(U, t, k):
 
 
 def run(C, digits, amp, limit=400000, see=None):
-    """state as rows of digits (one column per wire); equal rows are found through a random 64-bit linear hash"""
+    """state as rows of digits (one column per wire); equal rows are found through a random 64-bit linear hash. Also knows the gates of mixed.run, for circuits with too many wires for an index"""
     at, x = C.at, np.asfortranarray(digits.astype(np.int8))
     R = np.random.default_rng(0).integers(1, 2**63, len(at), dtype=np.uint64) | np.uint64(1)
     key = (x.astype(np.uint64) * R).sum(1, dtype=np.uint64)
@@ -152,11 +156,21 @@ def run(C, digits, amp, limit=400000, see=None):
         elif op == "neg": put(a, -v % 3)
         elif op == "z3": amp = amp * (w3**(g[2] * np.arange(3)))[v]
         elif op == "r": amp = np.where(v == 2, -amp, amp)
+        elif op in ("x", "cx", "ccx"):
+            on, b = np.ones(len(x), bool), at[g[-1]]
+            for w in g[1:-1]: on &= x[:, at[w]] == 1
+            put(b, np.where(on, 1 - x[:, b], x[:, b]))
+        elif op == "e23":
+            b = at[g[2]]; y, i, j = x[:, b], g[3], g[4]
+            put(b, np.where(v == 1, np.where(y == i, j, np.where(y == j, i, y)), y))
+        elif op == "e32": b = at[g[3]]; put(b, np.where(v == g[2], 1 - x[:, b], x[:, b]))
+        elif op == "phase": amp = np.where(v == 1, amp * np.exp(1j * g[2]), amp)
+        elif op == "rz": amp = amp * np.exp(1j * g[2] * (v - 0.5))
         elif op == "t3": amp = amp * (pq.ZETA**(g[2] * np.array([0, 1, -1])))[v]
         else:
-            m = F[g[2]] if op == "f3" else np.array(g[2])
+            m = F[g[2]] if op == "f3" else HADAMARD if op == "h" else np.array(g[2])
             keys, amps, rows = [], [], []
-            for y in range(3):
+            for y in range(len(m)):
                 c = m[y][v]; on = np.flatnonzero(c)
                 keys.append(key[on] + (y - v[on].astype(np.int64)).astype(np.uint64) * R[a]); amps.append(amp[on] * c[on]); rows.append((on, y))
             u, first, inv = np.unique(np.concatenate(keys), return_index=True, return_inverse=True)

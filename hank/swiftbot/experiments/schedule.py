@@ -2,7 +2,7 @@
 
     python -m swiftbot.experiments.schedule KIND GROUP qubit|mixed CAP [CAP ...]      try some limits
     python3 -m swiftbot.experiments.schedule write [GROUP ...]                        write circuits/compact and check the files (needs qiskit)
-    python -m swiftbot.experiments.schedule curve qubit|mixed GROUP                   wires against depth for one lattice step
+    python -m swiftbot.experiments.schedule curve qubit|mixed|pure GROUP [W1]         wires against depth for one lattice step
 
 The circuit is read as a program. Every Toffoli or e32 onto a helper qubit defines a flag (a node); X and CNOT between helpers only make sums of flags, which need no qubit of their own.
 All other gates (on the register, on helper qutrits, phases) stay as they are and in their order; the final phases may be applied as soon as their value is there. A beam search over (position, flags held,
@@ -336,12 +336,14 @@ def build(what, kind, name, cap, x=0.7, width=300, holds=(0.5, 2.0)):
 
 
 # (limit on the flags, hold) of the circuits in circuits/compact: of all limits from 1 to 20 and hold = 1, 5 the fewest wires with at most 10% more gates (rotation 73, Toffoli 4, entangler 8, others 1).
-# Not listed: no wires saved.
+# Not listed: no wires saved. Pure qutrits: limit on the helper wires in schedule3.py, no hold.
 CHOSEN = {
     "qubit": {("kinetic", "Delta(27)"): (3, 1), ("trace", "Delta(27)"): (3, 1), ("trace", "Delta(54)"): (4, 1), ("trace", "Sigma(36x3)"): (5, 5), ("kinetic", "Sigma(72x3)"): (6, 5),
               ("trace", "Sigma(72x3)"): (5, 5), ("kinetic", "Sigma(216x3)"): (6, 5), ("trace", "Sigma(216x3)"): (8, 1)},
     "mixed": {("kinetic", "Delta(27)"): (4, 5), ("trace", "Delta(27)"): (4, 5), ("kinetic", "Delta(54)"): (4, 1), ("trace", "Delta(54)"): (4, 1), ("kinetic", "Sigma(36x3)"): (5, 5),
-              ("trace", "Sigma(36x3)"): (5, 1), ("kinetic", "Sigma(72x3)"): (5, 5), ("trace", "Sigma(72x3)"): (8, 1), ("kinetic", "Sigma(216x3)"): (10, 5), ("trace", "Sigma(216x3)"): (14, 1)}}
+              ("trace", "Sigma(36x3)"): (5, 1), ("kinetic", "Sigma(72x3)"): (5, 5), ("trace", "Sigma(72x3)"): (8, 1), ("kinetic", "Sigma(216x3)"): (10, 5), ("trace", "Sigma(216x3)"): (14, 1)},
+    "pure": {("kinetic", "Delta(27)"): (4, None), ("kinetic", "Delta(54)"): (5, None), ("kinetic", "Sigma(36x3)"): (7, None), ("kinetic", "Sigma(72x3)"): (8, None), ("kinetic", "Sigma(216x3)"): (10, None),
+             ("trace", "Delta(27)"): (5, None), ("trace", "Delta(54)"): (6, None), ("trace", "Sigma(36x3)"): (7, None), ("trace", "Sigma(72x3)"): (7, None), ("trace", "Sigma(216x3)"): (13, None)}}
 FOLDER = pathlib.Path(__file__).parents[2] / "circuits" / "compact"
 
 
@@ -381,6 +383,9 @@ def load(what, kind, name, x):
     """the circuit of a file in circuits/compact with its parameter set to x"""
     path = path_of(what, kind, name)
     if what == "mixed": return mx.read(path, x)
+    if what == "pure":
+        from swiftbot.experiments import pure_qutrit as pq
+        return pq.read(path, x)
     from swiftbot.experiments.qasm import PHASE
     lines = [w.strip().rstrip(";") for w in path.read_text().splitlines()]
     start = lines.index("{")
@@ -401,25 +406,31 @@ def load(what, kind, name, x):
 
 
 def weight(n, price=8):
-    """gates, all in T: rotation 73, Toffoli 4, entangler 'price', T, T_(3), R one"""
+    """gates, all in T: rotation or other one-qutrit gate to synthesise 73, Toffoli 4, entangler 'price', T, T_(3), R one"""
     from swiftbot.experiments.resources import ROT
-    return 4 * n["AND"] + n["T"] + n["T3"] + n["R"] + price * n["E"] + ROT * n["rot"]
+    return 4 * n["AND"] + n["T"] + n["T3"] + n["R"] + price * n["E"] + ROT * (n["rot"] + n.get("diag", 0) + n.get("other", 0))
 
 
-def curve(what, name):
-    """[(wires, (qubits, qutrits), T depth, extra gates, kinds with the compact circuit, batches)] without points that lose in both wires and depth; one staggered step, 10^3 sites"""
+def pf_modes():
+    from swiftbot.experiments import pure_fermions
+    return pure_fermions.modes()
+
+
+def curve(what, name, matter="S"):
+    """[(wires, (qubits, qutrits), T depth, extra gates, kinds with the compact circuit, batches)] without points that lose in both wires and depth; one step, 10^3 sites; matter "W1": Wilson fermions, r = 1"""
     from swiftbot.experiments import resources as rs
     new, old = compact(what, name), {k: getattr(rs, what)(k, name) for k in ("multiply", "kinetic", "trace", "hopping")}
     times = {"kinetic": 1, "trace": 1, "multiply": 6, "hopping": 1}                # per link and step; same as resources.per_link
-    base = sum(m * weight(old[k]["n"]) for k, m in times.items())
+    base = weight(rs.per_link(what, name, matter)) if matter == "W1" else sum(m * weight(old[k]["n"]) for k, m in times.items())
+    early = (0, 1, 2, 4) if matter == "W1" and what == "pure" else (0,)            # parities of the sites, see strings.schedule
     out = []
     for use in itertools.product(*([(), (k,)] for k in new)):
         use = sum(use, ())
         extra = sum(times[k] * (weight(new[k]["n"]) - weight(old[k]["n"])) for k in use) / base
-        for bk, bt, bm in itertools.product((1, 2, 3, 4, 6, 8, 12, 16), (1, 2, 4), (1, 2, 4)):
-            batch = {"kinetic": bk, "trace": bt, "multiply": bm, "hopping": bm}
-            _, _, par, d = rs.lattice(what, name, other={k: new[k] for k in use}, batches=batch)
-            out.append((sum(par), par, d[2], extra, use, batch))
+        for bk, bt, bm, bs in itertools.product((1, 2, 3, 4, 6, 8, 12, 16), (1, 2, 4), (1, 2, 4), early):
+            batch = {"kinetic": bk, "trace": bt, "multiply": bm, "hopping": bm} | ({"strings": bs} if bs else {})
+            _, _, par, d = rs.lattice(what, name, other={k: new[k] for k in use}, batches=batch, matter=matter)
+            out.append((sum(par), par, d[2], extra + (3 * (len(pf_modes()) // 2 - 2) / base if bs else 0), use, batch))
     front = []
     for p in sorted(out, key=lambda p: (p[0], p[2], p[3])):
         if not front or p[2] < front[-1][2]: front.append(p)
@@ -428,15 +439,16 @@ def curve(what, name):
 
 def main() -> None:
     if sys.argv[1] == "write":
-        for what in CHOSEN:
+        for what in ("qubit", "mixed"):                                           # pure qutrits: schedule3.py
             for kind, name in CHOSEN[what]:
                 if not sys.argv[2:] or name in sys.argv[2:]: print(write(what, kind, name), flush=True)
         return
     if sys.argv[1] == "curve":
         from swiftbot.experiments import resources as rs
-        what, name = sys.argv[2:]
-        print("as it was:", rs.lattice(what, name))
-        for w, par, d, extra, use, b in curve(what, name): print(f"{w} wires {par}, T depth {d}, gates {100 * extra:+.1f}%, compact: {' '.join(use) or '-'}, batches {b}")
+        what, name, *matter = sys.argv[2:]
+        matter = (matter or ["S"])[0]
+        print("as it was:", rs.lattice(what, name, matter=matter))
+        for w, par, d, extra, use, b in curve(what, name, matter): print(f"{w} wires {par}, T depth {d}, gates {100 * extra:+.1f}%, compact: {' '.join(use) or '-'}, batches {b}")
         return
     from swiftbot.experiments import resources as rs
     kind, name, what, *caps = sys.argv[1:]

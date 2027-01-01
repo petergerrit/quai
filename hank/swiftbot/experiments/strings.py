@@ -9,6 +9,7 @@ it is the product of (-1)^(p Q), one R = diag(1, 1, -1) per site. Three exchange
 site in between; the link that closes a periodic line has the L - 2 other sites of the line: their parity once per line, then the sign on the hopping modes before and after.
 a xor b = a + b + a b on bits: 3 T_(3), erased by measurement. The erased parities are recomputed for every direction because the hopping changes them.
 """
+import functools
 import itertools
 
 import numpy as np
@@ -30,8 +31,8 @@ def xor2(C, a, b, out):
     return out
 
 
-def exchange(rows, cols, m):
-    """sign of the change from the order (row, column) to (column, row), m modes per site"""
+def exchange(rows, cols, m, early=False):
+    """sign of the change from the order (row, column) to (column, row), m modes per site; early: of the parities inside a site only the last one is kept, the others are computed again to erase it"""
     C = empty()
     for r, c, i in itertools.product(range(rows), range(cols), range(m)): C.new(f"n{r}_{c}_{i}")
     C.keep = C.data = list(C.at)
@@ -40,7 +41,10 @@ def exchange(rows, cols, m):
         p, Q = {}, {}
         for r, c in itertools.product(range(rows), range(cols)):
             w = None
-            for i in range(m): w = xor2(C, w, f"n{r}_{c}_{i}", f"p{r}_{c}_{i}")
+            n = len(C.g)
+            for i in range(m):
+                k, w = len(C.g), xor2(C, w, f"n{r}_{c}_{i}", f"p{r}_{c}_{i}")
+            if early: C.g += pq.dagger(C.g[n:k])
             p[r, c] = w
         for r in range(rows):
             R = None
@@ -58,6 +62,25 @@ def extra(m, wilson, L, erase=False):
     """(T_(3), R) per site and direction, an upper bound: m - 1 steps for the parity of a site, 2 for R and Q, 1 for the closing link; erase: erasing is paid like computing"""
     hop = 6 if wilson else 3
     return 3 * (m - 1 + 2 + 1) * (2 if erase else 1), 1 + 2 * hop / L
+
+
+def layers(C):
+    """layers of T_(3) and R when everything that can runs at once; the second half, after the signs, only erases (free by measurement)"""
+    at, last = dict.fromkeys(C.at, 0), max(i for i, g in enumerate(C.g) if g[0] == "r")
+    for g in C.g[:last + 1]:
+        ws = g[1:3] if g[0] == "sum" else g[1:2]
+        t = max(at[w] for w in ws) + (g[0] in ("t3", "r"))
+        for w in ws: at[w] = t
+    return max(at.values())
+
+
+@functools.lru_cache(None)
+def schedule(m, L, early=0):
+    """early = b > 0: the parities inside the sites are done in b groups and only the last one of a site is kept, 3 (m - 2) T_(3) more per site. (helper qutrits per site, layers per direction) for a periodic L^3 lattice, m modes per site: the exchange of L^2 rows and L columns, and the parity of the inner sites of every line for the link
+    that closes it (3 layers more per row; a chain, at worst after the parities of the sites; its helpers are fewer)"""
+    chain = 3 * (m - 1)                                                            # layers for the parity of a site
+    if early: return max(1 + (m - 2) / early, 3), layers(exchange(L, L, m)) + 3 * (L * L - L) + chain * (2 * early - 1) + chain + 3 * (L - 2) + 2
+    return m + 1, layers(exchange(L, L, m)) + 3 * (L * L - L) + chain + 3 * (L - 2) + 2
 
 
 def check(rows, cols, m, samples=200):
