@@ -2,12 +2,13 @@ import numpy as np
 import pytest
 
 from swiftbot.experiments import pure_fermions as pf
+from swiftbot.experiments import pure_qutrit as pq
 from swiftbot.experiments import resources as rs
 from swiftbot.experiments import strings as st
 from swiftbot.experiments import trotter as tr
 
 
-@pytest.mark.parametrize("rows,cols,m", [(2, 2, 1), (3, 4, 3), (2, 3, 12)])
+@pytest.mark.parametrize("rows,cols,m", [(2, 2, 1), (3, 4, 3), (7, 3, 3), (16, 4, 3), (2, 3, 12)])
 def test_exchange(rows, cols, m):
     """sign of the reordering against a count of all exchanged pairs; the cost stays below the bound used in the totals"""
     err, t3, r, _ = st.check(rows, cols, m)
@@ -42,12 +43,20 @@ def test_missing_string_is_seen():
 
 
 def test_depth():
-    """3 layers per row, so the 100 rows of a 10^3 lattice need not be built; helpers m + 1 per site"""
-    a = [st.layers(st.exchange(r, 4, 3)) for r in (4, 6, 12)]
-    assert a[1] - a[0] == 6 and a[2] - a[1] == 18
-    assert st.schedule(3, 10) == (4, 390)
-    C = st.exchange(4, 3, 3)
-    assert len(C.at) - len(C.data) <= 4 * 12
+    """the same number of layers more each time the rows double; helpers m + 1 per site"""
+    a = [st.layers(st.exchange(r, 4, 3)) for r in (8, 16, 32, 64)]
+    assert a[1] - a[0] == a[2] - a[1] == a[3] - a[2] <= 6
+    assert st.schedule(3, 10) == (4, 84) and st.schedule(12, 10) == (13, 96)
+    for size in ((4, 3, 3), (100, 10, 3)):
+        C = st.exchange(*size)
+        assert len(C.at) - len(C.data) <= 4 * size[0] * size[1]
+
+
+@pytest.mark.parametrize("size", st.FILES)
+def test_files(size):
+    """files on disk: exact, and equal to the current build"""
+    C = pq.read(st.path_of(*size), 0)
+    assert st.check(*size, C=C)[0] < 1e-10 and C.g == st.exchange(*size).g
 
 
 def test_parities_of_a_site_erased_early():

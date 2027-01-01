@@ -25,3 +25,9 @@ sites are not. Mode order: site x, then y; colours 0, 1, 2 within a spinor compo
 - `hopping/`: staggered, exp(-i t (psi_x^dag U(g) psi_y + h.c.)), one component.
 - `wilson/`: r = 1, one file per direction k = 1, 2, 3. exp(-i t H), H = psi_x^dag gamma^0 (i gamma^k - 1)/2 U(g) psi_y + h.c., gamma^0 = diag(1, 1, -1, -1), gamma^k = ((0, sigma_k), (-sigma_k, 0)).
   Spinor components in the order 2, 3, 1, 0. Each file is one complete link term with four spin rotations; neighbouring links of one direction share them (see `gates` in `pure_fermions.py`).
+
+## Fermion signs through other sites (`signs/`)
+
+Written and checked by `python -m swiftbot.experiments.strings`. `exchange_<rows>x<columns>_<m>modes.txt`: the sign that changes the mode order of a lattice from (row, column) to (column, row), m modes per site, wire
+`n<row>_<column>_<mode>`. After it the links along one direction join neighbours. One such circuit per direction and step. 16 x 4 with 3 modes: one direction of a 4^3 lattice, staggered; 4 x 2 with 12 modes: of a 2^3 lattice,
+Wilson. Other sizes: `python -m swiftbot.experiments.strings write rows columns modes`.

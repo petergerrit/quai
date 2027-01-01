@@ -1,0 +1,6536 @@
+# 16 rows, 4 columns, 3 modes per site exchange: (-1)^(sum of p(r, c) p(s, d) over r < s, c > d), p = parity of the modes of a site, wire n<row>_<column>_<mode>; the second half only erases
+# 1284 T_(3), 0 diagonal and 0 other one-qutrit gates to synthesise, 45 R
+parameter -
+wire n0_0_0 3 data
+wire n0_0_1 3 data
+wire n0_0_2 3 data
+wire n0_1_0 3 data
+wire n0_1_1 3 data
+wire n0_1_2 3 data
+wire n0_2_0 3 data
+wire n0_2_1 3 data
+wire n0_2_2 3 data
+wire n0_3_0 3 data
+wire n0_3_1 3 data
+wire n0_3_2 3 data
+wire n1_0_0 3 data
+wire n1_0_1 3 data
+wire n1_0_2 3 data
+wire n1_1_0 3 data
+wire n1_1_1 3 data
+wire n1_1_2 3 data
+wire n1_2_0 3 data
+wire n1_2_1 3 data
+wire n1_2_2 3 data
+wire n1_3_0 3 data
+wire n1_3_1 3 data
+wire n1_3_2 3 data
+wire n2_0_0 3 data
+wire n2_0_1 3 data
+wire n2_0_2 3 data
+wire n2_1_0 3 data
+wire n2_1_1 3 data
+wire n2_1_2 3 data
+wire n2_2_0 3 data
+wire n2_2_1 3 data
+wire n2_2_2 3 data
+wire n2_3_0 3 data
+wire n2_3_1 3 data
+wire n2_3_2 3 data
+wire n3_0_0 3 data
+wire n3_0_1 3 data
+wire n3_0_2 3 data
+wire n3_1_0 3 data
+wire n3_1_1 3 data
+wire n3_1_2 3 data
+wire n3_2_0 3 data
+wire n3_2_1 3 data
+wire n3_2_2 3 data
+wire n3_3_0 3 data
+wire n3_3_1 3 data
+wire n3_3_2 3 data
+wire n4_0_0 3 data
+wire n4_0_1 3 data
+wire n4_0_2 3 data
+wire n4_1_0 3 data
+wire n4_1_1 3 data
+wire n4_1_2 3 data
+wire n4_2_0 3 data
+wire n4_2_1 3 data
+wire n4_2_2 3 data
+wire n4_3_0 3 data
+wire n4_3_1 3 data
+wire n4_3_2 3 data
+wire n5_0_0 3 data
+wire n5_0_1 3 data
+wire n5_0_2 3 data
+wire n5_1_0 3 data
+wire n5_1_1 3 data
+wire n5_1_2 3 data
+wire n5_2_0 3 data
+wire n5_2_1 3 data
+wire n5_2_2 3 data
+wire n5_3_0 3 data
+wire n5_3_1 3 data
+wire n5_3_2 3 data
+wire n6_0_0 3 data
+wire n6_0_1 3 data
+wire n6_0_2 3 data
+wire n6_1_0 3 data
+wire n6_1_1 3 data
+wire n6_1_2 3 data
+wire n6_2_0 3 data
+wire n6_2_1 3 data
+wire n6_2_2 3 data
+wire n6_3_0 3 data
+wire n6_3_1 3 data
+wire n6_3_2 3 data
+wire n7_0_0 3 data
+wire n7_0_1 3 data
+wire n7_0_2 3 data
+wire n7_1_0 3 data
+wire n7_1_1 3 data
+wire n7_1_2 3 data
+wire n7_2_0 3 data
+wire n7_2_1 3 data
+wire n7_2_2 3 data
+wire n7_3_0 3 data
+wire n7_3_1 3 data
+wire n7_3_2 3 data
+wire n8_0_0 3 data
+wire n8_0_1 3 data
+wire n8_0_2 3 data
+wire n8_1_0 3 data
+wire n8_1_1 3 data
+wire n8_1_2 3 data
+wire n8_2_0 3 data
+wire n8_2_1 3 data
+wire n8_2_2 3 data
+wire n8_3_0 3 data
+wire n8_3_1 3 data
+wire n8_3_2 3 data
+wire n9_0_0 3 data
+wire n9_0_1 3 data
+wire n9_0_2 3 data
+wire n9_1_0 3 data
+wire n9_1_1 3 data
+wire n9_1_2 3 data
+wire n9_2_0 3 data
+wire n9_2_1 3 data
+wire n9_2_2 3 data
+wire n9_3_0 3 data
+wire n9_3_1 3 data
+wire n9_3_2 3 data
+wire n10_0_0 3 data
+wire n10_0_1 3 data
+wire n10_0_2 3 data
+wire n10_1_0 3 data
+wire n10_1_1 3 data
+wire n10_1_2 3 data
+wire n10_2_0 3 data
+wire n10_2_1 3 data
+wire n10_2_2 3 data
+wire n10_3_0 3 data
+wire n10_3_1 3 data
+wire n10_3_2 3 data
+wire n11_0_0 3 data
+wire n11_0_1 3 data
+wire n11_0_2 3 data
+wire n11_1_0 3 data
+wire n11_1_1 3 data
+wire n11_1_2 3 data
+wire n11_2_0 3 data
+wire n11_2_1 3 data
+wire n11_2_2 3 data
+wire n11_3_0 3 data
+wire n11_3_1 3 data
+wire n11_3_2 3 data
+wire n12_0_0 3 data
+wire n12_0_1 3 data
+wire n12_0_2 3 data
+wire n12_1_0 3 data
+wire n12_1_1 3 data
+wire n12_1_2 3 data
+wire n12_2_0 3 data
+wire n12_2_1 3 data
+wire n12_2_2 3 data
+wire n12_3_0 3 data
+wire n12_3_1 3 data
+wire n12_3_2 3 data
+wire n13_0_0 3 data
+wire n13_0_1 3 data
+wire n13_0_2 3 data
+wire n13_1_0 3 data
+wire n13_1_1 3 data
+wire n13_1_2 3 data
+wire n13_2_0 3 data
+wire n13_2_1 3 data
+wire n13_2_2 3 data
+wire n13_3_0 3 data
+wire n13_3_1 3 data
+wire n13_3_2 3 data
+wire n14_0_0 3 data
+wire n14_0_1 3 data
+wire n14_0_2 3 data
+wire n14_1_0 3 data
+wire n14_1_1 3 data
+wire n14_1_2 3 data
+wire n14_2_0 3 data
+wire n14_2_1 3 data
+wire n14_2_2 3 data
+wire n14_3_0 3 data
+wire n14_3_1 3 data
+wire n14_3_2 3 data
+wire n15_0_0 3 data
+wire n15_0_1 3 data
+wire n15_0_2 3 data
+wire n15_1_0 3 data
+wire n15_1_1 3 data
+wire n15_1_2 3 data
+wire n15_2_0 3 data
+wire n15_2_1 3 data
+wire n15_2_2 3 data
+wire n15_3_0 3 data
+wire n15_3_1 3 data
+wire n15_3_2 3 data
+wire p0_0_0 3 ancilla
+wire p0_0_1 3 ancilla
+wire p0_1_0 3 ancilla
+wire p0_1_1 3 ancilla
+wire p0_2_0 3 ancilla
+wire p0_2_1 3 ancilla
+wire p0_3_0 3 ancilla
+wire p0_3_1 3 ancilla
+wire p1_0_0 3 ancilla
+wire p1_0_1 3 ancilla
+wire p1_1_0 3 ancilla
+wire p1_1_1 3 ancilla
+wire p1_2_0 3 ancilla
+wire p1_2_1 3 ancilla
+wire p1_3_0 3 ancilla
+wire p1_3_1 3 ancilla
+wire p2_0_0 3 ancilla
+wire p2_0_1 3 ancilla
+wire p2_1_0 3 ancilla
+wire p2_1_1 3 ancilla
+wire p2_2_0 3 ancilla
+wire p2_2_1 3 ancilla
+wire p2_3_0 3 ancilla
+wire p2_3_1 3 ancilla
+wire p3_0_0 3 ancilla
+wire p3_0_1 3 ancilla
+wire p3_1_0 3 ancilla
+wire p3_1_1 3 ancilla
+wire p3_2_0 3 ancilla
+wire p3_2_1 3 ancilla
+wire p3_3_0 3 ancilla
+wire p3_3_1 3 ancilla
+wire p4_0_0 3 ancilla
+wire p4_0_1 3 ancilla
+wire p4_1_0 3 ancilla
+wire p4_1_1 3 ancilla
+wire p4_2_0 3 ancilla
+wire p4_2_1 3 ancilla
+wire p4_3_0 3 ancilla
+wire p4_3_1 3 ancilla
+wire p5_0_0 3 ancilla
+wire p5_0_1 3 ancilla
+wire p5_1_0 3 ancilla
+wire p5_1_1 3 ancilla
+wire p5_2_0 3 ancilla
+wire p5_2_1 3 ancilla
+wire p5_3_0 3 ancilla
+wire p5_3_1 3 ancilla
+wire p6_0_0 3 ancilla
+wire p6_0_1 3 ancilla
+wire p6_1_0 3 ancilla
+wire p6_1_1 3 ancilla
+wire p6_2_0 3 ancilla
+wire p6_2_1 3 ancilla
+wire p6_3_0 3 ancilla
+wire p6_3_1 3 ancilla
+wire p7_0_0 3 ancilla
+wire p7_0_1 3 ancilla
+wire p7_1_0 3 ancilla
+wire p7_1_1 3 ancilla
+wire p7_2_0 3 ancilla
+wire p7_2_1 3 ancilla
+wire p7_3_0 3 ancilla
+wire p7_3_1 3 ancilla
+wire p8_0_0 3 ancilla
+wire p8_0_1 3 ancilla
+wire p8_1_0 3 ancilla
+wire p8_1_1 3 ancilla
+wire p8_2_0 3 ancilla
+wire p8_2_1 3 ancilla
+wire p8_3_0 3 ancilla
+wire p8_3_1 3 ancilla
+wire p9_0_0 3 ancilla
+wire p9_0_1 3 ancilla
+wire p9_1_0 3 ancilla
+wire p9_1_1 3 ancilla
+wire p9_2_0 3 ancilla
+wire p9_2_1 3 ancilla
+wire p9_3_0 3 ancilla
+wire p9_3_1 3 ancilla
+wire p10_0_0 3 ancilla
+wire p10_0_1 3 ancilla
+wire p10_1_0 3 ancilla
+wire p10_1_1 3 ancilla
+wire p10_2_0 3 ancilla
+wire p10_2_1 3 ancilla
+wire p10_3_0 3 ancilla
+wire p10_3_1 3 ancilla
+wire p11_0_0 3 ancilla
+wire p11_0_1 3 ancilla
+wire p11_1_0 3 ancilla
+wire p11_1_1 3 ancilla
+wire p11_2_0 3 ancilla
+wire p11_2_1 3 ancilla
+wire p11_3_0 3 ancilla
+wire p11_3_1 3 ancilla
+wire p12_0_0 3 ancilla
+wire p12_0_1 3 ancilla
+wire p12_1_0 3 ancilla
+wire p12_1_1 3 ancilla
+wire p12_2_0 3 ancilla
+wire p12_2_1 3 ancilla
+wire p12_3_0 3 ancilla
+wire p12_3_1 3 ancilla
+wire p13_0_0 3 ancilla
+wire p13_0_1 3 ancilla
+wire p13_1_0 3 ancilla
+wire p13_1_1 3 ancilla
+wire p13_2_0 3 ancilla
+wire p13_2_1 3 ancilla
+wire p13_3_0 3 ancilla
+wire p13_3_1 3 ancilla
+wire p14_0_0 3 ancilla
+wire p14_0_1 3 ancilla
+wire p14_1_0 3 ancilla
+wire p14_1_1 3 ancilla
+wire p14_2_0 3 ancilla
+wire p14_2_1 3 ancilla
+wire p14_3_0 3 ancilla
+wire p14_3_1 3 ancilla
+wire p15_0_0 3 ancilla
+wire p15_0_1 3 ancilla
+wire p15_1_0 3 ancilla
+wire p15_1_1 3 ancilla
+wire p15_2_0 3 ancilla
+wire p15_2_1 3 ancilla
+wire p15_3_0 3 ancilla
+wire p15_3_1 3 ancilla
+wire S0_1 3 ancilla
+wire S0_0 3 ancilla
+wire P0_0 3 ancilla
+wire P0_1 3 ancilla
+wire P0_2 3 ancilla
+wire P0_3 3 ancilla
+wire S1_1 3 ancilla
+wire S1_0 3 ancilla
+wire P1_0 3 ancilla
+wire P1_1 3 ancilla
+wire P1_2 3 ancilla
+wire P1_3 3 ancilla
+wire S2_1 3 ancilla
+wire S2_0 3 ancilla
+wire P2_0 3 ancilla
+wire P2_1 3 ancilla
+wire P2_2 3 ancilla
+wire P2_3 3 ancilla
+wire S3_1 3 ancilla
+wire S3_0 3 ancilla
+wire P3_0 3 ancilla
+wire P3_1 3 ancilla
+wire P3_2 3 ancilla
+wire P3_3 3 ancilla
+wire S4_1 3 ancilla
+wire S4_0 3 ancilla
+wire P4_0 3 ancilla
+wire P4_1 3 ancilla
+wire P4_2 3 ancilla
+wire P4_3 3 ancilla
+wire S5_1 3 ancilla
+wire S5_0 3 ancilla
+wire P5_0 3 ancilla
+wire P5_1 3 ancilla
+wire P5_2 3 ancilla
+wire P5_3 3 ancilla
+wire S6_1 3 ancilla
+wire S6_0 3 ancilla
+wire P6_0 3 ancilla
+wire P6_1 3 ancilla
+wire P6_2 3 ancilla
+wire P6_3 3 ancilla
+wire S7_1 3 ancilla
+wire S7_0 3 ancilla
+wire P7_0 3 ancilla
+wire P7_1 3 ancilla
+wire P7_2 3 ancilla
+wire P7_3 3 ancilla
+wire S8_1 3 ancilla
+wire S8_0 3 ancilla
+wire P8_0 3 ancilla
+wire P8_1 3 ancilla
+wire P8_2 3 ancilla
+wire P8_3 3 ancilla
+wire S9_1 3 ancilla
+wire S9_0 3 ancilla
+wire P9_0 3 ancilla
+wire P9_1 3 ancilla
+wire P9_2 3 ancilla
+wire P9_3 3 ancilla
+wire S10_1 3 ancilla
+wire S10_0 3 ancilla
+wire P10_0 3 ancilla
+wire P10_1 3 ancilla
+wire P10_2 3 ancilla
+wire P10_3 3 ancilla
+wire S11_1 3 ancilla
+wire S11_0 3 ancilla
+wire P11_0 3 ancilla
+wire P11_1 3 ancilla
+wire P11_2 3 ancilla
+wire P11_3 3 ancilla
+wire S12_1 3 ancilla
+wire S12_0 3 ancilla
+wire P12_0 3 ancilla
+wire P12_1 3 ancilla
+wire P12_2 3 ancilla
+wire P12_3 3 ancilla
+wire S13_1 3 ancilla
+wire S13_0 3 ancilla
+wire P13_0 3 ancilla
+wire P13_1 3 ancilla
+wire P13_2 3 ancilla
+wire P13_3 3 ancilla
+wire S14_1 3 ancilla
+wire S14_0 3 ancilla
+sum n0_0_0 p0_0_0 1
+sum n0_0_1 p0_0_0 1
+sum n0_0_0 n0_0_1 1
+f3 p0_0_0 1
+sum p0_0_0 n0_0_1 1
+t3 n0_0_1 1
+sum p0_0_0 n0_0_1 1
+t3 n0_0_1 -1
+sum p0_0_0 n0_0_1 1
+t3 p0_0_0 1
+z3 p0_0_0 2
+f3 p0_0_0 -1
+sum n0_0_1 p0_0_0 1
+sum n0_0_0 n0_0_1 2
+sum p0_0_0 p0_0_1 1
+sum n0_0_2 p0_0_1 1
+sum p0_0_0 n0_0_2 1
+f3 p0_0_1 1
+sum p0_0_1 n0_0_2 1
+t3 n0_0_2 1
+sum p0_0_1 n0_0_2 1
+t3 n0_0_2 -1
+sum p0_0_1 n0_0_2 1
+t3 p0_0_1 1
+z3 p0_0_1 2
+f3 p0_0_1 -1
+sum n0_0_2 p0_0_1 1
+sum p0_0_0 n0_0_2 2
+sum n0_1_0 p0_1_0 1
+sum n0_1_1 p0_1_0 1
+sum n0_1_0 n0_1_1 1
+f3 p0_1_0 1
+sum p0_1_0 n0_1_1 1
+t3 n0_1_1 1
+sum p0_1_0 n0_1_1 1
+t3 n0_1_1 -1
+sum p0_1_0 n0_1_1 1
+t3 p0_1_0 1
+z3 p0_1_0 2
+f3 p0_1_0 -1
+sum n0_1_1 p0_1_0 1
+sum n0_1_0 n0_1_1 2
+sum p0_1_0 p0_1_1 1
+sum n0_1_2 p0_1_1 1
+sum p0_1_0 n0_1_2 1
+f3 p0_1_1 1
+sum p0_1_1 n0_1_2 1
+t3 n0_1_2 1
+sum p0_1_1 n0_1_2 1
+t3 n0_1_2 -1
+sum p0_1_1 n0_1_2 1
+t3 p0_1_1 1
+z3 p0_1_1 2
+f3 p0_1_1 -1
+sum n0_1_2 p0_1_1 1
+sum p0_1_0 n0_1_2 2
+sum n0_2_0 p0_2_0 1
+sum n0_2_1 p0_2_0 1
+sum n0_2_0 n0_2_1 1
+f3 p0_2_0 1
+sum p0_2_0 n0_2_1 1
+t3 n0_2_1 1
+sum p0_2_0 n0_2_1 1
+t3 n0_2_1 -1
+sum p0_2_0 n0_2_1 1
+t3 p0_2_0 1
+z3 p0_2_0 2
+f3 p0_2_0 -1
+sum n0_2_1 p0_2_0 1
+sum n0_2_0 n0_2_1 2
+sum p0_2_0 p0_2_1 1
+sum n0_2_2 p0_2_1 1
+sum p0_2_0 n0_2_2 1
+f3 p0_2_1 1
+sum p0_2_1 n0_2_2 1
+t3 n0_2_2 1
+sum p0_2_1 n0_2_2 1
+t3 n0_2_2 -1
+sum p0_2_1 n0_2_2 1
+t3 p0_2_1 1
+z3 p0_2_1 2
+f3 p0_2_1 -1
+sum n0_2_2 p0_2_1 1
+sum p0_2_0 n0_2_2 2
+sum n0_3_0 p0_3_0 1
+sum n0_3_1 p0_3_0 1
+sum n0_3_0 n0_3_1 1
+f3 p0_3_0 1
+sum p0_3_0 n0_3_1 1
+t3 n0_3_1 1
+sum p0_3_0 n0_3_1 1
+t3 n0_3_1 -1
+sum p0_3_0 n0_3_1 1
+t3 p0_3_0 1
+z3 p0_3_0 2
+f3 p0_3_0 -1
+sum n0_3_1 p0_3_0 1
+sum n0_3_0 n0_3_1 2
+sum p0_3_0 p0_3_1 1
+sum n0_3_2 p0_3_1 1
+sum p0_3_0 n0_3_2 1
+f3 p0_3_1 1
+sum p0_3_1 n0_3_2 1
+t3 n0_3_2 1
+sum p0_3_1 n0_3_2 1
+t3 n0_3_2 -1
+sum p0_3_1 n0_3_2 1
+t3 p0_3_1 1
+z3 p0_3_1 2
+f3 p0_3_1 -1
+sum n0_3_2 p0_3_1 1
+sum p0_3_0 n0_3_2 2
+sum n1_0_0 p1_0_0 1
+sum n1_0_1 p1_0_0 1
+sum n1_0_0 n1_0_1 1
+f3 p1_0_0 1
+sum p1_0_0 n1_0_1 1
+t3 n1_0_1 1
+sum p1_0_0 n1_0_1 1
+t3 n1_0_1 -1
+sum p1_0_0 n1_0_1 1
+t3 p1_0_0 1
+z3 p1_0_0 2
+f3 p1_0_0 -1
+sum n1_0_1 p1_0_0 1
+sum n1_0_0 n1_0_1 2
+sum p1_0_0 p1_0_1 1
+sum n1_0_2 p1_0_1 1
+sum p1_0_0 n1_0_2 1
+f3 p1_0_1 1
+sum p1_0_1 n1_0_2 1
+t3 n1_0_2 1
+sum p1_0_1 n1_0_2 1
+t3 n1_0_2 -1
+sum p1_0_1 n1_0_2 1
+t3 p1_0_1 1
+z3 p1_0_1 2
+f3 p1_0_1 -1
+sum n1_0_2 p1_0_1 1
+sum p1_0_0 n1_0_2 2
+sum n1_1_0 p1_1_0 1
+sum n1_1_1 p1_1_0 1
+sum n1_1_0 n1_1_1 1
+f3 p1_1_0 1
+sum p1_1_0 n1_1_1 1
+t3 n1_1_1 1
+sum p1_1_0 n1_1_1 1
+t3 n1_1_1 -1
+sum p1_1_0 n1_1_1 1
+t3 p1_1_0 1
+z3 p1_1_0 2
+f3 p1_1_0 -1
+sum n1_1_1 p1_1_0 1
+sum n1_1_0 n1_1_1 2
+sum p1_1_0 p1_1_1 1
+sum n1_1_2 p1_1_1 1
+sum p1_1_0 n1_1_2 1
+f3 p1_1_1 1
+sum p1_1_1 n1_1_2 1
+t3 n1_1_2 1
+sum p1_1_1 n1_1_2 1
+t3 n1_1_2 -1
+sum p1_1_1 n1_1_2 1
+t3 p1_1_1 1
+z3 p1_1_1 2
+f3 p1_1_1 -1
+sum n1_1_2 p1_1_1 1
+sum p1_1_0 n1_1_2 2
+sum n1_2_0 p1_2_0 1
+sum n1_2_1 p1_2_0 1
+sum n1_2_0 n1_2_1 1
+f3 p1_2_0 1
+sum p1_2_0 n1_2_1 1
+t3 n1_2_1 1
+sum p1_2_0 n1_2_1 1
+t3 n1_2_1 -1
+sum p1_2_0 n1_2_1 1
+t3 p1_2_0 1
+z3 p1_2_0 2
+f3 p1_2_0 -1
+sum n1_2_1 p1_2_0 1
+sum n1_2_0 n1_2_1 2
+sum p1_2_0 p1_2_1 1
+sum n1_2_2 p1_2_1 1
+sum p1_2_0 n1_2_2 1
+f3 p1_2_1 1
+sum p1_2_1 n1_2_2 1
+t3 n1_2_2 1
+sum p1_2_1 n1_2_2 1
+t3 n1_2_2 -1
+sum p1_2_1 n1_2_2 1
+t3 p1_2_1 1
+z3 p1_2_1 2
+f3 p1_2_1 -1
+sum n1_2_2 p1_2_1 1
+sum p1_2_0 n1_2_2 2
+sum n1_3_0 p1_3_0 1
+sum n1_3_1 p1_3_0 1
+sum n1_3_0 n1_3_1 1
+f3 p1_3_0 1
+sum p1_3_0 n1_3_1 1
+t3 n1_3_1 1
+sum p1_3_0 n1_3_1 1
+t3 n1_3_1 -1
+sum p1_3_0 n1_3_1 1
+t3 p1_3_0 1
+z3 p1_3_0 2
+f3 p1_3_0 -1
+sum n1_3_1 p1_3_0 1
+sum n1_3_0 n1_3_1 2
+sum p1_3_0 p1_3_1 1
+sum n1_3_2 p1_3_1 1
+sum p1_3_0 n1_3_2 1
+f3 p1_3_1 1
+sum p1_3_1 n1_3_2 1
+t3 n1_3_2 1
+sum p1_3_1 n1_3_2 1
+t3 n1_3_2 -1
+sum p1_3_1 n1_3_2 1
+t3 p1_3_1 1
+z3 p1_3_1 2
+f3 p1_3_1 -1
+sum n1_3_2 p1_3_1 1
+sum p1_3_0 n1_3_2 2
+sum n2_0_0 p2_0_0 1
+sum n2_0_1 p2_0_0 1
+sum n2_0_0 n2_0_1 1
+f3 p2_0_0 1
+sum p2_0_0 n2_0_1 1
+t3 n2_0_1 1
+sum p2_0_0 n2_0_1 1
+t3 n2_0_1 -1
+sum p2_0_0 n2_0_1 1
+t3 p2_0_0 1
+z3 p2_0_0 2
+f3 p2_0_0 -1
+sum n2_0_1 p2_0_0 1
+sum n2_0_0 n2_0_1 2
+sum p2_0_0 p2_0_1 1
+sum n2_0_2 p2_0_1 1
+sum p2_0_0 n2_0_2 1
+f3 p2_0_1 1
+sum p2_0_1 n2_0_2 1
+t3 n2_0_2 1
+sum p2_0_1 n2_0_2 1
+t3 n2_0_2 -1
+sum p2_0_1 n2_0_2 1
+t3 p2_0_1 1
+z3 p2_0_1 2
+f3 p2_0_1 -1
+sum n2_0_2 p2_0_1 1
+sum p2_0_0 n2_0_2 2
+sum n2_1_0 p2_1_0 1
+sum n2_1_1 p2_1_0 1
+sum n2_1_0 n2_1_1 1
+f3 p2_1_0 1
+sum p2_1_0 n2_1_1 1
+t3 n2_1_1 1
+sum p2_1_0 n2_1_1 1
+t3 n2_1_1 -1
+sum p2_1_0 n2_1_1 1
+t3 p2_1_0 1
+z3 p2_1_0 2
+f3 p2_1_0 -1
+sum n2_1_1 p2_1_0 1
+sum n2_1_0 n2_1_1 2
+sum p2_1_0 p2_1_1 1
+sum n2_1_2 p2_1_1 1
+sum p2_1_0 n2_1_2 1
+f3 p2_1_1 1
+sum p2_1_1 n2_1_2 1
+t3 n2_1_2 1
+sum p2_1_1 n2_1_2 1
+t3 n2_1_2 -1
+sum p2_1_1 n2_1_2 1
+t3 p2_1_1 1
+z3 p2_1_1 2
+f3 p2_1_1 -1
+sum n2_1_2 p2_1_1 1
+sum p2_1_0 n2_1_2 2
+sum n2_2_0 p2_2_0 1
+sum n2_2_1 p2_2_0 1
+sum n2_2_0 n2_2_1 1
+f3 p2_2_0 1
+sum p2_2_0 n2_2_1 1
+t3 n2_2_1 1
+sum p2_2_0 n2_2_1 1
+t3 n2_2_1 -1
+sum p2_2_0 n2_2_1 1
+t3 p2_2_0 1
+z3 p2_2_0 2
+f3 p2_2_0 -1
+sum n2_2_1 p2_2_0 1
+sum n2_2_0 n2_2_1 2
+sum p2_2_0 p2_2_1 1
+sum n2_2_2 p2_2_1 1
+sum p2_2_0 n2_2_2 1
+f3 p2_2_1 1
+sum p2_2_1 n2_2_2 1
+t3 n2_2_2 1
+sum p2_2_1 n2_2_2 1
+t3 n2_2_2 -1
+sum p2_2_1 n2_2_2 1
+t3 p2_2_1 1
+z3 p2_2_1 2
+f3 p2_2_1 -1
+sum n2_2_2 p2_2_1 1
+sum p2_2_0 n2_2_2 2
+sum n2_3_0 p2_3_0 1
+sum n2_3_1 p2_3_0 1
+sum n2_3_0 n2_3_1 1
+f3 p2_3_0 1
+sum p2_3_0 n2_3_1 1
+t3 n2_3_1 1
+sum p2_3_0 n2_3_1 1
+t3 n2_3_1 -1
+sum p2_3_0 n2_3_1 1
+t3 p2_3_0 1
+z3 p2_3_0 2
+f3 p2_3_0 -1
+sum n2_3_1 p2_3_0 1
+sum n2_3_0 n2_3_1 2
+sum p2_3_0 p2_3_1 1
+sum n2_3_2 p2_3_1 1
+sum p2_3_0 n2_3_2 1
+f3 p2_3_1 1
+sum p2_3_1 n2_3_2 1
+t3 n2_3_2 1
+sum p2_3_1 n2_3_2 1
+t3 n2_3_2 -1
+sum p2_3_1 n2_3_2 1
+t3 p2_3_1 1
+z3 p2_3_1 2
+f3 p2_3_1 -1
+sum n2_3_2 p2_3_1 1
+sum p2_3_0 n2_3_2 2
+sum n3_0_0 p3_0_0 1
+sum n3_0_1 p3_0_0 1
+sum n3_0_0 n3_0_1 1
+f3 p3_0_0 1
+sum p3_0_0 n3_0_1 1
+t3 n3_0_1 1
+sum p3_0_0 n3_0_1 1
+t3 n3_0_1 -1
+sum p3_0_0 n3_0_1 1
+t3 p3_0_0 1
+z3 p3_0_0 2
+f3 p3_0_0 -1
+sum n3_0_1 p3_0_0 1
+sum n3_0_0 n3_0_1 2
+sum p3_0_0 p3_0_1 1
+sum n3_0_2 p3_0_1 1
+sum p3_0_0 n3_0_2 1
+f3 p3_0_1 1
+sum p3_0_1 n3_0_2 1
+t3 n3_0_2 1
+sum p3_0_1 n3_0_2 1
+t3 n3_0_2 -1
+sum p3_0_1 n3_0_2 1
+t3 p3_0_1 1
+z3 p3_0_1 2
+f3 p3_0_1 -1
+sum n3_0_2 p3_0_1 1
+sum p3_0_0 n3_0_2 2
+sum n3_1_0 p3_1_0 1
+sum n3_1_1 p3_1_0 1
+sum n3_1_0 n3_1_1 1
+f3 p3_1_0 1
+sum p3_1_0 n3_1_1 1
+t3 n3_1_1 1
+sum p3_1_0 n3_1_1 1
+t3 n3_1_1 -1
+sum p3_1_0 n3_1_1 1
+t3 p3_1_0 1
+z3 p3_1_0 2
+f3 p3_1_0 -1
+sum n3_1_1 p3_1_0 1
+sum n3_1_0 n3_1_1 2
+sum p3_1_0 p3_1_1 1
+sum n3_1_2 p3_1_1 1
+sum p3_1_0 n3_1_2 1
+f3 p3_1_1 1
+sum p3_1_1 n3_1_2 1
+t3 n3_1_2 1
+sum p3_1_1 n3_1_2 1
+t3 n3_1_2 -1
+sum p3_1_1 n3_1_2 1
+t3 p3_1_1 1
+z3 p3_1_1 2
+f3 p3_1_1 -1
+sum n3_1_2 p3_1_1 1
+sum p3_1_0 n3_1_2 2
+sum n3_2_0 p3_2_0 1
+sum n3_2_1 p3_2_0 1
+sum n3_2_0 n3_2_1 1
+f3 p3_2_0 1
+sum p3_2_0 n3_2_1 1
+t3 n3_2_1 1
+sum p3_2_0 n3_2_1 1
+t3 n3_2_1 -1
+sum p3_2_0 n3_2_1 1
+t3 p3_2_0 1
+z3 p3_2_0 2
+f3 p3_2_0 -1
+sum n3_2_1 p3_2_0 1
+sum n3_2_0 n3_2_1 2
+sum p3_2_0 p3_2_1 1
+sum n3_2_2 p3_2_1 1
+sum p3_2_0 n3_2_2 1
+f3 p3_2_1 1
+sum p3_2_1 n3_2_2 1
+t3 n3_2_2 1
+sum p3_2_1 n3_2_2 1
+t3 n3_2_2 -1
+sum p3_2_1 n3_2_2 1
+t3 p3_2_1 1
+z3 p3_2_1 2
+f3 p3_2_1 -1
+sum n3_2_2 p3_2_1 1
+sum p3_2_0 n3_2_2 2
+sum n3_3_0 p3_3_0 1
+sum n3_3_1 p3_3_0 1
+sum n3_3_0 n3_3_1 1
+f3 p3_3_0 1
+sum p3_3_0 n3_3_1 1
+t3 n3_3_1 1
+sum p3_3_0 n3_3_1 1
+t3 n3_3_1 -1
+sum p3_3_0 n3_3_1 1
+t3 p3_3_0 1
+z3 p3_3_0 2
+f3 p3_3_0 -1
+sum n3_3_1 p3_3_0 1
+sum n3_3_0 n3_3_1 2
+sum p3_3_0 p3_3_1 1
+sum n3_3_2 p3_3_1 1
+sum p3_3_0 n3_3_2 1
+f3 p3_3_1 1
+sum p3_3_1 n3_3_2 1
+t3 n3_3_2 1
+sum p3_3_1 n3_3_2 1
+t3 n3_3_2 -1
+sum p3_3_1 n3_3_2 1
+t3 p3_3_1 1
+z3 p3_3_1 2
+f3 p3_3_1 -1
+sum n3_3_2 p3_3_1 1
+sum p3_3_0 n3_3_2 2
+sum n4_0_0 p4_0_0 1
+sum n4_0_1 p4_0_0 1
+sum n4_0_0 n4_0_1 1
+f3 p4_0_0 1
+sum p4_0_0 n4_0_1 1
+t3 n4_0_1 1
+sum p4_0_0 n4_0_1 1
+t3 n4_0_1 -1
+sum p4_0_0 n4_0_1 1
+t3 p4_0_0 1
+z3 p4_0_0 2
+f3 p4_0_0 -1
+sum n4_0_1 p4_0_0 1
+sum n4_0_0 n4_0_1 2
+sum p4_0_0 p4_0_1 1
+sum n4_0_2 p4_0_1 1
+sum p4_0_0 n4_0_2 1
+f3 p4_0_1 1
+sum p4_0_1 n4_0_2 1
+t3 n4_0_2 1
+sum p4_0_1 n4_0_2 1
+t3 n4_0_2 -1
+sum p4_0_1 n4_0_2 1
+t3 p4_0_1 1
+z3 p4_0_1 2
+f3 p4_0_1 -1
+sum n4_0_2 p4_0_1 1
+sum p4_0_0 n4_0_2 2
+sum n4_1_0 p4_1_0 1
+sum n4_1_1 p4_1_0 1
+sum n4_1_0 n4_1_1 1
+f3 p4_1_0 1
+sum p4_1_0 n4_1_1 1
+t3 n4_1_1 1
+sum p4_1_0 n4_1_1 1
+t3 n4_1_1 -1
+sum p4_1_0 n4_1_1 1
+t3 p4_1_0 1
+z3 p4_1_0 2
+f3 p4_1_0 -1
+sum n4_1_1 p4_1_0 1
+sum n4_1_0 n4_1_1 2
+sum p4_1_0 p4_1_1 1
+sum n4_1_2 p4_1_1 1
+sum p4_1_0 n4_1_2 1
+f3 p4_1_1 1
+sum p4_1_1 n4_1_2 1
+t3 n4_1_2 1
+sum p4_1_1 n4_1_2 1
+t3 n4_1_2 -1
+sum p4_1_1 n4_1_2 1
+t3 p4_1_1 1
+z3 p4_1_1 2
+f3 p4_1_1 -1
+sum n4_1_2 p4_1_1 1
+sum p4_1_0 n4_1_2 2
+sum n4_2_0 p4_2_0 1
+sum n4_2_1 p4_2_0 1
+sum n4_2_0 n4_2_1 1
+f3 p4_2_0 1
+sum p4_2_0 n4_2_1 1
+t3 n4_2_1 1
+sum p4_2_0 n4_2_1 1
+t3 n4_2_1 -1
+sum p4_2_0 n4_2_1 1
+t3 p4_2_0 1
+z3 p4_2_0 2
+f3 p4_2_0 -1
+sum n4_2_1 p4_2_0 1
+sum n4_2_0 n4_2_1 2
+sum p4_2_0 p4_2_1 1
+sum n4_2_2 p4_2_1 1
+sum p4_2_0 n4_2_2 1
+f3 p4_2_1 1
+sum p4_2_1 n4_2_2 1
+t3 n4_2_2 1
+sum p4_2_1 n4_2_2 1
+t3 n4_2_2 -1
+sum p4_2_1 n4_2_2 1
+t3 p4_2_1 1
+z3 p4_2_1 2
+f3 p4_2_1 -1
+sum n4_2_2 p4_2_1 1
+sum p4_2_0 n4_2_2 2
+sum n4_3_0 p4_3_0 1
+sum n4_3_1 p4_3_0 1
+sum n4_3_0 n4_3_1 1
+f3 p4_3_0 1
+sum p4_3_0 n4_3_1 1
+t3 n4_3_1 1
+sum p4_3_0 n4_3_1 1
+t3 n4_3_1 -1
+sum p4_3_0 n4_3_1 1
+t3 p4_3_0 1
+z3 p4_3_0 2
+f3 p4_3_0 -1
+sum n4_3_1 p4_3_0 1
+sum n4_3_0 n4_3_1 2
+sum p4_3_0 p4_3_1 1
+sum n4_3_2 p4_3_1 1
+sum p4_3_0 n4_3_2 1
+f3 p4_3_1 1
+sum p4_3_1 n4_3_2 1
+t3 n4_3_2 1
+sum p4_3_1 n4_3_2 1
+t3 n4_3_2 -1
+sum p4_3_1 n4_3_2 1
+t3 p4_3_1 1
+z3 p4_3_1 2
+f3 p4_3_1 -1
+sum n4_3_2 p4_3_1 1
+sum p4_3_0 n4_3_2 2
+sum n5_0_0 p5_0_0 1
+sum n5_0_1 p5_0_0 1
+sum n5_0_0 n5_0_1 1
+f3 p5_0_0 1
+sum p5_0_0 n5_0_1 1
+t3 n5_0_1 1
+sum p5_0_0 n5_0_1 1
+t3 n5_0_1 -1
+sum p5_0_0 n5_0_1 1
+t3 p5_0_0 1
+z3 p5_0_0 2
+f3 p5_0_0 -1
+sum n5_0_1 p5_0_0 1
+sum n5_0_0 n5_0_1 2
+sum p5_0_0 p5_0_1 1
+sum n5_0_2 p5_0_1 1
+sum p5_0_0 n5_0_2 1
+f3 p5_0_1 1
+sum p5_0_1 n5_0_2 1
+t3 n5_0_2 1
+sum p5_0_1 n5_0_2 1
+t3 n5_0_2 -1
+sum p5_0_1 n5_0_2 1
+t3 p5_0_1 1
+z3 p5_0_1 2
+f3 p5_0_1 -1
+sum n5_0_2 p5_0_1 1
+sum p5_0_0 n5_0_2 2
+sum n5_1_0 p5_1_0 1
+sum n5_1_1 p5_1_0 1
+sum n5_1_0 n5_1_1 1
+f3 p5_1_0 1
+sum p5_1_0 n5_1_1 1
+t3 n5_1_1 1
+sum p5_1_0 n5_1_1 1
+t3 n5_1_1 -1
+sum p5_1_0 n5_1_1 1
+t3 p5_1_0 1
+z3 p5_1_0 2
+f3 p5_1_0 -1
+sum n5_1_1 p5_1_0 1
+sum n5_1_0 n5_1_1 2
+sum p5_1_0 p5_1_1 1
+sum n5_1_2 p5_1_1 1
+sum p5_1_0 n5_1_2 1
+f3 p5_1_1 1
+sum p5_1_1 n5_1_2 1
+t3 n5_1_2 1
+sum p5_1_1 n5_1_2 1
+t3 n5_1_2 -1
+sum p5_1_1 n5_1_2 1
+t3 p5_1_1 1
+z3 p5_1_1 2
+f3 p5_1_1 -1
+sum n5_1_2 p5_1_1 1
+sum p5_1_0 n5_1_2 2
+sum n5_2_0 p5_2_0 1
+sum n5_2_1 p5_2_0 1
+sum n5_2_0 n5_2_1 1
+f3 p5_2_0 1
+sum p5_2_0 n5_2_1 1
+t3 n5_2_1 1
+sum p5_2_0 n5_2_1 1
+t3 n5_2_1 -1
+sum p5_2_0 n5_2_1 1
+t3 p5_2_0 1
+z3 p5_2_0 2
+f3 p5_2_0 -1
+sum n5_2_1 p5_2_0 1
+sum n5_2_0 n5_2_1 2
+sum p5_2_0 p5_2_1 1
+sum n5_2_2 p5_2_1 1
+sum p5_2_0 n5_2_2 1
+f3 p5_2_1 1
+sum p5_2_1 n5_2_2 1
+t3 n5_2_2 1
+sum p5_2_1 n5_2_2 1
+t3 n5_2_2 -1
+sum p5_2_1 n5_2_2 1
+t3 p5_2_1 1
+z3 p5_2_1 2
+f3 p5_2_1 -1
+sum n5_2_2 p5_2_1 1
+sum p5_2_0 n5_2_2 2
+sum n5_3_0 p5_3_0 1
+sum n5_3_1 p5_3_0 1
+sum n5_3_0 n5_3_1 1
+f3 p5_3_0 1
+sum p5_3_0 n5_3_1 1
+t3 n5_3_1 1
+sum p5_3_0 n5_3_1 1
+t3 n5_3_1 -1
+sum p5_3_0 n5_3_1 1
+t3 p5_3_0 1
+z3 p5_3_0 2
+f3 p5_3_0 -1
+sum n5_3_1 p5_3_0 1
+sum n5_3_0 n5_3_1 2
+sum p5_3_0 p5_3_1 1
+sum n5_3_2 p5_3_1 1
+sum p5_3_0 n5_3_2 1
+f3 p5_3_1 1
+sum p5_3_1 n5_3_2 1
+t3 n5_3_2 1
+sum p5_3_1 n5_3_2 1
+t3 n5_3_2 -1
+sum p5_3_1 n5_3_2 1
+t3 p5_3_1 1
+z3 p5_3_1 2
+f3 p5_3_1 -1
+sum n5_3_2 p5_3_1 1
+sum p5_3_0 n5_3_2 2
+sum n6_0_0 p6_0_0 1
+sum n6_0_1 p6_0_0 1
+sum n6_0_0 n6_0_1 1
+f3 p6_0_0 1
+sum p6_0_0 n6_0_1 1
+t3 n6_0_1 1
+sum p6_0_0 n6_0_1 1
+t3 n6_0_1 -1
+sum p6_0_0 n6_0_1 1
+t3 p6_0_0 1
+z3 p6_0_0 2
+f3 p6_0_0 -1
+sum n6_0_1 p6_0_0 1
+sum n6_0_0 n6_0_1 2
+sum p6_0_0 p6_0_1 1
+sum n6_0_2 p6_0_1 1
+sum p6_0_0 n6_0_2 1
+f3 p6_0_1 1
+sum p6_0_1 n6_0_2 1
+t3 n6_0_2 1
+sum p6_0_1 n6_0_2 1
+t3 n6_0_2 -1
+sum p6_0_1 n6_0_2 1
+t3 p6_0_1 1
+z3 p6_0_1 2
+f3 p6_0_1 -1
+sum n6_0_2 p6_0_1 1
+sum p6_0_0 n6_0_2 2
+sum n6_1_0 p6_1_0 1
+sum n6_1_1 p6_1_0 1
+sum n6_1_0 n6_1_1 1
+f3 p6_1_0 1
+sum p6_1_0 n6_1_1 1
+t3 n6_1_1 1
+sum p6_1_0 n6_1_1 1
+t3 n6_1_1 -1
+sum p6_1_0 n6_1_1 1
+t3 p6_1_0 1
+z3 p6_1_0 2
+f3 p6_1_0 -1
+sum n6_1_1 p6_1_0 1
+sum n6_1_0 n6_1_1 2
+sum p6_1_0 p6_1_1 1
+sum n6_1_2 p6_1_1 1
+sum p6_1_0 n6_1_2 1
+f3 p6_1_1 1
+sum p6_1_1 n6_1_2 1
+t3 n6_1_2 1
+sum p6_1_1 n6_1_2 1
+t3 n6_1_2 -1
+sum p6_1_1 n6_1_2 1
+t3 p6_1_1 1
+z3 p6_1_1 2
+f3 p6_1_1 -1
+sum n6_1_2 p6_1_1 1
+sum p6_1_0 n6_1_2 2
+sum n6_2_0 p6_2_0 1
+sum n6_2_1 p6_2_0 1
+sum n6_2_0 n6_2_1 1
+f3 p6_2_0 1
+sum p6_2_0 n6_2_1 1
+t3 n6_2_1 1
+sum p6_2_0 n6_2_1 1
+t3 n6_2_1 -1
+sum p6_2_0 n6_2_1 1
+t3 p6_2_0 1
+z3 p6_2_0 2
+f3 p6_2_0 -1
+sum n6_2_1 p6_2_0 1
+sum n6_2_0 n6_2_1 2
+sum p6_2_0 p6_2_1 1
+sum n6_2_2 p6_2_1 1
+sum p6_2_0 n6_2_2 1
+f3 p6_2_1 1
+sum p6_2_1 n6_2_2 1
+t3 n6_2_2 1
+sum p6_2_1 n6_2_2 1
+t3 n6_2_2 -1
+sum p6_2_1 n6_2_2 1
+t3 p6_2_1 1
+z3 p6_2_1 2
+f3 p6_2_1 -1
+sum n6_2_2 p6_2_1 1
+sum p6_2_0 n6_2_2 2
+sum n6_3_0 p6_3_0 1
+sum n6_3_1 p6_3_0 1
+sum n6_3_0 n6_3_1 1
+f3 p6_3_0 1
+sum p6_3_0 n6_3_1 1
+t3 n6_3_1 1
+sum p6_3_0 n6_3_1 1
+t3 n6_3_1 -1
+sum p6_3_0 n6_3_1 1
+t3 p6_3_0 1
+z3 p6_3_0 2
+f3 p6_3_0 -1
+sum n6_3_1 p6_3_0 1
+sum n6_3_0 n6_3_1 2
+sum p6_3_0 p6_3_1 1
+sum n6_3_2 p6_3_1 1
+sum p6_3_0 n6_3_2 1
+f3 p6_3_1 1
+sum p6_3_1 n6_3_2 1
+t3 n6_3_2 1
+sum p6_3_1 n6_3_2 1
+t3 n6_3_2 -1
+sum p6_3_1 n6_3_2 1
+t3 p6_3_1 1
+z3 p6_3_1 2
+f3 p6_3_1 -1
+sum n6_3_2 p6_3_1 1
+sum p6_3_0 n6_3_2 2
+sum n7_0_0 p7_0_0 1
+sum n7_0_1 p7_0_0 1
+sum n7_0_0 n7_0_1 1
+f3 p7_0_0 1
+sum p7_0_0 n7_0_1 1
+t3 n7_0_1 1
+sum p7_0_0 n7_0_1 1
+t3 n7_0_1 -1
+sum p7_0_0 n7_0_1 1
+t3 p7_0_0 1
+z3 p7_0_0 2
+f3 p7_0_0 -1
+sum n7_0_1 p7_0_0 1
+sum n7_0_0 n7_0_1 2
+sum p7_0_0 p7_0_1 1
+sum n7_0_2 p7_0_1 1
+sum p7_0_0 n7_0_2 1
+f3 p7_0_1 1
+sum p7_0_1 n7_0_2 1
+t3 n7_0_2 1
+sum p7_0_1 n7_0_2 1
+t3 n7_0_2 -1
+sum p7_0_1 n7_0_2 1
+t3 p7_0_1 1
+z3 p7_0_1 2
+f3 p7_0_1 -1
+sum n7_0_2 p7_0_1 1
+sum p7_0_0 n7_0_2 2
+sum n7_1_0 p7_1_0 1
+sum n7_1_1 p7_1_0 1
+sum n7_1_0 n7_1_1 1
+f3 p7_1_0 1
+sum p7_1_0 n7_1_1 1
+t3 n7_1_1 1
+sum p7_1_0 n7_1_1 1
+t3 n7_1_1 -1
+sum p7_1_0 n7_1_1 1
+t3 p7_1_0 1
+z3 p7_1_0 2
+f3 p7_1_0 -1
+sum n7_1_1 p7_1_0 1
+sum n7_1_0 n7_1_1 2
+sum p7_1_0 p7_1_1 1
+sum n7_1_2 p7_1_1 1
+sum p7_1_0 n7_1_2 1
+f3 p7_1_1 1
+sum p7_1_1 n7_1_2 1
+t3 n7_1_2 1
+sum p7_1_1 n7_1_2 1
+t3 n7_1_2 -1
+sum p7_1_1 n7_1_2 1
+t3 p7_1_1 1
+z3 p7_1_1 2
+f3 p7_1_1 -1
+sum n7_1_2 p7_1_1 1
+sum p7_1_0 n7_1_2 2
+sum n7_2_0 p7_2_0 1
+sum n7_2_1 p7_2_0 1
+sum n7_2_0 n7_2_1 1
+f3 p7_2_0 1
+sum p7_2_0 n7_2_1 1
+t3 n7_2_1 1
+sum p7_2_0 n7_2_1 1
+t3 n7_2_1 -1
+sum p7_2_0 n7_2_1 1
+t3 p7_2_0 1
+z3 p7_2_0 2
+f3 p7_2_0 -1
+sum n7_2_1 p7_2_0 1
+sum n7_2_0 n7_2_1 2
+sum p7_2_0 p7_2_1 1
+sum n7_2_2 p7_2_1 1
+sum p7_2_0 n7_2_2 1
+f3 p7_2_1 1
+sum p7_2_1 n7_2_2 1
+t3 n7_2_2 1
+sum p7_2_1 n7_2_2 1
+t3 n7_2_2 -1
+sum p7_2_1 n7_2_2 1
+t3 p7_2_1 1
+z3 p7_2_1 2
+f3 p7_2_1 -1
+sum n7_2_2 p7_2_1 1
+sum p7_2_0 n7_2_2 2
+sum n7_3_0 p7_3_0 1
+sum n7_3_1 p7_3_0 1
+sum n7_3_0 n7_3_1 1
+f3 p7_3_0 1
+sum p7_3_0 n7_3_1 1
+t3 n7_3_1 1
+sum p7_3_0 n7_3_1 1
+t3 n7_3_1 -1
+sum p7_3_0 n7_3_1 1
+t3 p7_3_0 1
+z3 p7_3_0 2
+f3 p7_3_0 -1
+sum n7_3_1 p7_3_0 1
+sum n7_3_0 n7_3_1 2
+sum p7_3_0 p7_3_1 1
+sum n7_3_2 p7_3_1 1
+sum p7_3_0 n7_3_2 1
+f3 p7_3_1 1
+sum p7_3_1 n7_3_2 1
+t3 n7_3_2 1
+sum p7_3_1 n7_3_2 1
+t3 n7_3_2 -1
+sum p7_3_1 n7_3_2 1
+t3 p7_3_1 1
+z3 p7_3_1 2
+f3 p7_3_1 -1
+sum n7_3_2 p7_3_1 1
+sum p7_3_0 n7_3_2 2
+sum n8_0_0 p8_0_0 1
+sum n8_0_1 p8_0_0 1
+sum n8_0_0 n8_0_1 1
+f3 p8_0_0 1
+sum p8_0_0 n8_0_1 1
+t3 n8_0_1 1
+sum p8_0_0 n8_0_1 1
+t3 n8_0_1 -1
+sum p8_0_0 n8_0_1 1
+t3 p8_0_0 1
+z3 p8_0_0 2
+f3 p8_0_0 -1
+sum n8_0_1 p8_0_0 1
+sum n8_0_0 n8_0_1 2
+sum p8_0_0 p8_0_1 1
+sum n8_0_2 p8_0_1 1
+sum p8_0_0 n8_0_2 1
+f3 p8_0_1 1
+sum p8_0_1 n8_0_2 1
+t3 n8_0_2 1
+sum p8_0_1 n8_0_2 1
+t3 n8_0_2 -1
+sum p8_0_1 n8_0_2 1
+t3 p8_0_1 1
+z3 p8_0_1 2
+f3 p8_0_1 -1
+sum n8_0_2 p8_0_1 1
+sum p8_0_0 n8_0_2 2
+sum n8_1_0 p8_1_0 1
+sum n8_1_1 p8_1_0 1
+sum n8_1_0 n8_1_1 1
+f3 p8_1_0 1
+sum p8_1_0 n8_1_1 1
+t3 n8_1_1 1
+sum p8_1_0 n8_1_1 1
+t3 n8_1_1 -1
+sum p8_1_0 n8_1_1 1
+t3 p8_1_0 1
+z3 p8_1_0 2
+f3 p8_1_0 -1
+sum n8_1_1 p8_1_0 1
+sum n8_1_0 n8_1_1 2
+sum p8_1_0 p8_1_1 1
+sum n8_1_2 p8_1_1 1
+sum p8_1_0 n8_1_2 1
+f3 p8_1_1 1
+sum p8_1_1 n8_1_2 1
+t3 n8_1_2 1
+sum p8_1_1 n8_1_2 1
+t3 n8_1_2 -1
+sum p8_1_1 n8_1_2 1
+t3 p8_1_1 1
+z3 p8_1_1 2
+f3 p8_1_1 -1
+sum n8_1_2 p8_1_1 1
+sum p8_1_0 n8_1_2 2
+sum n8_2_0 p8_2_0 1
+sum n8_2_1 p8_2_0 1
+sum n8_2_0 n8_2_1 1
+f3 p8_2_0 1
+sum p8_2_0 n8_2_1 1
+t3 n8_2_1 1
+sum p8_2_0 n8_2_1 1
+t3 n8_2_1 -1
+sum p8_2_0 n8_2_1 1
+t3 p8_2_0 1
+z3 p8_2_0 2
+f3 p8_2_0 -1
+sum n8_2_1 p8_2_0 1
+sum n8_2_0 n8_2_1 2
+sum p8_2_0 p8_2_1 1
+sum n8_2_2 p8_2_1 1
+sum p8_2_0 n8_2_2 1
+f3 p8_2_1 1
+sum p8_2_1 n8_2_2 1
+t3 n8_2_2 1
+sum p8_2_1 n8_2_2 1
+t3 n8_2_2 -1
+sum p8_2_1 n8_2_2 1
+t3 p8_2_1 1
+z3 p8_2_1 2
+f3 p8_2_1 -1
+sum n8_2_2 p8_2_1 1
+sum p8_2_0 n8_2_2 2
+sum n8_3_0 p8_3_0 1
+sum n8_3_1 p8_3_0 1
+sum n8_3_0 n8_3_1 1
+f3 p8_3_0 1
+sum p8_3_0 n8_3_1 1
+t3 n8_3_1 1
+sum p8_3_0 n8_3_1 1
+t3 n8_3_1 -1
+sum p8_3_0 n8_3_1 1
+t3 p8_3_0 1
+z3 p8_3_0 2
+f3 p8_3_0 -1
+sum n8_3_1 p8_3_0 1
+sum n8_3_0 n8_3_1 2
+sum p8_3_0 p8_3_1 1
+sum n8_3_2 p8_3_1 1
+sum p8_3_0 n8_3_2 1
+f3 p8_3_1 1
+sum p8_3_1 n8_3_2 1
+t3 n8_3_2 1
+sum p8_3_1 n8_3_2 1
+t3 n8_3_2 -1
+sum p8_3_1 n8_3_2 1
+t3 p8_3_1 1
+z3 p8_3_1 2
+f3 p8_3_1 -1
+sum n8_3_2 p8_3_1 1
+sum p8_3_0 n8_3_2 2
+sum n9_0_0 p9_0_0 1
+sum n9_0_1 p9_0_0 1
+sum n9_0_0 n9_0_1 1
+f3 p9_0_0 1
+sum p9_0_0 n9_0_1 1
+t3 n9_0_1 1
+sum p9_0_0 n9_0_1 1
+t3 n9_0_1 -1
+sum p9_0_0 n9_0_1 1
+t3 p9_0_0 1
+z3 p9_0_0 2
+f3 p9_0_0 -1
+sum n9_0_1 p9_0_0 1
+sum n9_0_0 n9_0_1 2
+sum p9_0_0 p9_0_1 1
+sum n9_0_2 p9_0_1 1
+sum p9_0_0 n9_0_2 1
+f3 p9_0_1 1
+sum p9_0_1 n9_0_2 1
+t3 n9_0_2 1
+sum p9_0_1 n9_0_2 1
+t3 n9_0_2 -1
+sum p9_0_1 n9_0_2 1
+t3 p9_0_1 1
+z3 p9_0_1 2
+f3 p9_0_1 -1
+sum n9_0_2 p9_0_1 1
+sum p9_0_0 n9_0_2 2
+sum n9_1_0 p9_1_0 1
+sum n9_1_1 p9_1_0 1
+sum n9_1_0 n9_1_1 1
+f3 p9_1_0 1
+sum p9_1_0 n9_1_1 1
+t3 n9_1_1 1
+sum p9_1_0 n9_1_1 1
+t3 n9_1_1 -1
+sum p9_1_0 n9_1_1 1
+t3 p9_1_0 1
+z3 p9_1_0 2
+f3 p9_1_0 -1
+sum n9_1_1 p9_1_0 1
+sum n9_1_0 n9_1_1 2
+sum p9_1_0 p9_1_1 1
+sum n9_1_2 p9_1_1 1
+sum p9_1_0 n9_1_2 1
+f3 p9_1_1 1
+sum p9_1_1 n9_1_2 1
+t3 n9_1_2 1
+sum p9_1_1 n9_1_2 1
+t3 n9_1_2 -1
+sum p9_1_1 n9_1_2 1
+t3 p9_1_1 1
+z3 p9_1_1 2
+f3 p9_1_1 -1
+sum n9_1_2 p9_1_1 1
+sum p9_1_0 n9_1_2 2
+sum n9_2_0 p9_2_0 1
+sum n9_2_1 p9_2_0 1
+sum n9_2_0 n9_2_1 1
+f3 p9_2_0 1
+sum p9_2_0 n9_2_1 1
+t3 n9_2_1 1
+sum p9_2_0 n9_2_1 1
+t3 n9_2_1 -1
+sum p9_2_0 n9_2_1 1
+t3 p9_2_0 1
+z3 p9_2_0 2
+f3 p9_2_0 -1
+sum n9_2_1 p9_2_0 1
+sum n9_2_0 n9_2_1 2
+sum p9_2_0 p9_2_1 1
+sum n9_2_2 p9_2_1 1
+sum p9_2_0 n9_2_2 1
+f3 p9_2_1 1
+sum p9_2_1 n9_2_2 1
+t3 n9_2_2 1
+sum p9_2_1 n9_2_2 1
+t3 n9_2_2 -1
+sum p9_2_1 n9_2_2 1
+t3 p9_2_1 1
+z3 p9_2_1 2
+f3 p9_2_1 -1
+sum n9_2_2 p9_2_1 1
+sum p9_2_0 n9_2_2 2
+sum n9_3_0 p9_3_0 1
+sum n9_3_1 p9_3_0 1
+sum n9_3_0 n9_3_1 1
+f3 p9_3_0 1
+sum p9_3_0 n9_3_1 1
+t3 n9_3_1 1
+sum p9_3_0 n9_3_1 1
+t3 n9_3_1 -1
+sum p9_3_0 n9_3_1 1
+t3 p9_3_0 1
+z3 p9_3_0 2
+f3 p9_3_0 -1
+sum n9_3_1 p9_3_0 1
+sum n9_3_0 n9_3_1 2
+sum p9_3_0 p9_3_1 1
+sum n9_3_2 p9_3_1 1
+sum p9_3_0 n9_3_2 1
+f3 p9_3_1 1
+sum p9_3_1 n9_3_2 1
+t3 n9_3_2 1
+sum p9_3_1 n9_3_2 1
+t3 n9_3_2 -1
+sum p9_3_1 n9_3_2 1
+t3 p9_3_1 1
+z3 p9_3_1 2
+f3 p9_3_1 -1
+sum n9_3_2 p9_3_1 1
+sum p9_3_0 n9_3_2 2
+sum n10_0_0 p10_0_0 1
+sum n10_0_1 p10_0_0 1
+sum n10_0_0 n10_0_1 1
+f3 p10_0_0 1
+sum p10_0_0 n10_0_1 1
+t3 n10_0_1 1
+sum p10_0_0 n10_0_1 1
+t3 n10_0_1 -1
+sum p10_0_0 n10_0_1 1
+t3 p10_0_0 1
+z3 p10_0_0 2
+f3 p10_0_0 -1
+sum n10_0_1 p10_0_0 1
+sum n10_0_0 n10_0_1 2
+sum p10_0_0 p10_0_1 1
+sum n10_0_2 p10_0_1 1
+sum p10_0_0 n10_0_2 1
+f3 p10_0_1 1
+sum p10_0_1 n10_0_2 1
+t3 n10_0_2 1
+sum p10_0_1 n10_0_2 1
+t3 n10_0_2 -1
+sum p10_0_1 n10_0_2 1
+t3 p10_0_1 1
+z3 p10_0_1 2
+f3 p10_0_1 -1
+sum n10_0_2 p10_0_1 1
+sum p10_0_0 n10_0_2 2
+sum n10_1_0 p10_1_0 1
+sum n10_1_1 p10_1_0 1
+sum n10_1_0 n10_1_1 1
+f3 p10_1_0 1
+sum p10_1_0 n10_1_1 1
+t3 n10_1_1 1
+sum p10_1_0 n10_1_1 1
+t3 n10_1_1 -1
+sum p10_1_0 n10_1_1 1
+t3 p10_1_0 1
+z3 p10_1_0 2
+f3 p10_1_0 -1
+sum n10_1_1 p10_1_0 1
+sum n10_1_0 n10_1_1 2
+sum p10_1_0 p10_1_1 1
+sum n10_1_2 p10_1_1 1
+sum p10_1_0 n10_1_2 1
+f3 p10_1_1 1
+sum p10_1_1 n10_1_2 1
+t3 n10_1_2 1
+sum p10_1_1 n10_1_2 1
+t3 n10_1_2 -1
+sum p10_1_1 n10_1_2 1
+t3 p10_1_1 1
+z3 p10_1_1 2
+f3 p10_1_1 -1
+sum n10_1_2 p10_1_1 1
+sum p10_1_0 n10_1_2 2
+sum n10_2_0 p10_2_0 1
+sum n10_2_1 p10_2_0 1
+sum n10_2_0 n10_2_1 1
+f3 p10_2_0 1
+sum p10_2_0 n10_2_1 1
+t3 n10_2_1 1
+sum p10_2_0 n10_2_1 1
+t3 n10_2_1 -1
+sum p10_2_0 n10_2_1 1
+t3 p10_2_0 1
+z3 p10_2_0 2
+f3 p10_2_0 -1
+sum n10_2_1 p10_2_0 1
+sum n10_2_0 n10_2_1 2
+sum p10_2_0 p10_2_1 1
+sum n10_2_2 p10_2_1 1
+sum p10_2_0 n10_2_2 1
+f3 p10_2_1 1
+sum p10_2_1 n10_2_2 1
+t3 n10_2_2 1
+sum p10_2_1 n10_2_2 1
+t3 n10_2_2 -1
+sum p10_2_1 n10_2_2 1
+t3 p10_2_1 1
+z3 p10_2_1 2
+f3 p10_2_1 -1
+sum n10_2_2 p10_2_1 1
+sum p10_2_0 n10_2_2 2
+sum n10_3_0 p10_3_0 1
+sum n10_3_1 p10_3_0 1
+sum n10_3_0 n10_3_1 1
+f3 p10_3_0 1
+sum p10_3_0 n10_3_1 1
+t3 n10_3_1 1
+sum p10_3_0 n10_3_1 1
+t3 n10_3_1 -1
+sum p10_3_0 n10_3_1 1
+t3 p10_3_0 1
+z3 p10_3_0 2
+f3 p10_3_0 -1
+sum n10_3_1 p10_3_0 1
+sum n10_3_0 n10_3_1 2
+sum p10_3_0 p10_3_1 1
+sum n10_3_2 p10_3_1 1
+sum p10_3_0 n10_3_2 1
+f3 p10_3_1 1
+sum p10_3_1 n10_3_2 1
+t3 n10_3_2 1
+sum p10_3_1 n10_3_2 1
+t3 n10_3_2 -1
+sum p10_3_1 n10_3_2 1
+t3 p10_3_1 1
+z3 p10_3_1 2
+f3 p10_3_1 -1
+sum n10_3_2 p10_3_1 1
+sum p10_3_0 n10_3_2 2
+sum n11_0_0 p11_0_0 1
+sum n11_0_1 p11_0_0 1
+sum n11_0_0 n11_0_1 1
+f3 p11_0_0 1
+sum p11_0_0 n11_0_1 1
+t3 n11_0_1 1
+sum p11_0_0 n11_0_1 1
+t3 n11_0_1 -1
+sum p11_0_0 n11_0_1 1
+t3 p11_0_0 1
+z3 p11_0_0 2
+f3 p11_0_0 -1
+sum n11_0_1 p11_0_0 1
+sum n11_0_0 n11_0_1 2
+sum p11_0_0 p11_0_1 1
+sum n11_0_2 p11_0_1 1
+sum p11_0_0 n11_0_2 1
+f3 p11_0_1 1
+sum p11_0_1 n11_0_2 1
+t3 n11_0_2 1
+sum p11_0_1 n11_0_2 1
+t3 n11_0_2 -1
+sum p11_0_1 n11_0_2 1
+t3 p11_0_1 1
+z3 p11_0_1 2
+f3 p11_0_1 -1
+sum n11_0_2 p11_0_1 1
+sum p11_0_0 n11_0_2 2
+sum n11_1_0 p11_1_0 1
+sum n11_1_1 p11_1_0 1
+sum n11_1_0 n11_1_1 1
+f3 p11_1_0 1
+sum p11_1_0 n11_1_1 1
+t3 n11_1_1 1
+sum p11_1_0 n11_1_1 1
+t3 n11_1_1 -1
+sum p11_1_0 n11_1_1 1
+t3 p11_1_0 1
+z3 p11_1_0 2
+f3 p11_1_0 -1
+sum n11_1_1 p11_1_0 1
+sum n11_1_0 n11_1_1 2
+sum p11_1_0 p11_1_1 1
+sum n11_1_2 p11_1_1 1
+sum p11_1_0 n11_1_2 1
+f3 p11_1_1 1
+sum p11_1_1 n11_1_2 1
+t3 n11_1_2 1
+sum p11_1_1 n11_1_2 1
+t3 n11_1_2 -1
+sum p11_1_1 n11_1_2 1
+t3 p11_1_1 1
+z3 p11_1_1 2
+f3 p11_1_1 -1
+sum n11_1_2 p11_1_1 1
+sum p11_1_0 n11_1_2 2
+sum n11_2_0 p11_2_0 1
+sum n11_2_1 p11_2_0 1
+sum n11_2_0 n11_2_1 1
+f3 p11_2_0 1
+sum p11_2_0 n11_2_1 1
+t3 n11_2_1 1
+sum p11_2_0 n11_2_1 1
+t3 n11_2_1 -1
+sum p11_2_0 n11_2_1 1
+t3 p11_2_0 1
+z3 p11_2_0 2
+f3 p11_2_0 -1
+sum n11_2_1 p11_2_0 1
+sum n11_2_0 n11_2_1 2
+sum p11_2_0 p11_2_1 1
+sum n11_2_2 p11_2_1 1
+sum p11_2_0 n11_2_2 1
+f3 p11_2_1 1
+sum p11_2_1 n11_2_2 1
+t3 n11_2_2 1
+sum p11_2_1 n11_2_2 1
+t3 n11_2_2 -1
+sum p11_2_1 n11_2_2 1
+t3 p11_2_1 1
+z3 p11_2_1 2
+f3 p11_2_1 -1
+sum n11_2_2 p11_2_1 1
+sum p11_2_0 n11_2_2 2
+sum n11_3_0 p11_3_0 1
+sum n11_3_1 p11_3_0 1
+sum n11_3_0 n11_3_1 1
+f3 p11_3_0 1
+sum p11_3_0 n11_3_1 1
+t3 n11_3_1 1
+sum p11_3_0 n11_3_1 1
+t3 n11_3_1 -1
+sum p11_3_0 n11_3_1 1
+t3 p11_3_0 1
+z3 p11_3_0 2
+f3 p11_3_0 -1
+sum n11_3_1 p11_3_0 1
+sum n11_3_0 n11_3_1 2
+sum p11_3_0 p11_3_1 1
+sum n11_3_2 p11_3_1 1
+sum p11_3_0 n11_3_2 1
+f3 p11_3_1 1
+sum p11_3_1 n11_3_2 1
+t3 n11_3_2 1
+sum p11_3_1 n11_3_2 1
+t3 n11_3_2 -1
+sum p11_3_1 n11_3_2 1
+t3 p11_3_1 1
+z3 p11_3_1 2
+f3 p11_3_1 -1
+sum n11_3_2 p11_3_1 1
+sum p11_3_0 n11_3_2 2
+sum n12_0_0 p12_0_0 1
+sum n12_0_1 p12_0_0 1
+sum n12_0_0 n12_0_1 1
+f3 p12_0_0 1
+sum p12_0_0 n12_0_1 1
+t3 n12_0_1 1
+sum p12_0_0 n12_0_1 1
+t3 n12_0_1 -1
+sum p12_0_0 n12_0_1 1
+t3 p12_0_0 1
+z3 p12_0_0 2
+f3 p12_0_0 -1
+sum n12_0_1 p12_0_0 1
+sum n12_0_0 n12_0_1 2
+sum p12_0_0 p12_0_1 1
+sum n12_0_2 p12_0_1 1
+sum p12_0_0 n12_0_2 1
+f3 p12_0_1 1
+sum p12_0_1 n12_0_2 1
+t3 n12_0_2 1
+sum p12_0_1 n12_0_2 1
+t3 n12_0_2 -1
+sum p12_0_1 n12_0_2 1
+t3 p12_0_1 1
+z3 p12_0_1 2
+f3 p12_0_1 -1
+sum n12_0_2 p12_0_1 1
+sum p12_0_0 n12_0_2 2
+sum n12_1_0 p12_1_0 1
+sum n12_1_1 p12_1_0 1
+sum n12_1_0 n12_1_1 1
+f3 p12_1_0 1
+sum p12_1_0 n12_1_1 1
+t3 n12_1_1 1
+sum p12_1_0 n12_1_1 1
+t3 n12_1_1 -1
+sum p12_1_0 n12_1_1 1
+t3 p12_1_0 1
+z3 p12_1_0 2
+f3 p12_1_0 -1
+sum n12_1_1 p12_1_0 1
+sum n12_1_0 n12_1_1 2
+sum p12_1_0 p12_1_1 1
+sum n12_1_2 p12_1_1 1
+sum p12_1_0 n12_1_2 1
+f3 p12_1_1 1
+sum p12_1_1 n12_1_2 1
+t3 n12_1_2 1
+sum p12_1_1 n12_1_2 1
+t3 n12_1_2 -1
+sum p12_1_1 n12_1_2 1
+t3 p12_1_1 1
+z3 p12_1_1 2
+f3 p12_1_1 -1
+sum n12_1_2 p12_1_1 1
+sum p12_1_0 n12_1_2 2
+sum n12_2_0 p12_2_0 1
+sum n12_2_1 p12_2_0 1
+sum n12_2_0 n12_2_1 1
+f3 p12_2_0 1
+sum p12_2_0 n12_2_1 1
+t3 n12_2_1 1
+sum p12_2_0 n12_2_1 1
+t3 n12_2_1 -1
+sum p12_2_0 n12_2_1 1
+t3 p12_2_0 1
+z3 p12_2_0 2
+f3 p12_2_0 -1
+sum n12_2_1 p12_2_0 1
+sum n12_2_0 n12_2_1 2
+sum p12_2_0 p12_2_1 1
+sum n12_2_2 p12_2_1 1
+sum p12_2_0 n12_2_2 1
+f3 p12_2_1 1
+sum p12_2_1 n12_2_2 1
+t3 n12_2_2 1
+sum p12_2_1 n12_2_2 1
+t3 n12_2_2 -1
+sum p12_2_1 n12_2_2 1
+t3 p12_2_1 1
+z3 p12_2_1 2
+f3 p12_2_1 -1
+sum n12_2_2 p12_2_1 1
+sum p12_2_0 n12_2_2 2
+sum n12_3_0 p12_3_0 1
+sum n12_3_1 p12_3_0 1
+sum n12_3_0 n12_3_1 1
+f3 p12_3_0 1
+sum p12_3_0 n12_3_1 1
+t3 n12_3_1 1
+sum p12_3_0 n12_3_1 1
+t3 n12_3_1 -1
+sum p12_3_0 n12_3_1 1
+t3 p12_3_0 1
+z3 p12_3_0 2
+f3 p12_3_0 -1
+sum n12_3_1 p12_3_0 1
+sum n12_3_0 n12_3_1 2
+sum p12_3_0 p12_3_1 1
+sum n12_3_2 p12_3_1 1
+sum p12_3_0 n12_3_2 1
+f3 p12_3_1 1
+sum p12_3_1 n12_3_2 1
+t3 n12_3_2 1
+sum p12_3_1 n12_3_2 1
+t3 n12_3_2 -1
+sum p12_3_1 n12_3_2 1
+t3 p12_3_1 1
+z3 p12_3_1 2
+f3 p12_3_1 -1
+sum n12_3_2 p12_3_1 1
+sum p12_3_0 n12_3_2 2
+sum n13_0_0 p13_0_0 1
+sum n13_0_1 p13_0_0 1
+sum n13_0_0 n13_0_1 1
+f3 p13_0_0 1
+sum p13_0_0 n13_0_1 1
+t3 n13_0_1 1
+sum p13_0_0 n13_0_1 1
+t3 n13_0_1 -1
+sum p13_0_0 n13_0_1 1
+t3 p13_0_0 1
+z3 p13_0_0 2
+f3 p13_0_0 -1
+sum n13_0_1 p13_0_0 1
+sum n13_0_0 n13_0_1 2
+sum p13_0_0 p13_0_1 1
+sum n13_0_2 p13_0_1 1
+sum p13_0_0 n13_0_2 1
+f3 p13_0_1 1
+sum p13_0_1 n13_0_2 1
+t3 n13_0_2 1
+sum p13_0_1 n13_0_2 1
+t3 n13_0_2 -1
+sum p13_0_1 n13_0_2 1
+t3 p13_0_1 1
+z3 p13_0_1 2
+f3 p13_0_1 -1
+sum n13_0_2 p13_0_1 1
+sum p13_0_0 n13_0_2 2
+sum n13_1_0 p13_1_0 1
+sum n13_1_1 p13_1_0 1
+sum n13_1_0 n13_1_1 1
+f3 p13_1_0 1
+sum p13_1_0 n13_1_1 1
+t3 n13_1_1 1
+sum p13_1_0 n13_1_1 1
+t3 n13_1_1 -1
+sum p13_1_0 n13_1_1 1
+t3 p13_1_0 1
+z3 p13_1_0 2
+f3 p13_1_0 -1
+sum n13_1_1 p13_1_0 1
+sum n13_1_0 n13_1_1 2
+sum p13_1_0 p13_1_1 1
+sum n13_1_2 p13_1_1 1
+sum p13_1_0 n13_1_2 1
+f3 p13_1_1 1
+sum p13_1_1 n13_1_2 1
+t3 n13_1_2 1
+sum p13_1_1 n13_1_2 1
+t3 n13_1_2 -1
+sum p13_1_1 n13_1_2 1
+t3 p13_1_1 1
+z3 p13_1_1 2
+f3 p13_1_1 -1
+sum n13_1_2 p13_1_1 1
+sum p13_1_0 n13_1_2 2
+sum n13_2_0 p13_2_0 1
+sum n13_2_1 p13_2_0 1
+sum n13_2_0 n13_2_1 1
+f3 p13_2_0 1
+sum p13_2_0 n13_2_1 1
+t3 n13_2_1 1
+sum p13_2_0 n13_2_1 1
+t3 n13_2_1 -1
+sum p13_2_0 n13_2_1 1
+t3 p13_2_0 1
+z3 p13_2_0 2
+f3 p13_2_0 -1
+sum n13_2_1 p13_2_0 1
+sum n13_2_0 n13_2_1 2
+sum p13_2_0 p13_2_1 1
+sum n13_2_2 p13_2_1 1
+sum p13_2_0 n13_2_2 1
+f3 p13_2_1 1
+sum p13_2_1 n13_2_2 1
+t3 n13_2_2 1
+sum p13_2_1 n13_2_2 1
+t3 n13_2_2 -1
+sum p13_2_1 n13_2_2 1
+t3 p13_2_1 1
+z3 p13_2_1 2
+f3 p13_2_1 -1
+sum n13_2_2 p13_2_1 1
+sum p13_2_0 n13_2_2 2
+sum n13_3_0 p13_3_0 1
+sum n13_3_1 p13_3_0 1
+sum n13_3_0 n13_3_1 1
+f3 p13_3_0 1
+sum p13_3_0 n13_3_1 1
+t3 n13_3_1 1
+sum p13_3_0 n13_3_1 1
+t3 n13_3_1 -1
+sum p13_3_0 n13_3_1 1
+t3 p13_3_0 1
+z3 p13_3_0 2
+f3 p13_3_0 -1
+sum n13_3_1 p13_3_0 1
+sum n13_3_0 n13_3_1 2
+sum p13_3_0 p13_3_1 1
+sum n13_3_2 p13_3_1 1
+sum p13_3_0 n13_3_2 1
+f3 p13_3_1 1
+sum p13_3_1 n13_3_2 1
+t3 n13_3_2 1
+sum p13_3_1 n13_3_2 1
+t3 n13_3_2 -1
+sum p13_3_1 n13_3_2 1
+t3 p13_3_1 1
+z3 p13_3_1 2
+f3 p13_3_1 -1
+sum n13_3_2 p13_3_1 1
+sum p13_3_0 n13_3_2 2
+sum n14_0_0 p14_0_0 1
+sum n14_0_1 p14_0_0 1
+sum n14_0_0 n14_0_1 1
+f3 p14_0_0 1
+sum p14_0_0 n14_0_1 1
+t3 n14_0_1 1
+sum p14_0_0 n14_0_1 1
+t3 n14_0_1 -1
+sum p14_0_0 n14_0_1 1
+t3 p14_0_0 1
+z3 p14_0_0 2
+f3 p14_0_0 -1
+sum n14_0_1 p14_0_0 1
+sum n14_0_0 n14_0_1 2
+sum p14_0_0 p14_0_1 1
+sum n14_0_2 p14_0_1 1
+sum p14_0_0 n14_0_2 1
+f3 p14_0_1 1
+sum p14_0_1 n14_0_2 1
+t3 n14_0_2 1
+sum p14_0_1 n14_0_2 1
+t3 n14_0_2 -1
+sum p14_0_1 n14_0_2 1
+t3 p14_0_1 1
+z3 p14_0_1 2
+f3 p14_0_1 -1
+sum n14_0_2 p14_0_1 1
+sum p14_0_0 n14_0_2 2
+sum n14_1_0 p14_1_0 1
+sum n14_1_1 p14_1_0 1
+sum n14_1_0 n14_1_1 1
+f3 p14_1_0 1
+sum p14_1_0 n14_1_1 1
+t3 n14_1_1 1
+sum p14_1_0 n14_1_1 1
+t3 n14_1_1 -1
+sum p14_1_0 n14_1_1 1
+t3 p14_1_0 1
+z3 p14_1_0 2
+f3 p14_1_0 -1
+sum n14_1_1 p14_1_0 1
+sum n14_1_0 n14_1_1 2
+sum p14_1_0 p14_1_1 1
+sum n14_1_2 p14_1_1 1
+sum p14_1_0 n14_1_2 1
+f3 p14_1_1 1
+sum p14_1_1 n14_1_2 1
+t3 n14_1_2 1
+sum p14_1_1 n14_1_2 1
+t3 n14_1_2 -1
+sum p14_1_1 n14_1_2 1
+t3 p14_1_1 1
+z3 p14_1_1 2
+f3 p14_1_1 -1
+sum n14_1_2 p14_1_1 1
+sum p14_1_0 n14_1_2 2
+sum n14_2_0 p14_2_0 1
+sum n14_2_1 p14_2_0 1
+sum n14_2_0 n14_2_1 1
+f3 p14_2_0 1
+sum p14_2_0 n14_2_1 1
+t3 n14_2_1 1
+sum p14_2_0 n14_2_1 1
+t3 n14_2_1 -1
+sum p14_2_0 n14_2_1 1
+t3 p14_2_0 1
+z3 p14_2_0 2
+f3 p14_2_0 -1
+sum n14_2_1 p14_2_0 1
+sum n14_2_0 n14_2_1 2
+sum p14_2_0 p14_2_1 1
+sum n14_2_2 p14_2_1 1
+sum p14_2_0 n14_2_2 1
+f3 p14_2_1 1
+sum p14_2_1 n14_2_2 1
+t3 n14_2_2 1
+sum p14_2_1 n14_2_2 1
+t3 n14_2_2 -1
+sum p14_2_1 n14_2_2 1
+t3 p14_2_1 1
+z3 p14_2_1 2
+f3 p14_2_1 -1
+sum n14_2_2 p14_2_1 1
+sum p14_2_0 n14_2_2 2
+sum n14_3_0 p14_3_0 1
+sum n14_3_1 p14_3_0 1
+sum n14_3_0 n14_3_1 1
+f3 p14_3_0 1
+sum p14_3_0 n14_3_1 1
+t3 n14_3_1 1
+sum p14_3_0 n14_3_1 1
+t3 n14_3_1 -1
+sum p14_3_0 n14_3_1 1
+t3 p14_3_0 1
+z3 p14_3_0 2
+f3 p14_3_0 -1
+sum n14_3_1 p14_3_0 1
+sum n14_3_0 n14_3_1 2
+sum p14_3_0 p14_3_1 1
+sum n14_3_2 p14_3_1 1
+sum p14_3_0 n14_3_2 1
+f3 p14_3_1 1
+sum p14_3_1 n14_3_2 1
+t3 n14_3_2 1
+sum p14_3_1 n14_3_2 1
+t3 n14_3_2 -1
+sum p14_3_1 n14_3_2 1
+t3 p14_3_1 1
+z3 p14_3_1 2
+f3 p14_3_1 -1
+sum n14_3_2 p14_3_1 1
+sum p14_3_0 n14_3_2 2
+sum n15_0_0 p15_0_0 1
+sum n15_0_1 p15_0_0 1
+sum n15_0_0 n15_0_1 1
+f3 p15_0_0 1
+sum p15_0_0 n15_0_1 1
+t3 n15_0_1 1
+sum p15_0_0 n15_0_1 1
+t3 n15_0_1 -1
+sum p15_0_0 n15_0_1 1
+t3 p15_0_0 1
+z3 p15_0_0 2
+f3 p15_0_0 -1
+sum n15_0_1 p15_0_0 1
+sum n15_0_0 n15_0_1 2
+sum p15_0_0 p15_0_1 1
+sum n15_0_2 p15_0_1 1
+sum p15_0_0 n15_0_2 1
+f3 p15_0_1 1
+sum p15_0_1 n15_0_2 1
+t3 n15_0_2 1
+sum p15_0_1 n15_0_2 1
+t3 n15_0_2 -1
+sum p15_0_1 n15_0_2 1
+t3 p15_0_1 1
+z3 p15_0_1 2
+f3 p15_0_1 -1
+sum n15_0_2 p15_0_1 1
+sum p15_0_0 n15_0_2 2
+sum n15_1_0 p15_1_0 1
+sum n15_1_1 p15_1_0 1
+sum n15_1_0 n15_1_1 1
+f3 p15_1_0 1
+sum p15_1_0 n15_1_1 1
+t3 n15_1_1 1
+sum p15_1_0 n15_1_1 1
+t3 n15_1_1 -1
+sum p15_1_0 n15_1_1 1
+t3 p15_1_0 1
+z3 p15_1_0 2
+f3 p15_1_0 -1
+sum n15_1_1 p15_1_0 1
+sum n15_1_0 n15_1_1 2
+sum p15_1_0 p15_1_1 1
+sum n15_1_2 p15_1_1 1
+sum p15_1_0 n15_1_2 1
+f3 p15_1_1 1
+sum p15_1_1 n15_1_2 1
+t3 n15_1_2 1
+sum p15_1_1 n15_1_2 1
+t3 n15_1_2 -1
+sum p15_1_1 n15_1_2 1
+t3 p15_1_1 1
+z3 p15_1_1 2
+f3 p15_1_1 -1
+sum n15_1_2 p15_1_1 1
+sum p15_1_0 n15_1_2 2
+sum n15_2_0 p15_2_0 1
+sum n15_2_1 p15_2_0 1
+sum n15_2_0 n15_2_1 1
+f3 p15_2_0 1
+sum p15_2_0 n15_2_1 1
+t3 n15_2_1 1
+sum p15_2_0 n15_2_1 1
+t3 n15_2_1 -1
+sum p15_2_0 n15_2_1 1
+t3 p15_2_0 1
+z3 p15_2_0 2
+f3 p15_2_0 -1
+sum n15_2_1 p15_2_0 1
+sum n15_2_0 n15_2_1 2
+sum p15_2_0 p15_2_1 1
+sum n15_2_2 p15_2_1 1
+sum p15_2_0 n15_2_2 1
+f3 p15_2_1 1
+sum p15_2_1 n15_2_2 1
+t3 n15_2_2 1
+sum p15_2_1 n15_2_2 1
+t3 n15_2_2 -1
+sum p15_2_1 n15_2_2 1
+t3 p15_2_1 1
+z3 p15_2_1 2
+f3 p15_2_1 -1
+sum n15_2_2 p15_2_1 1
+sum p15_2_0 n15_2_2 2
+sum n15_3_0 p15_3_0 1
+sum n15_3_1 p15_3_0 1
+sum n15_3_0 n15_3_1 1
+f3 p15_3_0 1
+sum p15_3_0 n15_3_1 1
+t3 n15_3_1 1
+sum p15_3_0 n15_3_1 1
+t3 n15_3_1 -1
+sum p15_3_0 n15_3_1 1
+t3 p15_3_0 1
+z3 p15_3_0 2
+f3 p15_3_0 -1
+sum n15_3_1 p15_3_0 1
+sum n15_3_0 n15_3_1 2
+sum p15_3_0 p15_3_1 1
+sum n15_3_2 p15_3_1 1
+sum p15_3_0 n15_3_2 1
+f3 p15_3_1 1
+sum p15_3_1 n15_3_2 1
+t3 n15_3_2 1
+sum p15_3_1 n15_3_2 1
+t3 n15_3_2 -1
+sum p15_3_1 n15_3_2 1
+t3 p15_3_1 1
+z3 p15_3_1 2
+f3 p15_3_1 -1
+sum n15_3_2 p15_3_1 1
+sum p15_3_0 n15_3_2 2
+sum p0_2_1 S0_1 1
+sum p0_3_1 S0_1 1
+sum p0_2_1 p0_3_1 1
+f3 S0_1 1
+sum S0_1 p0_3_1 1
+t3 p0_3_1 1
+sum S0_1 p0_3_1 1
+t3 p0_3_1 -1
+sum S0_1 p0_3_1 1
+t3 S0_1 1
+z3 S0_1 2
+f3 S0_1 -1
+sum p0_3_1 S0_1 1
+sum p0_2_1 p0_3_1 2
+sum p0_1_1 S0_0 1
+sum S0_1 S0_0 1
+sum p0_1_1 S0_1 1
+f3 S0_0 1
+sum S0_0 S0_1 1
+t3 S0_1 1
+sum S0_0 S0_1 1
+t3 S0_1 -1
+sum S0_0 S0_1 1
+t3 S0_0 1
+z3 S0_0 2
+f3 S0_0 -1
+sum S0_1 S0_0 1
+sum p0_1_1 S0_1 2
+sum p0_0_1 P0_0 1
+sum p1_0_1 P0_0 1
+sum p0_0_1 p1_0_1 1
+f3 P0_0 1
+sum P0_0 p1_0_1 1
+t3 p1_0_1 1
+sum P0_0 p1_0_1 1
+t3 p1_0_1 -1
+sum P0_0 p1_0_1 1
+t3 P0_0 1
+z3 P0_0 2
+f3 P0_0 -1
+sum p1_0_1 P0_0 1
+sum p0_0_1 p1_0_1 2
+sum p0_1_1 P0_1 1
+sum p1_1_1 P0_1 1
+sum p0_1_1 p1_1_1 1
+f3 P0_1 1
+sum P0_1 p1_1_1 1
+t3 p1_1_1 1
+sum P0_1 p1_1_1 1
+t3 p1_1_1 -1
+sum P0_1 p1_1_1 1
+t3 P0_1 1
+z3 P0_1 2
+f3 P0_1 -1
+sum p1_1_1 P0_1 1
+sum p0_1_1 p1_1_1 2
+sum p0_2_1 P0_2 1
+sum p1_2_1 P0_2 1
+sum p0_2_1 p1_2_1 1
+f3 P0_2 1
+sum P0_2 p1_2_1 1
+t3 p1_2_1 1
+sum P0_2 p1_2_1 1
+t3 p1_2_1 -1
+sum P0_2 p1_2_1 1
+t3 P0_2 1
+z3 P0_2 2
+f3 P0_2 -1
+sum p1_2_1 P0_2 1
+sum p0_2_1 p1_2_1 2
+sum p0_3_1 P0_3 1
+sum p1_3_1 P0_3 1
+sum p0_3_1 p1_3_1 1
+f3 P0_3 1
+sum P0_3 p1_3_1 1
+t3 p1_3_1 1
+sum P0_3 p1_3_1 1
+t3 p1_3_1 -1
+sum P0_3 p1_3_1 1
+t3 P0_3 1
+z3 P0_3 2
+f3 P0_3 -1
+sum p1_3_1 P0_3 1
+sum p0_3_1 p1_3_1 2
+sum p2_2_1 S1_1 1
+sum p2_3_1 S1_1 1
+sum p2_2_1 p2_3_1 1
+f3 S1_1 1
+sum S1_1 p2_3_1 1
+t3 p2_3_1 1
+sum S1_1 p2_3_1 1
+t3 p2_3_1 -1
+sum S1_1 p2_3_1 1
+t3 S1_1 1
+z3 S1_1 2
+f3 S1_1 -1
+sum p2_3_1 S1_1 1
+sum p2_2_1 p2_3_1 2
+sum p2_1_1 S1_0 1
+sum S1_1 S1_0 1
+sum p2_1_1 S1_1 1
+f3 S1_0 1
+sum S1_0 S1_1 1
+t3 S1_1 1
+sum S1_0 S1_1 1
+t3 S1_1 -1
+sum S1_0 S1_1 1
+t3 S1_0 1
+z3 S1_0 2
+f3 S1_0 -1
+sum S1_1 S1_0 1
+sum p2_1_1 S1_1 2
+sum p2_0_1 P1_0 1
+sum p3_0_1 P1_0 1
+sum p2_0_1 p3_0_1 1
+f3 P1_0 1
+sum P1_0 p3_0_1 1
+t3 p3_0_1 1
+sum P1_0 p3_0_1 1
+t3 p3_0_1 -1
+sum P1_0 p3_0_1 1
+t3 P1_0 1
+z3 P1_0 2
+f3 P1_0 -1
+sum p3_0_1 P1_0 1
+sum p2_0_1 p3_0_1 2
+sum p2_1_1 P1_1 1
+sum p3_1_1 P1_1 1
+sum p2_1_1 p3_1_1 1
+f3 P1_1 1
+sum P1_1 p3_1_1 1
+t3 p3_1_1 1
+sum P1_1 p3_1_1 1
+t3 p3_1_1 -1
+sum P1_1 p3_1_1 1
+t3 P1_1 1
+z3 P1_1 2
+f3 P1_1 -1
+sum p3_1_1 P1_1 1
+sum p2_1_1 p3_1_1 2
+sum p2_2_1 P1_2 1
+sum p3_2_1 P1_2 1
+sum p2_2_1 p3_2_1 1
+f3 P1_2 1
+sum P1_2 p3_2_1 1
+t3 p3_2_1 1
+sum P1_2 p3_2_1 1
+t3 p3_2_1 -1
+sum P1_2 p3_2_1 1
+t3 P1_2 1
+z3 P1_2 2
+f3 P1_2 -1
+sum p3_2_1 P1_2 1
+sum p2_2_1 p3_2_1 2
+sum p2_3_1 P1_3 1
+sum p3_3_1 P1_3 1
+sum p2_3_1 p3_3_1 1
+f3 P1_3 1
+sum P1_3 p3_3_1 1
+t3 p3_3_1 1
+sum P1_3 p3_3_1 1
+t3 p3_3_1 -1
+sum P1_3 p3_3_1 1
+t3 P1_3 1
+z3 P1_3 2
+f3 P1_3 -1
+sum p3_3_1 P1_3 1
+sum p2_3_1 p3_3_1 2
+sum p4_2_1 S2_1 1
+sum p4_3_1 S2_1 1
+sum p4_2_1 p4_3_1 1
+f3 S2_1 1
+sum S2_1 p4_3_1 1
+t3 p4_3_1 1
+sum S2_1 p4_3_1 1
+t3 p4_3_1 -1
+sum S2_1 p4_3_1 1
+t3 S2_1 1
+z3 S2_1 2
+f3 S2_1 -1
+sum p4_3_1 S2_1 1
+sum p4_2_1 p4_3_1 2
+sum p4_1_1 S2_0 1
+sum S2_1 S2_0 1
+sum p4_1_1 S2_1 1
+f3 S2_0 1
+sum S2_0 S2_1 1
+t3 S2_1 1
+sum S2_0 S2_1 1
+t3 S2_1 -1
+sum S2_0 S2_1 1
+t3 S2_0 1
+z3 S2_0 2
+f3 S2_0 -1
+sum S2_1 S2_0 1
+sum p4_1_1 S2_1 2
+sum p4_0_1 P2_0 1
+sum p5_0_1 P2_0 1
+sum p4_0_1 p5_0_1 1
+f3 P2_0 1
+sum P2_0 p5_0_1 1
+t3 p5_0_1 1
+sum P2_0 p5_0_1 1
+t3 p5_0_1 -1
+sum P2_0 p5_0_1 1
+t3 P2_0 1
+z3 P2_0 2
+f3 P2_0 -1
+sum p5_0_1 P2_0 1
+sum p4_0_1 p5_0_1 2
+sum p4_1_1 P2_1 1
+sum p5_1_1 P2_1 1
+sum p4_1_1 p5_1_1 1
+f3 P2_1 1
+sum P2_1 p5_1_1 1
+t3 p5_1_1 1
+sum P2_1 p5_1_1 1
+t3 p5_1_1 -1
+sum P2_1 p5_1_1 1
+t3 P2_1 1
+z3 P2_1 2
+f3 P2_1 -1
+sum p5_1_1 P2_1 1
+sum p4_1_1 p5_1_1 2
+sum p4_2_1 P2_2 1
+sum p5_2_1 P2_2 1
+sum p4_2_1 p5_2_1 1
+f3 P2_2 1
+sum P2_2 p5_2_1 1
+t3 p5_2_1 1
+sum P2_2 p5_2_1 1
+t3 p5_2_1 -1
+sum P2_2 p5_2_1 1
+t3 P2_2 1
+z3 P2_2 2
+f3 P2_2 -1
+sum p5_2_1 P2_2 1
+sum p4_2_1 p5_2_1 2
+sum p4_3_1 P2_3 1
+sum p5_3_1 P2_3 1
+sum p4_3_1 p5_3_1 1
+f3 P2_3 1
+sum P2_3 p5_3_1 1
+t3 p5_3_1 1
+sum P2_3 p5_3_1 1
+t3 p5_3_1 -1
+sum P2_3 p5_3_1 1
+t3 P2_3 1
+z3 P2_3 2
+f3 P2_3 -1
+sum p5_3_1 P2_3 1
+sum p4_3_1 p5_3_1 2
+sum p6_2_1 S3_1 1
+sum p6_3_1 S3_1 1
+sum p6_2_1 p6_3_1 1
+f3 S3_1 1
+sum S3_1 p6_3_1 1
+t3 p6_3_1 1
+sum S3_1 p6_3_1 1
+t3 p6_3_1 -1
+sum S3_1 p6_3_1 1
+t3 S3_1 1
+z3 S3_1 2
+f3 S3_1 -1
+sum p6_3_1 S3_1 1
+sum p6_2_1 p6_3_1 2
+sum p6_1_1 S3_0 1
+sum S3_1 S3_0 1
+sum p6_1_1 S3_1 1
+f3 S3_0 1
+sum S3_0 S3_1 1
+t3 S3_1 1
+sum S3_0 S3_1 1
+t3 S3_1 -1
+sum S3_0 S3_1 1
+t3 S3_0 1
+z3 S3_0 2
+f3 S3_0 -1
+sum S3_1 S3_0 1
+sum p6_1_1 S3_1 2
+sum p6_0_1 P3_0 1
+sum p7_0_1 P3_0 1
+sum p6_0_1 p7_0_1 1
+f3 P3_0 1
+sum P3_0 p7_0_1 1
+t3 p7_0_1 1
+sum P3_0 p7_0_1 1
+t3 p7_0_1 -1
+sum P3_0 p7_0_1 1
+t3 P3_0 1
+z3 P3_0 2
+f3 P3_0 -1
+sum p7_0_1 P3_0 1
+sum p6_0_1 p7_0_1 2
+sum p6_1_1 P3_1 1
+sum p7_1_1 P3_1 1
+sum p6_1_1 p7_1_1 1
+f3 P3_1 1
+sum P3_1 p7_1_1 1
+t3 p7_1_1 1
+sum P3_1 p7_1_1 1
+t3 p7_1_1 -1
+sum P3_1 p7_1_1 1
+t3 P3_1 1
+z3 P3_1 2
+f3 P3_1 -1
+sum p7_1_1 P3_1 1
+sum p6_1_1 p7_1_1 2
+sum p6_2_1 P3_2 1
+sum p7_2_1 P3_2 1
+sum p6_2_1 p7_2_1 1
+f3 P3_2 1
+sum P3_2 p7_2_1 1
+t3 p7_2_1 1
+sum P3_2 p7_2_1 1
+t3 p7_2_1 -1
+sum P3_2 p7_2_1 1
+t3 P3_2 1
+z3 P3_2 2
+f3 P3_2 -1
+sum p7_2_1 P3_2 1
+sum p6_2_1 p7_2_1 2
+sum p6_3_1 P3_3 1
+sum p7_3_1 P3_3 1
+sum p6_3_1 p7_3_1 1
+f3 P3_3 1
+sum P3_3 p7_3_1 1
+t3 p7_3_1 1
+sum P3_3 p7_3_1 1
+t3 p7_3_1 -1
+sum P3_3 p7_3_1 1
+t3 P3_3 1
+z3 P3_3 2
+f3 P3_3 -1
+sum p7_3_1 P3_3 1
+sum p6_3_1 p7_3_1 2
+sum p8_2_1 S4_1 1
+sum p8_3_1 S4_1 1
+sum p8_2_1 p8_3_1 1
+f3 S4_1 1
+sum S4_1 p8_3_1 1
+t3 p8_3_1 1
+sum S4_1 p8_3_1 1
+t3 p8_3_1 -1
+sum S4_1 p8_3_1 1
+t3 S4_1 1
+z3 S4_1 2
+f3 S4_1 -1
+sum p8_3_1 S4_1 1
+sum p8_2_1 p8_3_1 2
+sum p8_1_1 S4_0 1
+sum S4_1 S4_0 1
+sum p8_1_1 S4_1 1
+f3 S4_0 1
+sum S4_0 S4_1 1
+t3 S4_1 1
+sum S4_0 S4_1 1
+t3 S4_1 -1
+sum S4_0 S4_1 1
+t3 S4_0 1
+z3 S4_0 2
+f3 S4_0 -1
+sum S4_1 S4_0 1
+sum p8_1_1 S4_1 2
+sum p8_0_1 P4_0 1
+sum p9_0_1 P4_0 1
+sum p8_0_1 p9_0_1 1
+f3 P4_0 1
+sum P4_0 p9_0_1 1
+t3 p9_0_1 1
+sum P4_0 p9_0_1 1
+t3 p9_0_1 -1
+sum P4_0 p9_0_1 1
+t3 P4_0 1
+z3 P4_0 2
+f3 P4_0 -1
+sum p9_0_1 P4_0 1
+sum p8_0_1 p9_0_1 2
+sum p8_1_1 P4_1 1
+sum p9_1_1 P4_1 1
+sum p8_1_1 p9_1_1 1
+f3 P4_1 1
+sum P4_1 p9_1_1 1
+t3 p9_1_1 1
+sum P4_1 p9_1_1 1
+t3 p9_1_1 -1
+sum P4_1 p9_1_1 1
+t3 P4_1 1
+z3 P4_1 2
+f3 P4_1 -1
+sum p9_1_1 P4_1 1
+sum p8_1_1 p9_1_1 2
+sum p8_2_1 P4_2 1
+sum p9_2_1 P4_2 1
+sum p8_2_1 p9_2_1 1
+f3 P4_2 1
+sum P4_2 p9_2_1 1
+t3 p9_2_1 1
+sum P4_2 p9_2_1 1
+t3 p9_2_1 -1
+sum P4_2 p9_2_1 1
+t3 P4_2 1
+z3 P4_2 2
+f3 P4_2 -1
+sum p9_2_1 P4_2 1
+sum p8_2_1 p9_2_1 2
+sum p8_3_1 P4_3 1
+sum p9_3_1 P4_3 1
+sum p8_3_1 p9_3_1 1
+f3 P4_3 1
+sum P4_3 p9_3_1 1
+t3 p9_3_1 1
+sum P4_3 p9_3_1 1
+t3 p9_3_1 -1
+sum P4_3 p9_3_1 1
+t3 P4_3 1
+z3 P4_3 2
+f3 P4_3 -1
+sum p9_3_1 P4_3 1
+sum p8_3_1 p9_3_1 2
+sum p10_2_1 S5_1 1
+sum p10_3_1 S5_1 1
+sum p10_2_1 p10_3_1 1
+f3 S5_1 1
+sum S5_1 p10_3_1 1
+t3 p10_3_1 1
+sum S5_1 p10_3_1 1
+t3 p10_3_1 -1
+sum S5_1 p10_3_1 1
+t3 S5_1 1
+z3 S5_1 2
+f3 S5_1 -1
+sum p10_3_1 S5_1 1
+sum p10_2_1 p10_3_1 2
+sum p10_1_1 S5_0 1
+sum S5_1 S5_0 1
+sum p10_1_1 S5_1 1
+f3 S5_0 1
+sum S5_0 S5_1 1
+t3 S5_1 1
+sum S5_0 S5_1 1
+t3 S5_1 -1
+sum S5_0 S5_1 1
+t3 S5_0 1
+z3 S5_0 2
+f3 S5_0 -1
+sum S5_1 S5_0 1
+sum p10_1_1 S5_1 2
+sum p10_0_1 P5_0 1
+sum p11_0_1 P5_0 1
+sum p10_0_1 p11_0_1 1
+f3 P5_0 1
+sum P5_0 p11_0_1 1
+t3 p11_0_1 1
+sum P5_0 p11_0_1 1
+t3 p11_0_1 -1
+sum P5_0 p11_0_1 1
+t3 P5_0 1
+z3 P5_0 2
+f3 P5_0 -1
+sum p11_0_1 P5_0 1
+sum p10_0_1 p11_0_1 2
+sum p10_1_1 P5_1 1
+sum p11_1_1 P5_1 1
+sum p10_1_1 p11_1_1 1
+f3 P5_1 1
+sum P5_1 p11_1_1 1
+t3 p11_1_1 1
+sum P5_1 p11_1_1 1
+t3 p11_1_1 -1
+sum P5_1 p11_1_1 1
+t3 P5_1 1
+z3 P5_1 2
+f3 P5_1 -1
+sum p11_1_1 P5_1 1
+sum p10_1_1 p11_1_1 2
+sum p10_2_1 P5_2 1
+sum p11_2_1 P5_2 1
+sum p10_2_1 p11_2_1 1
+f3 P5_2 1
+sum P5_2 p11_2_1 1
+t3 p11_2_1 1
+sum P5_2 p11_2_1 1
+t3 p11_2_1 -1
+sum P5_2 p11_2_1 1
+t3 P5_2 1
+z3 P5_2 2
+f3 P5_2 -1
+sum p11_2_1 P5_2 1
+sum p10_2_1 p11_2_1 2
+sum p10_3_1 P5_3 1
+sum p11_3_1 P5_3 1
+sum p10_3_1 p11_3_1 1
+f3 P5_3 1
+sum P5_3 p11_3_1 1
+t3 p11_3_1 1
+sum P5_3 p11_3_1 1
+t3 p11_3_1 -1
+sum P5_3 p11_3_1 1
+t3 P5_3 1
+z3 P5_3 2
+f3 P5_3 -1
+sum p11_3_1 P5_3 1
+sum p10_3_1 p11_3_1 2
+sum p12_2_1 S6_1 1
+sum p12_3_1 S6_1 1
+sum p12_2_1 p12_3_1 1
+f3 S6_1 1
+sum S6_1 p12_3_1 1
+t3 p12_3_1 1
+sum S6_1 p12_3_1 1
+t3 p12_3_1 -1
+sum S6_1 p12_3_1 1
+t3 S6_1 1
+z3 S6_1 2
+f3 S6_1 -1
+sum p12_3_1 S6_1 1
+sum p12_2_1 p12_3_1 2
+sum p12_1_1 S6_0 1
+sum S6_1 S6_0 1
+sum p12_1_1 S6_1 1
+f3 S6_0 1
+sum S6_0 S6_1 1
+t3 S6_1 1
+sum S6_0 S6_1 1
+t3 S6_1 -1
+sum S6_0 S6_1 1
+t3 S6_0 1
+z3 S6_0 2
+f3 S6_0 -1
+sum S6_1 S6_0 1
+sum p12_1_1 S6_1 2
+sum p12_0_1 P6_0 1
+sum p13_0_1 P6_0 1
+sum p12_0_1 p13_0_1 1
+f3 P6_0 1
+sum P6_0 p13_0_1 1
+t3 p13_0_1 1
+sum P6_0 p13_0_1 1
+t3 p13_0_1 -1
+sum P6_0 p13_0_1 1
+t3 P6_0 1
+z3 P6_0 2
+f3 P6_0 -1
+sum p13_0_1 P6_0 1
+sum p12_0_1 p13_0_1 2
+sum p12_1_1 P6_1 1
+sum p13_1_1 P6_1 1
+sum p12_1_1 p13_1_1 1
+f3 P6_1 1
+sum P6_1 p13_1_1 1
+t3 p13_1_1 1
+sum P6_1 p13_1_1 1
+t3 p13_1_1 -1
+sum P6_1 p13_1_1 1
+t3 P6_1 1
+z3 P6_1 2
+f3 P6_1 -1
+sum p13_1_1 P6_1 1
+sum p12_1_1 p13_1_1 2
+sum p12_2_1 P6_2 1
+sum p13_2_1 P6_2 1
+sum p12_2_1 p13_2_1 1
+f3 P6_2 1
+sum P6_2 p13_2_1 1
+t3 p13_2_1 1
+sum P6_2 p13_2_1 1
+t3 p13_2_1 -1
+sum P6_2 p13_2_1 1
+t3 P6_2 1
+z3 P6_2 2
+f3 P6_2 -1
+sum p13_2_1 P6_2 1
+sum p12_2_1 p13_2_1 2
+sum p12_3_1 P6_3 1
+sum p13_3_1 P6_3 1
+sum p12_3_1 p13_3_1 1
+f3 P6_3 1
+sum P6_3 p13_3_1 1
+t3 p13_3_1 1
+sum P6_3 p13_3_1 1
+t3 p13_3_1 -1
+sum P6_3 p13_3_1 1
+t3 P6_3 1
+z3 P6_3 2
+f3 P6_3 -1
+sum p13_3_1 P6_3 1
+sum p12_3_1 p13_3_1 2
+sum p14_2_1 S7_1 1
+sum p14_3_1 S7_1 1
+sum p14_2_1 p14_3_1 1
+f3 S7_1 1
+sum S7_1 p14_3_1 1
+t3 p14_3_1 1
+sum S7_1 p14_3_1 1
+t3 p14_3_1 -1
+sum S7_1 p14_3_1 1
+t3 S7_1 1
+z3 S7_1 2
+f3 S7_1 -1
+sum p14_3_1 S7_1 1
+sum p14_2_1 p14_3_1 2
+sum p14_1_1 S7_0 1
+sum S7_1 S7_0 1
+sum p14_1_1 S7_1 1
+f3 S7_0 1
+sum S7_0 S7_1 1
+t3 S7_1 1
+sum S7_0 S7_1 1
+t3 S7_1 -1
+sum S7_0 S7_1 1
+t3 S7_0 1
+z3 S7_0 2
+f3 S7_0 -1
+sum S7_1 S7_0 1
+sum p14_1_1 S7_1 2
+sum p14_0_1 P7_0 1
+sum p15_0_1 P7_0 1
+sum p14_0_1 p15_0_1 1
+f3 P7_0 1
+sum P7_0 p15_0_1 1
+t3 p15_0_1 1
+sum P7_0 p15_0_1 1
+t3 p15_0_1 -1
+sum P7_0 p15_0_1 1
+t3 P7_0 1
+z3 P7_0 2
+f3 P7_0 -1
+sum p15_0_1 P7_0 1
+sum p14_0_1 p15_0_1 2
+sum p14_1_1 P7_1 1
+sum p15_1_1 P7_1 1
+sum p14_1_1 p15_1_1 1
+f3 P7_1 1
+sum P7_1 p15_1_1 1
+t3 p15_1_1 1
+sum P7_1 p15_1_1 1
+t3 p15_1_1 -1
+sum P7_1 p15_1_1 1
+t3 P7_1 1
+z3 P7_1 2
+f3 P7_1 -1
+sum p15_1_1 P7_1 1
+sum p14_1_1 p15_1_1 2
+sum p14_2_1 P7_2 1
+sum p15_2_1 P7_2 1
+sum p14_2_1 p15_2_1 1
+f3 P7_2 1
+sum P7_2 p15_2_1 1
+t3 p15_2_1 1
+sum P7_2 p15_2_1 1
+t3 p15_2_1 -1
+sum P7_2 p15_2_1 1
+t3 P7_2 1
+z3 P7_2 2
+f3 P7_2 -1
+sum p15_2_1 P7_2 1
+sum p14_2_1 p15_2_1 2
+sum p14_3_1 P7_3 1
+sum p15_3_1 P7_3 1
+sum p14_3_1 p15_3_1 1
+f3 P7_3 1
+sum P7_3 p15_3_1 1
+t3 p15_3_1 1
+sum P7_3 p15_3_1 1
+t3 p15_3_1 -1
+sum P7_3 p15_3_1 1
+t3 P7_3 1
+z3 P7_3 2
+f3 P7_3 -1
+sum p15_3_1 P7_3 1
+sum p14_3_1 p15_3_1 2
+sum P0_2 S8_1 1
+sum P0_3 S8_1 1
+sum P0_2 P0_3 1
+f3 S8_1 1
+sum S8_1 P0_3 1
+t3 P0_3 1
+sum S8_1 P0_3 1
+t3 P0_3 -1
+sum S8_1 P0_3 1
+t3 S8_1 1
+z3 S8_1 2
+f3 S8_1 -1
+sum P0_3 S8_1 1
+sum P0_2 P0_3 2
+sum P0_1 S8_0 1
+sum S8_1 S8_0 1
+sum P0_1 S8_1 1
+f3 S8_0 1
+sum S8_0 S8_1 1
+t3 S8_1 1
+sum S8_0 S8_1 1
+t3 S8_1 -1
+sum S8_0 S8_1 1
+t3 S8_0 1
+z3 S8_0 2
+f3 S8_0 -1
+sum S8_1 S8_0 1
+sum P0_1 S8_1 2
+sum P0_0 P8_0 1
+sum P1_0 P8_0 1
+sum P0_0 P1_0 1
+f3 P8_0 1
+sum P8_0 P1_0 1
+t3 P1_0 1
+sum P8_0 P1_0 1
+t3 P1_0 -1
+sum P8_0 P1_0 1
+t3 P8_0 1
+z3 P8_0 2
+f3 P8_0 -1
+sum P1_0 P8_0 1
+sum P0_0 P1_0 2
+sum P0_1 P8_1 1
+sum P1_1 P8_1 1
+sum P0_1 P1_1 1
+f3 P8_1 1
+sum P8_1 P1_1 1
+t3 P1_1 1
+sum P8_1 P1_1 1
+t3 P1_1 -1
+sum P8_1 P1_1 1
+t3 P8_1 1
+z3 P8_1 2
+f3 P8_1 -1
+sum P1_1 P8_1 1
+sum P0_1 P1_1 2
+sum P0_2 P8_2 1
+sum P1_2 P8_2 1
+sum P0_2 P1_2 1
+f3 P8_2 1
+sum P8_2 P1_2 1
+t3 P1_2 1
+sum P8_2 P1_2 1
+t3 P1_2 -1
+sum P8_2 P1_2 1
+t3 P8_2 1
+z3 P8_2 2
+f3 P8_2 -1
+sum P1_2 P8_2 1
+sum P0_2 P1_2 2
+sum P0_3 P8_3 1
+sum P1_3 P8_3 1
+sum P0_3 P1_3 1
+f3 P8_3 1
+sum P8_3 P1_3 1
+t3 P1_3 1
+sum P8_3 P1_3 1
+t3 P1_3 -1
+sum P8_3 P1_3 1
+t3 P8_3 1
+z3 P8_3 2
+f3 P8_3 -1
+sum P1_3 P8_3 1
+sum P0_3 P1_3 2
+sum P2_2 S9_1 1
+sum P2_3 S9_1 1
+sum P2_2 P2_3 1
+f3 S9_1 1
+sum S9_1 P2_3 1
+t3 P2_3 1
+sum S9_1 P2_3 1
+t3 P2_3 -1
+sum S9_1 P2_3 1
+t3 S9_1 1
+z3 S9_1 2
+f3 S9_1 -1
+sum P2_3 S9_1 1
+sum P2_2 P2_3 2
+sum P2_1 S9_0 1
+sum S9_1 S9_0 1
+sum P2_1 S9_1 1
+f3 S9_0 1
+sum S9_0 S9_1 1
+t3 S9_1 1
+sum S9_0 S9_1 1
+t3 S9_1 -1
+sum S9_0 S9_1 1
+t3 S9_0 1
+z3 S9_0 2
+f3 S9_0 -1
+sum S9_1 S9_0 1
+sum P2_1 S9_1 2
+sum P2_0 P9_0 1
+sum P3_0 P9_0 1
+sum P2_0 P3_0 1
+f3 P9_0 1
+sum P9_0 P3_0 1
+t3 P3_0 1
+sum P9_0 P3_0 1
+t3 P3_0 -1
+sum P9_0 P3_0 1
+t3 P9_0 1
+z3 P9_0 2
+f3 P9_0 -1
+sum P3_0 P9_0 1
+sum P2_0 P3_0 2
+sum P2_1 P9_1 1
+sum P3_1 P9_1 1
+sum P2_1 P3_1 1
+f3 P9_1 1
+sum P9_1 P3_1 1
+t3 P3_1 1
+sum P9_1 P3_1 1
+t3 P3_1 -1
+sum P9_1 P3_1 1
+t3 P9_1 1
+z3 P9_1 2
+f3 P9_1 -1
+sum P3_1 P9_1 1
+sum P2_1 P3_1 2
+sum P2_2 P9_2 1
+sum P3_2 P9_2 1
+sum P2_2 P3_2 1
+f3 P9_2 1
+sum P9_2 P3_2 1
+t3 P3_2 1
+sum P9_2 P3_2 1
+t3 P3_2 -1
+sum P9_2 P3_2 1
+t3 P9_2 1
+z3 P9_2 2
+f3 P9_2 -1
+sum P3_2 P9_2 1
+sum P2_2 P3_2 2
+sum P2_3 P9_3 1
+sum P3_3 P9_3 1
+sum P2_3 P3_3 1
+f3 P9_3 1
+sum P9_3 P3_3 1
+t3 P3_3 1
+sum P9_3 P3_3 1
+t3 P3_3 -1
+sum P9_3 P3_3 1
+t3 P9_3 1
+z3 P9_3 2
+f3 P9_3 -1
+sum P3_3 P9_3 1
+sum P2_3 P3_3 2
+sum P4_2 S10_1 1
+sum P4_3 S10_1 1
+sum P4_2 P4_3 1
+f3 S10_1 1
+sum S10_1 P4_3 1
+t3 P4_3 1
+sum S10_1 P4_3 1
+t3 P4_3 -1
+sum S10_1 P4_3 1
+t3 S10_1 1
+z3 S10_1 2
+f3 S10_1 -1
+sum P4_3 S10_1 1
+sum P4_2 P4_3 2
+sum P4_1 S10_0 1
+sum S10_1 S10_0 1
+sum P4_1 S10_1 1
+f3 S10_0 1
+sum S10_0 S10_1 1
+t3 S10_1 1
+sum S10_0 S10_1 1
+t3 S10_1 -1
+sum S10_0 S10_1 1
+t3 S10_0 1
+z3 S10_0 2
+f3 S10_0 -1
+sum S10_1 S10_0 1
+sum P4_1 S10_1 2
+sum P4_0 P10_0 1
+sum P5_0 P10_0 1
+sum P4_0 P5_0 1
+f3 P10_0 1
+sum P10_0 P5_0 1
+t3 P5_0 1
+sum P10_0 P5_0 1
+t3 P5_0 -1
+sum P10_0 P5_0 1
+t3 P10_0 1
+z3 P10_0 2
+f3 P10_0 -1
+sum P5_0 P10_0 1
+sum P4_0 P5_0 2
+sum P4_1 P10_1 1
+sum P5_1 P10_1 1
+sum P4_1 P5_1 1
+f3 P10_1 1
+sum P10_1 P5_1 1
+t3 P5_1 1
+sum P10_1 P5_1 1
+t3 P5_1 -1
+sum P10_1 P5_1 1
+t3 P10_1 1
+z3 P10_1 2
+f3 P10_1 -1
+sum P5_1 P10_1 1
+sum P4_1 P5_1 2
+sum P4_2 P10_2 1
+sum P5_2 P10_2 1
+sum P4_2 P5_2 1
+f3 P10_2 1
+sum P10_2 P5_2 1
+t3 P5_2 1
+sum P10_2 P5_2 1
+t3 P5_2 -1
+sum P10_2 P5_2 1
+t3 P10_2 1
+z3 P10_2 2
+f3 P10_2 -1
+sum P5_2 P10_2 1
+sum P4_2 P5_2 2
+sum P4_3 P10_3 1
+sum P5_3 P10_3 1
+sum P4_3 P5_3 1
+f3 P10_3 1
+sum P10_3 P5_3 1
+t3 P5_3 1
+sum P10_3 P5_3 1
+t3 P5_3 -1
+sum P10_3 P5_3 1
+t3 P10_3 1
+z3 P10_3 2
+f3 P10_3 -1
+sum P5_3 P10_3 1
+sum P4_3 P5_3 2
+sum P6_2 S11_1 1
+sum P6_3 S11_1 1
+sum P6_2 P6_3 1
+f3 S11_1 1
+sum S11_1 P6_3 1
+t3 P6_3 1
+sum S11_1 P6_3 1
+t3 P6_3 -1
+sum S11_1 P6_3 1
+t3 S11_1 1
+z3 S11_1 2
+f3 S11_1 -1
+sum P6_3 S11_1 1
+sum P6_2 P6_3 2
+sum P6_1 S11_0 1
+sum S11_1 S11_0 1
+sum P6_1 S11_1 1
+f3 S11_0 1
+sum S11_0 S11_1 1
+t3 S11_1 1
+sum S11_0 S11_1 1
+t3 S11_1 -1
+sum S11_0 S11_1 1
+t3 S11_0 1
+z3 S11_0 2
+f3 S11_0 -1
+sum S11_1 S11_0 1
+sum P6_1 S11_1 2
+sum P6_0 P11_0 1
+sum P7_0 P11_0 1
+sum P6_0 P7_0 1
+f3 P11_0 1
+sum P11_0 P7_0 1
+t3 P7_0 1
+sum P11_0 P7_0 1
+t3 P7_0 -1
+sum P11_0 P7_0 1
+t3 P11_0 1
+z3 P11_0 2
+f3 P11_0 -1
+sum P7_0 P11_0 1
+sum P6_0 P7_0 2
+sum P6_1 P11_1 1
+sum P7_1 P11_1 1
+sum P6_1 P7_1 1
+f3 P11_1 1
+sum P11_1 P7_1 1
+t3 P7_1 1
+sum P11_1 P7_1 1
+t3 P7_1 -1
+sum P11_1 P7_1 1
+t3 P11_1 1
+z3 P11_1 2
+f3 P11_1 -1
+sum P7_1 P11_1 1
+sum P6_1 P7_1 2
+sum P6_2 P11_2 1
+sum P7_2 P11_2 1
+sum P6_2 P7_2 1
+f3 P11_2 1
+sum P11_2 P7_2 1
+t3 P7_2 1
+sum P11_2 P7_2 1
+t3 P7_2 -1
+sum P11_2 P7_2 1
+t3 P11_2 1
+z3 P11_2 2
+f3 P11_2 -1
+sum P7_2 P11_2 1
+sum P6_2 P7_2 2
+sum P6_3 P11_3 1
+sum P7_3 P11_3 1
+sum P6_3 P7_3 1
+f3 P11_3 1
+sum P11_3 P7_3 1
+t3 P7_3 1
+sum P11_3 P7_3 1
+t3 P7_3 -1
+sum P11_3 P7_3 1
+t3 P11_3 1
+z3 P11_3 2
+f3 P11_3 -1
+sum P7_3 P11_3 1
+sum P6_3 P7_3 2
+sum P8_2 S12_1 1
+sum P8_3 S12_1 1
+sum P8_2 P8_3 1
+f3 S12_1 1
+sum S12_1 P8_3 1
+t3 P8_3 1
+sum S12_1 P8_3 1
+t3 P8_3 -1
+sum S12_1 P8_3 1
+t3 S12_1 1
+z3 S12_1 2
+f3 S12_1 -1
+sum P8_3 S12_1 1
+sum P8_2 P8_3 2
+sum P8_1 S12_0 1
+sum S12_1 S12_0 1
+sum P8_1 S12_1 1
+f3 S12_0 1
+sum S12_0 S12_1 1
+t3 S12_1 1
+sum S12_0 S12_1 1
+t3 S12_1 -1
+sum S12_0 S12_1 1
+t3 S12_0 1
+z3 S12_0 2
+f3 S12_0 -1
+sum S12_1 S12_0 1
+sum P8_1 S12_1 2
+sum P8_0 P12_0 1
+sum P9_0 P12_0 1
+sum P8_0 P9_0 1
+f3 P12_0 1
+sum P12_0 P9_0 1
+t3 P9_0 1
+sum P12_0 P9_0 1
+t3 P9_0 -1
+sum P12_0 P9_0 1
+t3 P12_0 1
+z3 P12_0 2
+f3 P12_0 -1
+sum P9_0 P12_0 1
+sum P8_0 P9_0 2
+sum P8_1 P12_1 1
+sum P9_1 P12_1 1
+sum P8_1 P9_1 1
+f3 P12_1 1
+sum P12_1 P9_1 1
+t3 P9_1 1
+sum P12_1 P9_1 1
+t3 P9_1 -1
+sum P12_1 P9_1 1
+t3 P12_1 1
+z3 P12_1 2
+f3 P12_1 -1
+sum P9_1 P12_1 1
+sum P8_1 P9_1 2
+sum P8_2 P12_2 1
+sum P9_2 P12_2 1
+sum P8_2 P9_2 1
+f3 P12_2 1
+sum P12_2 P9_2 1
+t3 P9_2 1
+sum P12_2 P9_2 1
+t3 P9_2 -1
+sum P12_2 P9_2 1
+t3 P12_2 1
+z3 P12_2 2
+f3 P12_2 -1
+sum P9_2 P12_2 1
+sum P8_2 P9_2 2
+sum P8_3 P12_3 1
+sum P9_3 P12_3 1
+sum P8_3 P9_3 1
+f3 P12_3 1
+sum P12_3 P9_3 1
+t3 P9_3 1
+sum P12_3 P9_3 1
+t3 P9_3 -1
+sum P12_3 P9_3 1
+t3 P12_3 1
+z3 P12_3 2
+f3 P12_3 -1
+sum P9_3 P12_3 1
+sum P8_3 P9_3 2
+sum P10_2 S13_1 1
+sum P10_3 S13_1 1
+sum P10_2 P10_3 1
+f3 S13_1 1
+sum S13_1 P10_3 1
+t3 P10_3 1
+sum S13_1 P10_3 1
+t3 P10_3 -1
+sum S13_1 P10_3 1
+t3 S13_1 1
+z3 S13_1 2
+f3 S13_1 -1
+sum P10_3 S13_1 1
+sum P10_2 P10_3 2
+sum P10_1 S13_0 1
+sum S13_1 S13_0 1
+sum P10_1 S13_1 1
+f3 S13_0 1
+sum S13_0 S13_1 1
+t3 S13_1 1
+sum S13_0 S13_1 1
+t3 S13_1 -1
+sum S13_0 S13_1 1
+t3 S13_0 1
+z3 S13_0 2
+f3 S13_0 -1
+sum S13_1 S13_0 1
+sum P10_1 S13_1 2
+sum P10_0 P13_0 1
+sum P11_0 P13_0 1
+sum P10_0 P11_0 1
+f3 P13_0 1
+sum P13_0 P11_0 1
+t3 P11_0 1
+sum P13_0 P11_0 1
+t3 P11_0 -1
+sum P13_0 P11_0 1
+t3 P13_0 1
+z3 P13_0 2
+f3 P13_0 -1
+sum P11_0 P13_0 1
+sum P10_0 P11_0 2
+sum P10_1 P13_1 1
+sum P11_1 P13_1 1
+sum P10_1 P11_1 1
+f3 P13_1 1
+sum P13_1 P11_1 1
+t3 P11_1 1
+sum P13_1 P11_1 1
+t3 P11_1 -1
+sum P13_1 P11_1 1
+t3 P13_1 1
+z3 P13_1 2
+f3 P13_1 -1
+sum P11_1 P13_1 1
+sum P10_1 P11_1 2
+sum P10_2 P13_2 1
+sum P11_2 P13_2 1
+sum P10_2 P11_2 1
+f3 P13_2 1
+sum P13_2 P11_2 1
+t3 P11_2 1
+sum P13_2 P11_2 1
+t3 P11_2 -1
+sum P13_2 P11_2 1
+t3 P13_2 1
+z3 P13_2 2
+f3 P13_2 -1
+sum P11_2 P13_2 1
+sum P10_2 P11_2 2
+sum P10_3 P13_3 1
+sum P11_3 P13_3 1
+sum P10_3 P11_3 1
+f3 P13_3 1
+sum P13_3 P11_3 1
+t3 P11_3 1
+sum P13_3 P11_3 1
+t3 P11_3 -1
+sum P13_3 P11_3 1
+t3 P13_3 1
+z3 P13_3 2
+f3 P13_3 -1
+sum P11_3 P13_3 1
+sum P10_3 P11_3 2
+sum P12_2 S14_1 1
+sum P12_3 S14_1 1
+sum P12_2 P12_3 1
+f3 S14_1 1
+sum S14_1 P12_3 1
+t3 P12_3 1
+sum S14_1 P12_3 1
+t3 P12_3 -1
+sum S14_1 P12_3 1
+t3 S14_1 1
+z3 S14_1 2
+f3 S14_1 -1
+sum P12_3 S14_1 1
+sum P12_2 P12_3 2
+sum P12_1 S14_0 1
+sum S14_1 S14_0 1
+sum P12_1 S14_1 1
+f3 S14_0 1
+sum S14_0 S14_1 1
+t3 S14_1 1
+sum S14_0 S14_1 1
+t3 S14_1 -1
+sum S14_0 S14_1 1
+t3 S14_0 1
+z3 S14_0 2
+f3 S14_0 -1
+sum S14_1 S14_0 1
+sum P12_1 S14_1 2
+sum P11_0 S13_0 1
+r S13_0
+sum P11_0 S13_0 2
+sum P11_1 S13_1 1
+r S13_1
+sum P11_1 S13_1 2
+sum P11_2 P10_3 1
+r P10_3
+sum P11_2 P10_3 2
+sum P13_0 S14_0 1
+r S14_0
+sum P13_0 S14_0 2
+sum P13_1 S14_1 1
+r S14_1
+sum P13_1 S14_1 2
+sum P13_2 P12_3 1
+r P12_3
+sum P13_2 P12_3 2
+sum P1_0 S8_0 1
+r S8_0
+sum P1_0 S8_0 2
+sum P1_1 S8_1 1
+r S8_1
+sum P1_1 S8_1 2
+sum P1_2 P0_3 1
+r P0_3
+sum P1_2 P0_3 2
+sum P3_0 S9_0 1
+r S9_0
+sum P3_0 S9_0 2
+sum P3_1 S9_1 1
+r S9_1
+sum P3_1 S9_1 2
+sum P3_2 P2_3 1
+r P2_3
+sum P3_2 P2_3 2
+sum P5_0 S10_0 1
+r S10_0
+sum P5_0 S10_0 2
+sum P5_1 S10_1 1
+r S10_1
+sum P5_1 S10_1 2
+sum P5_2 P4_3 1
+r P4_3
+sum P5_2 P4_3 2
+sum P7_0 S11_0 1
+r S11_0
+sum P7_0 S11_0 2
+sum P7_1 S11_1 1
+r S11_1
+sum P7_1 S11_1 2
+sum P7_2 P6_3 1
+r P6_3
+sum P7_2 P6_3 2
+sum P9_0 S12_0 1
+r S12_0
+sum P9_0 S12_0 2
+sum P9_1 S12_1 1
+r S12_1
+sum P9_1 S12_1 2
+sum P9_2 P8_3 1
+r P8_3
+sum P9_2 P8_3 2
+sum p11_0_1 S5_0 1
+r S5_0
+sum p11_0_1 S5_0 2
+sum p11_1_1 S5_1 1
+r S5_1
+sum p11_1_1 S5_1 2
+sum p11_2_1 p10_3_1 1
+r p10_3_1
+sum p11_2_1 p10_3_1 2
+sum p13_0_1 S6_0 1
+r S6_0
+sum p13_0_1 S6_0 2
+sum p13_1_1 S6_1 1
+r S6_1
+sum p13_1_1 S6_1 2
+sum p13_2_1 p12_3_1 1
+r p12_3_1
+sum p13_2_1 p12_3_1 2
+sum p15_0_1 S7_0 1
+r S7_0
+sum p15_0_1 S7_0 2
+sum p15_1_1 S7_1 1
+r S7_1
+sum p15_1_1 S7_1 2
+sum p15_2_1 p14_3_1 1
+r p14_3_1
+sum p15_2_1 p14_3_1 2
+sum p1_0_1 S0_0 1
+r S0_0
+sum p1_0_1 S0_0 2
+sum p1_1_1 S0_1 1
+r S0_1
+sum p1_1_1 S0_1 2
+sum p1_2_1 p0_3_1 1
+r p0_3_1
+sum p1_2_1 p0_3_1 2
+sum p3_0_1 S1_0 1
+r S1_0
+sum p3_0_1 S1_0 2
+sum p3_1_1 S1_1 1
+r S1_1
+sum p3_1_1 S1_1 2
+sum p3_2_1 p2_3_1 1
+r p2_3_1
+sum p3_2_1 p2_3_1 2
+sum p5_0_1 S2_0 1
+r S2_0
+sum p5_0_1 S2_0 2
+sum p5_1_1 S2_1 1
+r S2_1
+sum p5_1_1 S2_1 2
+sum p5_2_1 p4_3_1 1
+r p4_3_1
+sum p5_2_1 p4_3_1 2
+sum p7_0_1 S3_0 1
+r S3_0
+sum p7_0_1 S3_0 2
+sum p7_1_1 S3_1 1
+r S3_1
+sum p7_1_1 S3_1 2
+sum p7_2_1 p6_3_1 1
+r p6_3_1
+sum p7_2_1 p6_3_1 2
+sum p9_0_1 S4_0 1
+r S4_0
+sum p9_0_1 S4_0 2
+sum p9_1_1 S4_1 1
+r S4_1
+sum p9_1_1 S4_1 2
+sum p9_2_1 p8_3_1 1
+r p8_3_1
+sum p9_2_1 p8_3_1 2
+sum P12_1 S14_1 1
+sum S14_1 S14_0 2
+f3 S14_0 1
+z3 S14_0 1
+t3 S14_0 -1
+sum S14_0 S14_1 2
+t3 S14_1 1
+sum S14_0 S14_1 2
+t3 S14_1 -1
+sum S14_0 S14_1 2
+f3 S14_0 -1
+sum P12_1 S14_1 2
+sum S14_1 S14_0 2
+sum P12_1 S14_0 2
+sum P12_2 P12_3 1
+sum P12_3 S14_1 2
+f3 S14_1 1
+z3 S14_1 1
+t3 S14_1 -1
+sum S14_1 P12_3 2
+t3 P12_3 1
+sum S14_1 P12_3 2
+t3 P12_3 -1
+sum S14_1 P12_3 2
+f3 S14_1 -1
+sum P12_2 P12_3 2
+sum P12_3 S14_1 2
+sum P12_2 S14_1 2
+sum P10_3 P11_3 1
+sum P11_3 P13_3 2
+f3 P13_3 1
+z3 P13_3 1
+t3 P13_3 -1
+sum P13_3 P11_3 2
+t3 P11_3 1
+sum P13_3 P11_3 2
+t3 P11_3 -1
+sum P13_3 P11_3 2
+f3 P13_3 -1
+sum P10_3 P11_3 2
+sum P11_3 P13_3 2
+sum P10_3 P13_3 2
+sum P10_2 P11_2 1
+sum P11_2 P13_2 2
+f3 P13_2 1
+z3 P13_2 1
+t3 P13_2 -1
+sum P13_2 P11_2 2
+t3 P11_2 1
+sum P13_2 P11_2 2
+t3 P11_2 -1
+sum P13_2 P11_2 2
+f3 P13_2 -1
+sum P10_2 P11_2 2
+sum P11_2 P13_2 2
+sum P10_2 P13_2 2
+sum P10_1 P11_1 1
+sum P11_1 P13_1 2
+f3 P13_1 1
+z3 P13_1 1
+t3 P13_1 -1
+sum P13_1 P11_1 2
+t3 P11_1 1
+sum P13_1 P11_1 2
+t3 P11_1 -1
+sum P13_1 P11_1 2
+f3 P13_1 -1
+sum P10_1 P11_1 2
+sum P11_1 P13_1 2
+sum P10_1 P13_1 2
+sum P10_0 P11_0 1
+sum P11_0 P13_0 2
+f3 P13_0 1
+z3 P13_0 1
+t3 P13_0 -1
+sum P13_0 P11_0 2
+t3 P11_0 1
+sum P13_0 P11_0 2
+t3 P11_0 -1
+sum P13_0 P11_0 2
+f3 P13_0 -1
+sum P10_0 P11_0 2
+sum P11_0 P13_0 2
+sum P10_0 P13_0 2
+sum P10_1 S13_1 1
+sum S13_1 S13_0 2
+f3 S13_0 1
+z3 S13_0 1
+t3 S13_0 -1
+sum S13_0 S13_1 2
+t3 S13_1 1
+sum S13_0 S13_1 2
+t3 S13_1 -1
+sum S13_0 S13_1 2
+f3 S13_0 -1
+sum P10_1 S13_1 2
+sum S13_1 S13_0 2
+sum P10_1 S13_0 2
+sum P10_2 P10_3 1
+sum P10_3 S13_1 2
+f3 S13_1 1
+z3 S13_1 1
+t3 S13_1 -1
+sum S13_1 P10_3 2
+t3 P10_3 1
+sum S13_1 P10_3 2
+t3 P10_3 -1
+sum S13_1 P10_3 2
+f3 S13_1 -1
+sum P10_2 P10_3 2
+sum P10_3 S13_1 2
+sum P10_2 S13_1 2
+sum P8_3 P9_3 1
+sum P9_3 P12_3 2
+f3 P12_3 1
+z3 P12_3 1
+t3 P12_3 -1
+sum P12_3 P9_3 2
+t3 P9_3 1
+sum P12_3 P9_3 2
+t3 P9_3 -1
+sum P12_3 P9_3 2
+f3 P12_3 -1
+sum P8_3 P9_3 2
+sum P9_3 P12_3 2
+sum P8_3 P12_3 2
+sum P8_2 P9_2 1
+sum P9_2 P12_2 2
+f3 P12_2 1
+z3 P12_2 1
+t3 P12_2 -1
+sum P12_2 P9_2 2
+t3 P9_2 1
+sum P12_2 P9_2 2
+t3 P9_2 -1
+sum P12_2 P9_2 2
+f3 P12_2 -1
+sum P8_2 P9_2 2
+sum P9_2 P12_2 2
+sum P8_2 P12_2 2
+sum P8_1 P9_1 1
+sum P9_1 P12_1 2
+f3 P12_1 1
+z3 P12_1 1
+t3 P12_1 -1
+sum P12_1 P9_1 2
+t3 P9_1 1
+sum P12_1 P9_1 2
+t3 P9_1 -1
+sum P12_1 P9_1 2
+f3 P12_1 -1
+sum P8_1 P9_1 2
+sum P9_1 P12_1 2
+sum P8_1 P12_1 2
+sum P8_0 P9_0 1
+sum P9_0 P12_0 2
+f3 P12_0 1
+z3 P12_0 1
+t3 P12_0 -1
+sum P12_0 P9_0 2
+t3 P9_0 1
+sum P12_0 P9_0 2
+t3 P9_0 -1
+sum P12_0 P9_0 2
+f3 P12_0 -1
+sum P8_0 P9_0 2
+sum P9_0 P12_0 2
+sum P8_0 P12_0 2
+sum P8_1 S12_1 1
+sum S12_1 S12_0 2
+f3 S12_0 1
+z3 S12_0 1
+t3 S12_0 -1
+sum S12_0 S12_1 2
+t3 S12_1 1
+sum S12_0 S12_1 2
+t3 S12_1 -1
+sum S12_0 S12_1 2
+f3 S12_0 -1
+sum P8_1 S12_1 2
+sum S12_1 S12_0 2
+sum P8_1 S12_0 2
+sum P8_2 P8_3 1
+sum P8_3 S12_1 2
+f3 S12_1 1
+z3 S12_1 1
+t3 S12_1 -1
+sum S12_1 P8_3 2
+t3 P8_3 1
+sum S12_1 P8_3 2
+t3 P8_3 -1
+sum S12_1 P8_3 2
+f3 S12_1 -1
+sum P8_2 P8_3 2
+sum P8_3 S12_1 2
+sum P8_2 S12_1 2
+sum P6_3 P7_3 1
+sum P7_3 P11_3 2
+f3 P11_3 1
+z3 P11_3 1
+t3 P11_3 -1
+sum P11_3 P7_3 2
+t3 P7_3 1
+sum P11_3 P7_3 2
+t3 P7_3 -1
+sum P11_3 P7_3 2
+f3 P11_3 -1
+sum P6_3 P7_3 2
+sum P7_3 P11_3 2
+sum P6_3 P11_3 2
+sum P6_2 P7_2 1
+sum P7_2 P11_2 2
+f3 P11_2 1
+z3 P11_2 1
+t3 P11_2 -1
+sum P11_2 P7_2 2
+t3 P7_2 1
+sum P11_2 P7_2 2
+t3 P7_2 -1
+sum P11_2 P7_2 2
+f3 P11_2 -1
+sum P6_2 P7_2 2
+sum P7_2 P11_2 2
+sum P6_2 P11_2 2
+sum P6_1 P7_1 1
+sum P7_1 P11_1 2
+f3 P11_1 1
+z3 P11_1 1
+t3 P11_1 -1
+sum P11_1 P7_1 2
+t3 P7_1 1
+sum P11_1 P7_1 2
+t3 P7_1 -1
+sum P11_1 P7_1 2
+f3 P11_1 -1
+sum P6_1 P7_1 2
+sum P7_1 P11_1 2
+sum P6_1 P11_1 2
+sum P6_0 P7_0 1
+sum P7_0 P11_0 2
+f3 P11_0 1
+z3 P11_0 1
+t3 P11_0 -1
+sum P11_0 P7_0 2
+t3 P7_0 1
+sum P11_0 P7_0 2
+t3 P7_0 -1
+sum P11_0 P7_0 2
+f3 P11_0 -1
+sum P6_0 P7_0 2
+sum P7_0 P11_0 2
+sum P6_0 P11_0 2
+sum P6_1 S11_1 1
+sum S11_1 S11_0 2
+f3 S11_0 1
+z3 S11_0 1
+t3 S11_0 -1
+sum S11_0 S11_1 2
+t3 S11_1 1
+sum S11_0 S11_1 2
+t3 S11_1 -1
+sum S11_0 S11_1 2
+f3 S11_0 -1
+sum P6_1 S11_1 2
+sum S11_1 S11_0 2
+sum P6_1 S11_0 2
+sum P6_2 P6_3 1
+sum P6_3 S11_1 2
+f3 S11_1 1
+z3 S11_1 1
+t3 S11_1 -1
+sum S11_1 P6_3 2
+t3 P6_3 1
+sum S11_1 P6_3 2
+t3 P6_3 -1
+sum S11_1 P6_3 2
+f3 S11_1 -1
+sum P6_2 P6_3 2
+sum P6_3 S11_1 2
+sum P6_2 S11_1 2
+sum P4_3 P5_3 1
+sum P5_3 P10_3 2
+f3 P10_3 1
+z3 P10_3 1
+t3 P10_3 -1
+sum P10_3 P5_3 2
+t3 P5_3 1
+sum P10_3 P5_3 2
+t3 P5_3 -1
+sum P10_3 P5_3 2
+f3 P10_3 -1
+sum P4_3 P5_3 2
+sum P5_3 P10_3 2
+sum P4_3 P10_3 2
+sum P4_2 P5_2 1
+sum P5_2 P10_2 2
+f3 P10_2 1
+z3 P10_2 1
+t3 P10_2 -1
+sum P10_2 P5_2 2
+t3 P5_2 1
+sum P10_2 P5_2 2
+t3 P5_2 -1
+sum P10_2 P5_2 2
+f3 P10_2 -1
+sum P4_2 P5_2 2
+sum P5_2 P10_2 2
+sum P4_2 P10_2 2
+sum P4_1 P5_1 1
+sum P5_1 P10_1 2
+f3 P10_1 1
+z3 P10_1 1
+t3 P10_1 -1
+sum P10_1 P5_1 2
+t3 P5_1 1
+sum P10_1 P5_1 2
+t3 P5_1 -1
+sum P10_1 P5_1 2
+f3 P10_1 -1
+sum P4_1 P5_1 2
+sum P5_1 P10_1 2
+sum P4_1 P10_1 2
+sum P4_0 P5_0 1
+sum P5_0 P10_0 2
+f3 P10_0 1
+z3 P10_0 1
+t3 P10_0 -1
+sum P10_0 P5_0 2
+t3 P5_0 1
+sum P10_0 P5_0 2
+t3 P5_0 -1
+sum P10_0 P5_0 2
+f3 P10_0 -1
+sum P4_0 P5_0 2
+sum P5_0 P10_0 2
+sum P4_0 P10_0 2
+sum P4_1 S10_1 1
+sum S10_1 S10_0 2
+f3 S10_0 1
+z3 S10_0 1
+t3 S10_0 -1
+sum S10_0 S10_1 2
+t3 S10_1 1
+sum S10_0 S10_1 2
+t3 S10_1 -1
+sum S10_0 S10_1 2
+f3 S10_0 -1
+sum P4_1 S10_1 2
+sum S10_1 S10_0 2
+sum P4_1 S10_0 2
+sum P4_2 P4_3 1
+sum P4_3 S10_1 2
+f3 S10_1 1
+z3 S10_1 1
+t3 S10_1 -1
+sum S10_1 P4_3 2
+t3 P4_3 1
+sum S10_1 P4_3 2
+t3 P4_3 -1
+sum S10_1 P4_3 2
+f3 S10_1 -1
+sum P4_2 P4_3 2
+sum P4_3 S10_1 2
+sum P4_2 S10_1 2
+sum P2_3 P3_3 1
+sum P3_3 P9_3 2
+f3 P9_3 1
+z3 P9_3 1
+t3 P9_3 -1
+sum P9_3 P3_3 2
+t3 P3_3 1
+sum P9_3 P3_3 2
+t3 P3_3 -1
+sum P9_3 P3_3 2
+f3 P9_3 -1
+sum P2_3 P3_3 2
+sum P3_3 P9_3 2
+sum P2_3 P9_3 2
+sum P2_2 P3_2 1
+sum P3_2 P9_2 2
+f3 P9_2 1
+z3 P9_2 1
+t3 P9_2 -1
+sum P9_2 P3_2 2
+t3 P3_2 1
+sum P9_2 P3_2 2
+t3 P3_2 -1
+sum P9_2 P3_2 2
+f3 P9_2 -1
+sum P2_2 P3_2 2
+sum P3_2 P9_2 2
+sum P2_2 P9_2 2
+sum P2_1 P3_1 1
+sum P3_1 P9_1 2
+f3 P9_1 1
+z3 P9_1 1
+t3 P9_1 -1
+sum P9_1 P3_1 2
+t3 P3_1 1
+sum P9_1 P3_1 2
+t3 P3_1 -1
+sum P9_1 P3_1 2
+f3 P9_1 -1
+sum P2_1 P3_1 2
+sum P3_1 P9_1 2
+sum P2_1 P9_1 2
+sum P2_0 P3_0 1
+sum P3_0 P9_0 2
+f3 P9_0 1
+z3 P9_0 1
+t3 P9_0 -1
+sum P9_0 P3_0 2
+t3 P3_0 1
+sum P9_0 P3_0 2
+t3 P3_0 -1
+sum P9_0 P3_0 2
+f3 P9_0 -1
+sum P2_0 P3_0 2
+sum P3_0 P9_0 2
+sum P2_0 P9_0 2
+sum P2_1 S9_1 1
+sum S9_1 S9_0 2
+f3 S9_0 1
+z3 S9_0 1
+t3 S9_0 -1
+sum S9_0 S9_1 2
+t3 S9_1 1
+sum S9_0 S9_1 2
+t3 S9_1 -1
+sum S9_0 S9_1 2
+f3 S9_0 -1
+sum P2_1 S9_1 2
+sum S9_1 S9_0 2
+sum P2_1 S9_0 2
+sum P2_2 P2_3 1
+sum P2_3 S9_1 2
+f3 S9_1 1
+z3 S9_1 1
+t3 S9_1 -1
+sum S9_1 P2_3 2
+t3 P2_3 1
+sum S9_1 P2_3 2
+t3 P2_3 -1
+sum S9_1 P2_3 2
+f3 S9_1 -1
+sum P2_2 P2_3 2
+sum P2_3 S9_1 2
+sum P2_2 S9_1 2
+sum P0_3 P1_3 1
+sum P1_3 P8_3 2
+f3 P8_3 1
+z3 P8_3 1
+t3 P8_3 -1
+sum P8_3 P1_3 2
+t3 P1_3 1
+sum P8_3 P1_3 2
+t3 P1_3 -1
+sum P8_3 P1_3 2
+f3 P8_3 -1
+sum P0_3 P1_3 2
+sum P1_3 P8_3 2
+sum P0_3 P8_3 2
+sum P0_2 P1_2 1
+sum P1_2 P8_2 2
+f3 P8_2 1
+z3 P8_2 1
+t3 P8_2 -1
+sum P8_2 P1_2 2
+t3 P1_2 1
+sum P8_2 P1_2 2
+t3 P1_2 -1
+sum P8_2 P1_2 2
+f3 P8_2 -1
+sum P0_2 P1_2 2
+sum P1_2 P8_2 2
+sum P0_2 P8_2 2
+sum P0_1 P1_1 1
+sum P1_1 P8_1 2
+f3 P8_1 1
+z3 P8_1 1
+t3 P8_1 -1
+sum P8_1 P1_1 2
+t3 P1_1 1
+sum P8_1 P1_1 2
+t3 P1_1 -1
+sum P8_1 P1_1 2
+f3 P8_1 -1
+sum P0_1 P1_1 2
+sum P1_1 P8_1 2
+sum P0_1 P8_1 2
+sum P0_0 P1_0 1
+sum P1_0 P8_0 2
+f3 P8_0 1
+z3 P8_0 1
+t3 P8_0 -1
+sum P8_0 P1_0 2
+t3 P1_0 1
+sum P8_0 P1_0 2
+t3 P1_0 -1
+sum P8_0 P1_0 2
+f3 P8_0 -1
+sum P0_0 P1_0 2
+sum P1_0 P8_0 2
+sum P0_0 P8_0 2
+sum P0_1 S8_1 1
+sum S8_1 S8_0 2
+f3 S8_0 1
+z3 S8_0 1
+t3 S8_0 -1
+sum S8_0 S8_1 2
+t3 S8_1 1
+sum S8_0 S8_1 2
+t3 S8_1 -1
+sum S8_0 S8_1 2
+f3 S8_0 -1
+sum P0_1 S8_1 2
+sum S8_1 S8_0 2
+sum P0_1 S8_0 2
+sum P0_2 P0_3 1
+sum P0_3 S8_1 2
+f3 S8_1 1
+z3 S8_1 1
+t3 S8_1 -1
+sum S8_1 P0_3 2
+t3 P0_3 1
+sum S8_1 P0_3 2
+t3 P0_3 -1
+sum S8_1 P0_3 2
+f3 S8_1 -1
+sum P0_2 P0_3 2
+sum P0_3 S8_1 2
+sum P0_2 S8_1 2
+sum p14_3_1 p15_3_1 1
+sum p15_3_1 P7_3 2
+f3 P7_3 1
+z3 P7_3 1
+t3 P7_3 -1
+sum P7_3 p15_3_1 2
+t3 p15_3_1 1
+sum P7_3 p15_3_1 2
+t3 p15_3_1 -1
+sum P7_3 p15_3_1 2
+f3 P7_3 -1
+sum p14_3_1 p15_3_1 2
+sum p15_3_1 P7_3 2
+sum p14_3_1 P7_3 2
+sum p14_2_1 p15_2_1 1
+sum p15_2_1 P7_2 2
+f3 P7_2 1
+z3 P7_2 1
+t3 P7_2 -1
+sum P7_2 p15_2_1 2
+t3 p15_2_1 1
+sum P7_2 p15_2_1 2
+t3 p15_2_1 -1
+sum P7_2 p15_2_1 2
+f3 P7_2 -1
+sum p14_2_1 p15_2_1 2
+sum p15_2_1 P7_2 2
+sum p14_2_1 P7_2 2
+sum p14_1_1 p15_1_1 1
+sum p15_1_1 P7_1 2
+f3 P7_1 1
+z3 P7_1 1
+t3 P7_1 -1
+sum P7_1 p15_1_1 2
+t3 p15_1_1 1
+sum P7_1 p15_1_1 2
+t3 p15_1_1 -1
+sum P7_1 p15_1_1 2
+f3 P7_1 -1
+sum p14_1_1 p15_1_1 2
+sum p15_1_1 P7_1 2
+sum p14_1_1 P7_1 2
+sum p14_0_1 p15_0_1 1
+sum p15_0_1 P7_0 2
+f3 P7_0 1
+z3 P7_0 1
+t3 P7_0 -1
+sum P7_0 p15_0_1 2
+t3 p15_0_1 1
+sum P7_0 p15_0_1 2
+t3 p15_0_1 -1
+sum P7_0 p15_0_1 2
+f3 P7_0 -1
+sum p14_0_1 p15_0_1 2
+sum p15_0_1 P7_0 2
+sum p14_0_1 P7_0 2
+sum p14_1_1 S7_1 1
+sum S7_1 S7_0 2
+f3 S7_0 1
+z3 S7_0 1
+t3 S7_0 -1
+sum S7_0 S7_1 2
+t3 S7_1 1
+sum S7_0 S7_1 2
+t3 S7_1 -1
+sum S7_0 S7_1 2
+f3 S7_0 -1
+sum p14_1_1 S7_1 2
+sum S7_1 S7_0 2
+sum p14_1_1 S7_0 2
+sum p14_2_1 p14_3_1 1
+sum p14_3_1 S7_1 2
+f3 S7_1 1
+z3 S7_1 1
+t3 S7_1 -1
+sum S7_1 p14_3_1 2
+t3 p14_3_1 1
+sum S7_1 p14_3_1 2
+t3 p14_3_1 -1
+sum S7_1 p14_3_1 2
+f3 S7_1 -1
+sum p14_2_1 p14_3_1 2
+sum p14_3_1 S7_1 2
+sum p14_2_1 S7_1 2
+sum p12_3_1 p13_3_1 1
+sum p13_3_1 P6_3 2
+f3 P6_3 1
+z3 P6_3 1
+t3 P6_3 -1
+sum P6_3 p13_3_1 2
+t3 p13_3_1 1
+sum P6_3 p13_3_1 2
+t3 p13_3_1 -1
+sum P6_3 p13_3_1 2
+f3 P6_3 -1
+sum p12_3_1 p13_3_1 2
+sum p13_3_1 P6_3 2
+sum p12_3_1 P6_3 2
+sum p12_2_1 p13_2_1 1
+sum p13_2_1 P6_2 2
+f3 P6_2 1
+z3 P6_2 1
+t3 P6_2 -1
+sum P6_2 p13_2_1 2
+t3 p13_2_1 1
+sum P6_2 p13_2_1 2
+t3 p13_2_1 -1
+sum P6_2 p13_2_1 2
+f3 P6_2 -1
+sum p12_2_1 p13_2_1 2
+sum p13_2_1 P6_2 2
+sum p12_2_1 P6_2 2
+sum p12_1_1 p13_1_1 1
+sum p13_1_1 P6_1 2
+f3 P6_1 1
+z3 P6_1 1
+t3 P6_1 -1
+sum P6_1 p13_1_1 2
+t3 p13_1_1 1
+sum P6_1 p13_1_1 2
+t3 p13_1_1 -1
+sum P6_1 p13_1_1 2
+f3 P6_1 -1
+sum p12_1_1 p13_1_1 2
+sum p13_1_1 P6_1 2
+sum p12_1_1 P6_1 2
+sum p12_0_1 p13_0_1 1
+sum p13_0_1 P6_0 2
+f3 P6_0 1
+z3 P6_0 1
+t3 P6_0 -1
+sum P6_0 p13_0_1 2
+t3 p13_0_1 1
+sum P6_0 p13_0_1 2
+t3 p13_0_1 -1
+sum P6_0 p13_0_1 2
+f3 P6_0 -1
+sum p12_0_1 p13_0_1 2
+sum p13_0_1 P6_0 2
+sum p12_0_1 P6_0 2
+sum p12_1_1 S6_1 1
+sum S6_1 S6_0 2
+f3 S6_0 1
+z3 S6_0 1
+t3 S6_0 -1
+sum S6_0 S6_1 2
+t3 S6_1 1
+sum S6_0 S6_1 2
+t3 S6_1 -1
+sum S6_0 S6_1 2
+f3 S6_0 -1
+sum p12_1_1 S6_1 2
+sum S6_1 S6_0 2
+sum p12_1_1 S6_0 2
+sum p12_2_1 p12_3_1 1
+sum p12_3_1 S6_1 2
+f3 S6_1 1
+z3 S6_1 1
+t3 S6_1 -1
+sum S6_1 p12_3_1 2
+t3 p12_3_1 1
+sum S6_1 p12_3_1 2
+t3 p12_3_1 -1
+sum S6_1 p12_3_1 2
+f3 S6_1 -1
+sum p12_2_1 p12_3_1 2
+sum p12_3_1 S6_1 2
+sum p12_2_1 S6_1 2
+sum p10_3_1 p11_3_1 1
+sum p11_3_1 P5_3 2
+f3 P5_3 1
+z3 P5_3 1
+t3 P5_3 -1
+sum P5_3 p11_3_1 2
+t3 p11_3_1 1
+sum P5_3 p11_3_1 2
+t3 p11_3_1 -1
+sum P5_3 p11_3_1 2
+f3 P5_3 -1
+sum p10_3_1 p11_3_1 2
+sum p11_3_1 P5_3 2
+sum p10_3_1 P5_3 2
+sum p10_2_1 p11_2_1 1
+sum p11_2_1 P5_2 2
+f3 P5_2 1
+z3 P5_2 1
+t3 P5_2 -1
+sum P5_2 p11_2_1 2
+t3 p11_2_1 1
+sum P5_2 p11_2_1 2
+t3 p11_2_1 -1
+sum P5_2 p11_2_1 2
+f3 P5_2 -1
+sum p10_2_1 p11_2_1 2
+sum p11_2_1 P5_2 2
+sum p10_2_1 P5_2 2
+sum p10_1_1 p11_1_1 1
+sum p11_1_1 P5_1 2
+f3 P5_1 1
+z3 P5_1 1
+t3 P5_1 -1
+sum P5_1 p11_1_1 2
+t3 p11_1_1 1
+sum P5_1 p11_1_1 2
+t3 p11_1_1 -1
+sum P5_1 p11_1_1 2
+f3 P5_1 -1
+sum p10_1_1 p11_1_1 2
+sum p11_1_1 P5_1 2
+sum p10_1_1 P5_1 2
+sum p10_0_1 p11_0_1 1
+sum p11_0_1 P5_0 2
+f3 P5_0 1
+z3 P5_0 1
+t3 P5_0 -1
+sum P5_0 p11_0_1 2
+t3 p11_0_1 1
+sum P5_0 p11_0_1 2
+t3 p11_0_1 -1
+sum P5_0 p11_0_1 2
+f3 P5_0 -1
+sum p10_0_1 p11_0_1 2
+sum p11_0_1 P5_0 2
+sum p10_0_1 P5_0 2
+sum p10_1_1 S5_1 1
+sum S5_1 S5_0 2
+f3 S5_0 1
+z3 S5_0 1
+t3 S5_0 -1
+sum S5_0 S5_1 2
+t3 S5_1 1
+sum S5_0 S5_1 2
+t3 S5_1 -1
+sum S5_0 S5_1 2
+f3 S5_0 -1
+sum p10_1_1 S5_1 2
+sum S5_1 S5_0 2
+sum p10_1_1 S5_0 2
+sum p10_2_1 p10_3_1 1
+sum p10_3_1 S5_1 2
+f3 S5_1 1
+z3 S5_1 1
+t3 S5_1 -1
+sum S5_1 p10_3_1 2
+t3 p10_3_1 1
+sum S5_1 p10_3_1 2
+t3 p10_3_1 -1
+sum S5_1 p10_3_1 2
+f3 S5_1 -1
+sum p10_2_1 p10_3_1 2
+sum p10_3_1 S5_1 2
+sum p10_2_1 S5_1 2
+sum p8_3_1 p9_3_1 1
+sum p9_3_1 P4_3 2
+f3 P4_3 1
+z3 P4_3 1
+t3 P4_3 -1
+sum P4_3 p9_3_1 2
+t3 p9_3_1 1
+sum P4_3 p9_3_1 2
+t3 p9_3_1 -1
+sum P4_3 p9_3_1 2
+f3 P4_3 -1
+sum p8_3_1 p9_3_1 2
+sum p9_3_1 P4_3 2
+sum p8_3_1 P4_3 2
+sum p8_2_1 p9_2_1 1
+sum p9_2_1 P4_2 2
+f3 P4_2 1
+z3 P4_2 1
+t3 P4_2 -1
+sum P4_2 p9_2_1 2
+t3 p9_2_1 1
+sum P4_2 p9_2_1 2
+t3 p9_2_1 -1
+sum P4_2 p9_2_1 2
+f3 P4_2 -1
+sum p8_2_1 p9_2_1 2
+sum p9_2_1 P4_2 2
+sum p8_2_1 P4_2 2
+sum p8_1_1 p9_1_1 1
+sum p9_1_1 P4_1 2
+f3 P4_1 1
+z3 P4_1 1
+t3 P4_1 -1
+sum P4_1 p9_1_1 2
+t3 p9_1_1 1
+sum P4_1 p9_1_1 2
+t3 p9_1_1 -1
+sum P4_1 p9_1_1 2
+f3 P4_1 -1
+sum p8_1_1 p9_1_1 2
+sum p9_1_1 P4_1 2
+sum p8_1_1 P4_1 2
+sum p8_0_1 p9_0_1 1
+sum p9_0_1 P4_0 2
+f3 P4_0 1
+z3 P4_0 1
+t3 P4_0 -1
+sum P4_0 p9_0_1 2
+t3 p9_0_1 1
+sum P4_0 p9_0_1 2
+t3 p9_0_1 -1
+sum P4_0 p9_0_1 2
+f3 P4_0 -1
+sum p8_0_1 p9_0_1 2
+sum p9_0_1 P4_0 2
+sum p8_0_1 P4_0 2
+sum p8_1_1 S4_1 1
+sum S4_1 S4_0 2
+f3 S4_0 1
+z3 S4_0 1
+t3 S4_0 -1
+sum S4_0 S4_1 2
+t3 S4_1 1
+sum S4_0 S4_1 2
+t3 S4_1 -1
+sum S4_0 S4_1 2
+f3 S4_0 -1
+sum p8_1_1 S4_1 2
+sum S4_1 S4_0 2
+sum p8_1_1 S4_0 2
+sum p8_2_1 p8_3_1 1
+sum p8_3_1 S4_1 2
+f3 S4_1 1
+z3 S4_1 1
+t3 S4_1 -1
+sum S4_1 p8_3_1 2
+t3 p8_3_1 1
+sum S4_1 p8_3_1 2
+t3 p8_3_1 -1
+sum S4_1 p8_3_1 2
+f3 S4_1 -1
+sum p8_2_1 p8_3_1 2
+sum p8_3_1 S4_1 2
+sum p8_2_1 S4_1 2
+sum p6_3_1 p7_3_1 1
+sum p7_3_1 P3_3 2
+f3 P3_3 1
+z3 P3_3 1
+t3 P3_3 -1
+sum P3_3 p7_3_1 2
+t3 p7_3_1 1
+sum P3_3 p7_3_1 2
+t3 p7_3_1 -1
+sum P3_3 p7_3_1 2
+f3 P3_3 -1
+sum p6_3_1 p7_3_1 2
+sum p7_3_1 P3_3 2
+sum p6_3_1 P3_3 2
+sum p6_2_1 p7_2_1 1
+sum p7_2_1 P3_2 2
+f3 P3_2 1
+z3 P3_2 1
+t3 P3_2 -1
+sum P3_2 p7_2_1 2
+t3 p7_2_1 1
+sum P3_2 p7_2_1 2
+t3 p7_2_1 -1
+sum P3_2 p7_2_1 2
+f3 P3_2 -1
+sum p6_2_1 p7_2_1 2
+sum p7_2_1 P3_2 2
+sum p6_2_1 P3_2 2
+sum p6_1_1 p7_1_1 1
+sum p7_1_1 P3_1 2
+f3 P3_1 1
+z3 P3_1 1
+t3 P3_1 -1
+sum P3_1 p7_1_1 2
+t3 p7_1_1 1
+sum P3_1 p7_1_1 2
+t3 p7_1_1 -1
+sum P3_1 p7_1_1 2
+f3 P3_1 -1
+sum p6_1_1 p7_1_1 2
+sum p7_1_1 P3_1 2
+sum p6_1_1 P3_1 2
+sum p6_0_1 p7_0_1 1
+sum p7_0_1 P3_0 2
+f3 P3_0 1
+z3 P3_0 1
+t3 P3_0 -1
+sum P3_0 p7_0_1 2
+t3 p7_0_1 1
+sum P3_0 p7_0_1 2
+t3 p7_0_1 -1
+sum P3_0 p7_0_1 2
+f3 P3_0 -1
+sum p6_0_1 p7_0_1 2
+sum p7_0_1 P3_0 2
+sum p6_0_1 P3_0 2
+sum p6_1_1 S3_1 1
+sum S3_1 S3_0 2
+f3 S3_0 1
+z3 S3_0 1
+t3 S3_0 -1
+sum S3_0 S3_1 2
+t3 S3_1 1
+sum S3_0 S3_1 2
+t3 S3_1 -1
+sum S3_0 S3_1 2
+f3 S3_0 -1
+sum p6_1_1 S3_1 2
+sum S3_1 S3_0 2
+sum p6_1_1 S3_0 2
+sum p6_2_1 p6_3_1 1
+sum p6_3_1 S3_1 2
+f3 S3_1 1
+z3 S3_1 1
+t3 S3_1 -1
+sum S3_1 p6_3_1 2
+t3 p6_3_1 1
+sum S3_1 p6_3_1 2
+t3 p6_3_1 -1
+sum S3_1 p6_3_1 2
+f3 S3_1 -1
+sum p6_2_1 p6_3_1 2
+sum p6_3_1 S3_1 2
+sum p6_2_1 S3_1 2
+sum p4_3_1 p5_3_1 1
+sum p5_3_1 P2_3 2
+f3 P2_3 1
+z3 P2_3 1
+t3 P2_3 -1
+sum P2_3 p5_3_1 2
+t3 p5_3_1 1
+sum P2_3 p5_3_1 2
+t3 p5_3_1 -1
+sum P2_3 p5_3_1 2
+f3 P2_3 -1
+sum p4_3_1 p5_3_1 2
+sum p5_3_1 P2_3 2
+sum p4_3_1 P2_3 2
+sum p4_2_1 p5_2_1 1
+sum p5_2_1 P2_2 2
+f3 P2_2 1
+z3 P2_2 1
+t3 P2_2 -1
+sum P2_2 p5_2_1 2
+t3 p5_2_1 1
+sum P2_2 p5_2_1 2
+t3 p5_2_1 -1
+sum P2_2 p5_2_1 2
+f3 P2_2 -1
+sum p4_2_1 p5_2_1 2
+sum p5_2_1 P2_2 2
+sum p4_2_1 P2_2 2
+sum p4_1_1 p5_1_1 1
+sum p5_1_1 P2_1 2
+f3 P2_1 1
+z3 P2_1 1
+t3 P2_1 -1
+sum P2_1 p5_1_1 2
+t3 p5_1_1 1
+sum P2_1 p5_1_1 2
+t3 p5_1_1 -1
+sum P2_1 p5_1_1 2
+f3 P2_1 -1
+sum p4_1_1 p5_1_1 2
+sum p5_1_1 P2_1 2
+sum p4_1_1 P2_1 2
+sum p4_0_1 p5_0_1 1
+sum p5_0_1 P2_0 2
+f3 P2_0 1
+z3 P2_0 1
+t3 P2_0 -1
+sum P2_0 p5_0_1 2
+t3 p5_0_1 1
+sum P2_0 p5_0_1 2
+t3 p5_0_1 -1
+sum P2_0 p5_0_1 2
+f3 P2_0 -1
+sum p4_0_1 p5_0_1 2
+sum p5_0_1 P2_0 2
+sum p4_0_1 P2_0 2
+sum p4_1_1 S2_1 1
+sum S2_1 S2_0 2
+f3 S2_0 1
+z3 S2_0 1
+t3 S2_0 -1
+sum S2_0 S2_1 2
+t3 S2_1 1
+sum S2_0 S2_1 2
+t3 S2_1 -1
+sum S2_0 S2_1 2
+f3 S2_0 -1
+sum p4_1_1 S2_1 2
+sum S2_1 S2_0 2
+sum p4_1_1 S2_0 2
+sum p4_2_1 p4_3_1 1
+sum p4_3_1 S2_1 2
+f3 S2_1 1
+z3 S2_1 1
+t3 S2_1 -1
+sum S2_1 p4_3_1 2
+t3 p4_3_1 1
+sum S2_1 p4_3_1 2
+t3 p4_3_1 -1
+sum S2_1 p4_3_1 2
+f3 S2_1 -1
+sum p4_2_1 p4_3_1 2
+sum p4_3_1 S2_1 2
+sum p4_2_1 S2_1 2
+sum p2_3_1 p3_3_1 1
+sum p3_3_1 P1_3 2
+f3 P1_3 1
+z3 P1_3 1
+t3 P1_3 -1
+sum P1_3 p3_3_1 2
+t3 p3_3_1 1
+sum P1_3 p3_3_1 2
+t3 p3_3_1 -1
+sum P1_3 p3_3_1 2
+f3 P1_3 -1
+sum p2_3_1 p3_3_1 2
+sum p3_3_1 P1_3 2
+sum p2_3_1 P1_3 2
+sum p2_2_1 p3_2_1 1
+sum p3_2_1 P1_2 2
+f3 P1_2 1
+z3 P1_2 1
+t3 P1_2 -1
+sum P1_2 p3_2_1 2
+t3 p3_2_1 1
+sum P1_2 p3_2_1 2
+t3 p3_2_1 -1
+sum P1_2 p3_2_1 2
+f3 P1_2 -1
+sum p2_2_1 p3_2_1 2
+sum p3_2_1 P1_2 2
+sum p2_2_1 P1_2 2
+sum p2_1_1 p3_1_1 1
+sum p3_1_1 P1_1 2
+f3 P1_1 1
+z3 P1_1 1
+t3 P1_1 -1
+sum P1_1 p3_1_1 2
+t3 p3_1_1 1
+sum P1_1 p3_1_1 2
+t3 p3_1_1 -1
+sum P1_1 p3_1_1 2
+f3 P1_1 -1
+sum p2_1_1 p3_1_1 2
+sum p3_1_1 P1_1 2
+sum p2_1_1 P1_1 2
+sum p2_0_1 p3_0_1 1
+sum p3_0_1 P1_0 2
+f3 P1_0 1
+z3 P1_0 1
+t3 P1_0 -1
+sum P1_0 p3_0_1 2
+t3 p3_0_1 1
+sum P1_0 p3_0_1 2
+t3 p3_0_1 -1
+sum P1_0 p3_0_1 2
+f3 P1_0 -1
+sum p2_0_1 p3_0_1 2
+sum p3_0_1 P1_0 2
+sum p2_0_1 P1_0 2
+sum p2_1_1 S1_1 1
+sum S1_1 S1_0 2
+f3 S1_0 1
+z3 S1_0 1
+t3 S1_0 -1
+sum S1_0 S1_1 2
+t3 S1_1 1
+sum S1_0 S1_1 2
+t3 S1_1 -1
+sum S1_0 S1_1 2
+f3 S1_0 -1
+sum p2_1_1 S1_1 2
+sum S1_1 S1_0 2
+sum p2_1_1 S1_0 2
+sum p2_2_1 p2_3_1 1
+sum p2_3_1 S1_1 2
+f3 S1_1 1
+z3 S1_1 1
+t3 S1_1 -1
+sum S1_1 p2_3_1 2
+t3 p2_3_1 1
+sum S1_1 p2_3_1 2
+t3 p2_3_1 -1
+sum S1_1 p2_3_1 2
+f3 S1_1 -1
+sum p2_2_1 p2_3_1 2
+sum p2_3_1 S1_1 2
+sum p2_2_1 S1_1 2
+sum p0_3_1 p1_3_1 1
+sum p1_3_1 P0_3 2
+f3 P0_3 1
+z3 P0_3 1
+t3 P0_3 -1
+sum P0_3 p1_3_1 2
+t3 p1_3_1 1
+sum P0_3 p1_3_1 2
+t3 p1_3_1 -1
+sum P0_3 p1_3_1 2
+f3 P0_3 -1
+sum p0_3_1 p1_3_1 2
+sum p1_3_1 P0_3 2
+sum p0_3_1 P0_3 2
+sum p0_2_1 p1_2_1 1
+sum p1_2_1 P0_2 2
+f3 P0_2 1
+z3 P0_2 1
+t3 P0_2 -1
+sum P0_2 p1_2_1 2
+t3 p1_2_1 1
+sum P0_2 p1_2_1 2
+t3 p1_2_1 -1
+sum P0_2 p1_2_1 2
+f3 P0_2 -1
+sum p0_2_1 p1_2_1 2
+sum p1_2_1 P0_2 2
+sum p0_2_1 P0_2 2
+sum p0_1_1 p1_1_1 1
+sum p1_1_1 P0_1 2
+f3 P0_1 1
+z3 P0_1 1
+t3 P0_1 -1
+sum P0_1 p1_1_1 2
+t3 p1_1_1 1
+sum P0_1 p1_1_1 2
+t3 p1_1_1 -1
+sum P0_1 p1_1_1 2
+f3 P0_1 -1
+sum p0_1_1 p1_1_1 2
+sum p1_1_1 P0_1 2
+sum p0_1_1 P0_1 2
+sum p0_0_1 p1_0_1 1
+sum p1_0_1 P0_0 2
+f3 P0_0 1
+z3 P0_0 1
+t3 P0_0 -1
+sum P0_0 p1_0_1 2
+t3 p1_0_1 1
+sum P0_0 p1_0_1 2
+t3 p1_0_1 -1
+sum P0_0 p1_0_1 2
+f3 P0_0 -1
+sum p0_0_1 p1_0_1 2
+sum p1_0_1 P0_0 2
+sum p0_0_1 P0_0 2
+sum p0_1_1 S0_1 1
+sum S0_1 S0_0 2
+f3 S0_0 1
+z3 S0_0 1
+t3 S0_0 -1
+sum S0_0 S0_1 2
+t3 S0_1 1
+sum S0_0 S0_1 2
+t3 S0_1 -1
+sum S0_0 S0_1 2
+f3 S0_0 -1
+sum p0_1_1 S0_1 2
+sum S0_1 S0_0 2
+sum p0_1_1 S0_0 2
+sum p0_2_1 p0_3_1 1
+sum p0_3_1 S0_1 2
+f3 S0_1 1
+z3 S0_1 1
+t3 S0_1 -1
+sum S0_1 p0_3_1 2
+t3 p0_3_1 1
+sum S0_1 p0_3_1 2
+t3 p0_3_1 -1
+sum S0_1 p0_3_1 2
+f3 S0_1 -1
+sum p0_2_1 p0_3_1 2
+sum p0_3_1 S0_1 2
+sum p0_2_1 S0_1 2
+sum p15_3_0 n15_3_2 1
+sum n15_3_2 p15_3_1 2
+f3 p15_3_1 1
+z3 p15_3_1 1
+t3 p15_3_1 -1
+sum p15_3_1 n15_3_2 2
+t3 n15_3_2 1
+sum p15_3_1 n15_3_2 2
+t3 n15_3_2 -1
+sum p15_3_1 n15_3_2 2
+f3 p15_3_1 -1
+sum p15_3_0 n15_3_2 2
+sum n15_3_2 p15_3_1 2
+sum p15_3_0 p15_3_1 2
+sum n15_3_0 n15_3_1 1
+sum n15_3_1 p15_3_0 2
+f3 p15_3_0 1
+z3 p15_3_0 1
+t3 p15_3_0 -1
+sum p15_3_0 n15_3_1 2
+t3 n15_3_1 1
+sum p15_3_0 n15_3_1 2
+t3 n15_3_1 -1
+sum p15_3_0 n15_3_1 2
+f3 p15_3_0 -1
+sum n15_3_0 n15_3_1 2
+sum n15_3_1 p15_3_0 2
+sum n15_3_0 p15_3_0 2
+sum p15_2_0 n15_2_2 1
+sum n15_2_2 p15_2_1 2
+f3 p15_2_1 1
+z3 p15_2_1 1
+t3 p15_2_1 -1
+sum p15_2_1 n15_2_2 2
+t3 n15_2_2 1
+sum p15_2_1 n15_2_2 2
+t3 n15_2_2 -1
+sum p15_2_1 n15_2_2 2
+f3 p15_2_1 -1
+sum p15_2_0 n15_2_2 2
+sum n15_2_2 p15_2_1 2
+sum p15_2_0 p15_2_1 2
+sum n15_2_0 n15_2_1 1
+sum n15_2_1 p15_2_0 2
+f3 p15_2_0 1
+z3 p15_2_0 1
+t3 p15_2_0 -1
+sum p15_2_0 n15_2_1 2
+t3 n15_2_1 1
+sum p15_2_0 n15_2_1 2
+t3 n15_2_1 -1
+sum p15_2_0 n15_2_1 2
+f3 p15_2_0 -1
+sum n15_2_0 n15_2_1 2
+sum n15_2_1 p15_2_0 2
+sum n15_2_0 p15_2_0 2
+sum p15_1_0 n15_1_2 1
+sum n15_1_2 p15_1_1 2
+f3 p15_1_1 1
+z3 p15_1_1 1
+t3 p15_1_1 -1
+sum p15_1_1 n15_1_2 2
+t3 n15_1_2 1
+sum p15_1_1 n15_1_2 2
+t3 n15_1_2 -1
+sum p15_1_1 n15_1_2 2
+f3 p15_1_1 -1
+sum p15_1_0 n15_1_2 2
+sum n15_1_2 p15_1_1 2
+sum p15_1_0 p15_1_1 2
+sum n15_1_0 n15_1_1 1
+sum n15_1_1 p15_1_0 2
+f3 p15_1_0 1
+z3 p15_1_0 1
+t3 p15_1_0 -1
+sum p15_1_0 n15_1_1 2
+t3 n15_1_1 1
+sum p15_1_0 n15_1_1 2
+t3 n15_1_1 -1
+sum p15_1_0 n15_1_1 2
+f3 p15_1_0 -1
+sum n15_1_0 n15_1_1 2
+sum n15_1_1 p15_1_0 2
+sum n15_1_0 p15_1_0 2
+sum p15_0_0 n15_0_2 1
+sum n15_0_2 p15_0_1 2
+f3 p15_0_1 1
+z3 p15_0_1 1
+t3 p15_0_1 -1
+sum p15_0_1 n15_0_2 2
+t3 n15_0_2 1
+sum p15_0_1 n15_0_2 2
+t3 n15_0_2 -1
+sum p15_0_1 n15_0_2 2
+f3 p15_0_1 -1
+sum p15_0_0 n15_0_2 2
+sum n15_0_2 p15_0_1 2
+sum p15_0_0 p15_0_1 2
+sum n15_0_0 n15_0_1 1
+sum n15_0_1 p15_0_0 2
+f3 p15_0_0 1
+z3 p15_0_0 1
+t3 p15_0_0 -1
+sum p15_0_0 n15_0_1 2
+t3 n15_0_1 1
+sum p15_0_0 n15_0_1 2
+t3 n15_0_1 -1
+sum p15_0_0 n15_0_1 2
+f3 p15_0_0 -1
+sum n15_0_0 n15_0_1 2
+sum n15_0_1 p15_0_0 2
+sum n15_0_0 p15_0_0 2
+sum p14_3_0 n14_3_2 1
+sum n14_3_2 p14_3_1 2
+f3 p14_3_1 1
+z3 p14_3_1 1
+t3 p14_3_1 -1
+sum p14_3_1 n14_3_2 2
+t3 n14_3_2 1
+sum p14_3_1 n14_3_2 2
+t3 n14_3_2 -1
+sum p14_3_1 n14_3_2 2
+f3 p14_3_1 -1
+sum p14_3_0 n14_3_2 2
+sum n14_3_2 p14_3_1 2
+sum p14_3_0 p14_3_1 2
+sum n14_3_0 n14_3_1 1
+sum n14_3_1 p14_3_0 2
+f3 p14_3_0 1
+z3 p14_3_0 1
+t3 p14_3_0 -1
+sum p14_3_0 n14_3_1 2
+t3 n14_3_1 1
+sum p14_3_0 n14_3_1 2
+t3 n14_3_1 -1
+sum p14_3_0 n14_3_1 2
+f3 p14_3_0 -1
+sum n14_3_0 n14_3_1 2
+sum n14_3_1 p14_3_0 2
+sum n14_3_0 p14_3_0 2
+sum p14_2_0 n14_2_2 1
+sum n14_2_2 p14_2_1 2
+f3 p14_2_1 1
+z3 p14_2_1 1
+t3 p14_2_1 -1
+sum p14_2_1 n14_2_2 2
+t3 n14_2_2 1
+sum p14_2_1 n14_2_2 2
+t3 n14_2_2 -1
+sum p14_2_1 n14_2_2 2
+f3 p14_2_1 -1
+sum p14_2_0 n14_2_2 2
+sum n14_2_2 p14_2_1 2
+sum p14_2_0 p14_2_1 2
+sum n14_2_0 n14_2_1 1
+sum n14_2_1 p14_2_0 2
+f3 p14_2_0 1
+z3 p14_2_0 1
+t3 p14_2_0 -1
+sum p14_2_0 n14_2_1 2
+t3 n14_2_1 1
+sum p14_2_0 n14_2_1 2
+t3 n14_2_1 -1
+sum p14_2_0 n14_2_1 2
+f3 p14_2_0 -1
+sum n14_2_0 n14_2_1 2
+sum n14_2_1 p14_2_0 2
+sum n14_2_0 p14_2_0 2
+sum p14_1_0 n14_1_2 1
+sum n14_1_2 p14_1_1 2
+f3 p14_1_1 1
+z3 p14_1_1 1
+t3 p14_1_1 -1
+sum p14_1_1 n14_1_2 2
+t3 n14_1_2 1
+sum p14_1_1 n14_1_2 2
+t3 n14_1_2 -1
+sum p14_1_1 n14_1_2 2
+f3 p14_1_1 -1
+sum p14_1_0 n14_1_2 2
+sum n14_1_2 p14_1_1 2
+sum p14_1_0 p14_1_1 2
+sum n14_1_0 n14_1_1 1
+sum n14_1_1 p14_1_0 2
+f3 p14_1_0 1
+z3 p14_1_0 1
+t3 p14_1_0 -1
+sum p14_1_0 n14_1_1 2
+t3 n14_1_1 1
+sum p14_1_0 n14_1_1 2
+t3 n14_1_1 -1
+sum p14_1_0 n14_1_1 2
+f3 p14_1_0 -1
+sum n14_1_0 n14_1_1 2
+sum n14_1_1 p14_1_0 2
+sum n14_1_0 p14_1_0 2
+sum p14_0_0 n14_0_2 1
+sum n14_0_2 p14_0_1 2
+f3 p14_0_1 1
+z3 p14_0_1 1
+t3 p14_0_1 -1
+sum p14_0_1 n14_0_2 2
+t3 n14_0_2 1
+sum p14_0_1 n14_0_2 2
+t3 n14_0_2 -1
+sum p14_0_1 n14_0_2 2
+f3 p14_0_1 -1
+sum p14_0_0 n14_0_2 2
+sum n14_0_2 p14_0_1 2
+sum p14_0_0 p14_0_1 2
+sum n14_0_0 n14_0_1 1
+sum n14_0_1 p14_0_0 2
+f3 p14_0_0 1
+z3 p14_0_0 1
+t3 p14_0_0 -1
+sum p14_0_0 n14_0_1 2
+t3 n14_0_1 1
+sum p14_0_0 n14_0_1 2
+t3 n14_0_1 -1
+sum p14_0_0 n14_0_1 2
+f3 p14_0_0 -1
+sum n14_0_0 n14_0_1 2
+sum n14_0_1 p14_0_0 2
+sum n14_0_0 p14_0_0 2
+sum p13_3_0 n13_3_2 1
+sum n13_3_2 p13_3_1 2
+f3 p13_3_1 1
+z3 p13_3_1 1
+t3 p13_3_1 -1
+sum p13_3_1 n13_3_2 2
+t3 n13_3_2 1
+sum p13_3_1 n13_3_2 2
+t3 n13_3_2 -1
+sum p13_3_1 n13_3_2 2
+f3 p13_3_1 -1
+sum p13_3_0 n13_3_2 2
+sum n13_3_2 p13_3_1 2
+sum p13_3_0 p13_3_1 2
+sum n13_3_0 n13_3_1 1
+sum n13_3_1 p13_3_0 2
+f3 p13_3_0 1
+z3 p13_3_0 1
+t3 p13_3_0 -1
+sum p13_3_0 n13_3_1 2
+t3 n13_3_1 1
+sum p13_3_0 n13_3_1 2
+t3 n13_3_1 -1
+sum p13_3_0 n13_3_1 2
+f3 p13_3_0 -1
+sum n13_3_0 n13_3_1 2
+sum n13_3_1 p13_3_0 2
+sum n13_3_0 p13_3_0 2
+sum p13_2_0 n13_2_2 1
+sum n13_2_2 p13_2_1 2
+f3 p13_2_1 1
+z3 p13_2_1 1
+t3 p13_2_1 -1
+sum p13_2_1 n13_2_2 2
+t3 n13_2_2 1
+sum p13_2_1 n13_2_2 2
+t3 n13_2_2 -1
+sum p13_2_1 n13_2_2 2
+f3 p13_2_1 -1
+sum p13_2_0 n13_2_2 2
+sum n13_2_2 p13_2_1 2
+sum p13_2_0 p13_2_1 2
+sum n13_2_0 n13_2_1 1
+sum n13_2_1 p13_2_0 2
+f3 p13_2_0 1
+z3 p13_2_0 1
+t3 p13_2_0 -1
+sum p13_2_0 n13_2_1 2
+t3 n13_2_1 1
+sum p13_2_0 n13_2_1 2
+t3 n13_2_1 -1
+sum p13_2_0 n13_2_1 2
+f3 p13_2_0 -1
+sum n13_2_0 n13_2_1 2
+sum n13_2_1 p13_2_0 2
+sum n13_2_0 p13_2_0 2
+sum p13_1_0 n13_1_2 1
+sum n13_1_2 p13_1_1 2
+f3 p13_1_1 1
+z3 p13_1_1 1
+t3 p13_1_1 -1
+sum p13_1_1 n13_1_2 2
+t3 n13_1_2 1
+sum p13_1_1 n13_1_2 2
+t3 n13_1_2 -1
+sum p13_1_1 n13_1_2 2
+f3 p13_1_1 -1
+sum p13_1_0 n13_1_2 2
+sum n13_1_2 p13_1_1 2
+sum p13_1_0 p13_1_1 2
+sum n13_1_0 n13_1_1 1
+sum n13_1_1 p13_1_0 2
+f3 p13_1_0 1
+z3 p13_1_0 1
+t3 p13_1_0 -1
+sum p13_1_0 n13_1_1 2
+t3 n13_1_1 1
+sum p13_1_0 n13_1_1 2
+t3 n13_1_1 -1
+sum p13_1_0 n13_1_1 2
+f3 p13_1_0 -1
+sum n13_1_0 n13_1_1 2
+sum n13_1_1 p13_1_0 2
+sum n13_1_0 p13_1_0 2
+sum p13_0_0 n13_0_2 1
+sum n13_0_2 p13_0_1 2
+f3 p13_0_1 1
+z3 p13_0_1 1
+t3 p13_0_1 -1
+sum p13_0_1 n13_0_2 2
+t3 n13_0_2 1
+sum p13_0_1 n13_0_2 2
+t3 n13_0_2 -1
+sum p13_0_1 n13_0_2 2
+f3 p13_0_1 -1
+sum p13_0_0 n13_0_2 2
+sum n13_0_2 p13_0_1 2
+sum p13_0_0 p13_0_1 2
+sum n13_0_0 n13_0_1 1
+sum n13_0_1 p13_0_0 2
+f3 p13_0_0 1
+z3 p13_0_0 1
+t3 p13_0_0 -1
+sum p13_0_0 n13_0_1 2
+t3 n13_0_1 1
+sum p13_0_0 n13_0_1 2
+t3 n13_0_1 -1
+sum p13_0_0 n13_0_1 2
+f3 p13_0_0 -1
+sum n13_0_0 n13_0_1 2
+sum n13_0_1 p13_0_0 2
+sum n13_0_0 p13_0_0 2
+sum p12_3_0 n12_3_2 1
+sum n12_3_2 p12_3_1 2
+f3 p12_3_1 1
+z3 p12_3_1 1
+t3 p12_3_1 -1
+sum p12_3_1 n12_3_2 2
+t3 n12_3_2 1
+sum p12_3_1 n12_3_2 2
+t3 n12_3_2 -1
+sum p12_3_1 n12_3_2 2
+f3 p12_3_1 -1
+sum p12_3_0 n12_3_2 2
+sum n12_3_2 p12_3_1 2
+sum p12_3_0 p12_3_1 2
+sum n12_3_0 n12_3_1 1
+sum n12_3_1 p12_3_0 2
+f3 p12_3_0 1
+z3 p12_3_0 1
+t3 p12_3_0 -1
+sum p12_3_0 n12_3_1 2
+t3 n12_3_1 1
+sum p12_3_0 n12_3_1 2
+t3 n12_3_1 -1
+sum p12_3_0 n12_3_1 2
+f3 p12_3_0 -1
+sum n12_3_0 n12_3_1 2
+sum n12_3_1 p12_3_0 2
+sum n12_3_0 p12_3_0 2
+sum p12_2_0 n12_2_2 1
+sum n12_2_2 p12_2_1 2
+f3 p12_2_1 1
+z3 p12_2_1 1
+t3 p12_2_1 -1
+sum p12_2_1 n12_2_2 2
+t3 n12_2_2 1
+sum p12_2_1 n12_2_2 2
+t3 n12_2_2 -1
+sum p12_2_1 n12_2_2 2
+f3 p12_2_1 -1
+sum p12_2_0 n12_2_2 2
+sum n12_2_2 p12_2_1 2
+sum p12_2_0 p12_2_1 2
+sum n12_2_0 n12_2_1 1
+sum n12_2_1 p12_2_0 2
+f3 p12_2_0 1
+z3 p12_2_0 1
+t3 p12_2_0 -1
+sum p12_2_0 n12_2_1 2
+t3 n12_2_1 1
+sum p12_2_0 n12_2_1 2
+t3 n12_2_1 -1
+sum p12_2_0 n12_2_1 2
+f3 p12_2_0 -1
+sum n12_2_0 n12_2_1 2
+sum n12_2_1 p12_2_0 2
+sum n12_2_0 p12_2_0 2
+sum p12_1_0 n12_1_2 1
+sum n12_1_2 p12_1_1 2
+f3 p12_1_1 1
+z3 p12_1_1 1
+t3 p12_1_1 -1
+sum p12_1_1 n12_1_2 2
+t3 n12_1_2 1
+sum p12_1_1 n12_1_2 2
+t3 n12_1_2 -1
+sum p12_1_1 n12_1_2 2
+f3 p12_1_1 -1
+sum p12_1_0 n12_1_2 2
+sum n12_1_2 p12_1_1 2
+sum p12_1_0 p12_1_1 2
+sum n12_1_0 n12_1_1 1
+sum n12_1_1 p12_1_0 2
+f3 p12_1_0 1
+z3 p12_1_0 1
+t3 p12_1_0 -1
+sum p12_1_0 n12_1_1 2
+t3 n12_1_1 1
+sum p12_1_0 n12_1_1 2
+t3 n12_1_1 -1
+sum p12_1_0 n12_1_1 2
+f3 p12_1_0 -1
+sum n12_1_0 n12_1_1 2
+sum n12_1_1 p12_1_0 2
+sum n12_1_0 p12_1_0 2
+sum p12_0_0 n12_0_2 1
+sum n12_0_2 p12_0_1 2
+f3 p12_0_1 1
+z3 p12_0_1 1
+t3 p12_0_1 -1
+sum p12_0_1 n12_0_2 2
+t3 n12_0_2 1
+sum p12_0_1 n12_0_2 2
+t3 n12_0_2 -1
+sum p12_0_1 n12_0_2 2
+f3 p12_0_1 -1
+sum p12_0_0 n12_0_2 2
+sum n12_0_2 p12_0_1 2
+sum p12_0_0 p12_0_1 2
+sum n12_0_0 n12_0_1 1
+sum n12_0_1 p12_0_0 2
+f3 p12_0_0 1
+z3 p12_0_0 1
+t3 p12_0_0 -1
+sum p12_0_0 n12_0_1 2
+t3 n12_0_1 1
+sum p12_0_0 n12_0_1 2
+t3 n12_0_1 -1
+sum p12_0_0 n12_0_1 2
+f3 p12_0_0 -1
+sum n12_0_0 n12_0_1 2
+sum n12_0_1 p12_0_0 2
+sum n12_0_0 p12_0_0 2
+sum p11_3_0 n11_3_2 1
+sum n11_3_2 p11_3_1 2
+f3 p11_3_1 1
+z3 p11_3_1 1
+t3 p11_3_1 -1
+sum p11_3_1 n11_3_2 2
+t3 n11_3_2 1
+sum p11_3_1 n11_3_2 2
+t3 n11_3_2 -1
+sum p11_3_1 n11_3_2 2
+f3 p11_3_1 -1
+sum p11_3_0 n11_3_2 2
+sum n11_3_2 p11_3_1 2
+sum p11_3_0 p11_3_1 2
+sum n11_3_0 n11_3_1 1
+sum n11_3_1 p11_3_0 2
+f3 p11_3_0 1
+z3 p11_3_0 1
+t3 p11_3_0 -1
+sum p11_3_0 n11_3_1 2
+t3 n11_3_1 1
+sum p11_3_0 n11_3_1 2
+t3 n11_3_1 -1
+sum p11_3_0 n11_3_1 2
+f3 p11_3_0 -1
+sum n11_3_0 n11_3_1 2
+sum n11_3_1 p11_3_0 2
+sum n11_3_0 p11_3_0 2
+sum p11_2_0 n11_2_2 1
+sum n11_2_2 p11_2_1 2
+f3 p11_2_1 1
+z3 p11_2_1 1
+t3 p11_2_1 -1
+sum p11_2_1 n11_2_2 2
+t3 n11_2_2 1
+sum p11_2_1 n11_2_2 2
+t3 n11_2_2 -1
+sum p11_2_1 n11_2_2 2
+f3 p11_2_1 -1
+sum p11_2_0 n11_2_2 2
+sum n11_2_2 p11_2_1 2
+sum p11_2_0 p11_2_1 2
+sum n11_2_0 n11_2_1 1
+sum n11_2_1 p11_2_0 2
+f3 p11_2_0 1
+z3 p11_2_0 1
+t3 p11_2_0 -1
+sum p11_2_0 n11_2_1 2
+t3 n11_2_1 1
+sum p11_2_0 n11_2_1 2
+t3 n11_2_1 -1
+sum p11_2_0 n11_2_1 2
+f3 p11_2_0 -1
+sum n11_2_0 n11_2_1 2
+sum n11_2_1 p11_2_0 2
+sum n11_2_0 p11_2_0 2
+sum p11_1_0 n11_1_2 1
+sum n11_1_2 p11_1_1 2
+f3 p11_1_1 1
+z3 p11_1_1 1
+t3 p11_1_1 -1
+sum p11_1_1 n11_1_2 2
+t3 n11_1_2 1
+sum p11_1_1 n11_1_2 2
+t3 n11_1_2 -1
+sum p11_1_1 n11_1_2 2
+f3 p11_1_1 -1
+sum p11_1_0 n11_1_2 2
+sum n11_1_2 p11_1_1 2
+sum p11_1_0 p11_1_1 2
+sum n11_1_0 n11_1_1 1
+sum n11_1_1 p11_1_0 2
+f3 p11_1_0 1
+z3 p11_1_0 1
+t3 p11_1_0 -1
+sum p11_1_0 n11_1_1 2
+t3 n11_1_1 1
+sum p11_1_0 n11_1_1 2
+t3 n11_1_1 -1
+sum p11_1_0 n11_1_1 2
+f3 p11_1_0 -1
+sum n11_1_0 n11_1_1 2
+sum n11_1_1 p11_1_0 2
+sum n11_1_0 p11_1_0 2
+sum p11_0_0 n11_0_2 1
+sum n11_0_2 p11_0_1 2
+f3 p11_0_1 1
+z3 p11_0_1 1
+t3 p11_0_1 -1
+sum p11_0_1 n11_0_2 2
+t3 n11_0_2 1
+sum p11_0_1 n11_0_2 2
+t3 n11_0_2 -1
+sum p11_0_1 n11_0_2 2
+f3 p11_0_1 -1
+sum p11_0_0 n11_0_2 2
+sum n11_0_2 p11_0_1 2
+sum p11_0_0 p11_0_1 2
+sum n11_0_0 n11_0_1 1
+sum n11_0_1 p11_0_0 2
+f3 p11_0_0 1
+z3 p11_0_0 1
+t3 p11_0_0 -1
+sum p11_0_0 n11_0_1 2
+t3 n11_0_1 1
+sum p11_0_0 n11_0_1 2
+t3 n11_0_1 -1
+sum p11_0_0 n11_0_1 2
+f3 p11_0_0 -1
+sum n11_0_0 n11_0_1 2
+sum n11_0_1 p11_0_0 2
+sum n11_0_0 p11_0_0 2
+sum p10_3_0 n10_3_2 1
+sum n10_3_2 p10_3_1 2
+f3 p10_3_1 1
+z3 p10_3_1 1
+t3 p10_3_1 -1
+sum p10_3_1 n10_3_2 2
+t3 n10_3_2 1
+sum p10_3_1 n10_3_2 2
+t3 n10_3_2 -1
+sum p10_3_1 n10_3_2 2
+f3 p10_3_1 -1
+sum p10_3_0 n10_3_2 2
+sum n10_3_2 p10_3_1 2
+sum p10_3_0 p10_3_1 2
+sum n10_3_0 n10_3_1 1
+sum n10_3_1 p10_3_0 2
+f3 p10_3_0 1
+z3 p10_3_0 1
+t3 p10_3_0 -1
+sum p10_3_0 n10_3_1 2
+t3 n10_3_1 1
+sum p10_3_0 n10_3_1 2
+t3 n10_3_1 -1
+sum p10_3_0 n10_3_1 2
+f3 p10_3_0 -1
+sum n10_3_0 n10_3_1 2
+sum n10_3_1 p10_3_0 2
+sum n10_3_0 p10_3_0 2
+sum p10_2_0 n10_2_2 1
+sum n10_2_2 p10_2_1 2
+f3 p10_2_1 1
+z3 p10_2_1 1
+t3 p10_2_1 -1
+sum p10_2_1 n10_2_2 2
+t3 n10_2_2 1
+sum p10_2_1 n10_2_2 2
+t3 n10_2_2 -1
+sum p10_2_1 n10_2_2 2
+f3 p10_2_1 -1
+sum p10_2_0 n10_2_2 2
+sum n10_2_2 p10_2_1 2
+sum p10_2_0 p10_2_1 2
+sum n10_2_0 n10_2_1 1
+sum n10_2_1 p10_2_0 2
+f3 p10_2_0 1
+z3 p10_2_0 1
+t3 p10_2_0 -1
+sum p10_2_0 n10_2_1 2
+t3 n10_2_1 1
+sum p10_2_0 n10_2_1 2
+t3 n10_2_1 -1
+sum p10_2_0 n10_2_1 2
+f3 p10_2_0 -1
+sum n10_2_0 n10_2_1 2
+sum n10_2_1 p10_2_0 2
+sum n10_2_0 p10_2_0 2
+sum p10_1_0 n10_1_2 1
+sum n10_1_2 p10_1_1 2
+f3 p10_1_1 1
+z3 p10_1_1 1
+t3 p10_1_1 -1
+sum p10_1_1 n10_1_2 2
+t3 n10_1_2 1
+sum p10_1_1 n10_1_2 2
+t3 n10_1_2 -1
+sum p10_1_1 n10_1_2 2
+f3 p10_1_1 -1
+sum p10_1_0 n10_1_2 2
+sum n10_1_2 p10_1_1 2
+sum p10_1_0 p10_1_1 2
+sum n10_1_0 n10_1_1 1
+sum n10_1_1 p10_1_0 2
+f3 p10_1_0 1
+z3 p10_1_0 1
+t3 p10_1_0 -1
+sum p10_1_0 n10_1_1 2
+t3 n10_1_1 1
+sum p10_1_0 n10_1_1 2
+t3 n10_1_1 -1
+sum p10_1_0 n10_1_1 2
+f3 p10_1_0 -1
+sum n10_1_0 n10_1_1 2
+sum n10_1_1 p10_1_0 2
+sum n10_1_0 p10_1_0 2
+sum p10_0_0 n10_0_2 1
+sum n10_0_2 p10_0_1 2
+f3 p10_0_1 1
+z3 p10_0_1 1
+t3 p10_0_1 -1
+sum p10_0_1 n10_0_2 2
+t3 n10_0_2 1
+sum p10_0_1 n10_0_2 2
+t3 n10_0_2 -1
+sum p10_0_1 n10_0_2 2
+f3 p10_0_1 -1
+sum p10_0_0 n10_0_2 2
+sum n10_0_2 p10_0_1 2
+sum p10_0_0 p10_0_1 2
+sum n10_0_0 n10_0_1 1
+sum n10_0_1 p10_0_0 2
+f3 p10_0_0 1
+z3 p10_0_0 1
+t3 p10_0_0 -1
+sum p10_0_0 n10_0_1 2
+t3 n10_0_1 1
+sum p10_0_0 n10_0_1 2
+t3 n10_0_1 -1
+sum p10_0_0 n10_0_1 2
+f3 p10_0_0 -1
+sum n10_0_0 n10_0_1 2
+sum n10_0_1 p10_0_0 2
+sum n10_0_0 p10_0_0 2
+sum p9_3_0 n9_3_2 1
+sum n9_3_2 p9_3_1 2
+f3 p9_3_1 1
+z3 p9_3_1 1
+t3 p9_3_1 -1
+sum p9_3_1 n9_3_2 2
+t3 n9_3_2 1
+sum p9_3_1 n9_3_2 2
+t3 n9_3_2 -1
+sum p9_3_1 n9_3_2 2
+f3 p9_3_1 -1
+sum p9_3_0 n9_3_2 2
+sum n9_3_2 p9_3_1 2
+sum p9_3_0 p9_3_1 2
+sum n9_3_0 n9_3_1 1
+sum n9_3_1 p9_3_0 2
+f3 p9_3_0 1
+z3 p9_3_0 1
+t3 p9_3_0 -1
+sum p9_3_0 n9_3_1 2
+t3 n9_3_1 1
+sum p9_3_0 n9_3_1 2
+t3 n9_3_1 -1
+sum p9_3_0 n9_3_1 2
+f3 p9_3_0 -1
+sum n9_3_0 n9_3_1 2
+sum n9_3_1 p9_3_0 2
+sum n9_3_0 p9_3_0 2
+sum p9_2_0 n9_2_2 1
+sum n9_2_2 p9_2_1 2
+f3 p9_2_1 1
+z3 p9_2_1 1
+t3 p9_2_1 -1
+sum p9_2_1 n9_2_2 2
+t3 n9_2_2 1
+sum p9_2_1 n9_2_2 2
+t3 n9_2_2 -1
+sum p9_2_1 n9_2_2 2
+f3 p9_2_1 -1
+sum p9_2_0 n9_2_2 2
+sum n9_2_2 p9_2_1 2
+sum p9_2_0 p9_2_1 2
+sum n9_2_0 n9_2_1 1
+sum n9_2_1 p9_2_0 2
+f3 p9_2_0 1
+z3 p9_2_0 1
+t3 p9_2_0 -1
+sum p9_2_0 n9_2_1 2
+t3 n9_2_1 1
+sum p9_2_0 n9_2_1 2
+t3 n9_2_1 -1
+sum p9_2_0 n9_2_1 2
+f3 p9_2_0 -1
+sum n9_2_0 n9_2_1 2
+sum n9_2_1 p9_2_0 2
+sum n9_2_0 p9_2_0 2
+sum p9_1_0 n9_1_2 1
+sum n9_1_2 p9_1_1 2
+f3 p9_1_1 1
+z3 p9_1_1 1
+t3 p9_1_1 -1
+sum p9_1_1 n9_1_2 2
+t3 n9_1_2 1
+sum p9_1_1 n9_1_2 2
+t3 n9_1_2 -1
+sum p9_1_1 n9_1_2 2
+f3 p9_1_1 -1
+sum p9_1_0 n9_1_2 2
+sum n9_1_2 p9_1_1 2
+sum p9_1_0 p9_1_1 2
+sum n9_1_0 n9_1_1 1
+sum n9_1_1 p9_1_0 2
+f3 p9_1_0 1
+z3 p9_1_0 1
+t3 p9_1_0 -1
+sum p9_1_0 n9_1_1 2
+t3 n9_1_1 1
+sum p9_1_0 n9_1_1 2
+t3 n9_1_1 -1
+sum p9_1_0 n9_1_1 2
+f3 p9_1_0 -1
+sum n9_1_0 n9_1_1 2
+sum n9_1_1 p9_1_0 2
+sum n9_1_0 p9_1_0 2
+sum p9_0_0 n9_0_2 1
+sum n9_0_2 p9_0_1 2
+f3 p9_0_1 1
+z3 p9_0_1 1
+t3 p9_0_1 -1
+sum p9_0_1 n9_0_2 2
+t3 n9_0_2 1
+sum p9_0_1 n9_0_2 2
+t3 n9_0_2 -1
+sum p9_0_1 n9_0_2 2
+f3 p9_0_1 -1
+sum p9_0_0 n9_0_2 2
+sum n9_0_2 p9_0_1 2
+sum p9_0_0 p9_0_1 2
+sum n9_0_0 n9_0_1 1
+sum n9_0_1 p9_0_0 2
+f3 p9_0_0 1
+z3 p9_0_0 1
+t3 p9_0_0 -1
+sum p9_0_0 n9_0_1 2
+t3 n9_0_1 1
+sum p9_0_0 n9_0_1 2
+t3 n9_0_1 -1
+sum p9_0_0 n9_0_1 2
+f3 p9_0_0 -1
+sum n9_0_0 n9_0_1 2
+sum n9_0_1 p9_0_0 2
+sum n9_0_0 p9_0_0 2
+sum p8_3_0 n8_3_2 1
+sum n8_3_2 p8_3_1 2
+f3 p8_3_1 1
+z3 p8_3_1 1
+t3 p8_3_1 -1
+sum p8_3_1 n8_3_2 2
+t3 n8_3_2 1
+sum p8_3_1 n8_3_2 2
+t3 n8_3_2 -1
+sum p8_3_1 n8_3_2 2
+f3 p8_3_1 -1
+sum p8_3_0 n8_3_2 2
+sum n8_3_2 p8_3_1 2
+sum p8_3_0 p8_3_1 2
+sum n8_3_0 n8_3_1 1
+sum n8_3_1 p8_3_0 2
+f3 p8_3_0 1
+z3 p8_3_0 1
+t3 p8_3_0 -1
+sum p8_3_0 n8_3_1 2
+t3 n8_3_1 1
+sum p8_3_0 n8_3_1 2
+t3 n8_3_1 -1
+sum p8_3_0 n8_3_1 2
+f3 p8_3_0 -1
+sum n8_3_0 n8_3_1 2
+sum n8_3_1 p8_3_0 2
+sum n8_3_0 p8_3_0 2
+sum p8_2_0 n8_2_2 1
+sum n8_2_2 p8_2_1 2
+f3 p8_2_1 1
+z3 p8_2_1 1
+t3 p8_2_1 -1
+sum p8_2_1 n8_2_2 2
+t3 n8_2_2 1
+sum p8_2_1 n8_2_2 2
+t3 n8_2_2 -1
+sum p8_2_1 n8_2_2 2
+f3 p8_2_1 -1
+sum p8_2_0 n8_2_2 2
+sum n8_2_2 p8_2_1 2
+sum p8_2_0 p8_2_1 2
+sum n8_2_0 n8_2_1 1
+sum n8_2_1 p8_2_0 2
+f3 p8_2_0 1
+z3 p8_2_0 1
+t3 p8_2_0 -1
+sum p8_2_0 n8_2_1 2
+t3 n8_2_1 1
+sum p8_2_0 n8_2_1 2
+t3 n8_2_1 -1
+sum p8_2_0 n8_2_1 2
+f3 p8_2_0 -1
+sum n8_2_0 n8_2_1 2
+sum n8_2_1 p8_2_0 2
+sum n8_2_0 p8_2_0 2
+sum p8_1_0 n8_1_2 1
+sum n8_1_2 p8_1_1 2
+f3 p8_1_1 1
+z3 p8_1_1 1
+t3 p8_1_1 -1
+sum p8_1_1 n8_1_2 2
+t3 n8_1_2 1
+sum p8_1_1 n8_1_2 2
+t3 n8_1_2 -1
+sum p8_1_1 n8_1_2 2
+f3 p8_1_1 -1
+sum p8_1_0 n8_1_2 2
+sum n8_1_2 p8_1_1 2
+sum p8_1_0 p8_1_1 2
+sum n8_1_0 n8_1_1 1
+sum n8_1_1 p8_1_0 2
+f3 p8_1_0 1
+z3 p8_1_0 1
+t3 p8_1_0 -1
+sum p8_1_0 n8_1_1 2
+t3 n8_1_1 1
+sum p8_1_0 n8_1_1 2
+t3 n8_1_1 -1
+sum p8_1_0 n8_1_1 2
+f3 p8_1_0 -1
+sum n8_1_0 n8_1_1 2
+sum n8_1_1 p8_1_0 2
+sum n8_1_0 p8_1_0 2
+sum p8_0_0 n8_0_2 1
+sum n8_0_2 p8_0_1 2
+f3 p8_0_1 1
+z3 p8_0_1 1
+t3 p8_0_1 -1
+sum p8_0_1 n8_0_2 2
+t3 n8_0_2 1
+sum p8_0_1 n8_0_2 2
+t3 n8_0_2 -1
+sum p8_0_1 n8_0_2 2
+f3 p8_0_1 -1
+sum p8_0_0 n8_0_2 2
+sum n8_0_2 p8_0_1 2
+sum p8_0_0 p8_0_1 2
+sum n8_0_0 n8_0_1 1
+sum n8_0_1 p8_0_0 2
+f3 p8_0_0 1
+z3 p8_0_0 1
+t3 p8_0_0 -1
+sum p8_0_0 n8_0_1 2
+t3 n8_0_1 1
+sum p8_0_0 n8_0_1 2
+t3 n8_0_1 -1
+sum p8_0_0 n8_0_1 2
+f3 p8_0_0 -1
+sum n8_0_0 n8_0_1 2
+sum n8_0_1 p8_0_0 2
+sum n8_0_0 p8_0_0 2
+sum p7_3_0 n7_3_2 1
+sum n7_3_2 p7_3_1 2
+f3 p7_3_1 1
+z3 p7_3_1 1
+t3 p7_3_1 -1
+sum p7_3_1 n7_3_2 2
+t3 n7_3_2 1
+sum p7_3_1 n7_3_2 2
+t3 n7_3_2 -1
+sum p7_3_1 n7_3_2 2
+f3 p7_3_1 -1
+sum p7_3_0 n7_3_2 2
+sum n7_3_2 p7_3_1 2
+sum p7_3_0 p7_3_1 2
+sum n7_3_0 n7_3_1 1
+sum n7_3_1 p7_3_0 2
+f3 p7_3_0 1
+z3 p7_3_0 1
+t3 p7_3_0 -1
+sum p7_3_0 n7_3_1 2
+t3 n7_3_1 1
+sum p7_3_0 n7_3_1 2
+t3 n7_3_1 -1
+sum p7_3_0 n7_3_1 2
+f3 p7_3_0 -1
+sum n7_3_0 n7_3_1 2
+sum n7_3_1 p7_3_0 2
+sum n7_3_0 p7_3_0 2
+sum p7_2_0 n7_2_2 1
+sum n7_2_2 p7_2_1 2
+f3 p7_2_1 1
+z3 p7_2_1 1
+t3 p7_2_1 -1
+sum p7_2_1 n7_2_2 2
+t3 n7_2_2 1
+sum p7_2_1 n7_2_2 2
+t3 n7_2_2 -1
+sum p7_2_1 n7_2_2 2
+f3 p7_2_1 -1
+sum p7_2_0 n7_2_2 2
+sum n7_2_2 p7_2_1 2
+sum p7_2_0 p7_2_1 2
+sum n7_2_0 n7_2_1 1
+sum n7_2_1 p7_2_0 2
+f3 p7_2_0 1
+z3 p7_2_0 1
+t3 p7_2_0 -1
+sum p7_2_0 n7_2_1 2
+t3 n7_2_1 1
+sum p7_2_0 n7_2_1 2
+t3 n7_2_1 -1
+sum p7_2_0 n7_2_1 2
+f3 p7_2_0 -1
+sum n7_2_0 n7_2_1 2
+sum n7_2_1 p7_2_0 2
+sum n7_2_0 p7_2_0 2
+sum p7_1_0 n7_1_2 1
+sum n7_1_2 p7_1_1 2
+f3 p7_1_1 1
+z3 p7_1_1 1
+t3 p7_1_1 -1
+sum p7_1_1 n7_1_2 2
+t3 n7_1_2 1
+sum p7_1_1 n7_1_2 2
+t3 n7_1_2 -1
+sum p7_1_1 n7_1_2 2
+f3 p7_1_1 -1
+sum p7_1_0 n7_1_2 2
+sum n7_1_2 p7_1_1 2
+sum p7_1_0 p7_1_1 2
+sum n7_1_0 n7_1_1 1
+sum n7_1_1 p7_1_0 2
+f3 p7_1_0 1
+z3 p7_1_0 1
+t3 p7_1_0 -1
+sum p7_1_0 n7_1_1 2
+t3 n7_1_1 1
+sum p7_1_0 n7_1_1 2
+t3 n7_1_1 -1
+sum p7_1_0 n7_1_1 2
+f3 p7_1_0 -1
+sum n7_1_0 n7_1_1 2
+sum n7_1_1 p7_1_0 2
+sum n7_1_0 p7_1_0 2
+sum p7_0_0 n7_0_2 1
+sum n7_0_2 p7_0_1 2
+f3 p7_0_1 1
+z3 p7_0_1 1
+t3 p7_0_1 -1
+sum p7_0_1 n7_0_2 2
+t3 n7_0_2 1
+sum p7_0_1 n7_0_2 2
+t3 n7_0_2 -1
+sum p7_0_1 n7_0_2 2
+f3 p7_0_1 -1
+sum p7_0_0 n7_0_2 2
+sum n7_0_2 p7_0_1 2
+sum p7_0_0 p7_0_1 2
+sum n7_0_0 n7_0_1 1
+sum n7_0_1 p7_0_0 2
+f3 p7_0_0 1
+z3 p7_0_0 1
+t3 p7_0_0 -1
+sum p7_0_0 n7_0_1 2
+t3 n7_0_1 1
+sum p7_0_0 n7_0_1 2
+t3 n7_0_1 -1
+sum p7_0_0 n7_0_1 2
+f3 p7_0_0 -1
+sum n7_0_0 n7_0_1 2
+sum n7_0_1 p7_0_0 2
+sum n7_0_0 p7_0_0 2
+sum p6_3_0 n6_3_2 1
+sum n6_3_2 p6_3_1 2
+f3 p6_3_1 1
+z3 p6_3_1 1
+t3 p6_3_1 -1
+sum p6_3_1 n6_3_2 2
+t3 n6_3_2 1
+sum p6_3_1 n6_3_2 2
+t3 n6_3_2 -1
+sum p6_3_1 n6_3_2 2
+f3 p6_3_1 -1
+sum p6_3_0 n6_3_2 2
+sum n6_3_2 p6_3_1 2
+sum p6_3_0 p6_3_1 2
+sum n6_3_0 n6_3_1 1
+sum n6_3_1 p6_3_0 2
+f3 p6_3_0 1
+z3 p6_3_0 1
+t3 p6_3_0 -1
+sum p6_3_0 n6_3_1 2
+t3 n6_3_1 1
+sum p6_3_0 n6_3_1 2
+t3 n6_3_1 -1
+sum p6_3_0 n6_3_1 2
+f3 p6_3_0 -1
+sum n6_3_0 n6_3_1 2
+sum n6_3_1 p6_3_0 2
+sum n6_3_0 p6_3_0 2
+sum p6_2_0 n6_2_2 1
+sum n6_2_2 p6_2_1 2
+f3 p6_2_1 1
+z3 p6_2_1 1
+t3 p6_2_1 -1
+sum p6_2_1 n6_2_2 2
+t3 n6_2_2 1
+sum p6_2_1 n6_2_2 2
+t3 n6_2_2 -1
+sum p6_2_1 n6_2_2 2
+f3 p6_2_1 -1
+sum p6_2_0 n6_2_2 2
+sum n6_2_2 p6_2_1 2
+sum p6_2_0 p6_2_1 2
+sum n6_2_0 n6_2_1 1
+sum n6_2_1 p6_2_0 2
+f3 p6_2_0 1
+z3 p6_2_0 1
+t3 p6_2_0 -1
+sum p6_2_0 n6_2_1 2
+t3 n6_2_1 1
+sum p6_2_0 n6_2_1 2
+t3 n6_2_1 -1
+sum p6_2_0 n6_2_1 2
+f3 p6_2_0 -1
+sum n6_2_0 n6_2_1 2
+sum n6_2_1 p6_2_0 2
+sum n6_2_0 p6_2_0 2
+sum p6_1_0 n6_1_2 1
+sum n6_1_2 p6_1_1 2
+f3 p6_1_1 1
+z3 p6_1_1 1
+t3 p6_1_1 -1
+sum p6_1_1 n6_1_2 2
+t3 n6_1_2 1
+sum p6_1_1 n6_1_2 2
+t3 n6_1_2 -1
+sum p6_1_1 n6_1_2 2
+f3 p6_1_1 -1
+sum p6_1_0 n6_1_2 2
+sum n6_1_2 p6_1_1 2
+sum p6_1_0 p6_1_1 2
+sum n6_1_0 n6_1_1 1
+sum n6_1_1 p6_1_0 2
+f3 p6_1_0 1
+z3 p6_1_0 1
+t3 p6_1_0 -1
+sum p6_1_0 n6_1_1 2
+t3 n6_1_1 1
+sum p6_1_0 n6_1_1 2
+t3 n6_1_1 -1
+sum p6_1_0 n6_1_1 2
+f3 p6_1_0 -1
+sum n6_1_0 n6_1_1 2
+sum n6_1_1 p6_1_0 2
+sum n6_1_0 p6_1_0 2
+sum p6_0_0 n6_0_2 1
+sum n6_0_2 p6_0_1 2
+f3 p6_0_1 1
+z3 p6_0_1 1
+t3 p6_0_1 -1
+sum p6_0_1 n6_0_2 2
+t3 n6_0_2 1
+sum p6_0_1 n6_0_2 2
+t3 n6_0_2 -1
+sum p6_0_1 n6_0_2 2
+f3 p6_0_1 -1
+sum p6_0_0 n6_0_2 2
+sum n6_0_2 p6_0_1 2
+sum p6_0_0 p6_0_1 2
+sum n6_0_0 n6_0_1 1
+sum n6_0_1 p6_0_0 2
+f3 p6_0_0 1
+z3 p6_0_0 1
+t3 p6_0_0 -1
+sum p6_0_0 n6_0_1 2
+t3 n6_0_1 1
+sum p6_0_0 n6_0_1 2
+t3 n6_0_1 -1
+sum p6_0_0 n6_0_1 2
+f3 p6_0_0 -1
+sum n6_0_0 n6_0_1 2
+sum n6_0_1 p6_0_0 2
+sum n6_0_0 p6_0_0 2
+sum p5_3_0 n5_3_2 1
+sum n5_3_2 p5_3_1 2
+f3 p5_3_1 1
+z3 p5_3_1 1
+t3 p5_3_1 -1
+sum p5_3_1 n5_3_2 2
+t3 n5_3_2 1
+sum p5_3_1 n5_3_2 2
+t3 n5_3_2 -1
+sum p5_3_1 n5_3_2 2
+f3 p5_3_1 -1
+sum p5_3_0 n5_3_2 2
+sum n5_3_2 p5_3_1 2
+sum p5_3_0 p5_3_1 2
+sum n5_3_0 n5_3_1 1
+sum n5_3_1 p5_3_0 2
+f3 p5_3_0 1
+z3 p5_3_0 1
+t3 p5_3_0 -1
+sum p5_3_0 n5_3_1 2
+t3 n5_3_1 1
+sum p5_3_0 n5_3_1 2
+t3 n5_3_1 -1
+sum p5_3_0 n5_3_1 2
+f3 p5_3_0 -1
+sum n5_3_0 n5_3_1 2
+sum n5_3_1 p5_3_0 2
+sum n5_3_0 p5_3_0 2
+sum p5_2_0 n5_2_2 1
+sum n5_2_2 p5_2_1 2
+f3 p5_2_1 1
+z3 p5_2_1 1
+t3 p5_2_1 -1
+sum p5_2_1 n5_2_2 2
+t3 n5_2_2 1
+sum p5_2_1 n5_2_2 2
+t3 n5_2_2 -1
+sum p5_2_1 n5_2_2 2
+f3 p5_2_1 -1
+sum p5_2_0 n5_2_2 2
+sum n5_2_2 p5_2_1 2
+sum p5_2_0 p5_2_1 2
+sum n5_2_0 n5_2_1 1
+sum n5_2_1 p5_2_0 2
+f3 p5_2_0 1
+z3 p5_2_0 1
+t3 p5_2_0 -1
+sum p5_2_0 n5_2_1 2
+t3 n5_2_1 1
+sum p5_2_0 n5_2_1 2
+t3 n5_2_1 -1
+sum p5_2_0 n5_2_1 2
+f3 p5_2_0 -1
+sum n5_2_0 n5_2_1 2
+sum n5_2_1 p5_2_0 2
+sum n5_2_0 p5_2_0 2
+sum p5_1_0 n5_1_2 1
+sum n5_1_2 p5_1_1 2
+f3 p5_1_1 1
+z3 p5_1_1 1
+t3 p5_1_1 -1
+sum p5_1_1 n5_1_2 2
+t3 n5_1_2 1
+sum p5_1_1 n5_1_2 2
+t3 n5_1_2 -1
+sum p5_1_1 n5_1_2 2
+f3 p5_1_1 -1
+sum p5_1_0 n5_1_2 2
+sum n5_1_2 p5_1_1 2
+sum p5_1_0 p5_1_1 2
+sum n5_1_0 n5_1_1 1
+sum n5_1_1 p5_1_0 2
+f3 p5_1_0 1
+z3 p5_1_0 1
+t3 p5_1_0 -1
+sum p5_1_0 n5_1_1 2
+t3 n5_1_1 1
+sum p5_1_0 n5_1_1 2
+t3 n5_1_1 -1
+sum p5_1_0 n5_1_1 2
+f3 p5_1_0 -1
+sum n5_1_0 n5_1_1 2
+sum n5_1_1 p5_1_0 2
+sum n5_1_0 p5_1_0 2
+sum p5_0_0 n5_0_2 1
+sum n5_0_2 p5_0_1 2
+f3 p5_0_1 1
+z3 p5_0_1 1
+t3 p5_0_1 -1
+sum p5_0_1 n5_0_2 2
+t3 n5_0_2 1
+sum p5_0_1 n5_0_2 2
+t3 n5_0_2 -1
+sum p5_0_1 n5_0_2 2
+f3 p5_0_1 -1
+sum p5_0_0 n5_0_2 2
+sum n5_0_2 p5_0_1 2
+sum p5_0_0 p5_0_1 2
+sum n5_0_0 n5_0_1 1
+sum n5_0_1 p5_0_0 2
+f3 p5_0_0 1
+z3 p5_0_0 1
+t3 p5_0_0 -1
+sum p5_0_0 n5_0_1 2
+t3 n5_0_1 1
+sum p5_0_0 n5_0_1 2
+t3 n5_0_1 -1
+sum p5_0_0 n5_0_1 2
+f3 p5_0_0 -1
+sum n5_0_0 n5_0_1 2
+sum n5_0_1 p5_0_0 2
+sum n5_0_0 p5_0_0 2
+sum p4_3_0 n4_3_2 1
+sum n4_3_2 p4_3_1 2
+f3 p4_3_1 1
+z3 p4_3_1 1
+t3 p4_3_1 -1
+sum p4_3_1 n4_3_2 2
+t3 n4_3_2 1
+sum p4_3_1 n4_3_2 2
+t3 n4_3_2 -1
+sum p4_3_1 n4_3_2 2
+f3 p4_3_1 -1
+sum p4_3_0 n4_3_2 2
+sum n4_3_2 p4_3_1 2
+sum p4_3_0 p4_3_1 2
+sum n4_3_0 n4_3_1 1
+sum n4_3_1 p4_3_0 2
+f3 p4_3_0 1
+z3 p4_3_0 1
+t3 p4_3_0 -1
+sum p4_3_0 n4_3_1 2
+t3 n4_3_1 1
+sum p4_3_0 n4_3_1 2
+t3 n4_3_1 -1
+sum p4_3_0 n4_3_1 2
+f3 p4_3_0 -1
+sum n4_3_0 n4_3_1 2
+sum n4_3_1 p4_3_0 2
+sum n4_3_0 p4_3_0 2
+sum p4_2_0 n4_2_2 1
+sum n4_2_2 p4_2_1 2
+f3 p4_2_1 1
+z3 p4_2_1 1
+t3 p4_2_1 -1
+sum p4_2_1 n4_2_2 2
+t3 n4_2_2 1
+sum p4_2_1 n4_2_2 2
+t3 n4_2_2 -1
+sum p4_2_1 n4_2_2 2
+f3 p4_2_1 -1
+sum p4_2_0 n4_2_2 2
+sum n4_2_2 p4_2_1 2
+sum p4_2_0 p4_2_1 2
+sum n4_2_0 n4_2_1 1
+sum n4_2_1 p4_2_0 2
+f3 p4_2_0 1
+z3 p4_2_0 1
+t3 p4_2_0 -1
+sum p4_2_0 n4_2_1 2
+t3 n4_2_1 1
+sum p4_2_0 n4_2_1 2
+t3 n4_2_1 -1
+sum p4_2_0 n4_2_1 2
+f3 p4_2_0 -1
+sum n4_2_0 n4_2_1 2
+sum n4_2_1 p4_2_0 2
+sum n4_2_0 p4_2_0 2
+sum p4_1_0 n4_1_2 1
+sum n4_1_2 p4_1_1 2
+f3 p4_1_1 1
+z3 p4_1_1 1
+t3 p4_1_1 -1
+sum p4_1_1 n4_1_2 2
+t3 n4_1_2 1
+sum p4_1_1 n4_1_2 2
+t3 n4_1_2 -1
+sum p4_1_1 n4_1_2 2
+f3 p4_1_1 -1
+sum p4_1_0 n4_1_2 2
+sum n4_1_2 p4_1_1 2
+sum p4_1_0 p4_1_1 2
+sum n4_1_0 n4_1_1 1
+sum n4_1_1 p4_1_0 2
+f3 p4_1_0 1
+z3 p4_1_0 1
+t3 p4_1_0 -1
+sum p4_1_0 n4_1_1 2
+t3 n4_1_1 1
+sum p4_1_0 n4_1_1 2
+t3 n4_1_1 -1
+sum p4_1_0 n4_1_1 2
+f3 p4_1_0 -1
+sum n4_1_0 n4_1_1 2
+sum n4_1_1 p4_1_0 2
+sum n4_1_0 p4_1_0 2
+sum p4_0_0 n4_0_2 1
+sum n4_0_2 p4_0_1 2
+f3 p4_0_1 1
+z3 p4_0_1 1
+t3 p4_0_1 -1
+sum p4_0_1 n4_0_2 2
+t3 n4_0_2 1
+sum p4_0_1 n4_0_2 2
+t3 n4_0_2 -1
+sum p4_0_1 n4_0_2 2
+f3 p4_0_1 -1
+sum p4_0_0 n4_0_2 2
+sum n4_0_2 p4_0_1 2
+sum p4_0_0 p4_0_1 2
+sum n4_0_0 n4_0_1 1
+sum n4_0_1 p4_0_0 2
+f3 p4_0_0 1
+z3 p4_0_0 1
+t3 p4_0_0 -1
+sum p4_0_0 n4_0_1 2
+t3 n4_0_1 1
+sum p4_0_0 n4_0_1 2
+t3 n4_0_1 -1
+sum p4_0_0 n4_0_1 2
+f3 p4_0_0 -1
+sum n4_0_0 n4_0_1 2
+sum n4_0_1 p4_0_0 2
+sum n4_0_0 p4_0_0 2
+sum p3_3_0 n3_3_2 1
+sum n3_3_2 p3_3_1 2
+f3 p3_3_1 1
+z3 p3_3_1 1
+t3 p3_3_1 -1
+sum p3_3_1 n3_3_2 2
+t3 n3_3_2 1
+sum p3_3_1 n3_3_2 2
+t3 n3_3_2 -1
+sum p3_3_1 n3_3_2 2
+f3 p3_3_1 -1
+sum p3_3_0 n3_3_2 2
+sum n3_3_2 p3_3_1 2
+sum p3_3_0 p3_3_1 2
+sum n3_3_0 n3_3_1 1
+sum n3_3_1 p3_3_0 2
+f3 p3_3_0 1
+z3 p3_3_0 1
+t3 p3_3_0 -1
+sum p3_3_0 n3_3_1 2
+t3 n3_3_1 1
+sum p3_3_0 n3_3_1 2
+t3 n3_3_1 -1
+sum p3_3_0 n3_3_1 2
+f3 p3_3_0 -1
+sum n3_3_0 n3_3_1 2
+sum n3_3_1 p3_3_0 2
+sum n3_3_0 p3_3_0 2
+sum p3_2_0 n3_2_2 1
+sum n3_2_2 p3_2_1 2
+f3 p3_2_1 1
+z3 p3_2_1 1
+t3 p3_2_1 -1
+sum p3_2_1 n3_2_2 2
+t3 n3_2_2 1
+sum p3_2_1 n3_2_2 2
+t3 n3_2_2 -1
+sum p3_2_1 n3_2_2 2
+f3 p3_2_1 -1
+sum p3_2_0 n3_2_2 2
+sum n3_2_2 p3_2_1 2
+sum p3_2_0 p3_2_1 2
+sum n3_2_0 n3_2_1 1
+sum n3_2_1 p3_2_0 2
+f3 p3_2_0 1
+z3 p3_2_0 1
+t3 p3_2_0 -1
+sum p3_2_0 n3_2_1 2
+t3 n3_2_1 1
+sum p3_2_0 n3_2_1 2
+t3 n3_2_1 -1
+sum p3_2_0 n3_2_1 2
+f3 p3_2_0 -1
+sum n3_2_0 n3_2_1 2
+sum n3_2_1 p3_2_0 2
+sum n3_2_0 p3_2_0 2
+sum p3_1_0 n3_1_2 1
+sum n3_1_2 p3_1_1 2
+f3 p3_1_1 1
+z3 p3_1_1 1
+t3 p3_1_1 -1
+sum p3_1_1 n3_1_2 2
+t3 n3_1_2 1
+sum p3_1_1 n3_1_2 2
+t3 n3_1_2 -1
+sum p3_1_1 n3_1_2 2
+f3 p3_1_1 -1
+sum p3_1_0 n3_1_2 2
+sum n3_1_2 p3_1_1 2
+sum p3_1_0 p3_1_1 2
+sum n3_1_0 n3_1_1 1
+sum n3_1_1 p3_1_0 2
+f3 p3_1_0 1
+z3 p3_1_0 1
+t3 p3_1_0 -1
+sum p3_1_0 n3_1_1 2
+t3 n3_1_1 1
+sum p3_1_0 n3_1_1 2
+t3 n3_1_1 -1
+sum p3_1_0 n3_1_1 2
+f3 p3_1_0 -1
+sum n3_1_0 n3_1_1 2
+sum n3_1_1 p3_1_0 2
+sum n3_1_0 p3_1_0 2
+sum p3_0_0 n3_0_2 1
+sum n3_0_2 p3_0_1 2
+f3 p3_0_1 1
+z3 p3_0_1 1
+t3 p3_0_1 -1
+sum p3_0_1 n3_0_2 2
+t3 n3_0_2 1
+sum p3_0_1 n3_0_2 2
+t3 n3_0_2 -1
+sum p3_0_1 n3_0_2 2
+f3 p3_0_1 -1
+sum p3_0_0 n3_0_2 2
+sum n3_0_2 p3_0_1 2
+sum p3_0_0 p3_0_1 2
+sum n3_0_0 n3_0_1 1
+sum n3_0_1 p3_0_0 2
+f3 p3_0_0 1
+z3 p3_0_0 1
+t3 p3_0_0 -1
+sum p3_0_0 n3_0_1 2
+t3 n3_0_1 1
+sum p3_0_0 n3_0_1 2
+t3 n3_0_1 -1
+sum p3_0_0 n3_0_1 2
+f3 p3_0_0 -1
+sum n3_0_0 n3_0_1 2
+sum n3_0_1 p3_0_0 2
+sum n3_0_0 p3_0_0 2
+sum p2_3_0 n2_3_2 1
+sum n2_3_2 p2_3_1 2
+f3 p2_3_1 1
+z3 p2_3_1 1
+t3 p2_3_1 -1
+sum p2_3_1 n2_3_2 2
+t3 n2_3_2 1
+sum p2_3_1 n2_3_2 2
+t3 n2_3_2 -1
+sum p2_3_1 n2_3_2 2
+f3 p2_3_1 -1
+sum p2_3_0 n2_3_2 2
+sum n2_3_2 p2_3_1 2
+sum p2_3_0 p2_3_1 2
+sum n2_3_0 n2_3_1 1
+sum n2_3_1 p2_3_0 2
+f3 p2_3_0 1
+z3 p2_3_0 1
+t3 p2_3_0 -1
+sum p2_3_0 n2_3_1 2
+t3 n2_3_1 1
+sum p2_3_0 n2_3_1 2
+t3 n2_3_1 -1
+sum p2_3_0 n2_3_1 2
+f3 p2_3_0 -1
+sum n2_3_0 n2_3_1 2
+sum n2_3_1 p2_3_0 2
+sum n2_3_0 p2_3_0 2
+sum p2_2_0 n2_2_2 1
+sum n2_2_2 p2_2_1 2
+f3 p2_2_1 1
+z3 p2_2_1 1
+t3 p2_2_1 -1
+sum p2_2_1 n2_2_2 2
+t3 n2_2_2 1
+sum p2_2_1 n2_2_2 2
+t3 n2_2_2 -1
+sum p2_2_1 n2_2_2 2
+f3 p2_2_1 -1
+sum p2_2_0 n2_2_2 2
+sum n2_2_2 p2_2_1 2
+sum p2_2_0 p2_2_1 2
+sum n2_2_0 n2_2_1 1
+sum n2_2_1 p2_2_0 2
+f3 p2_2_0 1
+z3 p2_2_0 1
+t3 p2_2_0 -1
+sum p2_2_0 n2_2_1 2
+t3 n2_2_1 1
+sum p2_2_0 n2_2_1 2
+t3 n2_2_1 -1
+sum p2_2_0 n2_2_1 2
+f3 p2_2_0 -1
+sum n2_2_0 n2_2_1 2
+sum n2_2_1 p2_2_0 2
+sum n2_2_0 p2_2_0 2
+sum p2_1_0 n2_1_2 1
+sum n2_1_2 p2_1_1 2
+f3 p2_1_1 1
+z3 p2_1_1 1
+t3 p2_1_1 -1
+sum p2_1_1 n2_1_2 2
+t3 n2_1_2 1
+sum p2_1_1 n2_1_2 2
+t3 n2_1_2 -1
+sum p2_1_1 n2_1_2 2
+f3 p2_1_1 -1
+sum p2_1_0 n2_1_2 2
+sum n2_1_2 p2_1_1 2
+sum p2_1_0 p2_1_1 2
+sum n2_1_0 n2_1_1 1
+sum n2_1_1 p2_1_0 2
+f3 p2_1_0 1
+z3 p2_1_0 1
+t3 p2_1_0 -1
+sum p2_1_0 n2_1_1 2
+t3 n2_1_1 1
+sum p2_1_0 n2_1_1 2
+t3 n2_1_1 -1
+sum p2_1_0 n2_1_1 2
+f3 p2_1_0 -1
+sum n2_1_0 n2_1_1 2
+sum n2_1_1 p2_1_0 2
+sum n2_1_0 p2_1_0 2
+sum p2_0_0 n2_0_2 1
+sum n2_0_2 p2_0_1 2
+f3 p2_0_1 1
+z3 p2_0_1 1
+t3 p2_0_1 -1
+sum p2_0_1 n2_0_2 2
+t3 n2_0_2 1
+sum p2_0_1 n2_0_2 2
+t3 n2_0_2 -1
+sum p2_0_1 n2_0_2 2
+f3 p2_0_1 -1
+sum p2_0_0 n2_0_2 2
+sum n2_0_2 p2_0_1 2
+sum p2_0_0 p2_0_1 2
+sum n2_0_0 n2_0_1 1
+sum n2_0_1 p2_0_0 2
+f3 p2_0_0 1
+z3 p2_0_0 1
+t3 p2_0_0 -1
+sum p2_0_0 n2_0_1 2
+t3 n2_0_1 1
+sum p2_0_0 n2_0_1 2
+t3 n2_0_1 -1
+sum p2_0_0 n2_0_1 2
+f3 p2_0_0 -1
+sum n2_0_0 n2_0_1 2
+sum n2_0_1 p2_0_0 2
+sum n2_0_0 p2_0_0 2
+sum p1_3_0 n1_3_2 1
+sum n1_3_2 p1_3_1 2
+f3 p1_3_1 1
+z3 p1_3_1 1
+t3 p1_3_1 -1
+sum p1_3_1 n1_3_2 2
+t3 n1_3_2 1
+sum p1_3_1 n1_3_2 2
+t3 n1_3_2 -1
+sum p1_3_1 n1_3_2 2
+f3 p1_3_1 -1
+sum p1_3_0 n1_3_2 2
+sum n1_3_2 p1_3_1 2
+sum p1_3_0 p1_3_1 2
+sum n1_3_0 n1_3_1 1
+sum n1_3_1 p1_3_0 2
+f3 p1_3_0 1
+z3 p1_3_0 1
+t3 p1_3_0 -1
+sum p1_3_0 n1_3_1 2
+t3 n1_3_1 1
+sum p1_3_0 n1_3_1 2
+t3 n1_3_1 -1
+sum p1_3_0 n1_3_1 2
+f3 p1_3_0 -1
+sum n1_3_0 n1_3_1 2
+sum n1_3_1 p1_3_0 2
+sum n1_3_0 p1_3_0 2
+sum p1_2_0 n1_2_2 1
+sum n1_2_2 p1_2_1 2
+f3 p1_2_1 1
+z3 p1_2_1 1
+t3 p1_2_1 -1
+sum p1_2_1 n1_2_2 2
+t3 n1_2_2 1
+sum p1_2_1 n1_2_2 2
+t3 n1_2_2 -1
+sum p1_2_1 n1_2_2 2
+f3 p1_2_1 -1
+sum p1_2_0 n1_2_2 2
+sum n1_2_2 p1_2_1 2
+sum p1_2_0 p1_2_1 2
+sum n1_2_0 n1_2_1 1
+sum n1_2_1 p1_2_0 2
+f3 p1_2_0 1
+z3 p1_2_0 1
+t3 p1_2_0 -1
+sum p1_2_0 n1_2_1 2
+t3 n1_2_1 1
+sum p1_2_0 n1_2_1 2
+t3 n1_2_1 -1
+sum p1_2_0 n1_2_1 2
+f3 p1_2_0 -1
+sum n1_2_0 n1_2_1 2
+sum n1_2_1 p1_2_0 2
+sum n1_2_0 p1_2_0 2
+sum p1_1_0 n1_1_2 1
+sum n1_1_2 p1_1_1 2
+f3 p1_1_1 1
+z3 p1_1_1 1
+t3 p1_1_1 -1
+sum p1_1_1 n1_1_2 2
+t3 n1_1_2 1
+sum p1_1_1 n1_1_2 2
+t3 n1_1_2 -1
+sum p1_1_1 n1_1_2 2
+f3 p1_1_1 -1
+sum p1_1_0 n1_1_2 2
+sum n1_1_2 p1_1_1 2
+sum p1_1_0 p1_1_1 2
+sum n1_1_0 n1_1_1 1
+sum n1_1_1 p1_1_0 2
+f3 p1_1_0 1
+z3 p1_1_0 1
+t3 p1_1_0 -1
+sum p1_1_0 n1_1_1 2
+t3 n1_1_1 1
+sum p1_1_0 n1_1_1 2
+t3 n1_1_1 -1
+sum p1_1_0 n1_1_1 2
+f3 p1_1_0 -1
+sum n1_1_0 n1_1_1 2
+sum n1_1_1 p1_1_0 2
+sum n1_1_0 p1_1_0 2
+sum p1_0_0 n1_0_2 1
+sum n1_0_2 p1_0_1 2
+f3 p1_0_1 1
+z3 p1_0_1 1
+t3 p1_0_1 -1
+sum p1_0_1 n1_0_2 2
+t3 n1_0_2 1
+sum p1_0_1 n1_0_2 2
+t3 n1_0_2 -1
+sum p1_0_1 n1_0_2 2
+f3 p1_0_1 -1
+sum p1_0_0 n1_0_2 2
+sum n1_0_2 p1_0_1 2
+sum p1_0_0 p1_0_1 2
+sum n1_0_0 n1_0_1 1
+sum n1_0_1 p1_0_0 2
+f3 p1_0_0 1
+z3 p1_0_0 1
+t3 p1_0_0 -1
+sum p1_0_0 n1_0_1 2
+t3 n1_0_1 1
+sum p1_0_0 n1_0_1 2
+t3 n1_0_1 -1
+sum p1_0_0 n1_0_1 2
+f3 p1_0_0 -1
+sum n1_0_0 n1_0_1 2
+sum n1_0_1 p1_0_0 2
+sum n1_0_0 p1_0_0 2
+sum p0_3_0 n0_3_2 1
+sum n0_3_2 p0_3_1 2
+f3 p0_3_1 1
+z3 p0_3_1 1
+t3 p0_3_1 -1
+sum p0_3_1 n0_3_2 2
+t3 n0_3_2 1
+sum p0_3_1 n0_3_2 2
+t3 n0_3_2 -1
+sum p0_3_1 n0_3_2 2
+f3 p0_3_1 -1
+sum p0_3_0 n0_3_2 2
+sum n0_3_2 p0_3_1 2
+sum p0_3_0 p0_3_1 2
+sum n0_3_0 n0_3_1 1
+sum n0_3_1 p0_3_0 2
+f3 p0_3_0 1
+z3 p0_3_0 1
+t3 p0_3_0 -1
+sum p0_3_0 n0_3_1 2
+t3 n0_3_1 1
+sum p0_3_0 n0_3_1 2
+t3 n0_3_1 -1
+sum p0_3_0 n0_3_1 2
+f3 p0_3_0 -1
+sum n0_3_0 n0_3_1 2
+sum n0_3_1 p0_3_0 2
+sum n0_3_0 p0_3_0 2
+sum p0_2_0 n0_2_2 1
+sum n0_2_2 p0_2_1 2
+f3 p0_2_1 1
+z3 p0_2_1 1
+t3 p0_2_1 -1
+sum p0_2_1 n0_2_2 2
+t3 n0_2_2 1
+sum p0_2_1 n0_2_2 2
+t3 n0_2_2 -1
+sum p0_2_1 n0_2_2 2
+f3 p0_2_1 -1
+sum p0_2_0 n0_2_2 2
+sum n0_2_2 p0_2_1 2
+sum p0_2_0 p0_2_1 2
+sum n0_2_0 n0_2_1 1
+sum n0_2_1 p0_2_0 2
+f3 p0_2_0 1
+z3 p0_2_0 1
+t3 p0_2_0 -1
+sum p0_2_0 n0_2_1 2
+t3 n0_2_1 1
+sum p0_2_0 n0_2_1 2
+t3 n0_2_1 -1
+sum p0_2_0 n0_2_1 2
+f3 p0_2_0 -1
+sum n0_2_0 n0_2_1 2
+sum n0_2_1 p0_2_0 2
+sum n0_2_0 p0_2_0 2
+sum p0_1_0 n0_1_2 1
+sum n0_1_2 p0_1_1 2
+f3 p0_1_1 1
+z3 p0_1_1 1
+t3 p0_1_1 -1
+sum p0_1_1 n0_1_2 2
+t3 n0_1_2 1
+sum p0_1_1 n0_1_2 2
+t3 n0_1_2 -1
+sum p0_1_1 n0_1_2 2
+f3 p0_1_1 -1
+sum p0_1_0 n0_1_2 2
+sum n0_1_2 p0_1_1 2
+sum p0_1_0 p0_1_1 2
+sum n0_1_0 n0_1_1 1
+sum n0_1_1 p0_1_0 2
+f3 p0_1_0 1
+z3 p0_1_0 1
+t3 p0_1_0 -1
+sum p0_1_0 n0_1_1 2
+t3 n0_1_1 1
+sum p0_1_0 n0_1_1 2
+t3 n0_1_1 -1
+sum p0_1_0 n0_1_1 2
+f3 p0_1_0 -1
+sum n0_1_0 n0_1_1 2
+sum n0_1_1 p0_1_0 2
+sum n0_1_0 p0_1_0 2
+sum p0_0_0 n0_0_2 1
+sum n0_0_2 p0_0_1 2
+f3 p0_0_1 1
+z3 p0_0_1 1
+t3 p0_0_1 -1
+sum p0_0_1 n0_0_2 2
+t3 n0_0_2 1
+sum p0_0_1 n0_0_2 2
+t3 n0_0_2 -1
+sum p0_0_1 n0_0_2 2
+f3 p0_0_1 -1
+sum p0_0_0 n0_0_2 2
+sum n0_0_2 p0_0_1 2
+sum p0_0_0 p0_0_1 2
+sum n0_0_0 n0_0_1 1
+sum n0_0_1 p0_0_0 2
+f3 p0_0_0 1
+z3 p0_0_0 1
+t3 p0_0_0 -1
+sum p0_0_0 n0_0_1 2
+t3 n0_0_1 1
+sum p0_0_0 n0_0_1 2
+t3 n0_0_1 -1
+sum p0_0_0 n0_0_1 2
+f3 p0_0_0 -1
+sum n0_0_0 n0_0_1 2
+sum n0_0_1 p0_0_0 2
+sum n0_0_0 p0_0_0 2

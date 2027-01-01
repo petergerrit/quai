@@ -145,12 +145,13 @@ Pure qutrit columns corrected on 2026-12-31: they now contain the Jordan-Wigner 
 Until now all columns took the strings through other sites as free. That holds for mode qubits (qubit and mixed circuits), where a parity is Clifford. It does not hold for mode qutrits: the sum mod 3 is free, the parity is not.
 
 - Remedy: change the mode order between the directions, so that the links of the current direction join neighbours. The change of order is the sign (-1)^(sum of p p' over exchanged pairs of sites), p = parity of a site, and
-  running parities give it with a constant number of gates per site, independent of the lattice size. Three changes bring back the first order: one per link and step.
+  parities in a tree over the rows give it with a constant number of gates per site and a depth of order log(rows) + columns. Three changes bring back the first order: one per link and step.
 - Cost per link, upper bound: staggered 15 T_(3) + 1.6 R, Wilson 42 T_(3) + 2.2 R (10 sites per direction, periodic; the link that closes a line needs the parity of the line). a xor b = 3 T_(3), erased by measurement.
-- The sign of the exchange is checked as a circuit against a count over all pairs, on grids up to 4 x 3 with 3 modes and 2 x 3 with 12 modes per site.
+- The sign of the exchange is checked as a circuit against a count over all pairs, on random occupations: up to the full 100 x 10 grid of a 10^3 lattice with 3 modes per site, and 4 x 2 with 12. Files: `circuits/pure_qutrit/signs`.
 - Helper qutrits and depth: see "Pure qutrits" under "Fewer helper wires" below.
 - **The trick is known, cite it:** Jiang et al., arXiv:1711.05395, Sec. V: a diagonal unitary Gamma with eigenvalues +-1 supplies the parities of the vertical hops on a square lattice of qubits, O(N) gates and O(sqrt N) depth
-  (passage read). General reorderings: arXiv:2605.26041, arXiv:2510.05099 (abstract level only). Ours is only the qutrit version and its T_(3) and R count; whether that has been written down before was not searched in depth.
+  (passage read). General reorderings: arXiv:2605.26041, arXiv:2510.05099 (abstract level only). Logarithmic depth is known too: arXiv:2509.08898, O(log N) with O(N) ancillas, measurement and feed-forward, as cited in arXiv:2510.05099 (abstract).
+  Ours is only the qutrit version and its T_(3) and R count; whether that has been written down before was not searched in depth.
 
 ## Kinetic phase with grouped eigenvalues: explicit circuits (`experiments/phase_gate.py`)
 
@@ -503,17 +504,17 @@ Parallel step, 10^3 sites, staggered, Sigma(216x3), selected points; the state i
 
 | qutrits | T depth | gates | how |
 |---|---|---|---|
-| 111000 | 5196 | | as before |
-| 54000 | 5589 | +4.3% | compact kinetic step |
-| 53000 | 6238 | 0 | old circuits, kinetic in 3 batches |
-| 39000 | 6503 | +4.3% | compact kinetic step in 2 batches |
-| 32000 | 9243 | +4.3% | compact, kinetic in 4, trace in 2 |
+| 111000 | 4278 | | as before |
+| 54000 | 4671 | +4.3% | compact kinetic step |
+| 53000 | 5320 | 0 | old circuits, kinetic in 3 batches |
+| 39000 | 5585 | +4.3% | compact kinetic step in 2 batches |
+| 32000 | 8325 | +4.3% | compact, kinetic in 4, trace in 2 |
 
 - Batches alone do as well as the compact circuit down to about 53000 wires; below that the compact kinetic step is needed.
-- Against the mixed circuits at about the same number of wires: 38000 qutrits at depth 7417 and 19500 + 17250 wires at 10529. This counts a qutrit as one wire, T_(3) as one layer, and a synthesised qutrit gate as 73 layers like a qubit
+- Against the mixed circuits at about the same number of wires: 38000 qutrits at depth 6499 and 19500 + 17250 wires at 10529. This counts a qutrit as one wire, T_(3) as one layer, and a synthesised qutrit gate as 73 layers like a qubit
   rotation. For the U_S words that is an assumption: no algorithm finds them.
-- Fermion signs: m + 1 = 4 helper qutrits per site for staggered fermions, and at most 390 layers per direction (3 per row of the 100 rows), so 1170 of the 3900 layers of a step. They run while nothing else does and do not set the
-  number of wires. Parities as trees, or in two stages of 10 rows, would be less deep for more gates: not done. Wilson fermions: next section.
+- Fermion signs: m + 1 = 4 helper qutrits per site for staggered fermions, and at most 84 layers per direction on 10^3 sites, 252 of the 2982 layers of a step (2027-01-01: tree over the rows; row by row it was 390 per direction
+  with the same gates and helpers). They run while nothing else does and do not set the number of wires. Wilson fermions: 96 layers per direction (was 444), next section.
 - New in the counter (`resources.erasing`): erasing a sum is one measurement. It saves 3 to 6 T_(3) per multiplication for the four larger groups and 6 in the old Sigma(216x3) kinetic step. The totals table of the pure qutrit circuits
   counts without measurements and does not change; qubit and mixed numbers do not change either.
 - Whole steps with these circuits: case "... ring pure compact" in `experiments/trotter.py`. Errors: Delta(27) 3e-14, Delta(54) 6e-14, Sigma(36x3) 7e-14, Sigma(72x3) 9e-14; 17, 20, 24, 27 qutrits at once instead of 20, 28, 31, 34; same Trotter errors. Sigma(216x3): 2e-13 on 8398080 amplitudes, 33 qutrits at once, 8681 gates, Trotter errors 0.0338, 0.0169, 0.0084, 0.0042.
@@ -533,12 +534,12 @@ site on qubits; 36 T_(3), 42 R, 6 synthesised gates on qutrits). Sigma(216x3), s
 | | 45000 + 17250 | 9837 | 0 | old circuits, kinetic in 4 |
 | | 33000 + 16500 | 12185 | 0 | old circuits, kinetic in 8, trace in 2 |
 | | 28500 + 17250 | 13901 | +1.7% | compact kinetic step, kinetic in 4, trace in 4 |
-| pure qutrits | 120000 | 6564 | | old circuits, all at once |
-| | 63000 | 6957 | +2.5% | compact kinetic step |
-| | 48000 | 7871 | +2.5% | and kinetic in 2 |
-| | 41000 | 10908 | +3.3% | kinetic in 4, trace in 2, parities inside the sites in 2 groups |
+| pure qutrits | 120000 | 5520 | | old circuits, all at once |
+| | 63000 | 5913 | +2.5% | compact kinetic step |
+| | 48000 | 6827 | +2.5% | and kinetic in 2 |
+| | 41000 | 9675 | +3.3% | kinetic in 4, trace in 2, parities inside the sites in 2 groups |
 
-- At 48000 wires: qubits 66817 deep, pure qutrits 7871; mixed 12185 at 49500. Same caveats as above: one qutrit counts as one wire, synthesised qutrit gates are taken as deep as qubit rotations, an entangler is one layer.
+- At 48000 wires: qubits 66817 deep, pure qutrits 6827; mixed 12185 at 49500. Same caveats as above: one qutrit counts as one wire, synthesised qutrit gates are taken as deep as qubit rotations, an entangler is one layer.
 - The qubit depth is set by rotations one after the other (587 rotation layers; 83 mixed, 24 pure qutrits).
 - Parities for the signs on pure qutrits: 13 helpers per site (12 modes) if all are kept. Erasing those inside a site early costs 30 T_(3) per site and direction (+0.8% gates) and needs 1 + 10/b helpers per site (at least 3) with b groups.
   Checked as a circuit (`tests/test_strings.py`).
