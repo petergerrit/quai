@@ -257,7 +257,7 @@ Fault-tolerance notes
 - To cite: arXiv:2504.20847 (site mix with two Galois-conjugate representations, the nearest published case) and arXiv:2610.05189 (error-transparent switching). arXiv:2612.02314 was read: no overlap.
 - The logs of the switching walks were fetched from the cluster and are in `sweep_runs/switching/logs/`. They agree with the notes (end distances, corrections, 86 flat directions, first-step runs). Two wordings changed: the walks end
   0.025-0.030 from the CSS code, and the lowest tangent cosine is between the first and the second step. The blow-up runs from the ends of the four fine walks were repeated: errors at most 5e-13 and 86 flat directions
-  at each of 13 points, as in the notes. Those from the start and from the eight coarse walks were still running when this was written.
+  at each of 13 points, as in the notes. Those from the start (four alignments) agree as well: points 0.025-0.029 away, errors at most 9e-13, 86 flat directions at every point, 107 at the start. Those from the eight coarse walks give 86 flat directions at every point, but the errors are not "below 3e-14" throughout as the notes said: at most 3e-16 down to a tenth of the starting distance (s = 0.003), at most 8e-13 and 1e-13 at the two last points before s = 0, at most 2e-14 at s = 0. All are below the stopping tolerance of the correction step (1e-12). The sentence in the notes now says this. The outputs of all 16 runs are in `sweep_runs/switching/logs/blowup/`.
 
 **Things not checked: what was run now**
 - All whole Trotter steps were run again from the stored files: see "Whole steps run again" in `notes_lattice_gauge_cost.md`.

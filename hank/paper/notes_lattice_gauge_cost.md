@@ -652,13 +652,13 @@ Counts equal the sum of the parts in every case.
 
 BT and BO with the compact circuits, qubits at once: ring 17 and 22 instead of 18 and 31; Wilson ring 29 and 34 instead of 30 and 43.
 
-**Whole steps run again (2027-01-01, second check of the referee round).** Every case of `experiments/trotter.py` is being run again from the files as they are now. Finished: 55 of 61 cases, all but six of Sigma(216x3).
+**Whole steps run again (2027-01-01, second check of the referee round).** Every case of `experiments/trotter.py` is being run again from the files as they are now. Finished: 56 of 61 cases, all but five of Sigma(216x3).
 Each agrees with the tables here in amplitudes, error, gauge check, Trotter errors and wires, and the counts equal the sum of the parts; two printed digits changed (gauge check of the Delta(27) triangle, 3e-15; last Trotter
 error of the Sigma(72x3) Wilson ring on pure qutrits, 0.0033).
-Sigma(216x3): the qubit kinetic step and the mixed trace gate were replaced on this day ("Fewer helper wires"), and the mixed kinetic step got its single helper qutrit. The mixed ring with the new files is done: error 1e-14,
-gauge 4e-15, same Trotter errors, 3312 gates, 25 qubits + 17 qutrits at once. Still running: ring qubit compact, ring pure, ring pure compact, and the three Wilson rings (qubit, mixed, pure; all compact). Until they finish, the
-qubit entry of the row "Sigma(216x3), compact circuits" and the three Sigma(216x3) Wilson rows with the line "wires at once" describe the files before these changes. The replaced gates are checked on their own
-(kinetic 3e-14 and 2e-14, trace 1e-15).
+Sigma(216x3): the qubit kinetic step and the mixed trace gate were replaced on this day ("Fewer helper wires"), and the mixed kinetic step got its single helper qutrit. Both rings with the new files are done, with the errors
+of the table above and the same Trotter errors: qubits 7e-14, gauge 4e-15, 4446 gates, 37 qubits at once; mixed 1e-14, gauge 4e-15, 3312 gates, 25 qubits + 17 qutrits at once. Still running: ring pure and ring pure compact
+(circuits not changed), and the three Wilson rings (qubit, mixed, pure; all compact). Until they finish, the three Sigma(216x3) Wilson rows with the line "wires at once" describe the files before these changes. The replaced
+gates are checked on their own (kinetic 3e-14 and 2e-14, trace 1e-15).
 
 ## Not done
 

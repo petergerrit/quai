@@ -1,0 +1,18 @@
+start: 107 flat; point at 0.0248: 86 flat, error 3e-14
+goal lies in the symmetric space to 3e-14, purity 1e-14
+rank of J0 2081, kernel 107, eigenvalue gap 6e-16 / 1.6e-05 [138 s]
+  s = 0.0248: error 9e-15, |d| 1.0000, moved 1.2e-06, 86 flat (eigenvalues 5e-16 | 1.1e-05 4.1e-04), code purity 6e-12 [191 s]
+  s = 0.0223: error 2e-16, |d| 1.0008, moved 9.6e-03, 86 flat (eigenvalues 4e-16 | 1.1e-05 4.0e-04), code purity 5e-12 [297 s]
+  s = 0.0198: error 1e-16, |d| 1.0015, moved 9.7e-03, 86 flat (eigenvalues 5e-16 | 1.0e-05 4.0e-04), code purity 4e-12 [398 s]
+  s = 0.0173: error 9e-17, |d| 1.0021, moved 9.8e-03, 86 flat (eigenvalues 5e-16 | 1.0e-05 4.0e-04), code purity 4e-12 [498 s]
+  s = 0.0149: error 2e-16, |d| 1.0026, moved 9.8e-03, 86 flat (eigenvalues 5e-16 | 9.9e-06 4.0e-04), code purity 3e-12 [600 s]
+  s = 0.0124: error 2e-16, |d| 1.0031, moved 9.8e-03, 86 flat (eigenvalues 5e-16 | 9.8e-06 4.0e-04), code purity 3e-12 [700 s]
+  s = 0.0099: error 3e-16, |d| 1.0034, moved 9.8e-03, 86 flat (eigenvalues 5e-16 | 9.8e-06 4.0e-04), code purity 2e-12 [812 s]
+  s = 0.0074: error 3e-16, |d| 1.0036, moved 9.7e-03, 86 flat (eigenvalues 5e-16 | 9.8e-06 4.0e-04), code purity 2e-12 [905 s]
+  s = 0.0050: error 2e-16, |d| 1.0038, moved 9.6e-03, 86 flat (eigenvalues 4e-16 | 9.9e-06 4.0e-04), code purity 1e-12 [1007 s]
+  s = 0.0025: error 1e-16, |d| 1.0038, moved 9.4e-03, 86 flat (eigenvalues 5e-16 | 1.0e-05 4.0e-04), code purity 6e-13 [1103 s]
+  s = 0.0012: error 8e-17, |d| 1.0038, moved 4.6e-03, 86 flat (eigenvalues 5e-16 | 1.0e-05 4.0e-04), code purity 3e-13 [1204 s]
+  s = 0.0005: error 2e-13, |d| 1.0038, moved 2.8e-03, 86 flat (eigenvalues 7e-16 | 1.0e-05 3.9e-04), code purity 1e-13 [1284 s]
+  s = 0.0000: error 4e-14, |d| 1.0038, moved 1.8e-03, 86 flat (eigenvalues 5e-16 | 1.0e-05 3.9e-04), code purity 1e-14 [1356 s]
+total change of direction 0.095
+exit 0
