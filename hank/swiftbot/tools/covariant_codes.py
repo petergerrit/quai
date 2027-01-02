@@ -3,8 +3,8 @@
 Logical and physical qudits carry the defining irrep lam of G or its conjugate:
 g acts as g^{(x)a} (x) conj(g)^{(x)b} and implements g on the code. Encoders form
 the multiplicity space Hom_G(lam, lam^a (x) lam*^b). If it is no larger than for the
-whole of SU(d), every encoder is SU(d)-covariant and by Eastin-Knill the code detects
-no single error, so a larger multiplicity is necessary for distance 2.
+whole of SU(d), every encoder is SU(d)-covariant and by Eastin-Knill the code cannot
+detect every single-site error, so a larger multiplicity is necessary for distance 2.
 """
 from __future__ import annotations
 

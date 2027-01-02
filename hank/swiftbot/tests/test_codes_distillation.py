@@ -213,6 +213,17 @@ def test_ajoc_reason_bypass_note_applies_to_rnd_and_mat() -> None:
         )
 
 
+def test_qutrit_records_after_the_referee_round() -> None:
+    """The Σ(360×3) codes are nonadditive ((n,3,2))_3 codes with one logical
+    qutrit, and the Golay code carries the single-qutrit Clifford group."""
+    hits, _ = codes.codes_for_group("S1080")
+    assert {c.name.split(" with ")[0] for c in hits} == {
+        "Kubischta-Teixeira ((7,3,2))_3", "Kubischta-Teixeira ((5,3,2))_3"}
+    assert all((c.k, c.distance, c.stabilizer) == (1, 2, False) for c in hits)
+    assert not any("[[7,1,2]]_3" in c.name or "[[5,1,2]]_3" in c.name for c in codes.list_all_codes())
+    assert [c.name for c in codes.codes_for_group("S648")[0]] == ["Ternary Golay [[11,1,5]]_3"]
+
+
 def test_catalog_growth_matches_documentation() -> None:
     """Sanity check: catalog counts match what README/paper claim.
     This is a load-bearing check — bumping the catalog without updating

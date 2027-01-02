@@ -44,6 +44,8 @@ CASES = {"Q8 plaquette": ("qubit", "Q8", "plaquette", {}), "Delta(27) ring qubit
          **{f"{g} Wilson ring mixed compact": ("mixed", g, "ring", {"dirs": (1, 2), "n": 1, "small": True}) for g in SU3[2:4]},
          **{f"{g} ring qubit": ("qubit", g, "ring", {}) for g in ("Q8", "BT", "BO")}, **{f"{g} triangle qubit": ("qubit", g, "triangle", {}) for g in ("BT",)},
          **{f"{g} Wilson ring qubit": ("qubit", g, "ring", {"dirs": (1, 2), "n": 2}) for g in ("Q8", "BT", "BO")},
+         **{f"{g} ring qubit compact": ("qubit", g, "ring", {"small": True}) for g in ("BT", "BO")},
+         **{f"{g} Wilson ring qubit compact": ("qubit", g, "ring", {"dirs": (1, 2), "n": 2, "small": True}) for g in ("BT", "BO")},
          **{f"{SU3[4]} Wilson ring {w} compact": (w, SU3[4], "ring", {"dirs": (1, 2), "n": 1, "small": True}) for w in ("qubit", "mixed", "pure")},
          **{f"Delta(27) Wilson circle {k} {w}": (w, "Delta(27)", "circle", {"dirs": (k, k), "n": 2}) for k in (1, 2, 3) for w in ("qubit", "mixed", "pure")}}
 

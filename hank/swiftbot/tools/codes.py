@@ -26,6 +26,7 @@ from swiftbot.state import CodeRecord
 
 # Each entry cites a concrete paper. We stay conservative: only include
 # transversal-group assignments that the literature states explicitly.
+# The codes found numerically in this project (for Σ(168), Σ(360×3), Sp(4,3), 2.A7) are documented in paper/notes_fault_tolerance.md and are not in this catalogue.
 _CODES: list[CodeRecord] = [
     # --- Qubit stabilizer codes ---
     CodeRecord(
@@ -114,10 +115,13 @@ _CODES: list[CodeRecord] = [
     CodeRecord(
         name="Ternary Golay [[11,1,5]]_3",
         n=11, k=1, distance=5, qudit_dim=3,
-        transversal_groups=[],
+        transversal_groups=["S648"],  # Σ(216×3), the single-qutrit Clifford group
         stabilizer=True,
-        reference="Magic state distillation with the ternary Golay code, RSPA (2020)",
-        notes="Distills the 'strange' qutrit magic state; no fully classified transversal group.",
+        reference="Magic state distillation with the ternary Golay code, RSPA (2020) [arXiv:2003.02717]",
+        notes=(
+            "Distills the 'strange' qutrit magic state. The full single-qutrit "
+            "Clifford group Σ(216×3) is transversal (arXiv:2003.02717)."
+        ),
     ),
     CodeRecord(
         name="2T-qutrit bosonic code (two-mode)",
@@ -137,12 +141,13 @@ _CODES: list[CodeRecord] = [
     # --- Twisted unitary t-group codes (Kubischta-Teixeira 2024) —
     #     EXPLICIT qutrit codes with transversal Σ(360×3) action ---
     CodeRecord(
-        name="Kubischta-Teixeira [[7,1,2]]_3 with transversal Σ(360×3)",
-        n=7, k=1, distance=2, qudit_dim=3,
+        name="Kubischta-Teixeira ((7,3,2))_3 with transversal Σ(360×3)",
+        n=7, k=1, distance=2, qudit_dim=3,  # nonadditive, code space of dimension K = 3: k counts logical qutrits, so k = 1
         transversal_groups=["S1080"],  # Σ(360×3) in our registry
         stabilizer=False,
         reference="Kubischta & Teixeira, PRL 133, 030602 (2024) [arXiv:2402.01638]",
         notes=(
+            "Nonadditive ((7,3,2))_3 code, not a stabiliser [[7,1,2]]_3 code. "
             "Smallest instance of the χ_3 family: 7 physical qutrits encode "
             "1 logical qutrit at distance 2, detecting any single error, with "
             "the full 1080-element exceptional subgroup Σ(360×3) acting "
@@ -152,15 +157,16 @@ _CODES: list[CodeRecord] = [
         ),
     ),
     CodeRecord(
-        name="Kubischta-Teixeira [[5,1,2]]_3 with transversal Σ(360×3)",
-        n=5, k=1, distance=2, qudit_dim=3,
+        name="Kubischta-Teixeira ((5,3,2))_3 with transversal Σ(360×3)",
+        n=5, k=1, distance=2, qudit_dim=3,  # nonadditive, K = 3: one logical qutrit, as above
         transversal_groups=["S1080"],
         stabilizer=False,
         reference="Kubischta & Teixeira, PRL 133, 030602 (2024) [arXiv:2402.01638]",
         notes=(
+            "Nonadditive ((5,3,2))_3 code. "
             "Smallest instance of the χ_4 family: 5 physical qutrits encode "
             "1 logical qutrit at distance 2, Σ(360×3) transversal. Family "
-            "extends to n ≡ 2 (mod 3), n ≥ 5. Together with the [[7,1,2]]_3 "
+            "extends to n ≡ 2 (mod 3), n ≥ 5. Together with the ((7,3,2))_3 "
             "χ_3 family, these are the first published explicit transversal "
             "pairings for a d=3 exceptional Σ-series subgroup."
         ),

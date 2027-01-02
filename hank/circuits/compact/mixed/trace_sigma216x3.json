@@ -1,1 +1,1 @@
-{"n": {"AND": 42, "T": 0, "rot": 10, "T3": 35, "E": 21, "R": 4.5, "diag": 0, "other": 0}, "qubits": 17, "qutrits": 5, "layers": 75, "rot": 10, "time": 795}
+{"n": {"AND": 47, "T": 0, "rot": 10, "T3": 35, "E": 21, "R": 4.5, "diag": 0, "other": 0}, "qubits": 16, "qutrits": 5, "layers": 83, "rot": 10, "time": 803}

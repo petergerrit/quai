@@ -1,10 +1,10 @@
 # What one extension gate costs, in T states
 
-Working note for the rewrite (2026-12-29). The gate counts say how many extension gates a
+Working note for the rewrite (2026-12-29; CS footnote updated 2027-01-01 with the exact counts of `notes_q_t_vs_counts.md`, section 11). The gate counts say how many extension gates a
 circuit needs. This note asks what each one may cost before Clifford+T is cheaper.
 
 **Break-even** = mean T count / mean count of the other gate, at eps = 1e-3, over 250 general
-Z rotations (exact minima, `paper/tables/tab_gate_counts.tex`). One use of the gate must cost
+Z rotations (exact minima, from the 1e-3 columns of `paper/tables/tab_gate_counts.tex`; the Break-even column of that table is at eps = 1e-4). One use of the gate must cost
 less than this many T states to win.
 
 | Gate | Break-even | Published cost of one gate | Verdict today |
@@ -16,7 +16,7 @@ less than this many T states to win.
 | T24 | 4.0 | none found | open; no protocol known |
 | tau60 (icosahedral base) | 5.6 | none; its authors say the comparison with T cannot be settled until a protocol exists [3] | open |
 | T12 (Hurwitz base) | 3.1 | none found | open |
-| Random gate | 4.8 | none; benchmark only | not a proposal |
+| Random gate | 4.8, with g and g^-1 at one gate each; its inverse is not a Clifford conjugate, so two resource states are needed (with g alone about 3.9, estimated from the growth, 23 against 47, not computed) | none; benchmark only | not a proposal |
 | CS (two qubits) | ~0.9 (*) | direct cultivation: 0.61-0.79 of a three-T route in qubit-ticks, i.e. ~1.8-2.4 T; 0.98-1.28 of it in active locations, 1.08-1.46 with idle noise, i.e. up to ~4.4 T [4] | loses for general two-qubit unitaries |
 
 (*) From the growth in distinct operations per gate on two-qubit Clifford at equal depth, 8.17 for CS against 9.68 for T(x)1 at the fifth gate
@@ -24,7 +24,7 @@ less than this many T states to win.
 asymptotic estimate. Exact counts (section 11 there) give a ratio of falls per gate of 0.96(2), with CS still ahead up to six gates (one CS = 1.06(2) T(x)1 at n = 6).
 
 **At eps = 1e-4** the break-evens barely move for general angles (sqrt(T) 2.1, P(2pi/9) 2.2,
-T24 4.2, random 5.1; T12 3.2, with one of 250 targets needing more than 13 gates). For the root
+T24 4.2, random 5.1; T12 at most 3.2, because one of 250 targets needs more than 13 gates). For the root
 phases P(2pi/9) rises from 11 to 16. tau60 needs at least 6.8 gates on average (249 of 250 solved within 7), so its break-even is at most 5.6.
 
 ## Update: sqrt(T) no longer clearly loses
@@ -50,6 +50,9 @@ rotations (Clifford-hierarchy angles), which helps pi/8, pi/16, ... but not 2pi/
   factors must not be quoted for 2pi/9.
 - The sqrt(T) comparison counts sqrt(T) only. With T and sqrt(T) at one gate each the mean count is 6.9, 11.1, 15.3 at eps = 1e-2, 1e-3, 1e-4, 2.5 times fewer than T (2.1 for sqrt(T) alone;
   `sweep_runs/packed/gate_counts/P(pi_8)^k.npz`). With separate costs for the two it has not been computed. Ref. [6] says sqrt(T) nearly halves the count.
+  Published number-theoretic synthesis agrees (second check, 2027-01-01): Kliuchnikov, Lauter, Minko, Paetznick, Petit, arXiv:2203.10064, Tab. 1, diagonal targets: 1.21 log2(1/eps) + 1.18 gates for Clifford+sqrt(T)
+  with T, sqrt(T) and T^(3/2) at one gate each, against 3.02 log2(1/eps) + 1.77 for Clifford+T, a factor 2.5; with sqrt(T) and T^(3/2) at four T each the count is 3.03 log2(1/eps) + 2.48, no gain. With measurement
+  (their fallback method) the two are 0.42 log2(1/eps) + 2.68 and 1.03 log2(1/eps) + 5.75. The d=2 counts here allow g^-1 as a gate; the d>=3 growth and exact counts use g only.
 - **d=3:** distillation of the qutrit T gate has yield exponent 1.51 with the [[20,7,2]]_3 code [7],
   against 2.46 for 15-to-1 on qubits. That is an asymptotic yield, not a spacetime cost. No
   qutrit spacetime cost was found.
@@ -58,8 +61,8 @@ rotations (Clifford-hierarchy angles), which helps pi/8, pi/16, ... but not 2pi/
 
 ## Safe wording for the paper
 
-Alternative extensions reduce the number of non-Clifford gates by 2-6x for general rotations and
-by 11x or more for ninth-root phases. With published state-preparation costs, the only one reported
+Alternative extensions reduce the number of non-Clifford gates by 2-6x for Z rotations by general angles, and P(2pi/9) reduces it
+by 11x or more for ninth- and 18th-root phases at eps <= 1e-3 (7x at 1e-2; the 21 root-phase targets are 15 distinct rotations). With published state-preparation costs, the only one reported
 to beat Clifford+T for general rotations is sqrt(T) used alongside T, by about 20-30% [8].
 
 ## Sources

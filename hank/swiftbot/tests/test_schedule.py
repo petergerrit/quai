@@ -60,7 +60,7 @@ def test_files(what, kind, name):
 
 def test_lattice():
     a, b = rs.lattice("qubit", "Sigma(216x3)"), rs.lattice("qubit", "Sigma(216x3)", other=sc.compact("qubit", "Sigma(216x3)"))
-    assert (a[2], b[2]) == ((102000, 0), (54000, 0))
+    assert (a[2], b[2]) == ((102000, 0), (51000, 0))
     c = rs.lattice("qubit", "Sigma(216x3)", batches={"kinetic": 2})
     assert c[3][0] - a[3][0] == rs.qubit("kinetic", "Sigma(216x3)")["layers"]
 

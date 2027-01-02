@@ -1,4 +1,4 @@
-% written by hand 2026-12-29, orientations 2027-01-01; sources and checks in paper/notes_fault_tolerance.md
+% written by hand 2026-12-29, orientations 2027-01-01 (row of T(x)1, T(x)T corrected in the second check the same day); sources and checks in paper/notes_fault_tolerance.md
 \begin{tabular}{lp{0.29\linewidth}p{0.15\linewidth}p{0.25\linewidth}}
 \toprule
 Extension & Base groups containing the Pauli-injection corrections & Otherwise needs & Published state preparation \\
@@ -13,7 +13,7 @@ $U_S$ & none & not known & Strange state only~\cite{Prakash:2020lowoverhead}$^a$
 \midrule
 $CS$ & Two-qubit Clifford, $2^4{:}A_5$ (tr.)$^b$, $2^4{:}S_5$ (tr.)$^b$, $2^4{:}A_6$ & two-qubit Clifford & Cultivation~\cite{MinHeo:2026} \\
 $\sqrt{\mathrm{SWAP}}$ & Two-qubit Clifford, $2^4{:}A_5$ (tr.)$^b$, $2^4{:}S_5$ (tr.)$^b$, $2^4{:}A_6$ & two-qubit Clifford & Clifford equivalent to $CS$ \\
-$T{\otimes}1$, $T{\otimes}T$ & Two-qubit Clifford, $2^4{:}S_5$ (intr.)$^b$ & two-qubit Clifford & As $T$ \\
+$T{\otimes}1$, $T{\otimes}T$ & Two-qubit Clifford$^c$ & two-qubit Clifford & As $T$ \\
 \bottomrule
-\multicolumn{4}{p{0.95\linewidth}}{\footnotesize $^a$ Distilling the state is not the same as having a circuit that applies $U_S$ with it. $^b$ For a suitable orientation of the group inside the two-qubit Clifford group: 2 of its 6 orientations for $CS$ and 2 others for $\sqrt{\mathrm{SWAP}}$, never both; 4 of 6 for $T{\otimes}1$, 2 of those for $T{\otimes}T$.}
+\multicolumn{4}{p{0.95\linewidth}}{\footnotesize $^a$ Distilling the state is not the same as having a circuit that applies $U_S$ with it. $^b$ For a suitable orientation of the group inside the two-qubit Clifford group: 2 of its 6 orientations for $CS$ and 2 others for $\sqrt{\mathrm{SWAP}}$, never both. $^c$ $2^4{:}S_5$ (intr.) contains the corrections of $T{\otimes}1$ on 4 of its 6 orientations and of $T{\otimes}T$ on 2 of those, but on exactly these the group with the gate is not universal.}
 \end{tabular}

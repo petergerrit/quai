@@ -49,6 +49,7 @@ def catalogue():
         out["phase", name] = (lambda x, n=name: diagonal(pg.circuit(n), x), 0.7, "tau", PUB)
     for name, gate in pm.GATES:
         what = PUB if gate == "phase" else "exp(-i theta Re tr U(g)) on group elements"
+        if (name, gate) == ("BO", "phase"): what += "; of the two 3's the one with eigenvalue 8 sits at e = 0, as in the text of arXiv:2408.00075 (its twiddle matrix is the t of the irrep printed with the minus sign); for the other order leave out the two CNOTs from X2 onto e"
         out[gate, name] = (lambda x, n=name, k=gate: diagonal(pm.compute(n, k), x), 0.7, "tau" if gate == "phase" else "theta", what)
     for name in tg.NAMES:
         out["trace", name] = (lambda x, n=name: diagonal(tg.compute(n), x), 0.7, "theta", "exp(-i theta Re tr U(g)) on group elements")

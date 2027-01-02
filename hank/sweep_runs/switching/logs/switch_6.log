@@ -1,0 +1,19 @@
+CSS code: covariance defect ['2e-15', '2e-15', '3e-15', '0e+00', '3e-15'] purity residual 3e-16
+Sigma(168) code: S3 defect ['0e+00', '0e+00'] purity residual 2e-14
+2188 real unknowns; at the Sigma(168) code 107 flat directions (next eigenvalue 1.6e-05), 9 of them trivial [18 s]
+at the CSS code 962 flat directions (next eigenvalue 2.8e-01), 9 trivial; start distance 2.399
+  step 1: distance 2.3881, tangent part 0.163, step 0.130, residual 8e-17, 86 flat [100 s]
+  step 2: distance 2.3710, tangent part 0.144, step 0.169, residual 8e-17, 86 flat [155 s]
+  step 5: distance 2.2977, tangent part 0.143, step 0.300, residual 8e-17, 86 flat [330 s]
+  step 10: distance 2.1620, tangent part 0.142, step 0.300, residual 1e-16, 86 flat [659 s]
+  step 15: distance 2.0591, tangent part 0.134, step 0.300, residual 6e-13, 86 flat [937 s]
+  step 20: distance 1.9649, tangent part 0.118, step 0.300, residual 2e-15, 86 flat [1215 s]
+  step 25: distance 1.8531, tangent part 0.156, step 0.300, residual 1e-16, 86 flat [1498 s]
+  step 30: distance 1.7314, tangent part 0.134, step 0.300, residual 4e-14, 86 flat [1781 s]
+  step 35: distance 1.5881, tangent part 0.205, step 0.300, residual 8e-17, 86 flat [2072 s]
+  step 40: distance 1.4283, tangent part 0.191, step 0.300, residual 1e-16, 86 flat [2398 s]
+  step 45: distance 1.2316, tangent part 0.244, step 0.300, residual 1e-16, 86 flat [2726 s]
+  step 50: distance 0.8960, tangent part 0.425, step 0.300, residual 1e-16, 86 flat [3056 s]
+  step 55: distance 0.0558, tangent part 0.982, step 0.195, residual 1e-16, 86 flat [3524 s]
+  step 60: distance 0.0273, tangent part 1.000, step 0.000, residual 5e-12, 87 flat [5210 s]
+ended: distance 2.73e-02 after 62 steps, tangent part 1.0e+00, step 9.3e-06 [5850 s]

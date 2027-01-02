@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from swiftbot.experiments import closing_links as cl
 from swiftbot.experiments import pure_fermions as pf
 from swiftbot.experiments import pure_qutrit as pq
 from swiftbot.experiments import resources as rs
@@ -13,6 +14,13 @@ def test_exchange(rows, cols, m):
     """sign of the reordering against a count of all exchanged pairs; the cost stays below the bound used in the totals"""
     err, t3, r, _ = st.check(rows, cols, m)
     assert err < 1e-10 and t3 <= 3 * (m + 1) * rows * cols and r <= rows * cols
+
+
+@pytest.mark.parametrize("A,L,m", [(2, 4, 3), (1, 4, 12), (2, 6, 2)])
+def test_closing_links(A, L, m):
+    """when the closing links hop, the line wires hold the parity of the sites in between and nothing else has changed; all helpers end clean; no more T_(3) than the bound used in the totals"""
+    r = cl.check(A, L, m)
+    assert r["line"] and r["site"] and r["unchanged"] and r["clean"] and max(r["sign"], r["error"]) < 1e-10 and r["together"] <= r["bound"]
 
 
 def test_totals_contain_strings():

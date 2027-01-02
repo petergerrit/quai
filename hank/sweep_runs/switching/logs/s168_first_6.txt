@@ -1,0 +1,18 @@
+first step of the walk repeated, step length 0.0500
+start: 107 flat; point at 0.0407: 86 flat, error 1e-13
+goal lies in the symmetric space to 3e-14, purity 1e-14
+rank of J0 2081, kernel 107, eigenvalue gap 3e-16 / 1.6e-05 [71 s]
+  s = 0.0407: error 3e-15, |d| 1.0000, moved 7.4e-07, 86 flat (eigenvalues 9e-16 | 1.4e-05 4.1e-04), code purity 9e-12 [77 s]
+  s = 0.0367: error 1e-16, |d| 1.0015, moved 1.3e-02, 86 flat (eigenvalues 2e-16 | 1.3e-05 4.1e-04), code purity 9e-12 [90 s]
+  s = 0.0326: error 1e-16, |d| 1.0030, moved 1.4e-02, 86 flat (eigenvalues 2e-16 | 1.2e-05 4.1e-04), code purity 8e-12 [102 s]
+  s = 0.0285: error 2e-16, |d| 1.0043, moved 1.4e-02, 86 flat (eigenvalues 2e-16 | 1.1e-05 4.1e-04), code purity 7e-12 [115 s]
+  s = 0.0244: error 2e-16, |d| 1.0055, moved 1.5e-02, 86 flat (eigenvalues 4e-16 | 1.1e-05 4.1e-04), code purity 6e-12 [127 s]
+  s = 0.0204: error 1e-16, |d| 1.0066, moved 1.5e-02, 86 flat (eigenvalues 2e-16 | 1.0e-05 4.0e-04), code purity 5e-12 [140 s]
+  s = 0.0163: error 2e-16, |d| 1.0074, moved 1.5e-02, 86 flat (eigenvalues 3e-16 | 9.8e-06 4.0e-04), code purity 4e-12 [153 s]
+  s = 0.0122: error 3e-16, |d| 1.0079, moved 1.5e-02, 86 flat (eigenvalues 3e-16 | 9.7e-06 4.0e-04), code purity 3e-12 [166 s]
+  s = 0.0081: error 2e-16, |d| 1.0083, moved 1.5e-02, 86 flat (eigenvalues 2e-16 | 9.6e-06 4.0e-04), code purity 2e-12 [179 s]
+  s = 0.0041: error 3e-16, |d| 1.0084, moved 1.5e-02, 86 flat (eigenvalues 2e-16 | 9.8e-06 4.0e-04), code purity 1e-12 [192 s]
+  s = 0.0020: error 2e-16, |d| 1.0084, moved 7.1e-03, 86 flat (eigenvalues 3e-16 | 9.9e-06 3.9e-04), code purity 5e-13 [205 s]
+  s = 0.0008: error 9e-13, |d| 1.0084, moved 4.2e-03, 86 flat (eigenvalues 2e-16 | 1.0e-05 3.9e-04), code purity 2e-13 [215 s]
+  s = 0.0000: error 2e-13, |d| 1.0084, moved 2.8e-03, 86 flat (eigenvalues 2e-16 | 1.0e-05 3.9e-04), code purity 1e-14 [225 s]
+total change of direction 0.143

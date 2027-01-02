@@ -4,7 +4,7 @@ Five AI referees each read one part of the notes and compared it with the code, 
 Not refereed again: the proofs in `notes_no_transversal_entangling.md` and `notes_clifford_t_limit.md`, which had their own rounds.
 
 Result: 49 findings; 41 confirmed, 7 confirmed in part, 1 refuted. All confirmed points are corrected in the notes, tables and code (same commit as this file). The line numbers below are those before the corrections.
-The lists of wording points and of things not checked are the referees' own and were not verified by a second agent.
+The lists of wording points and of things not checked are the referees' own and were not verified by a second agent in the first round; the second check at the end of this file went through them.
 
 ## notes_lattice_gauge_cost.md, lines 1-160 (cost model, mixed and pure qutrit circuits, fermion strings)
 
@@ -213,3 +213,59 @@ Not checked by the referee:
 - arXiv:1704.02106 Eq. (3.10), arXiv:2609.37368 Sec. V and Sarnak's letter belong to the approved note and were not opened; only the bibliography entries were matched.
 - Journal data of arXiv:2505.00683 (Phys. Rev. A 114, 012454) beyond the DOI, which matches.
 - paper/main.tex was not refereed.
+
+## Second check of the wording points and of the things not checked (2027-01-01, later)
+
+The 59 wording points and the 45 things not checked in the lists above had been taken from the referees as they stood. Five further AI readers, one per part, went through every one of them with their own
+scripts and the cited papers; the computations that decide a point were then repeated once more by the session that edits the notes. Checks worth keeping are now scripts and tests in the repository (end of this section).
+
+**Wording points: none of the 59 was refuted.** Those not yet taken up in the first round are corrected now.
+
+**New findings** (corrected in the same commit unless marked open; line numbers are not given because the notes moved):
+
+Lattice notes
+- Two saved compact circuits did not follow the stated rule (fewest wires with at most 10% more gates): the qubit kinetic step and the mixed trace gate of Sigma(216x3). BT and BO had never been searched. The rule was run again for every
+  saved circuit (limits 1 to 20, hold 1 and 5): the two circuits are replaced (16 qubits, 80 AND, T depth 2568, +2%; 16 + 5 wires, 47 AND, 21 entanglers, 803, +9%), BT and BO have compact circuits, and the curves and whole steps that use
+  them are rebuilt. The other 16 saved circuits agree with the rule.
+- sqrt(T): the notes compared our search counts with repeat-until-success T only. The published fallback synthesis (arXiv:2203.10064, Tab. 1) is now quoted: with sqrt(T) at the price of T the gain over T is 1.31-2.30 in the cost model with
+  fallback on both sides; with sqrt(T) at four T there is no gain.
+- P(2pi/9): with exact cube-root phases the ratio for Delta(27), pure gauge, is 1.05 (0.98-0.99 for the other SU(3) groups). "Still lose" is qualified where it occurs.
+- Closing links with mode qutrits: the bound (15 and 42 T_(3) per site) needs the site parities of the exchange kept and one tree per line. `experiments/closing_links.py` builds this and checks the signs (13.4 and 40.4 per site on 100 x 10).
+  The whole steps of `trotter.py` do not share and use about 7 and 29 per site.
+- Credits added: CNOT on qutrits from 6 T_(3) (arXiv:1605.02756, through Lemma 4 of arXiv:2603.04548), the sign of a single R (Lemma 5 there), Jordan-Wigner reordering without ancillas (arXiv:2605.12600, next to arXiv:2509.08898),
+  nearest related work on character transforms (arXiv:2610.16827, arXiv:2610.05752).
+- Q8 multiplication from X, CNOT and Toffoli: two Toffolis are needed for every one of the 5040 labellings (exhaustive). A 7 T circuit of another kind is not excluded.
+- The digit gates V, X0, D0 generate a group of order 72 (V and X0 alone Q8).
+- Price of an entangler: derivation written out (8 T = 2 x 4 T in the best case, about 37 T conservatively).
+- The random search of `schedule3.py` does not reproduce its files in a new run; the notes say so and the files are the record.
+- The order of the two three-dimensional irreps of BO in the published transform of arXiv:2408.00075 was open after the second check: our reading of the published figures could not be confirmed by simulation, so
+  nothing is concluded from them. Settled afterwards from the text of the paper (table of irreps, twiddle matrix, layout stated for BT): e = 0 holds the irrep printed with the minus sign, with H_E = 8. The phase gate and its
+  QASM file now use this order (two more CNOTs); details in `notes_lattice_gauge_cost.md`.
+
+Q_T notes
+- Version 3 of arXiv:2505.00683 takes the number of distinct conjugates as the numerator of Q_T (6 for P(pi/4) on the Clifford group). Our tables use |C/Z(C)|. Both sets of numbers are now in `notes_d2_validation.md`. Decided by the
+  author afterwards: keep |C/Z(C)| and explain the difference in the paper; the reasons are written there.
+- A sentence on savings in `notes_q_t_vs_counts.md` had not followed the corrected 9.68: the last two rows are 2.9 (2.A7) and 3.2 (Sp(4,3)).
+- Gates near T12: Q_T 4.08-4.10 at 0.0003 rad and 4.27-4.29 at 0.001 rad. The chi-square of the histograms is given with its assumptions.
+- The bound check covers 3209 (group, gate) pairs. Footnotes mark the two d=4 values that have not converged in t and the Haar row that is a best-of-10^4.
+
+Fault-tolerance notes
+- **Gate table:** 2^4:S5 (intransitive) is not a usable base for T(x)1 and T(x)T. On the orientations where the corrections lie in the group the gate adds nothing (delta = 1). The row now names the two-qubit Clifford group
+  (`experiments/orientations.py`). Conjugate counts corrected (6 and 36).
+- "About one start in 170" for pure Sigma(168) codes was not reproduced: two in 1068 starts with the current `pure_codes.py`. The notes give both.
+- Unitary error bases: "at most 8" and "at most 4" come from an exhaustive search (`experiments/ueb.py`).
+- To cite: arXiv:2504.20847 (site mix with two Galois-conjugate representations, the nearest published case) and arXiv:2610.05189 (error-transparent switching). arXiv:2612.02314 was read: no overlap.
+- The logs of the switching walks were fetched from the cluster and are in `sweep_runs/switching/logs/`. They agree with the notes (end distances, corrections, 86 flat directions, first-step runs). Two wordings changed: the walks end
+  0.025-0.030 from the CSS code, and the lowest tangent cosine is between the first and the second step. The blow-up runs from the ends of the four fine walks were repeated: errors at most 5e-13 and 86 flat directions
+  at each of 13 points, as in the notes. Those from the start and from the eight coarse walks were still running when this was written.
+
+**Things not checked: what was run now**
+- All whole Trotter steps were run again from the stored files: see "Whole steps run again" in `notes_lattice_gauge_cost.md`.
+- The hopping check covers all eight groups (test). All 39 QASM files and the compact qubit files were read back with qiskit. The exact Trotter errors agree for all groups but Sigma(216x3), which was not computed.
+- Growth numbers were rerun for the two-qubit Clifford group, Sp(4,3), 2.A7 and the qutrit groups; the exact searches at small n and the d=2 counts at 1e-2 and 1e-3 agree with the stored minima.
+- Codes: Jacobian rank 81, the closed form and exact proof for Sp(4,3), the A6 walks and the Petz recovery (brute force, 2e-12) were rerun and agree.
+
+**Still not verified**
+- The exact second level of T4 on Sp(4,3) (about 4 GB), the exact columns at the largest n, the counts at 1e-4, and the cluster statements about job 1454160.
+- The circuit figures of arXiv:2408.00075 for BO were not simulated successfully by us; the order of the two 3's rests on the text (above).
+- The searches themselves remain heuristic where the notes say so (beam search, random search): only their results are checked.

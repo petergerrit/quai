@@ -336,12 +336,14 @@ def build(what, kind, name, cap, x=0.7, width=300, holds=(0.5, 2.0)):
 
 
 # (limit on the flags, hold) of the circuits in circuits/compact: of all limits from 1 to 20 and hold = 1, 5 the fewest wires with at most 10% more gates (rotation 73, Toffoli 4, entangler 8, others 1).
-# Not listed: no wires saved. Pure qutrits: limit on the helper wires in schedule3.py, no hold.
+# Ties: fewest gates, then the smallest limit. Not listed (Q8 on qubits; kinetic steps of Delta(54) and Sigma(36x3) on qubits): no wires saved. Pure qutrits: limit on the helper wires in schedule3.py, no hold.
+# Run again for every entry on 2027-01-01 (second check of the referee round): two entries changed, BT and BO added.
 CHOSEN = {
     "qubit": {("kinetic", "Delta(27)"): (3, 1), ("trace", "Delta(27)"): (3, 1), ("trace", "Delta(54)"): (4, 1), ("trace", "Sigma(36x3)"): (5, 5), ("kinetic", "Sigma(72x3)"): (6, 5),
-              ("trace", "Sigma(72x3)"): (5, 5), ("kinetic", "Sigma(216x3)"): (6, 5), ("trace", "Sigma(216x3)"): (8, 1)},
+              ("trace", "Sigma(72x3)"): (5, 5), ("kinetic", "Sigma(216x3)"): (4, 1), ("trace", "Sigma(216x3)"): (8, 1),
+              ("kinetic", "BT"): (3, 1), ("trace", "BT"): (2, 1), ("kinetic", "BO"): (4, 5), ("trace", "BO"): (5, 1)},
     "mixed": {("kinetic", "Delta(27)"): (4, 5), ("trace", "Delta(27)"): (4, 5), ("kinetic", "Delta(54)"): (4, 1), ("trace", "Delta(54)"): (4, 1), ("kinetic", "Sigma(36x3)"): (5, 5),
-              ("trace", "Sigma(36x3)"): (5, 1), ("kinetic", "Sigma(72x3)"): (5, 5), ("trace", "Sigma(72x3)"): (8, 1), ("kinetic", "Sigma(216x3)"): (10, 5), ("trace", "Sigma(216x3)"): (14, 1)},
+              ("trace", "Sigma(36x3)"): (5, 1), ("kinetic", "Sigma(72x3)"): (5, 5), ("trace", "Sigma(72x3)"): (8, 1), ("kinetic", "Sigma(216x3)"): (10, 5), ("trace", "Sigma(216x3)"): (13, 1)},
     "pure": {("kinetic", "Delta(27)"): (4, None), ("kinetic", "Delta(54)"): (5, None), ("kinetic", "Sigma(36x3)"): (7, None), ("kinetic", "Sigma(72x3)"): (8, None), ("kinetic", "Sigma(216x3)"): (10, None),
              ("trace", "Delta(27)"): (5, None), ("trace", "Delta(54)"): (6, None), ("trace", "Sigma(36x3)"): (7, None), ("trace", "Sigma(72x3)"): (7, None), ("trace", "Sigma(216x3)"): (13, None)}}
 HELPERS = {"Sigma(72x3)": 1, "Sigma(216x3)": 1}                                   # helper qutrits in the mixed kinetic step instead of 6 and 7, see sign_sums.py

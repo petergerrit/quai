@@ -21,7 +21,8 @@ LEVELS = dict(a=2, b=2, c=2, d=3, e=2, p=3, q=3, r=3, s=2, t=2, u=2, y=3)
 
 def matrices():
     """Generators of the register layouts. y is D0 = exp(4 pi i/9) diag(1, w^2, w^2) = C^-1 D and u = D0 V D0^-1, not D and D V D^-1 as in arXiv:2611.08161:
-    then V, u, y generate SL(2,3) (Q8 without y) acting on the digits q, r without extra phases. The elements covered are the same."""
+    then V and u generate Q8, and V, u, y a group of order 72 that contains the centre (y^3 = w^2) and acts on the digits q, r as SL(2,3), without extra
+    phases on w^(2qr) C^q E^r. The elements covered are the same."""
     h = (1 + 1j) / 2
     V = -1j / 3**0.5 * np.array([[1, 1, 1], [1, W3, W3**2], [1, W3**2, W3]])
     D = np.exp(4j * PI / 9) * np.diag([1, W3**2, W3**2])

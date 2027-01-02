@@ -9,9 +9,9 @@ finite base group and every orientation
 
     delta(t) >= max over irreps of |chi(g)|/dim >= (|tr g|^2 - 1)/(d^2 - 1).
 
-- Checked on 3035 (group, gate) pairs at d=2, 3, 4: no violations.
+- Checked on 3209 (group, gate) pairs at d=2, 3, 4, irrep by irrep: no violations (3035 without Sigma(168)).
 - It is reached exactly by T(x)1 (.8438) and T(x)T (.7105) on two-qubit Clifford at t=6, by most P(theta), and by
-  T on the icosahedral group (.8047). For CS the limit is .600 and Clifford gives .625.
+  T on the icosahedral group (.8047). For CS the limit is .600 and Clifford gives .625 at t = 6, 7 and .675 at t = 8.
 - So the large Q_T of gates near the identity comes from the gate, not from the base group.
 
 ## 2. Q_T does not rank real gate counts for named gates
@@ -25,7 +25,8 @@ dim SU(d) log(1/eps)/log r gates.
 | T | 53.9 | 2.00 | 1 | 1 |
 | sqrt(T) | 61.0 | 4.45 | 2.15 | 2.1 |
 
-Q_T puts sqrt(T) behind T; the real count puts it ahead by a factor of two.
+Q_T puts sqrt(T) behind T; the real count puts it ahead by a factor of two. (Q_T with N = |C/Z(C)| in the numerator, as everywhere in these notes. With the distinct conjugates of arXiv:2505.00683, version 3, the values
+are 30.4 and 34.4: the same order. See `notes_d2_validation.md` for the choice.)
 
 ## 3. Sp(4,3) and 2.A7 with real two-qubit gates
 
@@ -71,7 +72,8 @@ script `swiftbot/experiments/growth_d3.py`. Usual gates in the aligned basis on 
 | U_S | 62 | 2.3 | 352-357 | 3.3 |
 | random (the maximum, r = size of the group) | 216 | 3.0 | 360 | 3.3 |
 
-- U_S on Sigma(360x3) is within 1% of the best any gate could do with that base group, on all six copies.
+- U_S on Sigma(360x3) needs at most 0.4% more gates than the best any gate could do with that base group, on all six copies: its growth is 355.7 at the second gate (exact, the same on all six) and 352-357 in the samples,
+  0.8-2.2% below the maximum 360.
 - Sigma(72x3) gives the same growth as Sigma(216x3) for every named gate, though its first step can be larger.
 - Exact for the first 2-5 gates and sampled for one more. On Sigma(360x3) U_S is exact only at the first gate.
 - Inverses are not counted as extra gates. Allowing g^-1 at the same cost can only raise these numbers.
@@ -113,7 +115,8 @@ classes. Non-diagonal third-level gates were not searched for.
 - Class B, "T4" = (0, 3, 12, 15)/16 of a turn. It equals S^-1 (x) P(3 pi/8), so read as two qubits it is **sqrt(T) on one qubit**
   up to Clifford gates (checked). It is universal with the ququart Clifford group as far as tested (delta(3) = .50).
 
-Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.68 at the fifth gate, exact; the table used a sample, 9.5, and no saving changes at the digits shown).
+Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.68 at the fifth gate, exact; the table first used a sample, 9.5. With 9.68 the last two rows are 2.9 and 3.2 instead of 3.0 and 3.3; the others do not change. Corrected in the second check of the
+referee round, 2027-01-01.)
 
 | Base group | T4 growth | fewer gates |
 |---|---|---|
@@ -123,8 +126,8 @@ Savings below are relative to T(x)1 on two-qubit Clifford (growth 9.68 at the fi
 | Sigma(120x4)_1 | 118 | 2.1 |
 | Sigma(168x4) | 152 | 2.2 |
 | Sigma(720x4) | 704 | 2.9 |
-| 2.A7 | 789 | 3.0 |
-| Sp(4,3), best copy | 1593 | 3.3 |
+| 2.A7 | 789 | 2.9 |
+| Sp(4,3), best copy | 1593 | 3.2 |
 
 - **Orientation (added 2026-12-30).** Sigma(60x4) is conjugate to a subgroup of the Clifford group; its 59 is for a copy turned away from
   it. Turning any group away from the gate's frame can only be ruled out by what fault tolerance needs, see section 12.
@@ -151,7 +154,7 @@ units of 1/18 turn. Script `growth_d3_pairsD.py`.
 - Clifford: exact to 2-3 gates, then sampled. Sigma(360x3): exact for the first gate, sampled at the second, one aligned copy.
 - U_S alone on Sigma(360x3) (3.3) beats the best pair of D gates (3.05).
 
-## d=4 convergence in t (2026-12-31)
+## 10. d=4 convergence in t (2026-12-31, written after sections 11 and 12)
 
 All 18 groups are complete to t=8 (1260 items). From t=7 to t=8:
 
@@ -169,7 +172,7 @@ have not converged, and take their cost from the exact counts below. Do not rank
 ## 11. Exact counts at d=3 and d=4 (2026-12-30)
 
 `experiments/exact_counts.py` finds the closest n-gate circuit to each of 60 Haar-random targets by comparing with
-every product (up to 5e11 per target), so these are true minima, at coarse accuracy. Distance sqrt(2-2|tr|/d).
+every product (up to 5e11 per target; 1.4e12 in the longer 20-target run of T4 on 2.A7), so these are true minima, at coarse accuracy. Distance sqrt(2-2|tr|/d).
 `experiments/exact_ratios.py` rebuilds the numbers. Only g is used, not g^-1; for CS on Sp(4,3) and 2.A7, and for the random gate on Sigma(216x3), the inverse
 is a different coset, so allowing it could only help those (likewise the random gate and the generically oriented Howard-Vala on Sigma(168) in section 12).
 

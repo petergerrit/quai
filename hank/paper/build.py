@@ -59,7 +59,7 @@ def lattice_tables():
                 t3, t, rot, _ = lc.per_link_mixed(g, m)
                 r.append(num(lc.LINKS * (t3 + t) + lc.total(0, lc.SLOPE * rot) + lc.LINKS * rot * lc.CONST))
         rows.append(r)
-    write("tab_lgt_totals.tex", "non-Clifford gates, d=3, 10^3 sites, 50 steps, total synthesis error 1e-8; mixed = qutrits and qubits: T_(3) counted as T, mixed entanglers left out; Published = recount with 3(d-1) multiplications per link (arXiv:2611.08161 prints 2.3e10 for Sigma(216x3) pure gauge, with 6(d-1))",
+    write("tab_lgt_totals.tex", "non-Clifford gates, d=3, 10^3 sites, 50 steps, total synthesis error 1e-8; mixed = qutrits and qubits: T_(3) counted as T, mixed entanglers left out; Published = the published circuits counted by us in this benchmark from their primitive-gate costs, with 3(d-1) multiplications per link: these are not numbers printed in the papers (arXiv:2611.08161 prints 2.3e10 for Sigma(216x3) pure gauge, with 6(d-1))",
           "l" + "ccc" * 3, [" & " + " & ".join(rf"\multicolumn{{3}}{{c}}{{{x}}}" for x in ("Pure gauge", "Staggered", "Wilson")) + r" \\",
                             "Group" + " & Published & Qubit & Mixed" * 3 + r" \\"], rows)
 

@@ -5,13 +5,17 @@
 SU(2) register: g = (-1)^a j^b k^c u^d t^e, qutrit d as two qubits (dh, dl). After the Fourier transform (layout of the published fast
 transforms): a = 0, b = c = 0: one-dimensional irreps of BT labelled by d; a = 0, otherwise: the 3; a = 1: the 2's labelled by d, d = 0 the
 fundamental. For BO, d = 1, 2 pair up and e labels the two extensions of the rest: trivial and sign, the two 3's, the two faithful 2's.
+At e = 0 sits the extension whose matrix for t is the twiddle matrix of arXiv:2408.00075 (its Eq. for T_BO): the trivial irrep, the fundamental 2,
+and of the two 3's the one printed there with the minus sign (rho-bar_6, trace of t = -1: the vector representation of the octahedral group
+times the sign). e = 1 has -t: the sign, the other 2, and the vector representation itself (rho-bar_7). This is read from the text of the
+paper (table of irreps, twiddle matrix, and the layout stated for BT), not from its circuit figures.
 Eigenvalues of H_E (Gamma = largest Re tr below the identity):
 
     Q8:  0 | 8 | 6                                       (trivial | a = 0 | a = 1)
     BT:  0, 12 | 8 | 4, 10                               (d = 0, d != 0 | 3 | d = 0, d != 0)
-    BO:  0, 12, 6 | 4, 8 | 6 -+ 3 sqrt2, 6               (d = 0 by e, d != 0 | by e | d = 0 by e, d != 0)
+    BO:  0, 12, 6 | 8, 4 | 6 -+ 3 sqrt2, 6               (d = 0 by e, d != 0 | by e | d = 0 by e, d != 0)
 
-If a transform puts the two 3's of BO in the other order, use e + X2 for e in B; that costs only CNOTs.
+For a transform with the two 3's of BO in the other order, leave out the two CNOTs from X2 onto e; nothing else changes.
 """
 import itertools
 
@@ -34,11 +38,11 @@ def compute(name, gate):
              ("ccx", "W", "dl", "V"), ("ccx", "a", "dl", "K")]
         return "a b c dh dl O W V K".split(), g, [(6, ("K",)), (4, ("a", "V")), (-8, ("a", "W", "V"))], 8
     if (name, gate) == ("BO", "phase"):
-        # X1 = [a = b = c = d = 0], X2 = [a = 0, (b, c) != 0], X3 = [a = 1, d = 0], F = X1 + X2 + X3, B = F e
+        # X1 = [a = b = c = d = 0], X2 = [a = 0, (b, c) != 0], X3 = [a = 1, d = 0], F = X1 + X2 + X3, B = F (e + X2): the 3's have e the other way round
         g = [("x", "b"), ("x", "c"), ("ccx", "b", "c", "O"), ("cx", "dh", "dl"), ("x", "dl"), ("ccx", "a", "dl", "X3"),
              ("cx", "X3", "dl"), ("ccx", "dl", "O", "X1"),                        # dl is now [a = 0, d = 0]
-             ("x", "a"), ("x", "O"), ("ccx", "a", "O", "X2"), ("cx", "X1", "X2"), ("cx", "X3", "X2"), ("ccx", "X2", "e", "B"),
-             ("cx", "X3", "X2"), ("cx", "X1", "X2")]
+             ("x", "a"), ("x", "O"), ("ccx", "a", "O", "X2"), ("cx", "X2", "e"), ("cx", "X1", "X2"), ("cx", "X3", "X2"), ("ccx", "X2", "e", "B"),
+             ("cx", "X3", "X2"), ("cx", "X1", "X2"), ("cx", "X2", "e")]
         return "a b c dh dl e O X3 X1 X2 B".split(), g, [(8 + 3 * R2, ("B",)), (-3 * R2, ("X3", "B")), (-2, ("X2", "B")), (-6, ("X1", "B"))], 6
     if (name, gate) == ("BT", "trace"):
         # N = bc; S = b + c + bc = [(b, c) != 0]; a becomes the sign a + [d != 0] + bc + dl S; W = [b = c = d = 0]
@@ -127,7 +131,7 @@ def fourier(name):
     else:
         for e in (0, 1):
             blocks += [(one + [np.eye(1), np.eye(1) * (1 - 2 * e)], [(0, 0, 0, 0, e)]), (sign(f, 1 - 2 * e), [(1, b, c, 0, e) for b, c in ones]),
-                       (sign(adj, 1 - 2 * e), [(0, b, c, d, e) for b, c in ones[1:] for d in range(3)])]
+                       (sign(adj, 2 * e - 1), [(0, b, c, d, e) for b, c in ones[1:] for d in range(3)])]       # e = 0: -t, see the docstring
         blocks += [(pair, [(0, 0, 0, d, e) for d in (1, 2) for e in (0, 1)]),
                    (times(pair, f), [(1, b, c, d, e) for b, c in ones for d in (1, 2) for e in (0, 1)])]
     at = {tuple(x): i for i, x in enumerate(lab)}
